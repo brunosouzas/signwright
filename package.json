@@ -1,6 +1,6 @@
 {
   "name": "@brunosouzas/signwright",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Design tokens and illustration pieces of brunosouzas.com: tokens as CSS, JSON and TypeScript, pieces that draw SVG (and React), and a cover command.",
   "license": "Apache-2.0",
   "repository": {
