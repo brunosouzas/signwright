@@ -28,10 +28,12 @@ Option 3.
 
 | Token | Role | Family |
 |---|---|---|
-| `site.font.primary` | Site UI, headings in chrome, sans body where the theme uses primary | IBM Plex Sans |
-| `site.font.secondary` | Site long-form / display serif (article titles where secondary is used) | IBM Plex Serif |
+| `site.font.primary` | Site chrome UI and sans body (`font-primary` / body text) | IBM Plex Sans |
+| `site.font.secondary` | Site headings and long-form serif (`font-secondary` on `h1`–`h6`) | IBM Plex Serif |
 | `site.font.mono` | Site code | IBM Plex Mono |
 | `font.sans` / `font.mono` / `font.serif` | Pieces, covers, diagrams, Remotion | Source (unchanged, ADR 0008) |
+
+Studio T1 named “Sans display, Serif body”; the shipped theme maps the other way around for reading comfort (Sans on body, Serif on titles). The token values are the three Plex families; which CSS variable carries body vs titles is the site’s theme, not a second ADR.
 
 The site repository loads the Plex faces (for example Astro `fontProviders.google()` for IBM Plex Sans / Serif / Mono) so `--font-primary`, `--font-secondary` and `--font-mono` match these stacks. Share images and covers that render package SVGs continue to see Source inside the SVG.
 

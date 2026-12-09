@@ -1,6 +1,6 @@
 # Spike: site chrome studio (2026-12-09)
 
-Exploration only (art-direction DIV-2). Not shipped layout, not an ADR yet.
+Exploration only (art-direction DIV-2). Not shipped layout. Typography decision recorded in [ADR 0014](../../adr/0014-site-chrome-ibm-plex.md).
 
 ## Goal
 
