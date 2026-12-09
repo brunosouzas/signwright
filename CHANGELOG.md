@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/brunosouzas/signwright/compare/v0.20.0...v0.21.0) (2026-12-09)
+
+
+### Features
+
+* site chrome fonts are IBM Plex (ADR 0014) ([#74](https://github.com/brunosouzas/signwright/issues/74)) ([3a180de](https://github.com/brunosouzas/signwright/commit/3a180de307c2379162108408bc43a448bdcc0a9e))
+
 ## [0.20.0](https://github.com/brunosouzas/signwright/compare/v0.19.0...v0.20.0) (2026-12-03)
 
 
