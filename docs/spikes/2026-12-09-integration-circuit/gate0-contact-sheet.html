@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Gate 0 — Circuit Breaker · Integration Circuit (SW-384)</title>
+<style>
+  :root {
+    --board: #121110;
+    --card: #1D1C1A;
+    --border: #3B3834;
+    --strong: #ADA79D;
+    --text: #F1EEE8;
+    --muted: #ADA79D;
+    --caller: #8FB2FF;
+    --ok: #3DDC84;
+    --warn: #FFD25A;
+    --err: #E04848;
+    --accent: #E04E17;
+    --page: #0a0908;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", "Source Sans 3", system-ui, sans-serif;
+    background: var(--page);
+    color: var(--text);
+    padding: 32px 40px 64px;
+  }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; max-width: 72ch; line-height: 1.45; }
+  .sheet {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 1100px;
+  }
+  figure {
+    margin: 0;
+    background: var(--board);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  figcaption {
+    padding: 12px 16px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  figcaption strong { color: var(--text); font-weight: 600; }
+  figcaption span { color: var(--muted); }
+  svg { display: block; width: 100%; height: auto; background: var(--board); }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .note {
+    margin-top: 28px;
+    max-width: 72ch;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <h1>Gate 0 — Circuit Breaker · concept A (recommend)</h1>
+  <p class="meta">
+    Same PCB grammar as MotherboardHero. Camera zooms L1 → L2 → L3 in one coordinate system.
+    Colours from Signwright tokens (ADR 0009). No glow, no gradients.
+  </p>
+
+  <div class="sheet">
+
+    <!-- L1 Enterprise -->
+    <figure>
+      <svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L1 Enterprise board">
+        <rect width="960" height="500" fill="#121110"/>
+        <!-- grid hints -->
+        <g stroke="#3B3834" stroke-width="1" opacity="0.55">
+          <line x1="40" y1="40" x2="920" y2="40"/><line x1="40" y1="460" x2="920" y2="460"/>
+          <line x1="40" y1="40" x2="40" y2="460"/><line x1="920" y1="40" x2="920" y2="460"/>
+        </g>
+        <!-- Ingress -->
+        <g>
+          <text x="56" y="72" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">INGRESS</text>
+          <rect x="48" y="88" width="148" height="44" rx="7" fill="#1D1C1A" stroke="#8FB2FF" stroke-width="1.75"/>
+          <text x="64" y="115" fill="#F1EEE8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Order API</text>
+          <rect x="48" y="148" width="148" height="44" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="64" y="175" fill="#ADA79D" font-size="13" font-family="IBM Plex Sans, sans-serif">Payment API</text>
+          <rect x="48" y="208" width="148" height="44" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="64" y="235" fill="#ADA79D" font-size="13" font-family="IBM Plex Sans, sans-serif">Scheduler</text>
+        </g>
+        <!-- Engine -->
+        <g>
+          <rect x="378" y="108" width="204" height="154" rx="10" fill="#1D1C1A" stroke="#ADA79D" stroke-width="1.75"/>
+          <text x="480" y="148" text-anchor="middle" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">INTEGRATION ENGINE</text>
+          <text x="480" y="178" text-anchor="middle" fill="#F1EEE8" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Orchestration</text>
+          <text x="480" y="208" text-anchor="middle" fill="#8FB2FF" font-size="12" font-family="IBM Plex Sans, sans-serif">→ Order Service</text>
+          <!-- highlight Order Service nested module -->
+          <rect x="408" y="222" width="144" height="26" rx="5" fill="#121110" stroke="#E04E17" stroke-width="1.5"/>
+          <text x="480" y="240" text-anchor="middle" fill="#E04E17" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Order Service</text>
+        </g>
+        <!-- Systems -->
+        <g>
+          <text x="760" y="72" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">SYSTEMS</text>
+          <rect x="712" y="88" width="160" height="44" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="728" y="115" fill="#ADA79D" font-size="13" font-family="IBM Plex Sans, sans-serif">ERP / Payment</text>
+          <rect x="712" y="148" width="160" height="44" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="728" y="175" fill="#ADA79D" font-size="13" font-family="IBM Plex Sans, sans-serif">Database</text>
+          <rect x="712" y="208" width="160" height="44" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="728" y="235" fill="#ADA79D" font-size="13" font-family="IBM Plex Sans, sans-serif">Notification</text>
+        </g>
+        <!-- Messaging -->
+        <g>
+          <text x="378" y="320" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">MESSAGING</text>
+          <rect x="300" y="336" width="140" height="40" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="316" y="361" fill="#ADA79D" font-size="12" font-family="IBM Plex Sans, sans-serif">Work Queue</text>
+          <rect x="456" y="336" width="140" height="40" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="472" y="361" fill="#ADA79D" font-size="12" font-family="IBM Plex Sans, sans-serif">Event Topic</text>
+          <rect x="612" y="336" width="140" height="40" rx="7" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.2"/>
+          <text x="628" y="361" fill="#ADA79D" font-size="12" font-family="IBM Plex Sans, sans-serif">Dead Letter</text>
+        </g>
+        <!-- traces -->
+        <path d="M196 110 H378" fill="none" stroke="#8FB2FF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M582 185 H712" fill="none" stroke="#F1EEE8" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="280" cy="110" r="5" fill="#E04E17"/>
+        <text x="40" y="488" fill="#ADA79D" font-size="12" font-family="IBM Plex Sans, sans-serif">L1 · Enterprise — home board; camera aims Order Service</text>
+      </svg>
+      <figcaption>
+        <div class="tag">L1 · Enterprise</div>
+        <strong>Full motherboard.</strong>
+        <span> Same pillars as home. Orange mark = packet. Camera cue on Order Service inside the Engine.</span>
+      </figcaption>
+    </figure>
+
+    <!-- L2 Application -->
+    <figure>
+      <svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L2 Order Service application">
+        <rect width="960" height="500" fill="#121110"/>
+        <!-- faded outer board hint -->
+        <rect x="24" y="24" width="912" height="452" rx="12" fill="none" stroke="#3B3834" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+        <text x="40" y="48" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">ENTERPRISE (context)</text>
+
+        <!-- Application module -->
+        <rect x="120" y="72" width="720" height="360" rx="14" fill="#1D1C1A" stroke="#ADA79D" stroke-width="2"/>
+        <text x="144" y="104" fill="#ADA79D" font-size="12" font-family="IBM Plex Sans, sans-serif">APPLICATION</text>
+        <text x="144" y="128" fill="#F1EEE8" font-size="20" font-weight="700" font-family="IBM Plex Sans, sans-serif">Order Service</text>
+
+        <!-- Internal wiring -->
+        <rect x="160" y="168" width="160" height="56" rx="8" fill="#121110" stroke="#8FB2FF" stroke-width="1.75"/>
+        <text x="176" y="202" fill="#F1EEE8" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">HTTP Listener</text>
+
+        <rect x="400" y="160" width="200" height="200" rx="10" fill="#121110" stroke="#E04E17" stroke-width="2"/>
+        <text x="500" y="192" text-anchor="middle" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">PATTERN</text>
+        <text x="500" y="220" text-anchor="middle" fill="#F1EEE8" font-size="15" font-weight="700" font-family="IBM Plex Sans, sans-serif">Circuit Breaker</text>
+        <!-- mini switch glyph -->
+        <rect x="460" y="248" width="80" height="28" rx="4" fill="#1D1C1A" stroke="#3DDC84" stroke-width="1.5"/>
+        <circle cx="478" cy="262" r="7" fill="#3DDC84"/>
+        <text x="500" y="302" text-anchor="middle" fill="#3DDC84" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">CLOSED</text>
+        <text x="500" y="330" text-anchor="middle" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">zoom target → L3</text>
+
+        <rect x="680" y="168" width="120" height="56" rx="8" fill="#121110" stroke="#3B3834" stroke-width="1.2"/>
+        <text x="696" y="202" fill="#ADA79D" font-size="13" font-family="IBM Plex Sans, sans-serif">ERP call</text>
+
+        <path d="M320 196 H400" fill="none" stroke="#8FB2FF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M600 196 H680" fill="none" stroke="#F1EEE8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="360" cy="196" r="5" fill="#E04E17"/>
+
+        <text x="144" y="400" fill="#ADA79D" font-size="12" font-family="IBM Plex Sans, sans-serif">L2 · Application — Order Service owns the breaker; Systems stay outside</text>
+      </svg>
+      <figcaption>
+        <div class="tag">L2 · Application</div>
+        <strong>Nested board / module frame.</strong>
+        <span> Pattern sits inside the app (~60% of useful area). Not a second art style — same cards, pads, ink.</span>
+      </figcaption>
+    </figure>
+
+    <!-- L3 Pattern CLOSED → OPEN storyboard strip -->
+    <figure>
+      <svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L3 Circuit Breaker pattern beats">
+        <rect width="960" height="500" fill="#121110"/>
+        <text x="40" y="40" fill="#ADA79D" font-size="12" font-family="IBM Plex Sans, sans-serif">L3 · Circuit Breaker module — three beats on one board</text>
+
+        <!-- Beat 1 CLOSED -->
+        <g>
+          <rect x="32" y="64" width="280" height="380" rx="12" fill="#1D1C1A" stroke="#3B3834" stroke-width="1.5"/>
+          <text x="48" y="92" fill="#3DDC84" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">1 · CLOSED</text>
+          <text x="48" y="114" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">calls pass to ERP</text>
+          <!-- switch closed -->
+          <rect x="88" y="160" width="168" height="72" rx="8" fill="#121110" stroke="#3DDC84" stroke-width="1.75"/>
+          <line x1="120" y1="196" x2="224" y2="196" stroke="#3DDC84" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="120" cy="196" r="8" fill="#3DDC84"/>
+          <circle cx="224" cy="196" r="8" fill="#3DDC84"/>
+          <text x="172" y="260" text-anchor="middle" fill="#F1EEE8" font-size="13" font-family="IBM Plex Sans, sans-serif">State Store</text>
+          <rect x="88" y="272" width="168" height="40" rx="6" fill="#121110" stroke="#3DDC84" stroke-width="1.2"/>
+          <text x="172" y="297" text-anchor="middle" fill="#3DDC84" font-size="12" font-family="IBM Plex Sans, sans-serif">failures: 0</text>
+          <text x="172" y="360" text-anchor="middle" fill="#E04E17" font-size="12" font-family="IBM Plex Sans, sans-serif">packet → Systems</text>
+          <path d="M172 320 V340" fill="none" stroke="#E04E17" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="172" cy="340" r="4" fill="#E04E17"/>
+        </g>
+
+        <!-- Beat 2 OPEN -->
+        <g>
+          <rect x="340" y="64" width="280" height="380" rx="12" fill="#1D1C1A" stroke="#E04848" stroke-width="1.75"/>
+          <text x="356" y="92" fill="#E04848" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">2 · OPEN</text>
+          <text x="356" y="114" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">fail fast · no ERP call</text>
+          <rect x="396" y="160" width="168" height="72" rx="8" fill="#121110" stroke="#E04848" stroke-width="1.75"/>
+          <line x1="428" y1="196" x2="480" y2="168" stroke="#E04848" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="428" cy="196" r="8" fill="#E04848"/>
+          <circle cx="532" cy="196" r="8" fill="#3B3834"/>
+          <text x="480" y="260" text-anchor="middle" fill="#F1EEE8" font-size="13" font-family="IBM Plex Sans, sans-serif">Cooldown Store</text>
+          <rect x="396" y="272" width="168" height="40" rx="6" fill="#121110" stroke="#E04848" stroke-width="1.2"/>
+          <text x="480" y="297" text-anchor="middle" fill="#E04848" font-size="12" font-family="IBM Plex Sans, sans-serif">threshold hit</text>
+          <text x="480" y="340" text-anchor="middle" fill="#FFD25A" font-size="12" font-family="IBM Plex Sans, sans-serif">Cooldown · cooldown</text>
+          <rect x="396" y="356" width="168" height="36" rx="6" fill="#121110" stroke="#FFD25A" stroke-width="1.2"/>
+          <text x="480" y="379" text-anchor="middle" fill="#FFD25A" font-size="12" font-family="IBM Plex Sans, sans-serif">resetTimeout…</text>
+          <text x="480" y="420" text-anchor="middle" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">Systems dark</text>
+        </g>
+
+        <!-- Beat 3 HALF_OPEN → CLOSED -->
+        <g>
+          <rect x="648" y="64" width="280" height="380" rx="12" fill="#1D1C1A" stroke="#FFD25A" stroke-width="1.75"/>
+          <text x="664" y="92" fill="#FFD25A" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">3 · HALF_OPEN</text>
+          <text x="664" y="114" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">one test call</text>
+          <rect x="704" y="160" width="168" height="72" rx="8" fill="#121110" stroke="#FFD25A" stroke-width="1.75"/>
+          <line x1="736" y1="196" x2="808" y2="184" stroke="#FFD25A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="736" cy="196" r="8" fill="#FFD25A"/>
+          <circle cx="840" cy="196" r="8" fill="#FFD25A"/>
+          <text x="788" y="260" text-anchor="middle" fill="#F1EEE8" font-size="13" font-family="IBM Plex Sans, sans-serif">State Store</text>
+          <rect x="704" y="272" width="168" height="40" rx="6" fill="#121110" stroke="#FFD25A" stroke-width="1.2"/>
+          <text x="788" y="297" text-anchor="middle" fill="#FFD25A" font-size="12" font-family="IBM Plex Sans, sans-serif">probe in flight</text>
+          <path d="M788 320 V350" fill="none" stroke="#E04E17" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="788" cy="350" r="4" fill="#E04E17"/>
+          <text x="788" y="380" text-anchor="middle" fill="#3DDC84" font-size="12" font-weight="600" font-family="IBM Plex Sans, sans-serif">success → CLOSED</text>
+          <text x="788" y="420" text-anchor="middle" fill="#ADA79D" font-size="11" font-family="IBM Plex Sans, sans-serif">Fowler reset / blog</text>
+        </g>
+      </svg>
+      <figcaption>
+        <div class="tag">L3 · Pattern</div>
+        <strong>Switch + State Store + Cooldown only.</strong>
+        <span> Green CLOSED · red OPEN (no Systems call) · yellow HALF_OPEN test. Business-error-stays-CLOSED optional if stills stay readable.</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <p class="note">
+    Concepts B (hub-only captions) and C (retry vs breaker two-takes) are documented in
+    <code>gate0-circuit-breaker.md</code> as controls — SW-384 succeeds when A proves nested Application / PatternModule + camera reuse.
+    Open this file in a browser; Remotion stills come after you pick A (or A+B side-by-side).
+  </p>
+</body>
+</html>
