@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estúdio — chrome do site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Fragment+Mono&family=Sora:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #121212;
+      --muted: #5c5852;
+      --card: #ffffff;
+      --border: #d7d1c5;
+      --accent: #e04e17;
+      --accent-text: #b83a0c;
+      --dark: #121110;
+      --dark-card: #1d1c1a;
+      --dark-muted: #ada79d;
+      --dark-accent: #ff7a45;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 5rem;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { margin-bottom: 2.5rem; }
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+    }
+    header p { margin: 0; color: var(--muted); max-width: 42rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+    section { margin-bottom: 3rem; }
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .refs { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.15rem 1.2rem;
+    }
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+    }
+    .card a { color: var(--accent-text); }
+    .card .steal {
+      margin: 0.65rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .card .steal li {
+      padding-left: 0.9rem;
+      position: relative;
+      margin: 0.25rem 0;
+    }
+    .card .steal li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    .card .skip {
+      margin: 0.75rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+    }
+
+    /* Directions */
+    .dirs { grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 900px) {
+      .dirs { grid-template-columns: 1fr; }
+    }
+    .dir {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .dir-meta {
+      padding: 1.1rem 1.25rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dir-meta h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.2rem;
+    }
+    .dir-meta p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .dir-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .mock {
+      min-height: 420px;
+      position: relative;
+    }
+
+    /* Direction A — flow */
+    .mock-a {
+      background: var(--dark);
+      color: #f1eee8;
+      padding: 1.5rem 1.25rem 1.75rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .mock-a .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--dark-muted);
+    }
+    .mock-a .brand { color: #f1eee8; font-weight: 700; letter-spacing: -0.02em; }
+    .mock-a .hero-copy h4 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 18ch;
+    }
+    .mock-a .hero-copy p {
+      margin: 0;
+      color: var(--dark-muted);
+      max-width: 36ch;
+      font-size: 0.95rem;
+    }
+    .circuit {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: block;
+    }
+    .mock-a .cta {
+      display: inline-flex;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost {
+      background: transparent;
+      color: #f1eee8;
+      border: 1px solid #3b3834;
+    }
+
+    /* Direction B — cast */
+    .mock-b {
+      background: var(--bg);
+      padding: 1.5rem 1.25rem 1.75rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .mock-b .nav {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .mock-b .brand { color: var(--ink); font-weight: 700; }
+    .cast-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.25rem;
+      align-items: end;
+    }
+    @media (max-width: 700px) {
+      .cast-hero { grid-template-columns: 1fr; }
+    }
+    .mock-b h4 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      letter-spacing: -0.035em;
+      max-width: 14ch;
+      line-height: 1.15;
+    }
+    .mock-b .lede {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      max-width: 32ch;
+    }
+    .cast-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+    .cast-row img {
+      height: 200px;
+      width: auto;
+      object-fit: contain;
+    }
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    .track {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .track strong { display: block; margin-bottom: 0.2rem; }
+
+    /* Direction C — editorial */
+    .mock-c {
+      background: #faf9f6;
+      padding: 1.5rem 1.5rem 2rem;
+      font-family: "Newsreader", "Source Serif 4", Georgia, serif;
+    }
+    .mock-c .nav {
+      font-family: "Sora", "Source Sans 3", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.02em;
+    }
+    .mock-c .brand {
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.04em;
+    }
+    .mock-c .kicker {
+      font-family: "Sora", sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 0.75rem;
+    }
+    .mock-c h4 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 16ch;
+    }
+    .mock-c .lede {
+      margin: 0 0 1.5rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 36ch;
+      font-weight: 400;
+    }
+    .mock-c .rule {
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 1.25rem;
+      max-width: 4rem;
+    }
+    .mock-c .meta {
+      font-family: "Sora", sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Type specimens */
+    .types { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .type-card h3 { margin: 0 0 0.15rem; font-size: 1rem; }
+    .type-card .pair { color: var(--muted); font-size: 0.8rem; margin: 0 0 1rem; }
+    .specimen-display {
+      font-size: 1.85rem;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+    }
+    .specimen-body {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      margin: 0 0 0.5rem;
+      color: #2a2a2a;
+    }
+    .specimen-mono {
+      font-size: 0.85rem;
+      margin: 0;
+      color: var(--muted);
+    }
+    .t1 .specimen-display { font-family: "IBM Plex Sans", sans-serif; font-weight: 700; }
+    .t1 .specimen-body { font-family: "IBM Plex Serif", serif; }
+    .t1 .specimen-mono { font-family: "IBM Plex Mono", monospace; }
+    .t2 .specimen-display { font-family: "Sora", sans-serif; font-weight: 700; }
+    .t2 .specimen-body { font-family: "Newsreader", serif; }
+    .t2 .specimen-mono { font-family: "Fragment Mono", monospace; }
+    .t3 .specimen-display { font-family: "Source Serif 4", serif; font-weight: 700; }
+    .t3 .specimen-body { font-family: "Source Sans 3", sans-serif; }
+    .t3 .specimen-mono { font-family: "Source Code Pro", monospace; }
+
+    .notes {
+      background: #fff8f0;
+      border: 1px solid #f0d4c4;
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+    .notes h2 { color: var(--accent-text); }
+    .notes ol { margin: 0; padding-left: 1.2rem; color: var(--ink); }
+    .notes li { margin: 0.4rem 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Exploration · 2026-12-09</div>
+      <h1>Estúdio — chrome do site</h1>
+      <p>
+        Referências para roubar com critério, três direções de home (estrutura diferente),
+        e três pares tipográficos. Reage com “isso sim / isso não”. Nada disso é layout shippado.
+      </p>
+    </header>
+
+    <section>
+      <h2>1 · Referências — o que pegar</h2>
+      <div class="grid refs">
+        <article class="card">
+          <h3><a href="https://www.joshwcomeau.com" target="_blank" rel="noreferrer">Josh Comeau</a></h3>
+          <ul class="steal">
+            <li>Ritmo generoso no artigo</li>
+            <li>Explicação visual dentro do texto</li>
+            <li>Personalidade sem template</li>
+          </ul>
+          <p class="skip">Evitar: widgets demais na home.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://www.inkandswitch.com" target="_blank" rel="noreferrer">Ink &amp; Switch</a></h3>
+          <ul class="steal">
+            <li>Editorial longo, calmo</li>
+            <li>Tipografia como herói</li>
+            <li>Sem TOC barulhento</li>
+          </ul>
+          <p class="skip">Evitar: parecer paper acadêmico demais.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://thinkingmachines.ai" target="_blank" rel="noreferrer">Thinking Machines</a></h3>
+          <ul class="steal">
+            <li>Coluna + TOC + sidenotes</li>
+            <li>Largura de leitura medida</li>
+          </ul>
+          <p class="skip">Evitar: densidade de lab research se o artigo for curto.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://worksinprogress.co" target="_blank" rel="noreferrer">Works in Progress</a></h3>
+          <ul class="steal">
+            <li>Cabeçalho de artigo com presença</li>
+            <li>Figuras e captions limpos</li>
+          </ul>
+          <p class="skip">Evitar: revista genérica cream+serif (viés IA).</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://biomejs.dev" target="_blank" rel="noreferrer">Biome</a> · <a href="https://hono.dev" target="_blank" rel="noreferrer">Hono</a></h3>
+          <ul class="steal">
+            <li>Projeto OSS: clareza em 5 segundos</li>
+            <li>Uma ideia, um CTA, sem dashboard</li>
+          </ul>
+          <p class="skip">Evitar: home de docs como home de autor.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://linear.app/blog" target="_blank" rel="noreferrer">Linear Blog</a></h3>
+          <ul class="steal">
+            <li>Lista de escritos com hierarquia limpa</li>
+            <li>Marca quieta no chrome</li>
+          </ul>
+          <p class="skip">Evitar: product-marketing vazio.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://brunosouzas.com/pt/" target="_blank" rel="noreferrer">brunosouzas.com hoje</a></h3>
+          <ul class="steal">
+            <li>Trilhas já existem — manter a ideia</li>
+            <li>Tokens de cor do Signwright</li>
+          </ul>
+          <p class="skip">Tirar: cara de Astroplate, “Theme based on…”, hero-caixa genérico.</p>
+        </article>
+        <article class="card">
+          <h3><a href="https://youtu.be/Uwpc-z1KppU" target="_blank" rel="noreferrer">Viktor Kav · Remotion</a></h3>
+          <ul class="steal">
+            <li>Método: argumento → still → código → correção</li>
+            <li>Metáfora A → hub → B + mensagem</li>
+          </ul>
+          <p class="skip">Não clonar: PCB neon / glow / verde placa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 · Três direções de home</h2>
+      <div class="grid dirs">
+
+        <article class="dir">
+          <div class="dir-meta">
+            <div class="dir-label">Direção A · Fluxo</div>
+            <h3>O herói é a integração</h3>
+            <p>Uma frase + circuito animável ( Remotion / SVG ). Personagens entram depois, nas trilhas ou no about.</p>
+          </div>
+          <div class="mock mock-a">
+            <div class="nav">
+              <span class="brand">brunosouzas</span>
+              <span>Artigos · Wiki · Sobre</span>
+            </div>
+            <div class="hero-copy">
+              <h4>O que acontece entre sistemas</h4>
+              <p>APIs, MuleSoft, pipelines e agentes — contado com fluxos que se vêem.</p>
+            </div>
+            <svg class="circuit" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo A hub B">
+              <!-- Left systems -->
+              <g fill="#1d1c1a" stroke="#ada79d" stroke-width="2">
+                <rect x="24" y="28" width="100" height="36" rx="8"/>
+                <rect x="24" y="78" width="100" height="36" rx="8"/>
+                <rect x="24" y="128" width="100" height="36" rx="8"/>
+              </g>
+              <g fill="#f1eee8" font-family="Source Sans 3, sans-serif" font-size="12" text-anchor="middle">
+                <text x="74" y="51">Caller</text>
+                <text x="74" y="101">Queue</text>
+                <text x="74" y="151">API</text>
+              </g>
+              <!-- Hub -->
+              <rect x="300" y="70" width="120" height="80" rx="12" fill="#1d1c1a" stroke="#e04e17" stroke-width="3"/>
+              <text x="360" y="108" fill="#f1eee8" font-family="Source Sans 3, sans-serif" font-size="13" text-anchor="middle" font-weight="700">Mule / hub</text>
+              <text x="360" y="128" fill="#ff7a45" font-family="Source Sans 3, sans-serif" font-size="11" text-anchor="middle">processa</text>
+              <!-- Right systems -->
+              <g fill="#1d1c1a" stroke="#ada79d" stroke-width="2">
+                <rect x="596" y="28" width="100" height="36" rx="8"/>
+                <rect x="596" y="78" width="100" height="36" rx="8"/>
+                <rect x="596" y="128" width="100" height="36" rx="8"/>
+              </g>
+              <g fill="#f1eee8" font-family="Source Sans 3, sans-serif" font-size="12" text-anchor="middle">
+                <text x="646" y="51">ERP</text>
+                <text x="646" y="101">DB</text>
+                <text x="646" y="151">Webhook</text>
+              </g>
+              <!-- Traces -->
+              <g fill="none" stroke="#5c5852" stroke-width="2">
+                <path d="M124 46 H260 V90 H300"/>
+                <path d="M124 96 H240 V110 H300"/>
+                <path d="M124 146 H260 V130 H300"/>
+                <path d="M420 90 H500 V46 H596"/>
+                <path d="M420 110 H520 V96 H596"/>
+                <path d="M420 130 H500 V146 H596"/>
+              </g>
+              <!-- Active message -->
+              <circle cx="210" cy="96" r="6" fill="#e04e17">
+                <animate attributeName="cx" values="140;300;420;560" dur="3.2s" repeatCount="indefinite"/>
+                <animate attributeName="cy" values="96;110;110;96" dur="3.2s" repeatCount="indefinite"/>
+              </circle>
+              <text x="360" y="200" fill="#ada79d" font-family="Source Sans 3, sans-serif" font-size="11" text-anchor="middle">mensagem atravessa · accent = estado ativo</text>
+            </svg>
+            <div class="cta">
+              <span class="btn btn-accent">Ler artigos</span>
+              <span class="btn btn-ghost">Ver trilhas</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dir">
+          <div class="dir-meta">
+            <div class="dir-label">Direção B · Cast</div>
+            <h3>O herói é o elenco</h3>
+            <p>Personagens + uma frase + trilhas. O fluxo de integração mora no artigo / YouTube, não no primeiro viewport.</p>
+          </div>
+          <div class="mock mock-b">
+            <div class="nav">
+              <span class="brand">brunosouzas</span>
+              <span>Artigos · Wiki · Sobre</span>
+            </div>
+            <div class="cast-hero">
+              <div>
+                <h4>Integração contada com gente e fluxos</h4>
+                <p class="lede">Apresentador, developer e product owner — o mesmo elenco dos vídeos, no site.</p>
+                <span class="btn btn-accent">Começar pela trilha Mule</span>
+              </div>
+              <div class="cast-row">
+                <img src="assets/apresentador.svg" alt="Apresentador" />
+                <img src="assets/developer.svg" alt="Developer" />
+                <img src="assets/productOwner.svg" alt="Product owner" />
+              </div>
+            </div>
+            <div class="tracks">
+              <div class="track"><strong>Entrega</strong> Azure DevOps → CloudHub</div>
+              <div class="track"><strong>Integração</strong> EIP com nome e custo</div>
+              <div class="track"><strong>AI</strong> o que fica com o engenheiro</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dir">
+          <div class="dir-meta">
+            <div class="dir-label">Direção C · Editorial</div>
+            <h3>O herói é a tipografia</h3>
+            <p>Primeira dobra = marca + manchete + uma linha. Fluxo e cast descem. Site de autor, não de produto.</p>
+          </div>
+          <div class="mock mock-c">
+            <div class="nav">
+              <span class="brand">brunosouzas</span>
+              <span>Artigos · Wiki · Sobre</span>
+            </div>
+            <div class="kicker">Engenharia · integração · AI</div>
+            <h4>Escrevo o que sobra quando a ideia encontra o Mule de verdade.</h4>
+            <div class="rule"></div>
+            <p class="lede">Artigos e notas sobre APIs, padrões EIP, entrega e agentes — sem demo theater.</p>
+            <p class="meta">Último · Circuit breaker em MuleSoft · 25 set 2026</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>3 · Tipografia — três pares candidatos</h2>
+      <div class="grid types">
+        <article class="card type-card t1">
+          <h3>T1 · IBM Plex</h3>
+          <p class="pair">Sans display · Serif body · Mono code</p>
+          <p class="specimen-display">O que acontece entre sistemas</p>
+          <p class="specimen-body">Uma frase sobre retry, circuit breaker e o custo de fingir que a rede é confiável.</p>
+          <p class="specimen-mono">circuitBreaker.execute(…)</p>
+        </article>
+        <article class="card type-card t2">
+          <h3>T2 · Sora + Newsreader</h3>
+          <p class="pair">Sora display · Newsreader body · Fragment Mono</p>
+          <p class="specimen-display">O que acontece entre sistemas</p>
+          <p class="specimen-body">Uma frase sobre retry, circuit breaker e o custo de fingir que a rede é confiável.</p>
+          <p class="specimen-mono">circuitBreaker.execute(…)</p>
+        </article>
+        <article class="card type-card t3">
+          <h3>T3 · Source (hoje, reposicionada)</h3>
+          <p class="pair">Serif no título · Sans no corpo · Code Pro</p>
+          <p class="specimen-display">O que acontece entre sistemas</p>
+          <p class="specimen-body">Uma frase sobre retry, circuit breaker e o custo de fingir que a rede é confiável.</p>
+          <p class="specimen-mono">circuitBreaker.execute(…)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>Como reagir</h2>
+      <ol>
+        <li>Em cada referência: o que roubar / o que ignorar.</li>
+        <li>Uma direção de home: <strong>A</strong>, <strong>B</strong> ou <strong>C</strong> (ou híbrido nomeado: ex. “C no topo, A abaixo”).</li>
+        <li>Um par tipográfico: <strong>T1</strong>, <strong>T2</strong> ou <strong>T3</strong> (ou “outro — e manda refs”).</li>
+      </ol>
+    </section>
+  </div>
+</body>
+</html>

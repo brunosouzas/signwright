@@ -3,6 +3,7 @@
 - Status: accepted
 - Amended by [ADR 0009](0009-one-piece-grammar.md) (outline, shadow and component values; the state duplicates removed), on 2026-11-06 by the owner's track families, on 2026-11-06 by the site palette on the brand roles, and on 2026-11-07 by the stackledger accent and the v2 backdrop (see the last sections)
 - Amended by [ADR 0013](0013-one-brand-family.md): the `tenavuAccent` role
+- Amended by [ADR 0014](0014-site-chrome-ibm-plex.md): `site.font.*` values only (IBM Plex; illustration `font.*` unchanged)
 - Date: 2026-11-05
 - Supersedes: ADR 0003 (colour meaning)
 
@@ -99,7 +100,7 @@ After seeing the 0.7.0 renders, the owner found that the pale track tints of the
 | `textLight` | `textMuted` |
 | `link` (new) | `accentText` |
 
-`site.font.mono` (Source Code Pro) joins the site's fonts. The owner approved the mapping from renders of the site (AB#302, Q1). Text, muted text and links reach at least 5.19:1 on the page and the card backgrounds in both themes; the token test checks a 4.5:1 floor.
+`site.font.mono` joined the site's fonts as Source Code Pro when this amendment landed (AB#302, Q1). Since [ADR 0014](0014-site-chrome-ibm-plex.md) (2026-12-09), `site.font.primary` / `secondary` / `mono` are IBM Plex Sans / Serif / Mono; illustration `font.*` stays Source. Text, muted text and links reach at least 5.19:1 on the page and the card backgrounds in both themes; the token test checks a 4.5:1 floor.
 
 ## Amended, 2026-11-07: the stackledger accent and the v2 backdrop (card 303)
 

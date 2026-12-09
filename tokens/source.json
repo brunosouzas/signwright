@@ -719,16 +719,19 @@
     },
     "font": {
       "primary": {
-        "$value": "'Source Sans 3', sans-serif",
-        "$type": "fontFamily"
+        "$value": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+        "$type": "fontFamily",
+        "$description": "Site chrome UI and sans body (ADR 0014). Illustration faces stay font.sans (Source)."
       },
       "secondary": {
-        "$value": "'Source Serif 4', serif",
-        "$type": "fontFamily"
+        "$value": "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
+        "$type": "fontFamily",
+        "$description": "Site headings and long-form serif (ADR 0014)."
       },
       "mono": {
-        "$value": "'Source Code Pro', monospace",
-        "$type": "fontFamily"
+        "$value": "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+        "$type": "fontFamily",
+        "$description": "Site code (ADR 0014)."
       }
     },
     "fontSize": {
