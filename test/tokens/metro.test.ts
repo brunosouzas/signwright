@@ -98,12 +98,17 @@ describe("Site palette tokens", () => {
   test("Measured site palette", () => {
     expect(json.site.light).toEqual({ primary: "#121212", body: "#F6F3EC", border: "#D7D1C5", light: "#FFFFFF", dark: "#121212", text: "#121212", textDark: "#121212", textLight: "#5C5852", link: "#B83A0C" });
     expect(json.site.dark).toEqual({ primary: "#F1EEE8", body: "#121110", border: "#3B3834", light: "#1D1C1A", dark: "#F1EEE8", text: "#F1EEE8", textDark: "#F1EEE8", textLight: "#ADA79D", link: "#FF7A45" });
-    expect(json.site.font).toEqual({ primary: "'Source Sans 3', sans-serif", secondary: "'Source Serif 4', serif", mono: "'Source Code Pro', monospace" });
+    expect(json.site.font).toEqual({
+      primary: "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      secondary: "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
+      mono: "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+    });
     expect(json.site.fontSize).toEqual({ base: 16, baseSmall: 12.8 });
     expect(json.site.heading).toEqual({ h1: 2.985984, h2: 2.48832, h3: 2.0736, h4: 1.728, h5: 1.44, h6: 1.2, h1Small: 2.6873856, h2Small: 2.239488, h3Small: 1.86624, h4Small: 1.5552, h5Small: 1.296, h6Small: 1.08 });
     const css = readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8");
     expect(css).toContain("--ds-site-light-link: #B83A0C;");
-    expect(css).toContain("--ds-site-font-mono: 'Source Code Pro', monospace;");
+    expect(css).toContain("--ds-site-font-primary: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;");
+    expect(css).toContain("--ds-site-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;");
   });
 });
 

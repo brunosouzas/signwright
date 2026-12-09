@@ -164,9 +164,9 @@
   --ds-site-dark-text: #F1EEE8;
   --ds-site-dark-text-dark: #F1EEE8;
   --ds-site-dark-text-light: #ADA79D;
-  --ds-site-font-mono: 'Source Code Pro', monospace;
-  --ds-site-font-primary: 'Source Sans 3', sans-serif;
-  --ds-site-font-secondary: 'Source Serif 4', serif;
+  --ds-site-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ds-site-font-primary: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ds-site-font-secondary: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
   --ds-site-font-size-base: 16px;
   --ds-site-font-size-base-small: 12.8px;
   --ds-site-heading-h1: 2.985984;

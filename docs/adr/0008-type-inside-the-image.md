@@ -48,3 +48,7 @@ Option 2: every SVG the package writes (the cover command in every format, and `
 ## Amended, 2026-11-08: Source Serif 4 Bold for the headline piece (card 307)
 
 The first piece that draws serif text, `headline`, ships with its face, as the Consequences above foresaw: Adobe's Source Serif 4 4.005R Bold (`fonts/SourceSerif4-Bold.ttf`, unmodified, its SHA-256 pinned). Only Bold ships, the one weight the piece draws and the weight brunosouzas.com sets its titles in. Its `@font-face` declares `100 900`, so every weight a text names in that family takes it; italic still takes the upright face. Its first use is brunosouzas.com's default share image, the slogan in three serif lines on an `og` image, in English and Portuguese from one spec with text tables. A wordmark, a subtitle or an italic comes with the change that first draws it, each face then added with its hash.
+
+## Amended, 2026-12-09: site chrome fonts are separate (ADR 0014)
+
+`site.font.*` (the stacks the website theme consumes) became IBM Plex under [ADR 0014](0014-site-chrome-ibm-plex.md). This ADR still governs only the faces embedded in written SVGs and loaded for Remotion text: Source Sans 3, Source Code Pro and Source Serif 4 Bold as above. Do not read `site.font.*` as the illustration stack.
