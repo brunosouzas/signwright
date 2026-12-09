@@ -66,9 +66,13 @@
     "test": "vitest run",
     "typecheck": "tsc -p .",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "studio:motherboard": "remotion studio src/spikes/motherboard-hero/index.ts --port 3333",
+    "still:motherboard": "remotion still src/spikes/motherboard-hero/index.ts motherboard-loop-home --output out/stills/motherboard-loop-home.png --frame=0",
+    "render:motherboard": "remotion render src/spikes/motherboard-hero/index.ts motherboard-loop-home out/web/motherboard-loop.mp4"
   },
   "devDependencies": {
+    "@remotion/cli": "4.0.538",
     "@remotion/google-fonts": "4.0.538",
     "@remotion/paths": "4.0.538",
     "@types/node": "22.20.5",

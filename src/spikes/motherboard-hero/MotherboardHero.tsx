@@ -9,10 +9,18 @@ import { mono, sans } from "../../brand/fonts";
 import { COLORS, ENGINE_BOX, INGRESS, MESSAGING, STROKE, SYSTEMS, type Lane, type SceneId } from "./routes";
 import { padStroke, sceneAt, sceneAtId, type PadTone } from "./motion";
 
+/** Composition framing — board art stays 960×500; the frame aspect changes. */
+export type MotherboardLayout = "video" | "home";
+
 export type MotherboardHeroProps = {
   theme?: "board" | "paper";
   /** When set, loops only that pattern; omit for the full five-scene reel. */
   sceneId?: SceneId;
+  /**
+   * `video` — 16:9 (1920×1080), more vertical margin around the board.
+   * `home` — wider strip (1920×900), board fills more of the frame for the site loop.
+   */
+  layout?: MotherboardLayout;
 };
 
 function borderOf(tone: PadTone): string {
@@ -114,10 +122,16 @@ function Card({
   );
 }
 
-export const MotherboardHero: React.FC<MotherboardHeroProps> = ({ theme = "board", sceneId }) => {
+export const MotherboardHero: React.FC<MotherboardHeroProps> = ({
+  theme = "board",
+  sceneId,
+  layout = "video",
+}) => {
   const frame = useCurrentFrame();
   const m = sceneId ? sceneAtId(sceneId, frame) : sceneAt(frame);
   const c = COLORS;
+  // Composition size sets the frame; padding gives video more air around the board.
+  const pad = layout === "video" ? "3.5%" : "1.5%";
 
   return (
     <AbsoluteFill
@@ -125,15 +139,18 @@ export const MotherboardHero: React.FC<MotherboardHeroProps> = ({ theme = "board
         backgroundColor: theme === "board" ? c.pageBoard : c.pagePaper,
         justifyContent: "center",
         alignItems: "center",
+        padding: pad,
+        boxSizing: "border-box",
       }}
     >
       <svg
         viewBox="0 0 960 500"
         width="100%"
         height="100%"
+        preserveAspectRatio="xMidYMid meet"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        style={{ display: "block", maxHeight: "100%", fontFamily: mono }}
+        style={{ display: "block", fontFamily: mono }}
       >
         <defs>
           <pattern id="pcb-grid" width="24" height="24" patternUnits="userSpaceOnUse">

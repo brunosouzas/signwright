@@ -2,40 +2,44 @@
 
 Reusable EIP board: four pillars + five pattern scenes. Packet = brand orange; ingress = caller; systems/messaging = ice; status on pads/borders only (`color.state.*`). Flat ink grammar ([ADR 0009](../../adr/0009-one-piece-grammar.md)): no blur, no gradients, no neon glow.
 
-**Linear:** [SW-383](https://linear.app/brunosouzas/issue/SW-383/signwright-reusable-motherboardhero-home-video-layouts) — promote this spike into a lasting artefact (home + video layouts). Recovered into the repo after an accidental local-main commit was reset.
+**Linear:** [SW-383](https://linear.app/brunosouzas/issue/SW-383/signwright-reusable-motherboardhero-home-video-layouts)
 
-Board art viewBox is **960×500** (taller than the first home strip). Remotion compositions are **1920×1080** (16:9) so the board has vertical margin for video; the site home loop uses the same reel.
+Board art viewBox is **960×500**. Two Remotion framings share the same art (`preserveAspectRatio` meet — no stretch):
+
+| Layout | Composition | Frame | Use |
+|---|---|---|---|
+| `video` | `motherboard-loop` | 1920×1080 (16:9) | EIP videos, Studio default |
+| `home` | `motherboard-loop-home` | 1920×900 | Site home loop (tighter vertical margin) |
 
 ## Studio
 
 ```sh
-npx remotion studio src/spikes/motherboard-hero/index.ts --port 3333
+npm run studio:motherboard
 ```
+
+Opens http://localhost:3333 (`@remotion/cli` is a pinned devDependency).
 
 ### Compositions
 
 | Id | What |
 |---|---|
-| `motherboard-loop` | Full reel (all five scenes) |
-| `motherboard-loop-paper` | Same on paper theme |
-| `mb-sync` | Synchronous Integration only |
-| `mb-error` | Error Handling only |
-| `mb-async` | Asynchronous Processing only |
-| `mb-retry-dlq` | Retry & Dead Letter only |
-| `mb-events` | Event-Driven Integration only |
+| `motherboard-loop` | Full reel, video frame |
+| `motherboard-loop-home` | Full reel, home strip |
+| `motherboard-loop-paper` | Full reel, paper theme, video frame |
+| `mb-sync` … `mb-events` | One pattern each (video frame) |
 
 ## Render for the site
 
-From the repository root (needs network the first time for the headless browser / fonts):
+Prefer the **home** composition for `public/videos/home/`:
 
 ```sh
-npx remotion still src/spikes/motherboard-hero/index.ts motherboard-loop \
-  --output out/stills/motherboard-loop.png --frame=0
-npx remotion render src/spikes/motherboard-hero/index.ts motherboard-loop \
-  out/web/motherboard-loop.mp4
+npm run still:motherboard
+npm run render:motherboard
 ```
 
-Copy into `brunosouzas.com` as `public/videos/home/motherboard-loop.{png,mp4}` (see IntegrationFlow on the site).
+Copy into `brunosouzas.com` as `public/videos/home/motherboard-loop.{png,mp4}`.
+
+For EIP videos / catalogue, use `motherboard-loop` (16:9) or `mb-<scene>`.
 
 ## Pillars
 
@@ -54,10 +58,11 @@ Copy into `brunosouzas.com` as `public/videos/home/motherboard-loop.{png,mp4}` (
 4. **Retry & DLQ** — Scheduler → Queue → ERP fail → **RETRY** → fail → **DLQ**
 5. **Event-Driven** — Order → Event Topic → ERP/DB/Notification subscribe → Order **202**
 
-HTTP status codes only on Order / Payment. Reuse this board for pattern explainers — swap motion, keep geometry.
+HTTP status codes only on Order / Payment.
 
 ## Next (SW-383)
 
-- [ ] Compact / banner composition if the home needs a shorter crop than 16:9
-- [ ] Move out of `src/spikes/` into published motion / catalogue path when Bruno approves stills
-- [ ] Per-pattern clips consumed by `brunosouzas-videos` EIP pages
+- [ ] Bruno Studio / stills pass
+- [ ] Promote out of `src/spikes/` into published motion / catalogue when approved
+- [ ] Taller **internal** board geometry for video-only if 960×500 still feels tight
+- [ ] Per-pattern clips in `brunosouzas-videos`
