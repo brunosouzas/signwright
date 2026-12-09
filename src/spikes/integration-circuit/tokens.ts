@@ -1,0 +1,34 @@
+/**
+ * Shared board palette — same tokens as motherboard-hero (ADR 0006 / 0009).
+ * Integration Circuit is a layout fork, not a new colour language.
+ */
+import { tokens } from "../../../tokens/generated/tokens";
+
+const dark = tokens.brand.dark;
+const state = tokens.color.state;
+
+export const COLORS = {
+  board: dark.bg,
+  cardIdle: dark.cardBg,
+  cardActive: dark.cardBg,
+  border: dark.border,
+  zoneBorder: dark.border,
+  chipBorder: dark.borderStrong,
+  chipBg: tokens.illustration.codePanel,
+  text: dark.text,
+  muted: dark.textMuted,
+  traceIdle: tokens.surface.dark.grid,
+  caller: state.caller,
+  ice: dark.text,
+  brand: tokens.illustration.accent,
+  ok: state.healthy,
+  warn: state.transitional,
+  err: state.failure,
+  screw: dark.warning,
+  pageBoard: dark.bg,
+  ink: tokens.color.ink,
+  grid: tokens.surface.dark.grid,
+} as const;
+
+export const FPS = 30;
+export const STROKE = { ingress: 2.5, system: 2.5, messaging: 2.5, idle: 1.75 } as const;

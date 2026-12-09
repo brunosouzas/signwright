@@ -2,6 +2,12 @@
 
 SW-384 · storyboard before any scene spec (motion MOT-3).
 
+## Board rule (Bruno, 2026-12-09)
+
+- `motherboard-hero` stays as today’s L1 enterprise board.
+- Gate 0 / EIP videos use the **copy** `src/spikes/integration-circuit/` — same PCB chrome, Application ~60% center, Ingress/Systems thin.
+- Stills: `npm run still:circuit:all` → `out/stills/integration-circuit/`. Studio: `npm run studio:circuit` (port 3334).
+
 ## Beats (with source)
 
 | # | Beat | Source |

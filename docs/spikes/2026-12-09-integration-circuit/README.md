@@ -7,17 +7,21 @@ Internal name for the visual language (need not appear on the site): **Integrati
 
 ## Decision (Bruno, 2026-12-09)
 
-Follow the refined direction: patterns do **not** replace the Integration Engine. They live **inside** an Application on the same motherboard family as the home banner. Article videos navigate depth on one board; they are not a second art style.
+1. **Keep today’s motherboard.** `src/spikes/motherboard-hero/` stays the L1 enterprise board (home banner / five-scene loop). Do **not** mutate it for EIP videos.
+2. **Copy → new model.** Integration Circuit is a **fork** of that board: same PCB grammar (grid, gold screws, pads, 45° traces, orange packet, colour legend, brand mark). Layout changes live only on the copy.
+3. **Application is the highlight.** On the copy, the Application occupies ~60% of the useful area (center). Ingress and Systems (external) shrink with fewer / smaller cards — enough context to see where the EIP sits, not the hero.
+4. **Patterns nest inside the Application** (Circuit Breaker, Idempotent Receiver, …), with their own internals (switch, state store, cooldown, object store, …).
+5. Patterns do **not** replace an Integration Engine box; the Engine of the home board becomes, on this model, the **Application** shell that holds the pattern.
 
 | Level | Name | What the viewer sees |
 |---|---|---|
-| **L1** | Enterprise | Current home board: Ingress · Engine · Systems · Messaging |
-| **L2** | Application | One app module (~60% of useful area) with internal wiring |
-| **L3** | Pattern | Zoom into a pattern module (Circuit Breaker, Idempotent Receiver, …) |
+| **L1** | Enterprise context | Same family board; thin Ingress · **Application** · Systems · Messaging |
+| **L2** | Application | Order Service / Payment Service (~60% center) |
+| **L3** | Pattern | Circuit Breaker / Idempotent Receiver module + internals |
 
-Camera moves in the **same SVG coordinate system** (zoom/pan). No hard cut to a different layout language.
+Camera moves in the **same SVG coordinate system** (zoom/pan). No hard cut to a different art style.
 
-Home banner stays **L1 only**. Videos are the zoom.
+Home banner stays on **motherboard-hero** (macro). Article videos use the **integration-circuit** copy.
 
 ## Colour semantics (unchanged)
 
@@ -31,12 +35,21 @@ A full component catalogue (relay, oscillator, filter, …) is **out of scope** 
 
 | Software role | Sketch metaphor (experiment) |
 |---|---|
-| Application | Nested board / module frame |
-| Circuit Breaker | Switch + state readout + cooldown |
-| Idempotent Receiver | Key check + memory slots |
+| Application | Nested board / module frame (orange stroke) |
+| Circuit Breaker | Switch + State Store + Cooldown |
+| Idempotent Receiver | Key check + Object Store (memory chip) |
 | Object Store / State Store | Memory chip (cells fill) |
 
 Richer component vocabulary → later DS work after reuse is proven.
+
+## Code layout
+
+| Path | Role |
+|---|---|
+| `src/spikes/motherboard-hero/` | Untouched base (SW-383) |
+| `src/spikes/integration-circuit/` | Copy + Application-centric layout (this spike) |
+
+Studio: `npm run studio:circuit` → http://localhost:3334
 
 ## Experiment videos (only these)
 
@@ -46,15 +59,15 @@ Richer component vocabulary → later DS work after reuse is proven.
 
 **Thesis:** Retry alone multiplies load on a struggling payment/ERP; a breaker opens and fails fast without calling the backend; HALF_OPEN tests recovery.
 
-**L2:** Order Service (depends on external ERP/Payment).  
-**L3:** Circuit Breaker module — Circuit Switch, State Store (logical), Cooldown Timer.  
-**Beats:** CLOSED + timeouts → OPEN (no call to Systems) → HALF_OPEN test → CLOSED. Business error (declined card) does **not** open — only if it fits without clutter.
+**L2:** Order Service (depends on external ERP).  
+**L3:** Circuit Breaker — Circuit Switch, State Store (logical), Cooldown Timer.  
+**Beats:** CLOSED + timeouts → OPEN (no call to Systems) → HALF_OPEN test → CLOSED.
 
 ### 2. Idempotent Receiver
 
 **Sources:** [wiki](https://brunosouzas.com/wiki/idempotent-receiver-in-mulesoft/), [EIP](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html).
 
-**Thesis:** Same `orderId` charges once; duplicate stops before the gateway.
+**Thesis:** Same key charges once; duplicate stops before the gateway.
 
 **L2:** Payment Service (entered via Messaging / Work Queue).  
 **L3:** Idempotent Receiver — Key Extractor, Key Validator, Object Store, Duplicate Handler.  
@@ -62,26 +75,17 @@ Richer component vocabulary → later DS work after reuse is proven.
 
 Idempotent Gate 0 starts **after** CB validates the language (same card).
 
-## Remotion shape (target)
-
-Not one React tree per pattern forever — a **nested** visual kit:
-
-- `Application` container (children = patterns / processors)
-- `PatternModule` container (children = switch, store, timer, …)
-- Deterministic timeline from `useCurrentFrame`
-- Camera = viewBox / transform over shared coordinates
-
-Implementation lives in `brunosouzas-videos` for scenes; reusable primitives graduate into Signwright when the experiment says so.
-
 ## Out of scope
 
+- Editing `motherboard-hero` for this experiment  
 - Full EIP catalogue / Wire Tap / File Transfer queue  
-- CloudHub cross-replica races, OSv2, +5.6 ms latency storytelling  
-- Recraft cast (optional later; board carries these two stories)  
-- Public rename of the language beyond the internal name  
+- CloudHub cross-replica races, OSv2 latency storytelling  
+- Recraft cast (optional later)  
+- Public rename beyond the internal name  
 
 ## Gate 0
 
-See `gate0-circuit-breaker.md`. Recommend **concept A** (L1→L2→L3 Integration Circuit).
+See `gate0-circuit-breaker.md`. Concept **A** (L1→L2→L3 on the Application-centric copy).
 
-Visual target is the ChatGPT share frames (not a separate art style): [`chatgpt-reference/`](./chatgpt-reference/) — board frame with gold screws, Application ~60% center, nested PatternModule, square pads, 45° traces, orange packet, status strip. Static sketch: [`gate0-contact-sheet.html`](./gate0-contact-sheet.html). Share: https://chatgpt.com/s/t_6b19e00d39748191adca62338b880215
+Visual target: [`chatgpt-reference/`](./chatgpt-reference/) — share https://chatgpt.com/s/t_6b19e00d39748191adca62338b880215  
+Sketch: [`gate0-contact-sheet.html`](./gate0-contact-sheet.html)

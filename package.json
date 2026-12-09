@@ -69,7 +69,10 @@
     "prepack": "npm run build",
     "studio:motherboard": "remotion studio src/spikes/motherboard-hero/index.ts --port 3333",
     "still:motherboard": "remotion still src/spikes/motherboard-hero/index.ts motherboard-loop-home --output out/stills/motherboard-loop-home.png --frame=0",
-    "render:motherboard": "remotion render src/spikes/motherboard-hero/index.ts motherboard-loop-home out/web/motherboard-loop.mp4"
+    "render:motherboard": "remotion render src/spikes/motherboard-hero/index.ts motherboard-loop-home out/web/motherboard-loop.mp4",
+    "studio:circuit": "remotion studio src/spikes/integration-circuit/index.ts --port 3334",
+    "still:circuit": "remotion still src/spikes/integration-circuit/index.ts ic-cb-closed --output out/stills/ic-cb-closed.png --frame=0",
+    "still:circuit:all": "mkdir -p out/stills/integration-circuit && remotion still src/spikes/integration-circuit/index.ts ic-cb-closed --output out/stills/integration-circuit/closed.png --frame=0 && remotion still src/spikes/integration-circuit/index.ts ic-cb-failing --output out/stills/integration-circuit/failing.png --frame=0 && remotion still src/spikes/integration-circuit/index.ts ic-cb-open --output out/stills/integration-circuit/open.png --frame=0 && remotion still src/spikes/integration-circuit/index.ts ic-cb-half-open --output out/stills/integration-circuit/half-open.png --frame=0"
   },
   "devDependencies": {
     "@remotion/cli": "4.0.538",
@@ -86,5 +89,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
   }
 }
