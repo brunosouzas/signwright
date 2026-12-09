@@ -84,4 +84,4 @@ Implementation lives in `brunosouzas-videos` for scenes; reusable primitives gra
 
 See `gate0-circuit-breaker.md`. Recommend **concept A** (L1→L2→L3 Integration Circuit).
 
-Static contact sheet (open in a browser): [`gate0-contact-sheet.html`](./gate0-contact-sheet.html) — L1 board, L2 Order Service, L3 CLOSED / OPEN / HALF_OPEN.
+Visual target is the ChatGPT share frames (not a separate art style): [`chatgpt-reference/`](./chatgpt-reference/) — board frame with gold screws, Application ~60% center, nested PatternModule, square pads, 45° traces, orange packet, status strip. Static sketch: [`gate0-contact-sheet.html`](./gate0-contact-sheet.html). Share: https://chatgpt.com/s/t_6b19e00d39748191adca62338b880215
