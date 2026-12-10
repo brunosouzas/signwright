@@ -73,7 +73,7 @@ Studio: `npm run studio:circuit` → http://localhost:3334
 **L3:** Idempotent Receiver — Key Extractor, Key Validator, Object Store, Duplicate Handler.  
 **Beats:** first message processes + stores key; second lights existing key and does **not** call Payment Gateway.
 
-Idempotent Gate 0 starts **after** CB validates the language (same card).
+Idempotent Gate 0: [`gate0-idempotent-receiver.md`](./gate0-idempotent-receiver.md) — stills `evidence/idem-*.png` (same card; CB language already validated).
 
 ## Out of scope
 
