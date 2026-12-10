@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Estúdio 2 — chrome híbrido (exploração)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* Exploration only (art-direction DIV-2). Colours are signwright brand tokens (light). */
+:root {
+  --bg: #F6F3EC;        /* ds-brand-light-bg */
+  --card: #FFFFFF;      /* ds-brand-light-card-bg */
+  --ink: #121212;       /* ds-brand-light-text */
+  --muted: #5C5852;     /* ds-brand-light-text-muted */
+  --border: #D7D1C5;    /* ds-brand-light-border */
+  --accent: #E04E17;    /* ds-brand-light-accent */
+  --accent-text: #B83A0C;
+  --success: #2B7A4B;
+  --warning: #8F5F00;
+  --failure: #A1124B;
+  --board: #ECE7DC;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--board); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+a { color: inherit; }
+
+/* ---------- board chrome (not the site) ---------- */
+.board { max-width: 1180px; margin: 0 auto; padding: 40px 16px 96px; }
+.board-head { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 32px; }
+.tag-exp { font: 500 12px/1 var(--mono); color: var(--accent-text); letter-spacing: .02em; }
+.board-head h1 { font: 700 34px/1.15 var(--serif); margin: 10px 0 8px; }
+.board-head p { margin: 0; max-width: 62ch; color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0 48px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.note { background: var(--card); border: 1px solid var(--border); padding: 18px 20px; }
+.note h2 { font: 600 13px/1 var(--mono); margin: 0 0 12px; color: var(--muted); }
+.note ol, .note ul { margin: 0; padding-left: 20px; }
+.note li { margin: 4px 0; }
+.src { font: 400 12px var(--mono); color: var(--muted); }
+.sec-title { display: flex; align-items: baseline; gap: 14px; margin: 56px 0 6px; }
+.sec-title .n { font: 500 13px var(--mono); color: var(--accent-text); }
+.sec-title h2 { font: 700 24px/1.2 var(--serif); margin: 0; }
+.sec-lede { color: var(--muted); margin: 0 0 18px; max-width: 75ch; }
+.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 14px 0 0; font-size: 14px; }
+.diff div { padding-left: 14px; border-left: 3px solid var(--border); }
+.diff .out { border-color: var(--failure); }
+.diff .in { border-color: var(--success); }
+.ask { margin-top: 14px; font-size: 14px; background: #FFF7EF; border: 1px dashed var(--accent); padding: 10px 14px; }
+.ask b { font-family: var(--mono); font-weight: 500; color: var(--accent-text); }
+
+/* browser frame */
+.frame { background: var(--bg); border: 1px solid #BDB6A8; box-shadow: 0 1px 0 #BDB6A8; overflow: hidden; }
+.bar { background: #E2DCCF; border-bottom: 1px solid #BDB6A8; padding: 7px 12px; font: 12px var(--mono); color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.bar i { width: 9px; height: 9px; border-radius: 50%; background: #C9C1B2; display: inline-block; }
+.bar span { margin-left: 8px; }
+.row-frames { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .row-frames { grid-template-columns: 1fr; } }
+
+/* ---------- the proposed site grammar ---------- */
+.site { font-family: var(--sans); color: var(--ink); background: var(--bg); padding: 0 40px 48px; font-size: 16px; }
+.site.narrow { padding: 0 16px 32px; font-size: 15px; }
+.mast { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 14px; border-bottom: 1.5px solid var(--ink); margin-bottom: 40px; gap: 12px; flex-wrap: wrap; }
+.mark { display: flex; align-items: center; gap: 10px; font: 700 17px var(--serif); text-decoration: none; }
+.b { width: 26px; height: 26px; background: var(--accent); position: relative; flex: none; }
+.b::before { content: ""; position: absolute; left: 6px; top: 4px; width: 4px; height: 18px; background: var(--ink); border-radius: 2px; }
+.b::after { content: ""; position: absolute; left: 7px; top: 9px; width: 12px; height: 12px; border: 3.5px solid var(--ink); border-radius: 50%; box-sizing: border-box; }
+.nav { display: flex; gap: 22px; font-size: 15px; align-items: center; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a.on { color: var(--ink); font-weight: 600; }
+.nav .util { font: 13px var(--mono); color: var(--muted); }
+.lede-big { font: 600 40px/1.12 var(--serif); margin: 0 0 14px; max-width: 18ch; letter-spacing: -.01em; }
+.intro { max-width: 60ch; font-size: 18px; color: #2b2925; margin: 0 0 44px; }
+.intro a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.label { font: 500 13px var(--mono); color: var(--muted); margin: 0 0 12px; display: flex; gap: 10px; align-items: baseline; }
+.label::after { content: ""; flex: 1; border-bottom: 1px solid var(--border); transform: translateY(-4px); }
+.lead { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; margin-bottom: 48px; }
+.lead img { width: 100%; display: block; border: 1.5px solid var(--ink); }
+.lead h3 { font: 700 26px/1.2 var(--serif); margin: 0 0 10px; }
+.lead p { margin: 0 0 14px; color: #2b2925; }
+.numbers { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); background: var(--card); margin-bottom: 12px; }
+.numbers div { padding: 12px 14px; }
+.numbers div + div { border-left: 1.5px solid var(--ink); }
+.numbers .k { font: 500 12px var(--mono); color: var(--muted); }
+.numbers .v { font: 600 30px/1.1 var(--mono); }
+.numbers .v small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.numbers .bad .v { color: var(--failure); }
+.numbers .good .v { color: var(--success); }
+.more { font-size: 15px; font-weight: 600; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.index { list-style: none; margin: 0 0 44px; padding: 0; }
+.index li { display: grid; grid-template-columns: 92px 1fr auto; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+.index time { font: 13px var(--mono); color: var(--muted); }
+.index .t { font: 600 18px/1.3 var(--serif); text-decoration: none; }
+.index .t:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.index .d { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; font-family: var(--sans); font-weight: 400; }
+.index .k { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.routes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1.5px solid var(--ink); }
+.routes > div { padding: 16px 20px 16px 0; }
+.routes > div + div { padding-left: 20px; border-left: 1px solid var(--border); }
+.routes h4 { font: 600 19px/1.25 var(--serif); margin: 0 0 6px; }
+.stops { display: flex; align-items: center; gap: 0; margin: 10px 0 6px; }
+.stops span { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 50%; font: 500 10px/16px var(--mono); text-align: center; background: var(--card); }
+.stops i { flex: 1; height: 2px; background: var(--ink); max-width: 34px; }
+.routes p { margin: 0; font-size: 14px; color: var(--muted); }
+.foot { margin-top: 52px; padding-top: 16px; border-top: 1.5px solid var(--ink); display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; font-size: 14px; color: var(--muted); }
+.foot b { color: var(--ink); font-weight: 600; }
+.foot code { font: 12px var(--mono); }
+.foot .links { text-align: right; font-family: var(--mono); font-size: 13px; }
+.pill { display: inline-block; font: 500 11px/1 var(--mono); padding: 4px 7px; border: 1.5px solid currentColor; border-radius: 999px; vertical-align: 2px; }
+.pill.ok { color: var(--success); }
+.pill.arch { color: var(--muted); }
+.pill.upd { color: var(--warning); }
+.h1 { font: 700 34px/1.15 var(--serif); margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 18px; max-width: 60ch; }
+.filters { font-size: 14px; color: var(--muted); margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.filters a { text-decoration: none; }
+.filters a.on { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); }
+.year { font: 600 15px var(--mono); margin: 28px 0 0; }
+
+/* wiki atlas */
+.atlas-group { margin: 0 0 30px; }
+.atlas-group h3 { font: 600 20px/1.2 var(--serif); margin: 0 0 4px; }
+.atlas-group > p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.atlas { width: 100%; border-collapse: collapse; font-size: 15px; }
+.atlas th { text-align: left; font: 500 12px var(--mono); color: var(--muted); padding: 6px 10px 6px 0; border-bottom: 1.5px solid var(--ink); }
+.atlas td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.atlas td:first-child { width: 44%; }
+.atlas .pat { font-weight: 600; }
+.atlas .mule { font-family: var(--mono); font-size: 13px; }
+.fig { border: 1.5px solid var(--ink); background: #121110; color: #F1EEE8; margin: 0 0 8px; padding: 18px; font: 12px var(--mono); }
+.fig-grid { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 14px; align-items: center; }
+.fig-box { border: 1px solid #3B3834; padding: 8px; text-align: center; color: #ADA79D; }
+.fig-box.hub { border-color: #FF7A45; color: #F1EEE8; padding: 18px 8px; }
+.figcap { font-size: 13px; color: var(--muted); margin: 0 0 30px; }
+.figcap b { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+
+/* projects workshop */
+.shop { display: grid; grid-template-columns: 220px 1fr; gap: 22px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.shop img { width: 100%; border: 1.5px solid var(--ink); display: block; }
+.shop h3 { font: 700 22px/1.2 var(--serif); margin: 0 0 6px; }
+.shop .does { font-size: 17px; margin: 0 0 10px; color: #2b2925; }
+.shop .meta { font: 12px var(--mono); color: var(--muted); }
+.shop .meta a { color: var(--ink); }
+
+/* article */
+.crumb { font: 13px var(--mono); color: var(--muted); margin: 0 0 14px; }
+.art-meta { font: 13px var(--mono); color: var(--muted); margin: 10px 0 26px; }
+.plate { border: 1.5px solid var(--ink); margin: 0 0 6px; }
+.plate img { display: block; width: 100%; }
+.plate-cap { font-size: 13px; color: var(--muted); margin: 0 0 28px; }
+.evidence { border: 1.5px solid var(--ink); background: var(--card); margin: 0 0 28px; }
+.evidence .eh { font: 500 12px var(--mono); padding: 8px 14px; border-bottom: 1.5px solid var(--ink); display: flex; justify-content: space-between; }
+.evidence dl { display: grid; grid-template-columns: 120px 1fr; margin: 0; padding: 12px 14px; gap: 6px 14px; font-size: 14px; }
+.evidence dt { font: 12px var(--mono); color: var(--muted); padding-top: 2px; }
+.evidence dd { margin: 0; }
+.evidence code { font: 13px var(--mono); background: #F1EDE4; padding: 1px 5px; }
+.prose { max-width: 66ch; font-size: 17px; line-height: 1.65; }
+.prose p { margin: 0 0 16px; }
+.art-grid { display: grid; grid-template-columns: 1fr 200px; gap: 36px; }
+.margin-notes { font-size: 13px; color: var(--muted); border-left: 1px solid var(--border); padding-left: 14px; }
+.margin-notes b { display: block; font: 500 12px var(--mono); color: var(--ink); margin: 0 0 6px; }
+.margin-notes p { margin: 0 0 14px; }
+
+/* about */
+.about { max-width: 62ch; font-size: 18px; line-height: 1.6; }
+.about p { margin: 0 0 16px; }
+.about a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+/* mockups adapt to their own frame width */
+.site { container-type: inline-size; }
+@container (max-width: 720px) {
+  .lead, .routes, .shop, .art-grid, .foot { grid-template-columns: 1fr; }
+  .routes > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--border); }
+  .shop img { max-width: 220px; }
+  .foot .links { text-align: left; }
+  .index li { grid-template-columns: 1fr; gap: 2px; }
+  .lede-big { font-size: 32px; }
+}
+@media (max-width: 1100px) { .row-frames { grid-template-columns: 1fr; } .row-frames > .frame + .frame { max-width: 390px; } }
+
+/* grammar sheet */
+.sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 860px) { .sheet { grid-template-columns: 1fr; } .lead, .routes, .shop, .art-grid, .foot, .diff { grid-template-columns: 1fr; } .site { padding: 0 16px 32px; } .index li { grid-template-columns: 1fr; gap: 2px; } }
+.sheet .note h3 { font: 600 16px var(--serif); margin: 0 0 8px; }
+.swatches { display: flex; gap: 6px; margin: 8px 0; }
+.swatches span { width: 34px; height: 34px; border: 1px solid var(--border); }
+.never { columns: 2; font-size: 14px; }
+.qs { counter-reset: q; list-style: none; padding: 0; margin: 0; }
+.qs li { counter-increment: q; padding: 12px 0 12px 44px; position: relative; border-bottom: 1px solid var(--border); }
+.qs li::before { content: "Q" counter(q); position: absolute; left: 0; top: 12px; font: 500 13px var(--mono); color: var(--accent-text); }
+.qs .opts { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="board">
+
+<header class="board-head">
+  <div class="tag-exp">EXPLORAÇÃO · art-direction DIV-2 · não é layout final · 2026-12-10</div>
+  <h1>Estúdio 2 — o chrome híbrido</h1>
+  <p>Segue o estúdio de 2026-12-09 (home C → A, IBM Plex, paleta mantida). Aplica a direção híbrida escolhida hoje às seis superfícies do site, com o conteúdo real. Cada mockup diz o que sai, o que entra e a pergunta que fica para você.</p>
+</header>
+
+<div class="two">
+  <div class="note">
+    <h2>DEMANDA (DIV-3)</h2>
+    <ul>
+      <li>O chrome ainda lê como Astroplate: cards iguais, “Ler mais”, meta com ícones, cabeçalho em caixa com degradê.</li>
+      <li>Três linguagens na mesma home: tema, capas signwright, placa escura.</li>
+      <li>Wiki e Projetos com a forma do blog, embora o leitor venha fazer outra coisa.</li>
+      <li>About é cartão de perfil seguido da lista de artigos.</li>
+      <li>No celular, a primeira tela termina no vídeo da placa.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h2>O HÍBRIDO, EM SEIS DECISÕES</h2>
+    <ol>
+      <li>Lista, não vitrine. Capa inteira só no artigo e no caso em destaque. <span class="src">consenso</span></li>
+      <li>Home: duas frases, um caso com o número, os recentes. <span class="src">Codex</span></li>
+      <li>Cada seção com a forma do uso: Wiki atlas, Projetos oficina. <span class="src">Codex</span></li>
+      <li>Uma gramática: filete de tinta, pílula só para estado, um acento. <span class="src">Grok C</span></li>
+      <li>Placa como figura numerada, fora da primeira tela. <span class="src">Grok</span></li>
+      <li>About em texto (AST-1, AST-3), rodapé como colofão. <span class="src">os três</span></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ 1 HOME ============ -->
+<div class="sec-title"><span class="n">01</span><h2>Home</h2></div>
+<p class="sec-lede">Editorial primeiro (C), integração depois (A), como decidido ontem, mas o “A” deixa de ser vídeo de abertura e vira o caso medido. A placa vai para a Wiki como figura.</p>
+
+<div class="row-frames">
+<div class="frame">
+  <div class="bar"><i></i><i></i><i></i><span>brunosouzas.com/pt/</span></div>
+  <div class="site">
+    <div class="mast">
+      <a class="mark" href="#"><span class="b"></span>Bruno Souza</a>
+      <nav class="nav"><a class="on" href="#">Início</a><a href="#">Artigos</a><a href="#">Wiki</a><a href="#">Projetos</a><a href="#">Sobre</a><span class="util">buscar · EN · ◐</span></nav>
+    </div>
+
+    <h1 class="lede-big">O que sobra quando a ideia encontra o Mule de verdade</h1>
+    <p class="intro">Pego uma ideia que todo mundo repete, como SOLID, retry ou GitFlow, e testo numa aplicação Mule que roda. Aqui ficam os artigos, a <a href="#">wiki de padrões de integração</a> e as ferramentas que saíram disso.</p>
+
+    <div class="label">caso em destaque</div>
+    <div class="lead">
+      <img src="assets/circuit-breaker-card.svg" alt="Capa do artigo Circuit breaker em MuleSoft" />
+      <div>
+        <h3>Circuit breaker em MuleSoft: quando o retry piora as coisas</h3>
+        <p>20 requisições contra um backend que só responde timeout, medidas no teste do plugin.</p>
+        <div class="numbers">
+          <div class="bad"><div class="k">só retry</div><div class="v">60 <small>chamadas</small></div><div class="k">~1929 ms · 0 sucessos</div></div>
+          <div class="good"><div class="k">com circuit breaker</div><div class="v">5 <small>chamadas</small></div><div class="k">~139 ms</div></div>
+        </div>
+        <a class="more" href="#">Ler o caso e reproduzir →</a>
+      </div>
+    </div>
+
+    <div class="label">escritos recentes</div>
+    <ul class="index">
+      <li><time>03 dez 2026</time><a class="t" href="#">Padrões de integração no Mule: catálogo<span class="d">Cada padrão do livro ligado ao componente do Mule que o implementa.</span></a><span class="k">wiki · 32 páginas</span></li>
+      <li><time>15 out 2026</time><a class="t" href="#">Padrões de integração no Mule: você já usa, só não sabe o nome<span class="d">O nome do padrão mostra o problema que o componente resolve e o que ele cobra.</span></a><span class="k">integração</span></li>
+      <li><time>15 out 2026</time><a class="t" href="#">Escrever no Obsidian e publicar no próprio site<span class="d">Uma pasta do vault vira o blog, e o site recusa o que estiver errado.</span></a><span class="k">ferramentas</span></li>
+      <li><time>10 out 2026</time><a class="t" href="#">Do pedido de uma linha à spec viva<span class="d">A spec revisada antes do código revela o que o pedido esqueceu.</span></a><span class="k">engenharia com AI</span></li>
+      <li><time>30 set 2026</time><a class="t" href="#">O que permanece com o desenvolvedor quando a AI escreve código?<span class="d">O que as pesquisas dizem, e por que fundamentos e revisão continuam sendo o trabalho.</span></a><span class="k">engenharia com AI</span></li>
+    </ul>
+
+    <div class="label">trilhas</div>
+    <div class="routes">
+      <div>
+        <h4>Entregar aplicações MuleSoft com Azure DevOps</h4>
+        <div class="stops"><span>1</span><i></i><span>2</span><i></i><span>3</span><i></i><span>4</span></div>
+        <p>GitFlow → versão Maven → templates de pipeline → deploy no CloudHub 2.0.</p>
+      </div>
+      <div>
+        <h4>SOLID no MuleSoft</h4>
+        <div class="stops"><span>1</span><i></i><span>2</span><i></i><span>3</span><i></i><span>4</span><i></i><span>5</span><i></i><span>6</span></div>
+        <p>Introdução e os cinco princípios, com antes e depois e testes MUnit.</p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div><b>Colofão.</b> Escrito no Obsidian, gerado com Astro e servido pela Cloudflare. Desenho e capas com <a href="#">signwright</a>. Este build: <code>main-fbca078</code> · <a href="#">como o site é feito</a></div>
+      <div class="links">RSS · GitHub · LinkedIn · e-mail</div>
+    </footer>
+  </div>
+</div>
+
+<div class="frame">
+  <div class="bar"><i></i><span>390 px</span></div>
+  <div class="site narrow">
+    <div class="mast" style="margin-bottom:24px"><a class="mark" href="#"><span class="b"></span>Bruno Souza</a><span class="util" style="font:13px var(--mono);color:var(--muted)">menu</span></div>
+    <h1 class="lede-big" style="font-size:30px">O que sobra quando a ideia encontra o Mule de verdade</h1>
+    <p class="intro" style="font-size:16px;margin-bottom:24px">Pego uma ideia que todo mundo repete, como SOLID, retry ou GitFlow, e testo numa aplicação Mule que roda.</p>
+    <div class="label">caso em destaque</div>
+    <p style="font:700 19px/1.25 var(--serif);margin:0 0 10px">Circuit breaker em MuleSoft: quando o retry piora as coisas</p>
+    <div class="numbers"><div class="bad"><div class="k">só retry</div><div class="v">60</div></div><div class="good"><div class="k">com breaker</div><div class="v">5</div></div></div>
+    <p class="src" style="margin:0 0 20px">chamadas ao backend, 20 requisições</p>
+    <div class="label">escritos recentes</div>
+    <ul class="index" style="margin:0">
+      <li style="grid-template-columns:1fr;gap:2px"><time>03 dez 2026</time><a class="t" href="#" style="font-size:16px">Padrões de integração no Mule: catálogo</a></li>
+      <li style="grid-template-columns:1fr;gap:2px"><time>15 out 2026</time><a class="t" href="#" style="font-size:16px">Padrões de integração no Mule: você já usa…</a></li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="diff">
+  <div class="out">Sai: kicker em caixa alta, segundo parágrafo que repete o subtítulo, placa em vídeo na primeira tela, “Destaques” sorteados, “Categorias” com ícones redondos, grade de três cards, “Por Bruno Souza”, “Ler mais”, rodapé de tema.</div>
+  <div class="in">Entra: símbolo b no masthead, duas frases, um caso escolhido por você com o número medido, índice com data em mono, trilhas como linha de metrô (a mesma gramática do stackledger e das capas), rodapé-colofão.</div>
+</div>
+<div class="ask"><b>Q1</b> O caso em destaque é escolhido à mão (fica até você trocar) ou é sempre o último texto com evidência medida?</div>
+
+<!-- ============ 2 BLOG ============ -->
+<div class="sec-title"><span class="n">02</span><h2>Artigos (índice do blog)</h2></div>
+<p class="sec-lede">Sem a caixa com degradê do Astroplate. Filtros viram texto com contagem (n = contagem real no build); a lista agrupa por ano. Nenhuma capa na listagem.</p>
+<div class="frame">
+  <div class="bar"><i></i><i></i><i></i><span>brunosouzas.com/pt/blog/</span></div>
+  <div class="site">
+    <div class="mast"><a class="mark" href="#"><span class="b"></span>Bruno Souza</a><nav class="nav"><a href="#">Início</a><a class="on" href="#">Artigos</a><a href="#">Wiki</a><a href="#">Projetos</a><a href="#">Sobre</a></nav></div>
+    <h1 class="h1">Artigos</h1>
+    <p class="sub">Textos longos, cada um com o código que o sustenta.</p>
+    <div class="filters"><a class="on" href="#">todos (n)</a><a href="#">integração (n)</a><a href="#">entrega (n)</a><a href="#">engenharia com AI (n)</a><a href="#">ferramentas (n)</a><a href="#">trilhas →</a></div>
+    <div class="year">2026</div>
+    <ul class="index">
+      <li><time>15 out</time><a class="t" href="#">Padrões de integração no Mule: você já usa, só não sabe o nome<span class="d">Scatter-Gather, Choice, For Each e a DLQ do Anypoint MQ vêm do livro Enterprise Integration Patterns.</span></a><span class="k">integração</span></li>
+      <li><time>10 out</time><a class="t" href="#">Do pedido de uma linha à spec viva<span class="d">Um pedido curto, uma API Mule 4 e o OpenSpec.</span></a><span class="k">engenharia com AI</span></li>
+      <li><time>25 set</time><a class="t" href="#">Circuit breaker em MuleSoft: quando o retry piora as coisas <span class="pill upd">atualizado 27 nov</span><span class="d">Retry sozinho transforma um backend degradado numa queda de integração.</span></a><span class="k">integração</span></li>
+      <li><time>24 set</time><a class="t" href="#">SOLID no MuleSoft: o que vem da orientação a objetos, e o que não vem<span class="d">Trilha SOLID no MuleSoft · parte 1 de 6</span></a><span class="k">integração</span></li>
+    </ul>
+  </div>
+</div>
+<div class="diff">
+  <div class="out">Sai: cabeçalho centralizado em caixa rounded com degradê, dois dropdowns “Todas as categorias / Todas as tags”, grade de cards, tags em pílula.</div>
+  <div class="in">Entra: título alinhado à esquerda, filtro em texto com contagem, ano como separador, pílula só para um estado (“atualizado”), posição na trilha como linha de contexto.</div>
+</div>
+<div class="ask"><b>Q2</b> As tags (mulesoft, eip, …) somem da listagem e ficam só no artigo, ou entram como filtro secundário?</div>
+
+<!-- ============ 3 WIKI ============ -->
+<div class="sec-title"><span class="n">03</span><h2>Wiki como atlas</h2></div>
+<p class="sec-lede">O catálogo já tem a coluna “Pergunta que ele responde”. O atlas sobe essa coluna para a entrada da Wiki: o leitor chega com o problema, não com o nome do padrão. A placa entra aqui, como figura 1 com legenda.</p>
+<div class="frame">
+  <div class="bar"><i></i><i></i><i></i><span>brunosouzas.com/pt/wiki/</span></div>
+  <div class="site">
+    <div class="mast"><a class="mark" href="#"><span class="b"></span>Bruno Souza</a><nav class="nav"><a href="#">Início</a><a href="#">Artigos</a><a class="on" href="#">Wiki</a><a href="#">Projetos</a><a href="#">Sobre</a></nav></div>
+    <h1 class="h1">Wiki</h1>
+    <p class="sub">Comece pelo problema. Cada linha leva ao padrão do livro, ao componente do Mule e a um exemplo que roda.</p>
+
+    <div class="fig">
+      <div class="fig-grid">
+        <div><div class="fig-box">Order API</div><div class="fig-box" style="margin-top:8px">Payment API</div></div>
+        <div class="fig-box hub">Integration engine<br/><span style="color:#ADA79D">sync · erro · async · retry/DLQ · eventos</span></div>
+        <div><div class="fig-box">ERP</div><div class="fig-box" style="margin-top:8px">Dead letter queue</div></div>
+      </div>
+    </div>
+    <p class="figcap"><b>fig. 1</b> Cinco padrões no mesmo quadro. Clique num caminho para abrir a página do padrão. (A animação atual, como figura, não como abertura.)</p>
+
+    <div class="atlas-group">
+      <h3>Para onde a mensagem vai</h3>
+      <p>Roteamento</p>
+      <table class="atlas">
+        <tr><th>o problema</th><th>padrão</th><th>no Mule</th></tr>
+        <tr><td>Mandar cada mensagem ao destino certo a partir do conteúdo</td><td class="pat">Content-Based Router</td><td class="mule">Choice</td></tr>
+        <tr><td>Descartar as mensagens que não interessam (reservar estoque só para pedido pago)</td><td class="pat">Message Filter</td><td class="mule">Choice com uma rota só</td></tr>
+        <tr><td>Processar uma mensagem que traz vários itens</td><td class="pat">Splitter</td><td class="mule">For Each</td></tr>
+        <tr><td>Enviar a vários destinos e juntar as respostas</td><td class="pat">Scatter-Gather</td><td class="mule">Scatter-Gather</td></tr>
+      </table>
+    </div>
+    <div class="atlas-group">
+      <h3>Por onde a mensagem passa</h3>
+      <p>Canais · 6 padrões</p>
+      <table class="atlas">
+        <tr><th>o problema</th><th>padrão</th><th>no Mule</th></tr>
+        <tr><td>Entregar o mesmo evento a todos os interessados</td><td class="pat">Publish-Subscribe Channel</td><td class="mule">Anypoint MQ exchange</td></tr>
+        <tr><td>O que fazer com a mensagem que não pode ser entregue</td><td class="pat">Dead Letter Channel</td><td class="mule">DLQ do Anypoint MQ</td></tr>
+      </table>
+    </div>
+    <p class="src">outras entradas: <a href="#">índice por componente do Mule</a> · <a href="#">guia Obsidian → site</a> · <a href="#">validar um contrato proposto por AI</a></p>
+  </div>
+</div>
+<div class="diff">
+  <div class="out">Sai: a grade de cards igual à do blog, a placa em vídeo na home.</div>
+  <div class="in">Entra: a pergunta do catálogo como porta de entrada, agrupada pelos grupos do livro; a placa como figura numerada que leva às páginas.</div>
+</div>
+<div class="ask"><b>Q3</b> O atlas substitui a página inicial da Wiki, ou fica como primeira seção e os outros guias (Obsidian, contrato por AI) seguem embaixo em lista?</div>
+
+<!-- ============ 4 PROJECTS ============ -->
+<div class="sec-title"><span class="n">04</span><h2>Projetos como oficina</h2></div>
+<p class="sec-lede">Primeiro o que a ferramenta faz, numa frase; depois linguagem e licença numa linha quieta. O estado (ativo, arquivado) é a única pílula. A capa fica pequena, como etiqueta da gaveta.</p>
+<div class="frame">
+  <div class="bar"><i></i><i></i><i></i><span>brunosouzas.com/pt/projects/</span></div>
+  <div class="site">
+    <div class="mast"><a class="mark" href="#"><span class="b"></span>Bruno Souza</a><nav class="nav"><a href="#">Início</a><a href="#">Artigos</a><a href="#">Wiki</a><a class="on" href="#">Projetos</a><a href="#">Sobre</a></nav></div>
+    <h1 class="h1">Projetos</h1>
+    <p class="sub">O que eu construí e mantenho, e o que contribuí em projetos de outras pessoas.</p>
+    <div class="filters"><a class="on" href="#">ferramentas</a><a href="#">MuleSoft</a><a href="#">contribuições</a><a href="#">arquivados</a></div>
+    <div class="shop">
+      <img src="assets/stackledger-card.svg" alt="" />
+      <div>
+        <h3>stackledger <span class="pill ok">ativo</span></h3>
+        <p class="does">Saiba que software você usa, quem é o dono e quando as licenças renovam, com um catálogo em YAML e um mapa de metrô.</p>
+        <div class="meta">TypeScript · Apache-2.0 · <a href="#">repositório</a> · <a href="#">demo</a></div>
+      </div>
+    </div>
+    <div class="shop">
+      <img src="assets/signwright-card.svg" alt="" />
+      <div>
+        <h3>signwright <span class="pill ok">ativo</span></h3>
+        <p class="does">Tokens, peças SVG e cenas animadas em código que dão a este site a mesma identidade em artigo, vídeo e slide.</p>
+        <div class="meta">TypeScript · Apache-2.0 · <a href="#">repositório</a> · usado nesta página</div>
+      </div>
+    </div>
+    <div class="shop">
+      <img src="assets/tenavu-tools-card.svg" alt="" />
+      <div>
+        <h3>tenavu tools <span class="pill ok">ativo</span></h3>
+        <p class="does">Ferramenta local para cifrar e decifrar valores das Secure Configuration Properties do Mule.</p>
+        <div class="meta">Python · Apache-2.0 · <a href="#">repositório</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="diff">
+  <div class="out">Sai: “PYTHON · MIT · ATIVO” em caixa alta acima do título, tags em pílula, “Ler mais”, paginação 1 2 3, arquivados misturados com ativos.</div>
+  <div class="in">Entra: a frase do que faz em destaque, estado como pílula, meta em mono, arquivados numa aba própria.</div>
+</div>
+<div class="ask"><b>Q4</b> Projetos mantém uma imagem por projeto (miniatura da capa) ou vira só texto, como o índice do blog?</div>
+
+<!-- ============ 5 ARTICLE ============ -->
+<div class="sec-title"><span class="n">05</span><h2>Artigo</h2></div>
+<p class="sec-lede">A capa aparece inteira, como prancha com legenda. Logo abaixo, o bloco de evidência: o que foi medido, onde está o código e como reproduzir. A lateral “Code” de hoje vira nota de margem.</p>
+<div class="frame">
+  <div class="bar"><i></i><i></i><i></i><span>brunosouzas.com/pt/blog/circuit-breaker-in-mulesoft/</span></div>
+  <div class="site">
+    <div class="mast"><a class="mark" href="#"><span class="b"></span>Bruno Souza</a><nav class="nav"><a href="#">Início</a><a class="on" href="#">Artigos</a><a href="#">Wiki</a><a href="#">Projetos</a><a href="#">Sobre</a></nav></div>
+    <div class="art-grid">
+      <div>
+        <div class="crumb">artigos / integração</div>
+        <h1 class="h1" style="font-size:38px;max-width:20ch">Circuit breaker em MuleSoft: quando o retry piora as coisas</h1>
+        <div class="art-meta">25 set 2026 · atualizado 27 nov 2026 · 12 min</div>
+        <figure class="plate" style="margin:0 0 6px"><img src="assets/circuit-breaker-card.svg" alt="Capa" /></figure>
+        <p class="plate-cap">O breaker abre e devolve erro na hora, em vez de insistir no backend que já está caindo.</p>
+        <div class="evidence">
+          <div class="eh"><span>evidência</span><span>teste no repositório do plugin</span></div>
+          <dl>
+            <dt>medido</dt><dd>20 requisições, backend em timeout: <b>60</b> chamadas só com retry, <b>5</b> com o breaker.</dd>
+            <dt>código</dt><dd><a href="#">mule4-circuit-breaker</a> · <a href="#">app de demonstração</a></dd>
+            <dt>reproduzir</dt><dd><code>mvn test -Dtest=RetryVsCircuitBreakerDemoTest</code></dd>
+            <dt>limite</dt><dd>O que muda com réplicas no CloudHub 2.0: seção “Estado entre réplicas”.</dd>
+          </dl>
+        </div>
+        <div class="prose">
+          <p>Sexta-feira de saldão. O checkout da sua loja online chama o serviço de pagamento pra autorizar o cartão do cliente. Por volta das 14h esse serviço começa a demorar mais que o normal…</p>
+        </div>
+      </div>
+      <aside class="margin-notes">
+        <b>nesta página</b>
+        <p>O padrão: três estados<br/>Duas camadas no MuleSoft<br/>A evidência local<br/>Estado entre réplicas<br/>Limites<br/>Reproduza</p>
+        <b>trilha</b>
+        <p>Não faz parte de trilha. Relacionado: <a href="#">Padrões de integração no Mule</a>.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="diff">
+  <div class="out">Sai: “Por Bruno Souza” com ícones de autor, pasta e relógio; tags em pílula; três cards de relacionados; botões de compartilhar em destaque.</div>
+  <div class="in">Entra: meta em uma linha mono, capa como prancha com legenda, bloco de evidência padrão (quando o texto tem evidência), sumário e trilha na margem.</div>
+</div>
+<div class="ask"><b>Q5</b> O bloco de evidência vira campo do frontmatter (o build recusa artigo técnico sem ele) ou é opcional, escrito à mão quando houver?</div>
+
+<!-- ============ 6 ABOUT ============ -->
+<div class="sec-title"><span class="n">06</span><h2>Sobre</h2></div>
+<p class="sec-lede">Texto, não cartão. Respeita AST-1 (sem trajetória, clientes, métricas ou logos) e AST-3 (cada afirmação aponta para um texto). Rascunho de exploração: as palavras finais são suas.</p>
+<div class="frame">
+  <div class="bar"><i></i><i></i><i></i><span>brunosouzas.com/pt/about/</span></div>
+  <div class="site">
+    <div class="mast"><a class="mark" href="#"><span class="b"></span>Bruno Souza</a><nav class="nav"><a href="#">Início</a><a href="#">Artigos</a><a href="#">Wiki</a><a href="#">Projetos</a><a class="on" href="#">Sobre</a></nav></div>
+    <h1 class="h1">Sobre</h1>
+    <div class="about">
+      <p>Sou arquiteto de integração. Trabalho com MuleSoft, APIs e CI/CD.</p>
+      <p>Escrevo para ver o que sobra de uma ideia quando ela encontra uma aplicação Mule de verdade: <a href="#">SOLID</a>, <a href="#">retry</a>, <a href="#">GitFlow</a>. Cada texto técnico vem com o código e o teste que o sustentam.</p>
+      <p>Fora do trabalho, estudo como usar agentes de AI no desenvolvimento, e escrevo sobre <a href="#">onde o trabalho do engenheiro muda de lugar</a>.</p>
+      <p style="font:14px var(--mono);color:var(--muted)">GitHub · LinkedIn · e-mail · RSS</p>
+    </div>
+  </div>
+</div>
+<div class="diff">
+  <div class="out">Sai: avatar grande centralizado, duas linhas, ícones em caixinhas, “Ver os projetos”, lista de todos os artigos repetida.</div>
+  <div class="in">Entra: três parágrafos curtos com links para os textos que provam cada frase; contatos em texto.</div>
+</div>
+<div class="ask"><b>Q6</b> Foto sua no Sobre (AST-1 permite), ou o símbolo b continua sendo o rosto do site?</div>
+
+<!-- ============ GRAMMAR ============ -->
+<div class="sec-title"><span class="n">07</span><h2>Uma gramática só</h2></div>
+<p class="sec-lede">O chrome passa a falar a língua das capas e da placa. Nada aqui muda token do signwright; se algo virar regra, segue o VIS-1 (ADR).</p>
+<div class="sheet">
+  <div class="note">
+    <h3>Linha</h3>
+    <p style="margin:0;font-size:14px">Filete de tinta 1,5 px separa as regiões (masthead, rodapé, tabela, prancha). Divisões internas em 1 px na cor de borda. Sem sombra, sem cantos arredondados nos blocos.</p>
+  </div>
+  <div class="note">
+    <h3>Cor</h3>
+    <div class="swatches"><span style="background:#F6F3EC"></span><span style="background:#121212"></span><span style="background:#E04E17"></span><span style="background:#2B7A4B"></span><span style="background:#8F5F00"></span><span style="background:#A1124B"></span></div>
+    <p style="margin:0;font-size:14px">Creme, tinta e um acento. Verde, âmbar e vinho só quando dizem um estado (ADR 0003): medido bem, atualizado, falhou.</p>
+  </div>
+  <div class="note">
+    <h3>Tipo</h3>
+    <p style="margin:0;font-size:14px"><span style="font:600 16px var(--serif)">Plex Serif</span> para títulos. Plex Sans para texto. <span style="font:13px var(--mono)">Plex Mono</span> para data, número, estado e caminho, nunca para enfeite.</p>
+  </div>
+  <div class="note">
+    <h3>Pílula</h3>
+    <p style="margin:0;font-size:14px">Só para estado: <span class="pill ok">ativo</span> <span class="pill arch">arquivado</span> <span class="pill upd">atualizado</span>. Categoria e tag são texto.</p>
+  </div>
+  <div class="note">
+    <h3>Imagem</h3>
+    <p style="margin:0;font-size:14px">Capa inteira, com filete e legenda, onde ajuda (artigo, caso em destaque, etiqueta de projeto). Nunca recortada em card.</p>
+  </div>
+  <div class="note">
+    <h3>Nunca</h3>
+    <div class="never">Degradê · glass · glow · bento · cards flutuantes com sombra · kicker em caixa alta · “Ler mais” · “Por Bruno Souza” · ícone ao lado de meta · texto em degradê</div>
+  </div>
+</div>
+
+<!-- ============ QUESTIONS ============ -->
+<div class="sec-title"><span class="n">08</span><h2>Para a sessão (STU-1)</h2></div>
+<p class="sec-lede">Diga o que quer que o leitor sinta e reaja com “isso sim, isso não”. As respostas viram a crítica (CRIT-1) e os cards de engenharia do site (TRI-1).</p>
+<ol class="qs">
+  <li>Caso em destaque: à mão ou automático? <span class="opts">à mão fica até você trocar · automático pega o último texto com evidência</span></li>
+  <li>Tags: só no artigo, ou filtro secundário no índice?</li>
+  <li>Atlas: substitui a entrada da Wiki ou é a primeira seção dela?</li>
+  <li>Projetos: miniatura da capa ou só texto?</li>
+  <li>Bloco de evidência: obrigatório no frontmatter de artigo técnico, ou opcional?</li>
+  <li>Sobre: foto sua ou o símbolo b?</li>
+  <li>Placa: figura 1 da Wiki (proposta), ou fica também na home abaixo dos recentes?</li>
+</ol>
+
+</div>
+</body>
+</html>

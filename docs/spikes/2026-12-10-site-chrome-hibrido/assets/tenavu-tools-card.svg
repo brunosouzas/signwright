@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="mtl-title mtl-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="mtl-title">A value encrypted on your own machine</title>
+  <desc id="mtl-desc">Illustration. On the left, a panel with a plain value. A block arrow leads to a panel with the encrypted value, with a label reading 127.0.0.1.</desc>
+  <style>@font-face{font-family:'Source Sans 3';font-weight:550 799;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="mtl-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F6F3EC"/>
+  <g clip-path="url(#mtl-frame)">
+    <g fill="none" stroke="#D8D6D0" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <rect x="100" y="100" width="170" height="200" rx="14" fill="#1D1C1A"/>
+    <g stroke="none">
+      <rect x="120" y="120" width="60" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="120" y="144" width="84" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="132" y="168" width="70" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="132" y="192" width="50" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="120" y="216" width="76" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="132" y="240" width="56" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="120" y="264" width="40" height="10" rx="5" fill="#F1EEE8"/>
+    </g>
+    <path d="M330,188 H370 V174 L400,200 L370,226 V212 H330 Z" fill="#E04E17"/>
+    <rect x="470" y="100" width="170" height="200" rx="14" fill="#1D1C1A"/>
+    <g stroke="none">
+      <rect x="490" y="120" width="60" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="490" y="144" width="84" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="502" y="168" width="70" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="502" y="192" width="50" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="490" y="216" width="76" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="502" y="240" width="56" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="490" y="264" width="40" height="10" rx="5" fill="#F1EEE8"/>
+    </g>
+    <circle cx="650" cy="300" r="22" fill="#3DDC84" stroke-width="3"/>
+    <path d="M640.76,300 L647.8,307.48 L659.9,292.96" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="225" y="302" width="150" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="300" y="327">127.0.0.1</text>
+  </g>
+</svg>
