@@ -18,10 +18,11 @@ function segmentLengths(points: Point[]): { lengths: number[]; total: number } {
 
 /**
  * SVG path of the polyline's prefix, from its first point through `progress` of its length
- * (above 1 counts as 1). Empty when progress is 0 or less, or there are fewer than two points.
+ * (above 1 counts as 1). Empty when progress is 0 or less or not a number, or there are fewer
+ * than two points.
  */
 export function revealedPath(points: Point[], progress: number): string {
-  if (points.length < 2 || progress <= 0) return "";
+  if (points.length < 2 || !(progress > 0)) return "";
   const { lengths, total } = segmentLengths(points);
   let left = total * Math.min(1, progress);
   let d = `M ${points[0]!.x} ${points[0]!.y}`;
@@ -42,13 +43,13 @@ export function revealedPath(points: Point[], progress: number): string {
 }
 
 /**
- * The point at `t` (clamped to 0..1) of the polyline's length. No points give (0,0);
+ * The point at `t` (clamped to 0..1; not a number counts as 0) of the polyline's length. No points give (0,0);
  * one point, or a polyline of zero length, gives its first point.
  */
 export function pointOnPath(points: Point[], t: number): Point {
   if (points.length === 0) return { x: 0, y: 0 };
   if (points.length === 1) return points[0]!;
-  const clamped = Math.max(0, Math.min(1, t));
+  const clamped = Number.isNaN(t) ? 0 : Math.max(0, Math.min(1, t));
   const { lengths, total } = segmentLengths(points);
   if (total === 0) return points[0]!;
   let dist = clamped * total;

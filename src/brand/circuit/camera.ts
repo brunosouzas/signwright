@@ -27,9 +27,9 @@ export function cameraFor(level: CameraLevel, app: Box, pattern: Box): CameraRec
   return { ...L1_CAMERA };
 }
 
-/** Ease from `a` to `b` (smoothstep); `t` is clamped to 0..1. */
+/** Ease from `a` to `b` (smoothstep); `t` is clamped to 0..1, and not a number counts as 0. */
 export function mixCamera(a: CameraRect, b: CameraRect, t: number): CameraRect {
-  const c = Math.max(0, Math.min(1, t));
+  const c = Number.isNaN(t) ? 0 : Math.max(0, Math.min(1, t));
   const e = c * c * (3 - 2 * c);
   return {
     x: a.x + (b.x - a.x) * e,

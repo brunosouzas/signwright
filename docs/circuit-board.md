@@ -60,7 +60,7 @@ The application frame uses the application colour, not the pattern orange; the p
 2. **Components change on arrival.** A component, a label or a counter changes when the packet reaches it, never before.
 3. **Lit traces stay lit.** A trace stays idle gray until the packet crosses it; the crossed part takes the line colour and keeps it to the end of the video (`light` never dims).
 4. **The camera zooms only inside the application.** L3 frames the pattern while the packet travels inside the application; when the packet goes to Systems or Ingress the camera returns to the whole board, so the external response is read there. The zoom runs while the packet keeps moving (`aim`).
-5. **A still ending.** The video ends on a still frame of at least 90 frames (3 seconds).
+5. **A still ending.** The video ends on a still frame held for more than 90 frames (more than 3 seconds).
 
 Each scene sets its own pace and reading pauses; the first route is usually slower than its repeats.
 

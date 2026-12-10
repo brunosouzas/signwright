@@ -27,14 +27,14 @@ The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, eq
 - **THEN** every `strokeWidth` it sets is a `STROKE` value
 
 ### Requirement: Revealed path
-`revealedPath(points, progress)` SHALL return the SVG path of the polyline's prefix from its first point through `progress` (0 to 1) of its length; progress above 1 counts as 1. It SHALL return an empty string when progress is 0 or less, or the polyline has fewer than two points.
+`revealedPath(points, progress)` SHALL return the SVG path of the polyline's prefix from its first point through `progress` (0 to 1) of its length; progress above 1 counts as 1. It SHALL return an empty string when progress is 0 or less or not a number, or the polyline has fewer than two points.
 
 #### Scenario: A quarter of an L-shaped path
 - **WHEN** the points are (0,0), (10,0), (10,10) and progress is 0.25
 - **THEN** the path is `M 0 0 L 5 0`
 
 #### Scenario: Nothing to draw
-- **WHEN** progress is 0, or the polyline has one point
+- **WHEN** progress is 0 or NaN, or the polyline has one point
 - **THEN** the path is empty
 
 #### Scenario: Progress past the end
@@ -42,15 +42,15 @@ The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, eq
 - **THEN** the path is the same as at progress 1 and ends at (10,10)
 
 ### Requirement: Point on a path
-`pointOnPath(points, t)` SHALL return the point at `t` (clamped to 0 to 1) of the polyline's length. With no points it returns (0,0); with one point, or a polyline of zero length, its first point.
+`pointOnPath(points, t)` SHALL return the point at `t` (clamped to 0 to 1; NaN counts as 0) of the polyline's length. With no points it returns (0,0); with one point, or a polyline of zero length, its first point.
 
 #### Scenario: Middle by length
 - **WHEN** the points are (0,0), (10,0), (10,10) and t is 0.75
 - **THEN** the point is (10,5)
 
 #### Scenario: Clamped and degenerate input
-- **WHEN** t is -1 or 2 on that path, or the polyline is a single point (3,4)
-- **THEN** the point is (0,0), (10,10), and (3,4)
+- **WHEN** t is -1, NaN or 2 on that path, or the polyline is a single point (3,4)
+- **THEN** the point is (0,0), (0,0), (10,10), and (3,4)
 
 ### Requirement: Trace by role
 The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`), round caps and joins, `fill="none"`. The lit colour is `caller` for `ingress` and `ice` otherwise, unless `color` is given; `idle={false}` leaves out the track.
@@ -113,7 +113,7 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 - **THEN** the card is 96 x 44, centred in the layer and on the line
 
 ### Requirement: Camera framing
-`cameraFor(level, app, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`; for `l2` x 150 and width 660, for `l3` x 156 and width 640, with the board's aspect and y centred on the application (`l2`) or pattern (`l3`), clamped to the board. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
+`cameraFor(level, app, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`; for `l2` x 150 and width 660, for `l3` x 156 and width 640, with the board's aspect and y centred on the application (`l2`) or pattern (`l3`), clamped to the board. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
 
 #### Scenario: Levels keep aspect and stay on the board
 - **WHEN** `cameraFor` is called with `l1`, `l2` and `l3` for the application and pattern of an `appRow`
@@ -124,8 +124,8 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 - **THEN** it returns `a`, the midpoint of `a` and `b`, and `b`
 
 #### Scenario: Mixing out of range
-- **WHEN** `mixCamera(a, b, t)` is called with t -1 and 2, or `viewBoxOf()` with no rectangle
-- **THEN** it returns `a` and `b`, and `0 0 960 500`
+- **WHEN** `mixCamera(a, b, t)` is called with t -1, NaN and 2, or `viewBoxOf()` with no rectangle
+- **THEN** it returns `a`, `a` and `b`, and `0 0 960 500`
 
 ### Requirement: Board chrome and legend
 The module SHALL export `BoardShell` (props `gridId`, `camera`, `padding`, default `3.5%`: the board with grid and screws in a `div` filling its parent), `Zone` (title, optional subtitle), `LayerZones`, `Pad` and `StatusAndLegend`. `baseLegend(omit)` lists the `ingress` line, the `flow` bar, the layer squares, the `message` dot and `success`, without the labels in `omit`.
@@ -185,15 +185,15 @@ Each frame SHALL hold `beat` as given and copies of `camera`, `packet`, `extras`
 - **THEN** no frame is added
 
 ### Requirement: Parallel packets
-`moveAll(routes, speed)` SHALL move one packet per route at once, all arriving on the same frame; the first route's packet is `packet` and the others are `extras`, which are empty again after the move. Each route's trace lights as it is crossed. With no routes it adds no frame; `speed` is checked as in `move`.
+`moveAll(routes, speed)` SHALL move one packet per route at once, all arriving on the same frame; the first route's packet is `packet` and the others are `extras`, which are empty again after the move. Each route's trace lights as it is crossed. Routes of fewer than two points are left out; with none left it adds no frame. `speed` is checked as in `move`.
 
 #### Scenario: Fan-out arrives together
 - **WHEN** two routes of different lengths are moved together
 - **THEN** on the last frame each packet is at the end of its route, and the frame after the move has no extras
 
 #### Scenario: No routes
-- **WHEN** `moveAll([], 10)` is called
-- **THEN** no frame is added and `packet` is unchanged
+- **WHEN** `moveAll([], 10)` is called, or with one route of two points and one empty route
+- **THEN** the first adds no frame and leaves `packet` unchanged; the second moves one packet and no extras
 
 ### Requirement: Camera moves in the timeline
 `aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, app, pattern)` (with `l1`, `l2` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; n not finite or below 0 throws a `RangeError`. The constructor takes the beat, traces, live state (both copied), application frame and pattern box.

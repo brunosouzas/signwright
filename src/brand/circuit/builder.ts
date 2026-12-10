@@ -151,10 +151,11 @@ export class Builder<B, K extends string, L extends object> {
   /**
    * Move several packets at once (a fan-out or a gather): each keeps its own route and all
    * arrive on the same frame. The first route's packet is `packet`, the others are `extras`.
-   * No routes add nothing.
+   * Routes of fewer than two points are left out; no routes add nothing.
    */
-  moveAll(routes: Array<{ points: Point[]; id?: K }>, speed: number) {
+  moveAll(all: Array<{ points: Point[]; id?: K }>, speed: number) {
     checkSpeed("moveAll", speed);
+    const routes = all.filter((route) => route.points.length >= 2);
     if (routes.length === 0) return;
     const n = Math.max(MIN_STEPS, Math.round(Math.max(...routes.map((route) => pathLength(route.points))) / speed));
     for (let i = 1; i <= n; i++) {

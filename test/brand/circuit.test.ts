@@ -98,6 +98,7 @@ describe("Revealed path", () => {
 
   test("Nothing to draw", () => {
     expect(revealedPath(L, 0)).toBe("");
+    expect(revealedPath(L, Number.NaN)).toBe("");
     expect(revealedPath([{ x: 1, y: 1 }], 1)).toBe("");
   });
 
@@ -114,6 +115,7 @@ describe("Point on a path", () => {
 
   test("Clamped and degenerate input", () => {
     expect(pointOnPath(L, -1)).toEqual({ x: 0, y: 0 });
+    expect(pointOnPath(L, Number.NaN)).toEqual({ x: 0, y: 0 });
     expect(pointOnPath(L, 2)).toEqual({ x: 10, y: 10 });
     expect(pointOnPath([{ x: 3, y: 4 }], 0.5)).toEqual({ x: 3, y: 4 });
   });
@@ -244,6 +246,7 @@ describe("Camera framing", () => {
 
   test("Mixing out of range", () => {
     expect(mixCamera(a, b, -1)).toEqual(a);
+    expect(mixCamera(a, b, Number.NaN)).toEqual(a);
     expect(mixCamera(a, b, 2)).toEqual(b);
     expect(viewBoxOf()).toBe("0 0 960 500");
   });

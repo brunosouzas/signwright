@@ -150,6 +150,9 @@ describe("Parallel packets", () => {
     b.moveAll([], 10);
     expect(b.frames).toHaveLength(0);
     expect(b.packet).toEqual({ x: 1, y: 2 });
+    b.moveAll([{ points: P2 }, { points: [] }], 10);
+    expect(b.frames.every((f) => f.extras.length === 0)).toBe(true);
+    expect(b.packet).toEqual(P2[1]);
   });
 });
 
@@ -188,6 +191,7 @@ describe("Camera moves in the timeline", () => {
     const b = make();
     b.aim("l2", 3);
     b.hold(3);
+    expect(b.frames[2]!.camera).toEqual(cameraFor("l2", app, pattern));
     b.aim("l1", 0);
     b.hold(1);
     expect(b.frames[3]!.camera).toEqual(L1_CAMERA);
