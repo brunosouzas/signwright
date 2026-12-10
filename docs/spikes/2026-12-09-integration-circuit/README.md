@@ -103,6 +103,7 @@ What changed from the original loop:
 - The engine is a chip in the middle of its zone, so the traces to Ingress and Systems are long. The queues hang from one bus between the zones.
 - The scene title and the current step sit in the status bar; the HTTP result stays there in its colour at the end of a scene.
 - Parallel calls (scatter-gather, the event fan-out) run as parallel packets (`Builder.moveAll`).
+- In the event scene the publisher does not wait for subscribers (Bruno, 2026-12-10): the event goes to the topic and comes back, `✓ 202 Accepted` returns to the Order API, then the topic delivers the event to the engine, which dispatches it to ERP, Database and Notification. The scene ends at the subscribers. In the original, the packets stopped at the systems and the reply left the engine with nothing returning to it.
 - About 40 s for the loop (the original ran 37 s), with short reading pauses on each step.
 
 Render: `evidence/ic-home-loop.mp4` (`npm run render:circuit:home`); stills `evidence/home-*.png` (`npm run still:circuit:home`).

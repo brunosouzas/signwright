@@ -302,14 +302,21 @@ const SCENES: Scene[] = [
       s.read();
       s.out([["eventTopic", "ok", "PUBLISHED"]]);
       s.read();
+      // The publisher does not wait for subscribers: 202 goes back as soon as the event is published.
+      s.back(["eventTopic"]);
+      s.reply("order", "ok", "✓ 202 Accepted");
+      s.read(READ * 2);
+      // Then the topic delivers the event, and the engine dispatches it to each subscriber.
       s.caption("[subscribe · dispatch]");
+      s.b.move(lane("eventTopic").path, SPEED);
+      s.b.mark({ engine: true });
+      s.b.hold(5, null);
       s.out([
         ["erp", "ok", "CONSUMED"],
         ["database", "ok", "COMMITTED"],
         ["notification", "ok", "SENT"],
       ]);
       s.read();
-      s.reply("order", "ok", "✓ 202 Accepted");
       s.done();
     },
   },
