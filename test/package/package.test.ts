@@ -57,7 +57,7 @@ describe("Package contents", () => {
     expect(manifest.publishConfig.access).toBe("public");
     expect(manifest.repository.url).toBe("git+https://github.com/brunosouzas/signwright.git");
     expect(manifest.homepage).toBe("https://github.com/brunosouzas/signwright#readme");
-    expect(Object.keys(manifest.exports).sort()).toEqual([".", "./fonts", "./package.json", "./react", "./tokens", "./tokens.css", "./tokens.json"]);
+    expect(Object.keys(manifest.exports).sort()).toEqual([".", "./fonts", "./motion", "./package.json", "./react", "./tokens", "./tokens.css", "./tokens.json"]);
   });
 
   test("Only the built code and the generated tokens ship", () => {
@@ -97,6 +97,14 @@ describe("Package contents", () => {
     expect(manifest.sideEffects).toEqual(["**/*.css"]);
     expect(manifest.peerDependenciesMeta.react.optional).toBe(true);
   });
+
+  // Change circuit-motion (SW-388): npm-package "Motion subpath with React only".
+  test("No new dependency", () => {
+    const manifest = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+    expect(Object.keys(manifest.dependencies)).toEqual(["harfbuzzjs"]);
+    expect(Object.keys(manifest.peerDependencies)).toEqual(["react"]);
+    expect(manifest.peerDependenciesMeta.react.optional).toBe(true);
+  });
 });
 
 describe("Installed package", () => {
@@ -104,14 +112,14 @@ describe("Installed package", () => {
   const node = (code: string) => run("node", ["--input-type=module", "-e", code], consumer());
 
   test("Subpaths of the installed package", () => {
-    const names = [NAME, ...["react", "fonts", "tokens", "tokens.css", "tokens.json", "package.json"].map((subpath) => `${NAME}/${subpath}`)];
+    const names = [NAME, ...["react", "fonts", "motion", "tokens", "tokens.css", "tokens.json", "package.json"].map((subpath) => `${NAME}/${subpath}`)];
     const out = node(`
       import { fileURLToPath } from "node:url";
       console.log(JSON.stringify(${JSON.stringify(names)}.map((name) => fileURLToPath(import.meta.resolve(name)))));
     `);
     const resolved = JSON.parse(out) as string[];
     const installed = realpathSync(join(consumer(), INSTALLED)) + sep;
-    expect(resolved).toHaveLength(7);
+    expect(resolved).toHaveLength(8);
     for (const [i, path] of resolved.entries()) {
       expect(realpathSync(path).startsWith(installed), `${names[i]} resolves to ${path}`).toBe(true);
     }
@@ -214,6 +222,22 @@ describe("Installed package", () => {
     const { react, svg } = JSON.parse(out);
     expect(react).toContain('stroke-width="4"');
     expect(react.replace(/<\/rect>/g, "").replace(/\s+/g, "")).toBe(svg.replace(/\/>/g, ">").replace(/\s+/g, ""));
+  });
+
+  // Change circuit-motion (SW-388): npm-package "Motion subpath with React only".
+  test("Board drawn from the installed package", () => {
+    const consumerDir = join(work, "with-react");
+    expect(existsSync(join(consumerDir, "node_modules/remotion"))).toBe(false);
+    const out = run("node", ["--input-type=module", "-e", `
+      import { createElement } from "react";
+      import { renderToStaticMarkup } from "react-dom/server";
+      import { STROKE, Trace } from "${NAME}/motion";
+      const markup = renderToStaticMarkup(createElement("svg", null, createElement(Trace, { points: [{ x: 0, y: 0 }, { x: 10, y: 0 }], role: "flow", progress: 1 })));
+      console.log(JSON.stringify({ flow: STROKE.flow, markup }));
+    `], consumerDir);
+    const { flow, markup } = JSON.parse(out);
+    expect(flow).toBe(4.5);
+    expect(markup).toMatch(/<path [^>]*stroke-width="4.5"/);
   });
 
   test("The type declarations compile in a TypeScript consumer", () => {

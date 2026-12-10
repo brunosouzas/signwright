@@ -63,6 +63,14 @@ export const tokens = {
     },
     "eyes": "#FFC98A"
   },
+  "circuit": {
+    "trace": {
+      "branch": 2.5,
+      "flow": 4.5,
+      "idle": 1.75,
+      "ingress": 2.5
+    }
+  },
   "color": {
     "ink": "#121212",
     "panel": "#F6F3EC",

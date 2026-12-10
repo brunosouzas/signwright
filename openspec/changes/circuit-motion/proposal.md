@@ -72,7 +72,7 @@ without a third copy of the board (roadmap item 13m).
 
 - **Errors and invalid input:** out-of-range progress is clamped (`revealedPath`, `pointOnPath`, `mixCamera`); a
   polyline with fewer than two points gives an empty path or its only point; zero frames and no routes add nothing.
-  A missing or mistyped circuit token fails the token build. A `move` with a speed that is not a positive finite
+  A missing or mistyped circuit token fails the token build. A `move` or `moveAll` with a speed that is not a positive finite
   number, messaging cards that do not fit throw a `RangeError`; in the
   spike the first hung and the others drew outside their layer. The palette, the weights and `boardLayers` take no
   input that can be out of range: their scenarios check the values.

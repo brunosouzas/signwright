@@ -47,7 +47,7 @@ const orphanTones = (names: string[]): string[] => {
 describe("Token source", () => {
   test("Source with an unknown group", () => {
     expect(problemsOf(sourceWith(set("colour", { ink: token("#0A1033", "color") })))).toEqual([
-      expect.stringMatching(/^colour: unknown group \(expected one of .*illustration, cover, coverBackground, surface, brand, map, site, banner, bodyDiagram, cast, scene\)/),
+      expect.stringMatching(/^colour: unknown group \(expected one of .*illustration, cover, coverBackground, surface, brand, map, site, banner, bodyDiagram, cast, scene, circuit\)/),
     ]);
   });
 
@@ -64,6 +64,7 @@ describe("Token source", () => {
       set("bodyDiagram.radius", token(14, "dimension")),
       set("cast.eyes", token("#FFC98A", "color")),
       set("scene.ringStep", token(34, "dimension")),
+      set("circuit.trace.flow", token(4.5, "dimension")),
     );
     const result = buildFromText(JSON.stringify(source));
     expect(result.ok).toBe(true);
@@ -75,6 +76,7 @@ describe("Token source", () => {
     expect(result.outputs["tokens.css"]).toContain("--ds-body-diagram-radius: 14px;");
     expect(result.outputs["tokens.css"]).toContain("--ds-cast-eyes: #FFC98A;");
     expect(result.outputs["tokens.css"]).toContain("--ds-scene-ring-step: 34px;");
+    expect(result.outputs["tokens.css"]).toContain("--ds-circuit-trace-flow: 4.5px;");
     expect(JSON.parse(result.outputs["tokens.json"]).illustration.accent).toBe("#1E6FEB");
     expect(result.outputs["tokens.ts"]).toContain('"trackIntegration": {');
   });
@@ -302,5 +304,24 @@ describe("Required scene tokens", () => {
     const result = buildFromText(JSON.stringify(sourceWith(set("scene.ringReach", token(0, "number")))));
     expect(result.ok).toBe(false);
     expect(problemsOf(sourceWith(set("scene.ringReach", token(0, "number"))))).toEqual([expect.stringMatching(/^scene\.ringReach: expected a finite number greater than zero, found 0/)]);
+  });
+});
+
+// Change circuit-motion (SW-388), design-tokens "Required circuit tokens" (task 1.1).
+describe("Required circuit tokens", () => {
+  test("Circuit token missing", () => {
+    const result = buildFromText(JSON.stringify(sourceWith(remove("circuit.trace.flow"))));
+    expect(result.ok).toBe(false);
+    expect(problemsOf(sourceWith(remove("circuit.trace.flow")))).toEqual(["circuit.trace.flow: missing required token (type dimension)"]);
+  });
+  test("Circuit token with the wrong type", () => {
+    const result = buildFromText(JSON.stringify(sourceWith(set("circuit.trace.idle", token(1.75, "number")))));
+    expect(result.ok).toBe(false);
+    expect(problemsOf(sourceWith(set("circuit.trace.idle", token(1.75, "number"))))).toEqual(["circuit.trace.idle: expected type dimension, found number"]);
+  });
+  test("Circuit values", () => {
+    expect(tokens.circuit.trace).toEqual({ idle: 1.75, ingress: 2.5, flow: 4.5, branch: 2.5 });
+    const css = readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8");
+    expect(css).toContain("--ds-circuit-trace-flow: 4.5px;");
   });
 });

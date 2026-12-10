@@ -9,5 +9,5 @@
     "rewriteRelativeImportExtensions": true,
     "types": ["node"]
   },
-  "include": ["src/pieces", "src/fonts", "tokens/generated/tokens.ts", "scripts/cover.ts"]
+  "include": ["src/pieces", "src/fonts", "src/brand/circuit", "tokens/generated/tokens.ts", "scripts/cover.ts"]
 }

@@ -1,35 +1,25 @@
-import React from "react";
-import { AbsoluteFill } from "remotion";
-import { mono, sans } from "../../brand/fonts";
-import { viewBoxOf, type CameraRect } from "./camera";
-import { type BoardLayers, type Box } from "./layout";
-import { COLORS, STROKE } from "./tokens";
+// The board's chrome: the board with its grid and screws, the layer zones, pads,
+// and the status band with its legend. Text uses the token font stacks; the scene
+// loads the web fonts (ADR 0016), so this module imports no font loader.
+import type { ReactNode } from "react";
+import { tokens } from "../../../tokens/generated/tokens.ts";
+import { viewBoxOf, type CameraRect } from "./camera.ts";
+import type { BoardLayers, Box } from "./layout.ts";
+import { COLORS, STROKE } from "./tokens.ts";
 
-export function Pad({
-  x,
-  y,
-  tone = "idle",
-}: {
-  x: number;
-  y: number;
-  tone?: "idle" | "ok" | "caller" | "brand" | "warn" | "err";
-}) {
+const sans = tokens.font.sans;
+const mono = tokens.font.mono;
+
+export type PadTone = "idle" | "ok" | "caller" | "brand" | "warn" | "err";
+
+/** A 10 x 10 pad where a trace meets a component. */
+export function Pad({ x, y, tone = "idle" }: { x: number; y: number; tone?: PadTone }) {
   const c = COLORS;
-  const stroke =
-    tone === "ok"
-      ? c.ok
-      : tone === "caller"
-        ? c.caller
-        : tone === "brand"
-          ? c.brand
-          : tone === "warn"
-            ? c.warn
-            : tone === "err"
-              ? c.err
-              : c.chipBorder;
+  const stroke = { idle: c.chipBorder, ok: c.ok, caller: c.caller, brand: c.brand, warn: c.warn, err: c.err }[tone];
   return <rect x={x - 5} y={y - 5} width="10" height="10" rx="2" fill={c.board} stroke={stroke} strokeWidth="2" />;
 }
 
+/** A layer of the board: its outline, title and optional subtitle. */
 export function Zone({ box, title, subtitle }: { box: Box; title: string; subtitle?: string }) {
   const c = COLORS;
   return (
@@ -49,26 +39,39 @@ export function Zone({ box, title, subtitle }: { box: Box; title: string; subtit
   );
 }
 
+/**
+ * The board, framed by a camera, in a `div` that fills its parent (position absolute,
+ * inset 0). `gridId` names the grid pattern; it must be unique on the page.
+ */
 export function BoardShell({
   gridId,
-  layout = "video",
   camera,
+  padding = "3.5%",
   children,
 }: {
   gridId: string;
-  layout?: "video" | "home";
   camera?: CameraRect;
-  children: React.ReactNode;
+  /** Space around the board inside the frame. */
+  padding?: string;
+  children?: ReactNode;
 }) {
   const c = COLORS;
-  const pad = layout === "video" ? "3.5%" : "1.5%";
   return (
-    <AbsoluteFill
+    <div
       style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
         backgroundColor: c.pageBoard,
         justifyContent: "center",
         alignItems: "center",
-        padding: pad,
+        padding,
         boxSizing: "border-box",
       }}
     >
@@ -103,13 +106,16 @@ export function BoardShell({
         ))}
         {children}
       </svg>
-    </AbsoluteFill>
+    </div>
   );
 }
 
 export type LegendItem = { kind: "line" | "bar" | "square" | "dot"; color: string; label: string };
 
-/** The legend every circuit board starts with: trace weights, layers, the packet, success. */
+/**
+ * The legend every board starts from: the trace weights (`ingress` line, `flow` bar),
+ * the layers, the message and success, without the labels in `omit`.
+ */
 export function baseLegend(omit: string[] = []): LegendItem[] {
   const c = COLORS;
   const items: LegendItem[] = [
@@ -141,6 +147,7 @@ function LegendMark({ item }: { item: LegendItem }) {
   }
 }
 
+/** The status band (a label and a status) and the legend under it, with the brand mark. */
 export function StatusAndLegend({
   layers,
   left,
@@ -197,6 +204,7 @@ export function StatusAndLegend({
   );
 }
 
+/** The layer zones of a board: Ingress, Application, Systems and, when shown, Messaging. */
 export function LayerZones({ layers }: { layers: BoardLayers }) {
   return (
     <g>

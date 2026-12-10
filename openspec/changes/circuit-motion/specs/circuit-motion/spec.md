@@ -185,7 +185,7 @@ Each frame SHALL hold `beat` as given and copies of `camera`, `packet`, `extras`
 - **THEN** no frame is added
 
 ### Requirement: Parallel packets
-`moveAll(routes, speed)` SHALL move one packet per route at once, all arriving on the same frame; the first route's packet is `packet` and the others are `extras`, which are empty again after the move. Each route's trace lights as it is crossed. With no routes it adds no frame.
+`moveAll(routes, speed)` SHALL move one packet per route at once, all arriving on the same frame; the first route's packet is `packet` and the others are `extras`, which are empty again after the move. Each route's trace lights as it is crossed. With no routes it adds no frame; `speed` is checked as in `move`.
 
 #### Scenario: Fan-out arrives together
 - **WHEN** two routes of different lengths are moved together
