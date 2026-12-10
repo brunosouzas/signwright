@@ -16,12 +16,7 @@ import {
 
 type Level = "l1" | "l3";
 
-/** Home motherboard pace, in board pixels per frame. */
-const HOME_PX = 4.6;
-/** Slightly slower once the ball is inside the application. */
-const INSIDE_PX = 3.1;
 const HANDLE = 5;
-const READ = 36;
 
 export type CbLive = {
   client: boolean;
@@ -44,6 +39,8 @@ export type IdemLive = {
   processor: boolean;
   gateway: boolean;
   gatewayStatus: "idle" | "live" | "ok";
+  /** The key lookup reached the Object Store: a new key was written, or a known key was found. */
+  storeEvent: "write" | "hit" | null;
 };
 
 export type CbFrame = {
@@ -88,6 +85,7 @@ function idleIdem(): IdemLive {
     processor: false,
     gateway: false,
     gatewayStatus: "idle",
+    storeEvent: null,
   };
 }
 
@@ -142,7 +140,7 @@ class Builder<B, K extends string> {
   }
 
   mark(partial: Partial<CbLive> | Partial<IdemLive>) {
-    this.live = { ...this.live, ...partial };
+    this.live = { ...this.live, ...partial } as CbLive | IdemLive;
   }
 
   set(beat: B) {
@@ -494,21 +492,51 @@ function idemBeat(over: Partial<IdempotentBeat> & Pick<IdempotentBeat, "id">): I
   return {
     title: over.id,
     messageKey: "PAY-001",
-    keyCheck: "MISS",
-    keyCheckTone: "ok",
+    keyCheck: "—",
+    keyCheckTone: "muted",
     storeLabel: "EMPTY",
     storeFilled: false,
     gatewayActive: false,
     charged: "£0",
     transactions: "0 TRANSACTIONS",
     statusLeft: "IDEMPOTENCY",
-    statusCenter: "KEY NOT FOUND",
-    statusTone: "ok",
+    statusCenter: "READY",
+    statusTone: "muted",
     packetIn: false,
     packetToGateway: false,
-    queueTag: true,
+    queueTag: false,
     ...over,
   };
+}
+
+const IDEM_TIMING = {
+  intro: 30,
+  zoom: 24,
+  readQueue: 14,
+  readLookup: 22,
+  readStore: 24,
+  revealGateway: 12,
+  readGateway: 26,
+  readAck: 22,
+  between: 18,
+  readDuplicate: 40,
+  final: 50,
+} as const;
+
+const IDEM_PACE = {
+  first: { outside: 9, inside: 6.4, store: 5.7 },
+  repeat: { outside: 14, inside: 10.7, store: 5.7 },
+} as const;
+
+type IdemPace = (typeof IDEM_PACE)[keyof typeof IDEM_PACE];
+
+/** Key node on the pattern line: under the KEY CHECK chip. Shared with the board. */
+export function idemKeyNode(pattern: { x: number; y: number; w: number; h: number }, flowY: number) {
+  const keyW = Math.min(128, (pattern.w - 48) / 2);
+  const keyGap = 16;
+  const keysX = pattern.x + (pattern.w - keyW * 2 - keyGap) / 2;
+  const x = keysX + keyW + keyGap + keyW / 2;
+  return { node: { x, y: flowY }, storePad: { x, y: pattern.y + 80 }, keyW, keyGap, keysX };
 }
 
 export function buildIdempotentScene(): IdemFrame[] {
@@ -524,6 +552,7 @@ export function buildIdempotentScene(): IdemFrame[] {
   const [queue] = messagingCards(layers.messaging!);
   const queueInX = producer.x + producer.w + 14;
   const queueOutX = consumer.x + consumer.w / 2;
+  const { node: keyNode, storePad } = idemKeyNode(pattern, flowY);
 
   const producerOut = { x: producer.x + producer.w, y: flowY };
   const queueIn = { x: queueInX, y: queue!.y };
@@ -538,82 +567,91 @@ export function buildIdempotentScene(): IdemFrame[] {
   const gatewayElbow = { x: gateway.x - 20, y: gateway.y + gateway.h / 2 };
   const gatewayJoin = { x: gateway.x - 20, y: flowY };
 
-  const b = new Builder<IdempotentBeat, IdemTraceId>(idemBeat({ id: "new" }), emptyIdemTraces(), idleIdem(), app, pattern);
-  b.hold(READ, null);
+  const b = new Builder<IdempotentBeat, IdemTraceId>(idemBeat({ id: "ready" }), emptyIdemTraces(), idleIdem(), app, pattern);
+  b.hold(IDEM_TIMING.intro, null);
 
-  const inbound = (beat: IdempotentBeat) => {
-    b.set(beat);
-    b.live = idleIdem();
-    b.mark({ producer: true });
+  /** Producer → Work Queue → MQ Consumer → pattern → key node. The queue shows the message on arrival. */
+  const deliver = (pace: IdemPace) => {
+    b.live = { ...idleIdem(), producer: true };
+    b.set({ ...b.beat, messageKey: "—", keyCheck: "—", keyCheckTone: "muted" });
     b.packet = producerOut;
-    b.move([producerOut, { x: queueInX, y: flowY }, queueIn], HOME_PX, "producerQueue");
+    b.move([producerOut, { x: queueInX, y: flowY }, queueIn], pace.outside, "producerQueue", "path");
     b.mark({ queue: true });
-    b.move([queueIn, queueOut], HOME_PX, "queueAcross");
-    b.move([queueOut, consumerIn], HOME_PX, "queueConsumer");
+    b.set({ ...b.beat, queueTag: true });
+    b.hold(IDEM_TIMING.readQueue, queueIn);
+    b.move([queueIn, queueOut], pace.outside, "queueAcross");
+    b.move([queueOut, consumerIn], pace.outside, "queueConsumer");
     b.mark({ consumer: true, app: true });
-    b.aim("l3", 40);
+    b.aim("l3", IDEM_TIMING.zoom);
     b.handle(consumerOut);
-    b.move([consumerOut, patternIn], INSIDE_PX, "consumerPattern");
+    b.move([consumerOut, patternIn], pace.inside, "consumerPattern");
     b.mark({ pattern: true });
-    b.handle(patternIn);
+    b.set({ ...b.beat, messageKey: "PAY-001" });
+    b.move([patternIn, keyNode], pace.inside, "patternKey");
+    b.move([keyNode, storePad], pace.store, "keyStore");
   };
 
-  inbound(idemBeat({ id: "new", statusCenter: "KEY NOT FOUND", keyCheck: "MISS", storeLabel: "EMPTY" }));
-  b.set(idemBeat({ id: "store", keyCheck: "STORE", storeLabel: "PAY-001", storeFilled: true, statusCenter: "KEY STORED" }));
-  b.hold(16, null);
-  b.move([patternOut, processorIn], INSIDE_PX, "patternProcessor");
-  b.mark({ processor: true });
-  b.handle(processorOut);
-  b.aim("l1", 36);
-  b.move([processorOut, gatewayJoin, gatewayElbow, gatewayIn], HOME_PX, "processorGateway");
-  b.mark({ gateway: true, gatewayStatus: "live" });
-  b.set(
-    idemBeat({
-      id: "charged",
-      keyCheck: "STORE",
-      storeLabel: "PAY-001",
-      storeFilled: true,
-      gatewayActive: true,
-      charged: "£1",
-      transactions: "1 TRANSACTION",
-      statusCenter: "PROCESSED",
-      queueTag: false,
-    }),
-  );
-  b.mark({ gatewayStatus: "ok" });
-  b.hold(READ, gatewayIn);
-  b.move([gatewayIn, gatewayElbow, gatewayJoin, processorOut], HOME_PX);
-  b.handle(processorIn);
-  b.aim("l3", 32);
-  b.move([processorIn, patternOut], INSIDE_PX);
-  b.handle(patternOut);
-  b.move([patternIn, consumerOut], INSIDE_PX);
-  b.handle(consumerIn);
-  b.aim("l1", 56);
-  b.move([consumerIn, queueOut, queueIn, { x: queueInX, y: flowY }, producerOut], HOME_PX);
-  b.hold(READ, null);
+  /** Back through the pattern and the consumer to the queue: the message is acknowledged and leaves the queue. */
+  const acknowledge = (pace: IdemPace, from: Point[]) => {
+    b.move(from, pace.inside);
+    b.aim("l1", IDEM_TIMING.zoom);
+    b.move([patternIn, consumerOut], pace.inside);
+    b.handle(consumerIn);
+    b.move([consumerIn, queueOut], pace.outside);
+    b.set({ ...b.beat, queueTag: false });
+    b.hold(IDEM_TIMING.readAck, queueOut);
+  };
 
-  inbound(
-    idemBeat({
-      id: "duplicate",
-      keyCheck: "HIT",
-      keyCheckTone: "warn",
-      storeLabel: "PAY-001",
-      storeFilled: true,
-      gatewayActive: false,
-      charged: "£1",
-      transactions: "1 TRANSACTION",
-      statusCenter: "DUPLICATE · NO CHARGE",
-      statusTone: "warn",
-      queueTag: true,
-    }),
-  );
-  b.hold(16, null);
-  b.move([patternIn, consumerOut], INSIDE_PX);
-  b.handle(consumerIn);
-  b.aim("l1", 48);
-  b.move([consumerIn, queueOut], HOME_PX);
-  b.hold(54, null);
+  // First delivery: the key is new, so it is stored and the charge goes through.
+  deliver(IDEM_PACE.first);
+  b.set({ ...b.beat, id: "new", keyCheck: "MISS", keyCheckTone: "ok", statusCenter: "KEY NOT FOUND", statusTone: "ok" });
+  b.hold(IDEM_TIMING.readLookup, storePad);
+  b.mark({ storeEvent: "write" });
+  b.set({ ...b.beat, id: "store", keyCheck: "STORE", storeLabel: "PAY-001", storeFilled: true, statusCenter: "KEY STORED" });
+  b.hold(IDEM_TIMING.readStore, storePad);
+  b.move([storePad, keyNode], IDEM_PACE.first.store);
+  b.move([keyNode, patternOut], IDEM_PACE.first.inside, "keyOut");
+  b.move([patternOut, processorIn], IDEM_PACE.first.inside, "patternProcessor");
+  b.mark({ processor: true });
+  b.aim("l1", IDEM_TIMING.zoom);
+  b.handle(processorOut);
+  b.move([processorOut, gatewayJoin, gatewayElbow, gatewayIn], IDEM_PACE.first.outside, "processorGateway", "path");
+  b.mark({ gateway: true, gatewayStatus: "live" });
+  b.hold(IDEM_TIMING.revealGateway, gatewayIn);
+  b.mark({ gatewayStatus: "ok" });
+  b.set({
+    ...b.beat,
+    id: "charged",
+    gatewayActive: true,
+    charged: "£1",
+    transactions: "1 TRANSACTION",
+    statusCenter: "PROCESSED",
+  });
+  b.hold(IDEM_TIMING.readGateway, gatewayIn);
+  b.move([gatewayIn, gatewayElbow, gatewayJoin, processorOut], IDEM_PACE.first.outside);
+  b.aim("l3", IDEM_TIMING.zoom);
+  b.handle(processorIn);
+  b.move([processorIn, patternOut], IDEM_PACE.first.inside);
+  acknowledge(IDEM_PACE.first, [patternOut, keyNode, patternIn]);
+  b.hold(IDEM_TIMING.between, null);
+
+  // Second delivery of the same PAY-001: the key is found, the message is ignored and acknowledged.
+  b.set({ ...b.beat, id: "again", gatewayActive: false, statusCenter: "PROCESSED", statusTone: "muted" });
+  b.mark({ storeEvent: null });
+  deliver(IDEM_PACE.repeat);
+  b.mark({ storeEvent: "hit" });
+  b.set({
+    ...b.beat,
+    id: "duplicate",
+    keyCheck: "HIT",
+    keyCheckTone: "warn",
+    statusCenter: "DUPLICATE · NO CHARGE",
+    statusTone: "warn",
+  });
+  b.hold(IDEM_TIMING.readDuplicate, storePad);
+  b.move([storePad, keyNode], IDEM_PACE.repeat.store);
+  acknowledge(IDEM_PACE.repeat, [keyNode, patternIn]);
+  b.hold(IDEM_TIMING.final, null);
 
   return b.frames.map((frame) => ({
     beat: frame.beat,

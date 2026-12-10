@@ -18,6 +18,9 @@ export type IdemTraceId =
   | "queueAcross"
   | "queueConsumer"
   | "consumerPattern"
+  | "patternKey"
+  | "keyStore"
+  | "keyOut"
   | "patternProcessor"
   | "processorGateway";
 
@@ -42,6 +45,9 @@ export function emptyIdemTraces(): TraceMap<IdemTraceId> {
     queueAcross: 0,
     queueConsumer: 0,
     consumerPattern: 0,
+    patternKey: 0,
+    keyStore: 0,
+    keyOut: 0,
     patternProcessor: 0,
     processorGateway: 0,
   };

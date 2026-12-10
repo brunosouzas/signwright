@@ -11,7 +11,7 @@ import { pointOnPath } from "./path";
 import { appRow, edgeCard, messagingCards } from "./pieces";
 import { COLORS, STROKE } from "./tokens";
 import { revealedPath, type IdemTraceId, type Point, type TraceMap } from "./traces";
-import type { IdemLive } from "./sceneMotion";
+import { idemKeyNode, type IdemLive } from "./sceneMotion";
 
 export type IdempotentReceiverBoardProps = {
   beat?: IdempotentBeat;
@@ -107,9 +107,12 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
     { x: gateway.x - 20, y: gateway.y + gateway.h / 2 },
     { x: gateway.x, y: gateway.y + gateway.h / 2 },
   ];
-  const keyW = Math.min(128, (pattern.w - 48) / 2);
-  const keyGap = 16;
-  const keysX = pattern.x + (pattern.w - keyW * 2 - keyGap) / 2;
+  const { node: keyNode, storePad, keyW, keyGap, keysX } = idemKeyNode(pattern, flowY);
+  const chipY = pattern.y + 20;
+  const storeEvent = live?.storeEvent ?? null;
+  const storeStroke = storeEvent === "write" ? c.ok : storeEvent === "hit" ? c.warn : c.chipBorder;
+  const nodeStroke = !live?.pattern ? c.border : storeEvent === "hit" ? c.warn : c.pattern;
+  const patternPad = live?.pattern ? "brand" : "idle";
 
   return (
     <BoardShell gridId="ic-idem-grid" layout={layout} camera={view}>
@@ -153,21 +156,21 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         Idempotent Receiver
       </text>
 
-      <rect x={keysX} y={pattern.y + 26} width={keyW} height="36" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
-      <text x={keysX + keyW / 2} y={pattern.y + 40} textAnchor="middle" fill={c.muted} fontSize="9">
+      <rect x={keysX} y={chipY} width={keyW} height="30" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
+      <text x={keysX + keyW / 2} y={chipY + 11} textAnchor="middle" fill={c.muted} fontSize="9">
         MESSAGE KEY
       </text>
-      <text x={keysX + keyW / 2} y={pattern.y + 54} textAnchor="middle" fill={c.brand} fontSize="12" fontWeight="700">
+      <text x={keysX + keyW / 2} y={chipY + 25} textAnchor="middle" fill={c.brand} fontSize="12" fontWeight="700">
         {beat.messageKey}
       </text>
 
-      <rect x={keysX + keyW + keyGap} y={pattern.y + 26} width={keyW} height="36" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
-      <text x={keysX + keyW + keyGap + keyW / 2} y={pattern.y + 40} textAnchor="middle" fill={c.muted} fontSize="9">
+      <rect x={keysX + keyW + keyGap} y={chipY} width={keyW} height="30" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
+      <text x={keysX + keyW + keyGap + keyW / 2} y={chipY + 11} textAnchor="middle" fill={c.muted} fontSize="9">
         KEY CHECK
       </text>
       <text
         x={keysX + keyW + keyGap + keyW / 2}
-        y={pattern.y + 54}
+        y={chipY + 25}
         textAnchor="middle"
         fill={toneColor(beat.keyCheckTone, c)}
         fontSize="12"
@@ -175,17 +178,23 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       >
         {beat.keyCheck}
       </text>
-      <path d={`M ${keysX + keyW} ${pattern.y + 44} H ${keysX + keyW + keyGap}`} stroke={c.ice} strokeWidth="2" />
+      <path d={`M ${keysX + keyW} ${chipY + 15} H ${keysX + keyW + keyGap}`} stroke={c.ice} strokeWidth="2" />
+      <path d={`M ${keyNode.x} ${chipY + 30} V ${flowY - 6}`} stroke={c.muted} strokeWidth="1.5" strokeDasharray="3 3" />
 
-      <path
-        d={`M ${keysX + keyW + keyGap + keyW / 2} ${pattern.y + 62} V ${pattern.y + 72} H ${pattern.x + pattern.w / 2} V ${pattern.y + 80}`}
-        stroke={c.muted}
-        fill="none"
-        strokeWidth="1.5"
-        strokeDasharray="4 3"
-      />
+      {/* Pattern line and the lookup branch to the Object Store. */}
+      <path d={`M ${pattern.x} ${flowY} H ${pattern.x + pattern.w}`} stroke={idle} strokeWidth={STROKE.idle} strokeLinecap="round" />
+      <path d={`M ${keyNode.x} ${flowY} V ${storePad.y}`} stroke={idle} strokeWidth={STROKE.idle} strokeLinecap="round" />
+      {reveal && lit("patternKey") > 0 ? (
+        <path d={revealedPath([{ x: pattern.x, y: flowY }, keyNode], lit("patternKey"))} stroke={c.ice} strokeWidth={STROKE.system} strokeLinecap="round" />
+      ) : null}
+      {reveal && lit("keyOut") > 0 ? (
+        <path d={revealedPath([keyNode, { x: pattern.x + pattern.w, y: flowY }], lit("keyOut"))} stroke={c.ice} strokeWidth={STROKE.system} strokeLinecap="round" />
+      ) : null}
+      {reveal && lit("keyStore") > 0 ? (
+        <path d={revealedPath([keyNode, storePad], lit("keyStore"))} stroke={c.ice} strokeWidth="2" strokeLinecap="round" />
+      ) : null}
 
-      <rect x={pattern.x + 28} y={pattern.y + 80} width={pattern.w - 56} height="66" rx="4" fill={c.cardIdle} stroke={c.chipBorder} strokeWidth="1.4" />
+      <rect x={pattern.x + 28} y={pattern.y + 80} width={pattern.w - 56} height="66" rx="4" fill={c.cardIdle} stroke={storeStroke} strokeWidth="1.4" />
       {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
         const px = pattern.x + 48 + i * ((pattern.w - 96) / 7);
         return (
@@ -208,6 +217,8 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       >
         {beat.storeLabel}
       </text>
+
+      <circle cx={keyNode.x} cy={flowY} r="6" fill={c.board} stroke={nodeStroke} strokeWidth="2" />
 
       <rect
         x={processor.x}
@@ -268,7 +279,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         <g>
           <rect x={queue!.x + 128} y={queue!.y + 9} width="56" height="18" rx="3" fill={c.board} stroke={c.brand} strokeWidth="1" />
           <text x={queue!.x + 156} y={queue!.y + 22} textAnchor="middle" fill={c.brand} fontSize="9" fontWeight="700">
-            {beat.messageKey}
+            {DEFAULT_BEAT.messageKey}
           </text>
         </g>
       )}
@@ -376,11 +387,11 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       <Pad x={queueOutX} y={queue!.y} tone="caller" />
       <Pad x={consumer.x + consumer.w / 2} y={consumer.y + consumer.h} tone="caller" />
       <Pad x={consumer.x + consumer.w} y={flowY} tone="idle" />
-      <Pad x={pattern.x} y={flowY} tone="idle" />
-      <Pad x={pattern.x + pattern.w} y={flowY} tone="idle" />
+      <Pad x={pattern.x} y={flowY} tone={patternPad} />
+      <Pad x={pattern.x + pattern.w} y={flowY} tone={patternPad} />
       <Pad x={processor.x} y={flowY} tone="idle" />
       <Pad x={processor.x + processor.w} y={flowY} tone="idle" />
-      <Pad x={gateway.x} y={gateway.y + gateway.h / 2} tone={beat.gatewayActive ? "ok" : "idle"} />
+      <Pad x={gateway.x} y={gateway.y + gateway.h / 2} tone={(live ? live.gatewayStatus === "ok" : beat.gatewayActive) ? "ok" : "idle"} />
       {packet !== undefined ? (
         packet && <circle cx={packet.x} cy={packet.y} r="5" fill={c.brand} />
       ) : packetT === undefined ? (

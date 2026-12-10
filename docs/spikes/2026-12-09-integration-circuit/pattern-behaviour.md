@@ -2,7 +2,7 @@
 
 The orange packet travels only on traces. It leaves a component at the exit pad and arrives at the next entry pad. It does not cross the body of a card.
 
-Each scene sets its own pace. The Idempotent Receiver uses the home motherboard pace of 4.6 board pixels per frame outside the application and 3.1 inside.
+Each scene sets its own pace and reading pauses. Both test scenes use a slower first route and a faster repeat.
 
 A trace stays the idle gray until the packet passes over it. The part the packet has crossed takes the line colour and stays coloured until the end of the video.
 
@@ -28,8 +28,14 @@ The camera starts returning to the full board inside the application so the oute
 
 ## Idempotent Receiver
 
-1. Payment Producer sends PAY-001 to the Work Queue.
-2. MQ Consumer takes the message into Payment Service. The key is not in the store (MISS).
-3. The key is stored. Payment Processor calls Payment Gateway. The charge returns. Total is £1.
-4. The same PAY-001 arrives again. The key is already stored (HIT).
-5. The duplicate stops before Payment Gateway. No second charge. Status is DUPLICATE · NO CHARGE.
+Sources: the Idempotent Receiver page of the site (Idempotent Message Validator, Anypoint MQ `AUTO` mode) and [EIP, Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html).
+
+The scene runs for about 22 seconds. Messaging is asynchronous, so no response returns to the Payment Producer. Each delivery ends when the message is acknowledged and leaves the Work Queue.
+
+1. Payment Producer sends PAY-001. The `PAY-001` tag appears on the Work Queue when the packet arrives.
+2. MQ Consumer takes the message into Payment Service. The camera zooms to the pattern. MESSAGE KEY shows `PAY-001` when the packet reaches the receiver.
+3. The packet goes down the lookup branch to the Object Store. On arrival KEY CHECK shows `MISS` and the status `KEY NOT FOUND`. Then the key is written: the store shows `PAY-001`, its border turns green, and KEY CHECK shows `STORE`. The key is stored before the charge, as the Idempotent Message Validator does.
+4. The packet returns to the pattern line, leaves through the right pad, crosses Payment Processor and reaches Payment Gateway, and the camera returns to the full board. The gateway turns green and the total becomes `£1 · 1 TRANSACTION`.
+5. The packet returns through the Processor and the pattern line to the MQ Consumer and the Work Queue. On arrival the tag leaves the queue: the message is acknowledged.
+6. Payment Producer sends the same PAY-001 again (a retry), faster. The lookup finds the key: KEY CHECK shows `HIT`, the store border and the key node turn yellow, and the status reads `DUPLICATE · NO CHARGE`.
+7. The packet goes back the way it came, never to the right pad. The message is acknowledged and leaves the queue. Payment Gateway stays idle and the total stays `£1 · 1 TRANSACTION`.
