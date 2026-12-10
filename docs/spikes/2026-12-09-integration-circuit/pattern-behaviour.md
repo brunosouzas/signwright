@@ -28,14 +28,16 @@ The camera starts returning to the full board inside the application so the oute
 
 ## Idempotent Receiver
 
-Sources: the Idempotent Receiver page of the site (Idempotent Message Validator, Anypoint MQ `AUTO` mode) and [EIP, Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html).
+Sources: the Idempotent Receiver page of the site and [EIP, Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html). The scene follows the page's book diagram: the sender sends order 42 once and the channel delivers it twice. The names come from the series scenario (Orders API, payment queue, payment consumer, payment provider) and the charge flow (`orderId`, Simulated charge, accepted). Every on-screen word comes from the page. The one shortened label is `already processed?`, from the decision "Has ID 42 already been processed?".
 
-The scene runs for about 22 seconds. Messaging is asynchronous, so no response returns to the Payment Producer. Each delivery ends when the message is acknowledged and leaves the Work Queue.
+The scene runs for about 21 seconds. Messaging is asynchronous, so nothing returns to the Orders API. The ingress line is blue only between the Orders API and the payment queue. Inside the queue the packet is hidden, as in any component. It leaves through the exit pad, and the line from the queue to the MQ Subscriber is white.
 
-1. Payment Producer sends PAY-001. The `PAY-001` tag appears on the Work Queue when the packet arrives.
-2. MQ Consumer takes the message into Payment Service. The camera zooms to the pattern. MESSAGE KEY shows `PAY-001` when the packet reaches the receiver.
-3. The packet goes down the lookup branch to the Object Store. On arrival KEY CHECK shows `MISS` and the status `KEY NOT FOUND`. Then the key is written: the store shows `PAY-001`, its border turns green, and KEY CHECK shows `STORE`. The key is stored before the charge, as the Idempotent Message Validator does.
-4. The packet returns to the pattern line, leaves through the right pad, crosses Payment Processor and reaches Payment Gateway, and the camera returns to the full board. The gateway turns green and the total becomes `£1 · 1 TRANSACTION`.
-5. The packet returns through the Processor and the pattern line to the MQ Consumer and the Work Queue. On arrival the tag leaves the queue: the message is acknowledged.
-6. Payment Producer sends the same PAY-001 again (a retry), faster. The lookup finds the key: KEY CHECK shows `HIT`, the store border and the key node turn yellow, and the status reads `DUPLICATE · NO CHARGE`.
-7. The packet goes back the way it came, never to the right pad. The message is acknowledged and leaves the queue. Payment Gateway stays idle and the total stays `£1 · 1 TRANSACTION`.
+1. The Orders API sends order 42 once (`sends order 42 once`). The `42` tag appears on the payment queue when the packet arrives.
+2. `delivery 1: order 42`. The queue delivers the message to the MQ Subscriber, and the camera zooms to the pattern. The `orderId` chip shows `42` when the packet reaches the receiver.
+3. The packet goes down the lookup branch to Processed IDs. On arrival `already processed?` reads `no`. Then the ID is stored: Processed IDs shows `42`, its border turns green, and the status reads `Process and store the ID`. The ID is stored before the charge, as the Idempotent Message Validator does.
+4. The packet leaves through the right pad, crosses Simulated charge and reaches the Payment provider, and the camera returns to the full board. The provider turns green, Charges becomes `1` and the status reads `accepted`. The packet returns to Simulated charge, where the flow ends.
+5. `delivery 2: order 42`. The queue delivers the same order again, and the tag leaves the queue. This route runs faster.
+6. The lookup finds the ID: `already processed?` reads `yes`, the store border and the key node turn yellow, and the status reads `Ignore the duplicate`.
+7. The packet goes back the way it came and stops in the MQ Subscriber, never to the right pad. The Payment provider stays idle and Charges stays `1`.
+
+The page's second point, the trap where the ID stays stored when the charge fails, is not in this scene. The page's own Mule video covers it in take 2.

@@ -29,16 +29,16 @@ export type IdempotentReceiverBoardProps = {
 const DEFAULT_BEAT: IdempotentBeat = {
   id: "new",
   title: "NEW MESSAGE",
-  messageKey: "PAY-001",
-  keyCheck: "MISS",
+  messageKey: "42",
+  keyCheck: "no",
   keyCheckTone: "ok",
-  storeLabel: "EMPTY",
+  storeLabel: "—",
   storeFilled: false,
   gatewayActive: false,
-  charged: "£0",
-  transactions: "0 TRANSACTIONS",
-  statusLeft: "IDEMPOTENCY",
-  statusCenter: "KEY NOT FOUND",
+  charged: "0",
+  transactions: "",
+  statusLeft: "IDEMPOTENT RECEIVER",
+  statusCenter: "delivery 1: order 42",
   statusTone: "ok",
   packetIn: true,
   packetToGateway: false,
@@ -120,15 +120,15 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
 
       <rect x={producer.x} y={producer.y} width={producer.w} height={producer.h} rx="7" fill={c.cardIdle} stroke={producerStroke} strokeWidth="1.6" />
       <text x={producer.x + producer.w / 2} y={flowY - 4} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
-        Payment
+        Orders
       </text>
       <text x={producer.x + producer.w / 2} y={flowY + 12} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
-        Producer
+        API
       </text>
 
       <rect x={app.x} y={app.y} width={app.w} height={app.h} rx="12" fill={c.cardIdle} stroke={appStroke} strokeWidth="1.8" />
       <text x={app.x + 14} y={app.y + 18} fill={c.text} fontSize="13" fontWeight="700" style={{ fontFamily: mono }}>
-        PAYMENT SERVICE
+        PAYMENT CONSUMER
       </text>
 
       <rect x={consumer.x} y={consumer.y} width={consumer.w} height={consumer.h} rx="7" fill={c.board} stroke={consumerStroke} strokeWidth="1.5" />
@@ -136,7 +136,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         MQ
       </text>
       <text x={consumer.x + consumer.w / 2} y={flowY + 12} textAnchor="middle" fill={c.text} fontSize="10">
-        Consumer
+        Subscriber
       </text>
 
       <rect
@@ -158,7 +158,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
 
       <rect x={keysX} y={chipY} width={keyW} height="30" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
       <text x={keysX + keyW / 2} y={chipY + 11} textAnchor="middle" fill={c.muted} fontSize="9">
-        MESSAGE KEY
+        orderId
       </text>
       <text x={keysX + keyW / 2} y={chipY + 25} textAnchor="middle" fill={c.brand} fontSize="12" fontWeight="700">
         {beat.messageKey}
@@ -166,7 +166,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
 
       <rect x={keysX + keyW + keyGap} y={chipY} width={keyW} height="30" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
       <text x={keysX + keyW + keyGap + keyW / 2} y={chipY + 11} textAnchor="middle" fill={c.muted} fontSize="9">
-        KEY CHECK
+        already processed?
       </text>
       <text
         x={keysX + keyW + keyGap + keyW / 2}
@@ -205,7 +205,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         );
       })}
       <text x={pattern.x + pattern.w / 2} y={pattern.y + 102} textAnchor="middle" fill={c.muted} fontSize="9" style={{ fontFamily: mono }}>
-        OBJECT STORE
+        Processed IDs
       </text>
       <text
         x={pattern.x + pattern.w / 2}
@@ -231,10 +231,10 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         strokeWidth="1.4"
       />
       <text x={processor.x + processor.w / 2} y={flowY - 4} textAnchor="middle" fill={c.text} fontSize="10">
-        Payment
+        Simulated
       </text>
       <text x={processor.x + processor.w / 2} y={flowY + 12} textAnchor="middle" fill={c.text} fontSize="10">
-        Processor
+        charge
       </text>
 
       <rect x={gateway.x} y={gateway.y} width={gateway.w} height={gateway.h} rx="7" fill={c.cardIdle} stroke={gatewayStroke} strokeWidth="1.6" />
@@ -242,10 +242,10 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         Payment
       </text>
       <text x={gateway.x + gateway.w / 2} y={gateway.y + 34} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
-        Gateway
+        provider
       </text>
       <text x={gateway.x + gateway.w / 2} y={gateway.y + gateway.h + 16} textAnchor="middle" fill={c.muted} fontSize="8">
-        TOTAL CHARGED
+        Charges
       </text>
       <text
         x={gateway.x + gateway.w / 2}
@@ -257,9 +257,6 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         style={{ fontFamily: sans }}
       >
         {beat.charged}
-      </text>
-      <text x={gateway.x + gateway.w / 2} y={gateway.y + gateway.h + 52} textAnchor="middle" fill={c.muted} fontSize="8">
-        {beat.transactions}
       </text>
 
       <rect
@@ -273,7 +270,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         strokeWidth="1.3"
       />
       <text x={queue!.x + 14} y={queueMidY + 4} fill={c.text} fontSize="12">
-        Work Queue
+        payment queue
       </text>
       {beat.queueTag && (
         <g>
@@ -285,11 +282,11 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       )}
       <rect x={topic!.x} y={topic!.y} width={topic!.w} height={topic!.h} rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
       <text x={topic!.x + topic!.w / 2} y={queueMidY + 4} textAnchor="middle" fill={c.muted} fontSize="12">
-        Event Topic
+        inventory queue
       </text>
       <rect x={dlq!.x} y={dlq!.y} width={dlq!.w} height={dlq!.h} rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
       <text x={dlq!.x + dlq!.w / 2} y={queueMidY + 4} textAnchor="middle" fill={c.muted} fontSize="12">
-        Dead Letter Queue
+        invoice queue
       </text>
 
       <path
@@ -303,35 +300,19 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       {reveal && lit("producerQueue") > 0 ? (
         <path d={revealedPath(producerPath, lit("producerQueue"))} fill="none" stroke={c.caller} strokeWidth={STROKE.ingress} strokeLinecap="round" />
       ) : null}
-      {reveal ? (
-        <path
-          d={`M ${queueInX} ${queue!.y} H ${queueOutX}`}
-          stroke={idle}
-          strokeWidth={STROKE.idle}
-          strokeLinecap="round"
-        />
-      ) : null}
-      {reveal && lit("queueAcross") > 0 ? (
-        <path
-          d={`M ${queueInX} ${queue!.y} H ${queueInX + (queueOutX - queueInX) * lit("queueAcross")}`}
-          stroke={c.caller}
-          strokeWidth={STROKE.ingress}
-          strokeLinecap="round"
-        />
-      ) : null}
       <path
         d={`M ${queueOutX} ${queue!.y} V ${consumer.y + consumer.h}`}
         fill="none"
-        stroke={reveal ? idle : c.caller}
-        strokeWidth={reveal ? STROKE.idle : STROKE.ingress}
+        stroke={reveal ? idle : c.ice}
+        strokeWidth={reveal ? STROKE.idle : STROKE.system}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       {reveal && lit("queueConsumer") > 0 ? (
         <path
           d={`M ${queueOutX} ${queue!.y} V ${queue!.y + (consumer.y + consumer.h - queue!.y) * lit("queueConsumer")}`}
-          stroke={c.caller}
-          strokeWidth={STROKE.ingress}
+          stroke={c.ice}
+          strokeWidth={STROKE.system}
           strokeLinecap="round"
         />
       ) : null}
@@ -384,8 +365,8 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       ) : null}
       <Pad x={producer.x + producer.w} y={flowY} tone="caller" />
       <Pad x={queueInX} y={queue!.y} tone="caller" />
-      <Pad x={queueOutX} y={queue!.y} tone="caller" />
-      <Pad x={consumer.x + consumer.w / 2} y={consumer.y + consumer.h} tone="caller" />
+      <Pad x={queueOutX} y={queue!.y} tone="idle" />
+      <Pad x={consumer.x + consumer.w / 2} y={consumer.y + consumer.h} tone="idle" />
       <Pad x={consumer.x + consumer.w} y={flowY} tone="idle" />
       <Pad x={pattern.x} y={flowY} tone={patternPad} />
       <Pad x={pattern.x + pattern.w} y={flowY} tone={patternPad} />

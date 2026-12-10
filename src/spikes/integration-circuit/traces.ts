@@ -15,7 +15,6 @@ export type CbTraceId =
 
 export type IdemTraceId =
   | "producerQueue"
-  | "queueAcross"
   | "queueConsumer"
   | "consumerPattern"
   | "patternKey"
@@ -42,7 +41,6 @@ export function emptyCbTraces(): TraceMap<CbTraceId> {
 export function emptyIdemTraces(): TraceMap<IdemTraceId> {
   return {
     producerQueue: 0,
-    queueAcross: 0,
     queueConsumer: 0,
     consumerPattern: 0,
     patternKey: 0,

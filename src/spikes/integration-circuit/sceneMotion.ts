@@ -491,16 +491,16 @@ export function buildCircuitBreakerScene(): CbFrame[] {
 function idemBeat(over: Partial<IdempotentBeat> & Pick<IdempotentBeat, "id">): IdempotentBeat {
   return {
     title: over.id,
-    messageKey: "PAY-001",
+    messageKey: "—",
     keyCheck: "—",
     keyCheckTone: "muted",
-    storeLabel: "EMPTY",
+    storeLabel: "—",
     storeFilled: false,
     gatewayActive: false,
-    charged: "£0",
-    transactions: "0 TRANSACTIONS",
-    statusLeft: "IDEMPOTENCY",
-    statusCenter: "READY",
+    charged: "0",
+    transactions: "",
+    statusLeft: "IDEMPOTENT RECEIVER",
+    statusCenter: "",
     statusTone: "muted",
     packetIn: false,
     packetToGateway: false,
@@ -509,18 +509,25 @@ function idemBeat(over: Partial<IdempotentBeat> & Pick<IdempotentBeat, "id">): I
   };
 }
 
+/**
+ * Every word comes from the Idempotent Receiver page: the book diagram (sends order 42 once,
+ * delivery 1 and 2, processed IDs, process and store the ID, ignore the duplicate), the series
+ * scenario (Orders API, payment queue, payment consumer, payment provider) and the charge flow
+ * (`orderId`, Simulated charge, accepted, Charges).
+ */
 const IDEM_TIMING = {
   intro: 30,
   zoom: 24,
-  readQueue: 14,
-  readLookup: 22,
-  readStore: 24,
-  revealGateway: 12,
-  readGateway: 26,
-  readAck: 22,
-  between: 18,
-  readDuplicate: 40,
-  final: 50,
+  readSend: 34,
+  readDelivery: 26,
+  readLookup: 30,
+  readStore: 34,
+  revealProvider: 12,
+  readProvider: 34,
+  readEnd: 26,
+  between: 20,
+  readDuplicate: 48,
+  final: 60,
 } as const;
 
 const IDEM_PACE = {
@@ -570,44 +577,39 @@ export function buildIdempotentScene(): IdemFrame[] {
   const b = new Builder<IdempotentBeat, IdemTraceId>(idemBeat({ id: "ready" }), emptyIdemTraces(), idleIdem(), app, pattern);
   b.hold(IDEM_TIMING.intro, null);
 
-  /** Producer → Work Queue → MQ Consumer → pattern → key node. The queue shows the message on arrival. */
-  const deliver = (pace: IdemPace) => {
-    b.live = { ...idleIdem(), producer: true };
-    b.set({ ...b.beat, messageKey: "—", keyCheck: "—", keyCheckTone: "muted" });
-    b.packet = producerOut;
-    b.move([producerOut, { x: queueInX, y: flowY }, queueIn], pace.outside, "producerQueue", "path");
-    b.mark({ queue: true });
-    b.set({ ...b.beat, queueTag: true });
-    b.hold(IDEM_TIMING.readQueue, queueIn);
-    b.move([queueIn, queueOut], pace.outside, "queueAcross");
+  // The Orders API sends order 42 once. The payment queue holds it.
+  b.live = { ...idleIdem(), producer: true };
+  b.set({ ...b.beat, id: "send", statusCenter: "sends order 42 once" });
+  b.packet = producerOut;
+  b.move([producerOut, { x: queueInX, y: flowY }, queueIn], IDEM_PACE.first.outside, "producerQueue", "path");
+  b.mark({ queue: true });
+  b.set({ ...b.beat, queueTag: true });
+  b.hold(IDEM_TIMING.readSend, queueIn);
+
+  /** The queue delivers order 42: out of its exit pad, into the MQ Subscriber, through the receiver to the processed IDs. */
+  const deliver = (n: 1 | 2, pace: IdemPace) => {
+    b.live = { ...idleIdem(), producer: true, queue: true };
+    b.set({ ...b.beat, id: `delivery-${n}`, messageKey: "—", keyCheck: "—", keyCheckTone: "muted", statusCenter: `delivery ${n}: order 42`, statusTone: "muted" });
+    b.handle(queueOut);
+    if (n === 2) b.set({ ...b.beat, queueTag: false });
+    b.hold(IDEM_TIMING.readDelivery, queueOut);
     b.move([queueOut, consumerIn], pace.outside, "queueConsumer");
     b.mark({ consumer: true, app: true });
     b.aim("l3", IDEM_TIMING.zoom);
     b.handle(consumerOut);
     b.move([consumerOut, patternIn], pace.inside, "consumerPattern");
     b.mark({ pattern: true });
-    b.set({ ...b.beat, messageKey: "PAY-001" });
+    b.set({ ...b.beat, messageKey: "42" });
     b.move([patternIn, keyNode], pace.inside, "patternKey");
     b.move([keyNode, storePad], pace.store, "keyStore");
   };
 
-  /** Back through the pattern and the consumer to the queue: the message is acknowledged and leaves the queue. */
-  const acknowledge = (pace: IdemPace, from: Point[]) => {
-    b.move(from, pace.inside);
-    b.aim("l1", IDEM_TIMING.zoom);
-    b.move([patternIn, consumerOut], pace.inside);
-    b.handle(consumerIn);
-    b.move([consumerIn, queueOut], pace.outside);
-    b.set({ ...b.beat, queueTag: false });
-    b.hold(IDEM_TIMING.readAck, queueOut);
-  };
-
-  // First delivery: the key is new, so it is stored and the charge goes through.
-  deliver(IDEM_PACE.first);
-  b.set({ ...b.beat, id: "new", keyCheck: "MISS", keyCheckTone: "ok", statusCenter: "KEY NOT FOUND", statusTone: "ok" });
+  // Delivery 1: ID 42 was not processed, so the receiver processes it and stores the ID.
+  deliver(1, IDEM_PACE.first);
+  b.set({ ...b.beat, id: "lookup-no", keyCheck: "no", keyCheckTone: "ok" });
   b.hold(IDEM_TIMING.readLookup, storePad);
   b.mark({ storeEvent: "write" });
-  b.set({ ...b.beat, id: "store", keyCheck: "STORE", storeLabel: "PAY-001", storeFilled: true, statusCenter: "KEY STORED" });
+  b.set({ ...b.beat, id: "stored", storeLabel: "42", storeFilled: true, statusCenter: "Process and store the ID", statusTone: "ok" });
   b.hold(IDEM_TIMING.readStore, storePad);
   b.move([storePad, keyNode], IDEM_PACE.first.store);
   b.move([keyNode, patternOut], IDEM_PACE.first.inside, "keyOut");
@@ -617,40 +619,28 @@ export function buildIdempotentScene(): IdemFrame[] {
   b.handle(processorOut);
   b.move([processorOut, gatewayJoin, gatewayElbow, gatewayIn], IDEM_PACE.first.outside, "processorGateway", "path");
   b.mark({ gateway: true, gatewayStatus: "live" });
-  b.hold(IDEM_TIMING.revealGateway, gatewayIn);
+  b.hold(IDEM_TIMING.revealProvider, gatewayIn);
   b.mark({ gatewayStatus: "ok" });
-  b.set({
-    ...b.beat,
-    id: "charged",
-    gatewayActive: true,
-    charged: "£1",
-    transactions: "1 TRANSACTION",
-    statusCenter: "PROCESSED",
-  });
-  b.hold(IDEM_TIMING.readGateway, gatewayIn);
+  b.set({ ...b.beat, id: "accepted", gatewayActive: true, charged: "1", statusCenter: "accepted" });
+  b.hold(IDEM_TIMING.readProvider, gatewayIn);
+  // The provider answers the charge; the flow ends in the payment consumer. Nothing returns to the Orders API.
   b.move([gatewayIn, gatewayElbow, gatewayJoin, processorOut], IDEM_PACE.first.outside);
-  b.aim("l3", IDEM_TIMING.zoom);
-  b.handle(processorIn);
-  b.move([processorIn, patternOut], IDEM_PACE.first.inside);
-  acknowledge(IDEM_PACE.first, [patternOut, keyNode, patternIn]);
+  b.packet = null;
+  b.hold(IDEM_TIMING.readEnd, null);
   b.hold(IDEM_TIMING.between, null);
 
-  // Second delivery of the same PAY-001: the key is found, the message is ignored and acknowledged.
-  b.set({ ...b.beat, id: "again", gatewayActive: false, statusCenter: "PROCESSED", statusTone: "muted" });
+  // Delivery 2: the same order 42 again. ID 42 is in the processed IDs, so the duplicate is ignored.
   b.mark({ storeEvent: null });
-  deliver(IDEM_PACE.repeat);
+  b.set({ ...b.beat, gatewayActive: false });
+  deliver(2, IDEM_PACE.repeat);
   b.mark({ storeEvent: "hit" });
-  b.set({
-    ...b.beat,
-    id: "duplicate",
-    keyCheck: "HIT",
-    keyCheckTone: "warn",
-    statusCenter: "DUPLICATE · NO CHARGE",
-    statusTone: "warn",
-  });
+  b.set({ ...b.beat, id: "duplicate", keyCheck: "yes", keyCheckTone: "warn", statusCenter: "Ignore the duplicate", statusTone: "warn" });
   b.hold(IDEM_TIMING.readDuplicate, storePad);
   b.move([storePad, keyNode], IDEM_PACE.repeat.store);
-  acknowledge(IDEM_PACE.repeat, [keyNode, patternIn]);
+  b.move([keyNode, patternIn], IDEM_PACE.repeat.inside);
+  b.aim("l1", IDEM_TIMING.zoom);
+  b.move([patternIn, consumerOut], IDEM_PACE.repeat.inside);
+  b.packet = null;
   b.hold(IDEM_TIMING.final, null);
 
   return b.frames.map((frame) => ({
