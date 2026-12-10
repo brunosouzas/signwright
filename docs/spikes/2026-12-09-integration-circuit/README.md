@@ -84,6 +84,8 @@ The board is split into **INGRESS · APPLICATION · SYSTEMS**, plus **MESSAGING*
 - Messaging hidden on Circuit Breaker (sync) so Application and the nested pattern gain height.
 - Messaging shown on Idempotent Receiver (Work Queue is part of the path).
 - Sizing still `evidence/sizing.png` (`ic-sizing-all-layers`) puts all four layers and two applications on one board to judge piece sizes.
+- The strip below Messaging is the **status bar** (theme + current beat). The brand mark sits in the footer with the legend, outside that bar.
+- Layout of this board is closed for Gate 0 (Bruno, 2026-12-10). Camera L1→L2→L3 and scene motion come later.
 
 ## Out of scope
 

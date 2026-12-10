@@ -122,7 +122,7 @@ export function StatusAndLegend({
       <text x="200" y={layers.statusY + 22} fill={centerColor} fontSize="11" fontWeight="700" style={{ fontFamily: mono }}>
         {center}
       </text>
-      <g transform="translate(52, 468)" style={{ fontFamily: mono }}>
+      <g transform="translate(52, 472)" style={{ fontFamily: mono }}>
         <line x1="0" y1="0" x2="14" y2="0" stroke={c.caller} strokeWidth="2.5" />
         <text x="18" y="4" fill={c.muted} fontSize="9">
           ingress
@@ -137,7 +137,7 @@ export function StatusAndLegend({
         </text>
         {extraLegend}
       </g>
-      <g transform="translate(892, 432)">
+      <g transform="translate(892, 458)">
         <rect x="0" y="0" width="28" height="28" rx="6" fill={c.brand} />
         <text x="14" y="20" textAnchor="middle" fill={c.ink} fontSize="18" fontWeight="900" style={{ fontFamily: sans }}>
           b
