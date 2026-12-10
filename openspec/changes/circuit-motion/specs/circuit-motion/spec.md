@@ -53,7 +53,7 @@ The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, eq
 - **THEN** the point is (0,0), (10,10), and (3,4)
 
 ### Requirement: Trace by role
-The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`), round caps, `fill="none"`. The lit colour is `caller` for `ingress` and `ice` otherwise, unless `color` is given; `idle={false}` leaves out the track.
+The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`), round caps and joins, `fill="none"`. The lit colour is `caller` for `ingress` and `ice` otherwise, unless `color` is given; `idle={false}` leaves out the track.
 
 #### Scenario: A flow trace half lit
 - **WHEN** a `flow` trace is drawn with progress 0.5
@@ -79,7 +79,7 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 - **THEN** the three layers are 250 tall and Messaging starts 14 units below them, 888 wide and 96 tall
 
 ### Requirement: Application frames and messaging cards
-`appFrame(layer, index, count)` SHALL split the Application layer into `count` stacked frames 10 units apart (one frame fills it); `messagingCards(msg, count)` places `count` cards of `PIECE.msg` (200 x 36) in the Messaging layer with equal gaps.
+`appFrame(layer, index, count)` SHALL split the Application layer into `count` stacked frames 10 units apart (one fills it); `messagingCards(msg, count)` places `count` cards of `PIECE.msg` (200 x 36) inside a 16-unit inset of the layer, with equal gaps at both ends and between cards. Both throw a `RangeError` when `count` is below 1, `index` is outside 0 to `count - 1`, or the cards do not fit.
 
 #### Scenario: Two applications
 - **WHEN** `appFrame` is called for index 0 and 1 of 2 in the Application layer of `boardLayers(false)`
@@ -87,7 +87,11 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 
 #### Scenario: Messaging cards
 - **WHEN** `messagingCards` places 3 cards in the Messaging layer of `boardLayers(true)`
-- **THEN** each card is 200 x 36 and the gaps between and beside them are equal
+- **THEN** each card is 200 x 36 and, inside the 16-unit inset, the gaps before, between and after the cards are each 64
+
+#### Scenario: Out of range
+- **WHEN** `appFrame` is called with index 2 of 2 or with count 0, or `messagingCards` with 5 cards in that layer
+- **THEN** each throws a `RangeError` naming the input
 
 ### Requirement: Application row and piece sizes
 `appRow(app, before, after, size)` SHALL place `before` and `after` small cards (`PIECE.appSmall`, or `appSmallCompact`) and one pattern between them, with equal gaps at both ends and between pieces, while the pattern is at least 120 wide; the pattern is never narrower than 120. Its height is `PIECE.patternH`, `patternHTall` or `patternHCompact`. `edgeCard` centres a `PIECE.edge` card in its column on the flow line.
@@ -109,7 +113,7 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 - **THEN** the card is 96 x 44, centred in the layer and on the line
 
 ### Requirement: Camera framing
-`cameraFor(level, app, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`, a frame around the application for `l2` and around the pattern for `l3`, each with the board's aspect and inside the board. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
+`cameraFor(level, app, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`; for `l2` x 150 and width 660, for `l3` x 156 and width 640, with the board's aspect and y centred on the application (`l2`) or pattern (`l3`), clamped to the board. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
 
 #### Scenario: Levels keep aspect and stay on the board
 - **WHEN** `cameraFor` is called with `l1`, `l2` and `l3` for the application and pattern of an `appRow`
@@ -139,7 +143,7 @@ The module SHALL export `BoardShell` (props `gridId`, `camera`, `padding`, defau
 - **THEN** its `svg` has that camera's `viewBox` and its `div` has padding `3.5%`
 
 ### Requirement: Timeline moves and lit traces
-`Builder` SHALL build a frame list: `move(points, speed, id?, reveal?)` moves the packet along the points, one frame per step of about `speed` units (at least 4 per segment), and lights trace `id`: per segment (`segment`, the default) or by length along the whole path (`path`). `light` never lowers a trace's value.
+`Builder` SHALL build a frame list: `move(points, speed, id?, reveal?)` moves the packet one frame per step of about `speed` units (at least 4 per segment) and lights `id` with the fraction of the current segment crossed (`segment`, default) or of the whole path's length (`path`; a zero-length path counts as 1). `light` never lowers a value. `speed` not finite or not above 0 throws a `RangeError`.
 
 #### Scenario: Packet stays on the path and traces never dim
 - **WHEN** a builder moves along a three-point path with a trace id, then along another path that crosses the same trace id again
@@ -149,19 +153,27 @@ The module SHALL export `BoardShell` (props `gridId`, `camera`, `padding`, defau
 - **WHEN** a two-segment path of equal segments is moved with `reveal` `path`
 - **THEN** the trace value is 0.5 on the frame the packet reaches the middle point
 
+#### Scenario: Reveal by segment
+- **WHEN** two equal segments are moved with the default `reveal`
+- **THEN** the trace value is 1 on the frame the packet reaches the middle point
+
+#### Scenario: Invalid move
+- **WHEN** `move` is called with speed 0, or with one point and a trace id
+- **THEN** the first throws a `RangeError` naming `speed`; the second adds no frame and leaves the trace unlit
+
 #### Scenario: Short segment
 - **WHEN** a segment shorter than `speed` is moved
 - **THEN** it still takes 4 frames
 
 ### Requirement: Timeline frames and state
-Each frame SHALL hold copies of `beat`, `camera`, `packet`, `extras`, `traces` and `live`; these and `frames` are public fields a scene may set or read. `hold(n, packet?)` adds n frames; `handle(exit)` hides the packet for 5 frames then shows it on `exit`; `mark` merges into `live`; `set` replaces `beat`; `animate(n, step)` merges `step(t)` into `live` on each of n frames, t from 1/n to 1, packet unchanged.
+Each frame SHALL hold `beat` as given and copies of `camera`, `packet`, `extras`, `traces` and `live`; these and `frames` are public fields a scene may set or read. `hold(n, packet?)` adds n frames; `handle(exit)` hides the packet for 5 frames then shows it on `exit`; `mark` merges into `live`; `set` replaces `beat`; `animate(n, step)` merges `step(t)` into `live` on each of n frames, t from 1/n to 1, packet unchanged.
 
 #### Scenario: Handling a call
 - **WHEN** `handle(exit)` is called
 - **THEN** 6 frames are added: 5 without a packet, then one with the packet on `exit`
 
 #### Scenario: State is copied per frame
-- **WHEN** `mark` changes the live state after frames were added
+- **WHEN** a scene changes a field of `b.live` in place after frames were added
 - **THEN** the earlier frames keep the live state they had
 
 #### Scenario: Animate
@@ -195,7 +207,7 @@ Each frame SHALL hold copies of `beat`, `camera`, `packet`, `extras`, `traces` a
 - **THEN** that frame's camera is the L1 frame
 
 ### Requirement: A scene-free, Remotion-free module
-No file of `src/brand/circuit/` SHALL import anything but `react`, the generated tokens or a file of the folder, and no file SHALL contain a scene's name (`CircuitBreaker`, `Circuit Breaker`, `Idempotent`, `HomeLoop`, `home loop`, `motherboard`, any case), in code or comments.
+No file of `src/brand/circuit/` SHALL import anything but `react`, `react/jsx-runtime`, the generated tokens or a file of the folder, and no file SHALL contain a scene's name (`CircuitBreaker`, `Circuit Breaker`, `Idempotent`, `HomeLoop`, `home loop`, `motherboard`, any case), in code or comments.
 
 #### Scenario: Imports and names in the module
 - **WHEN** every file in `src/brand/circuit/` is read

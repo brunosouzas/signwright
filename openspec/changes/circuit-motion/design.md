@@ -37,7 +37,7 @@ pattern box that `aim` frames, as in the spike; `aim` accepts `l1`, `l2` and `l3
 Options: one component per role (rejected: three copies of the same drawing); a width prop (rejected: a board would
 write a width again); one component with a `role`. Choice:
 `<Trace points role progress color? idle? />`: the idle track (`STROKE.idle`, `traceIdle`) under the lit prefix
-(`revealedPath(points, progress)`, the role's width, round caps, `fill="none"`). The lit colour is `caller` for
+(`revealedPath(points, progress)`, the role's width, round caps and joins, `fill="none"`, as the approved boards draw). The lit colour is `caller` for
 `ingress` and `ice` for `flow` and `branch`, unless `color` is given (a lever that takes the state colour).
 `idle={false}` leaves the track out.
 

@@ -45,6 +45,8 @@ without a third copy of the board (roadmap item 13m).
 
 ## Out of scope
 
+- The devDependencies: `@remotion/cli` stays for the Remotion Studio of later work; no package is added or removed.
+
 - The scenes: their stories, boards (cards, labels, pattern internals), beats, strings, compositions and renders, and
   `pattern-behaviour.md` per pattern. They go to `brunosouzas-videos` (SW-389).
 - Pattern pieces (store chip, key node, switch, counter): they move into the module when a second scene needs one
@@ -54,11 +56,21 @@ without a third copy of the board (roadmap item 13m).
 - Any change to how the board looks: the module draws what the approved spike drew.
 - The site's home banner (step 4 of ADR 0015).
 
+## Open questions (G1)
+
+1. D1: `./motion` holds only the circuit board, without Remotion (recommended, ADR 0016), or all of `src/brand/`
+   with Remotion as optional peers. With the second, the "Motion subpath with React only" and "A scene-free,
+   Remotion-free module" requirements change and ADR 0016 is rewritten.
+2. `aim` also takes `l2` (the spike's engine took `l1` and `l3`; `cameraFor` already frames L2). Recommended: keep,
+   so a scene can hold the application view without its own camera code.
+
 ## Implicit requirements
 
 - **Errors and invalid input:** out-of-range progress is clamped (`revealedPath`, `pointOnPath`, `mixCamera`); a
   polyline with fewer than two points gives an empty path or its only point; zero frames and no routes add nothing.
-  A missing or mistyped circuit token fails the token build. The palette, the weights and `boardLayers` take no
+  A missing or mistyped circuit token fails the token build. A `move` with a speed that is not a positive finite
+  number, an `appFrame` index outside its count and messaging cards that do not fit throw a `RangeError`; in the
+  spike the first hung and the others drew outside their layer. The palette, the weights and `boardLayers` take no
   input that can be out of range: their scenarios check the values.
 - **Limits:** the board is 960 x 500 units; every camera rectangle keeps that aspect and stays on the board. An
   application row keeps its pattern at least 120 wide; a row with more cards than fit is not supported.
