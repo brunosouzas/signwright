@@ -1,22 +1,53 @@
 /**
- * Application-centric board geometry (960×500) — fork of motherboard-hero layout.
- * Application ~60% center; Ingress / Systems are thin context columns.
+ * Layered Application-centric geometry (960×500).
+ * Layers: Ingress | Application (1+ apps) | Systems. Messaging only when the story needs it.
  */
 
-/** Outer zone boxes */
-export const INGRESS_ZONE = { x: 36, y: 44, w: 118, h: 250 } as const;
-export const APP_ZONE = { x: 168, y: 44, w: 624, h: 250 } as const;
-export const SYSTEMS_ZONE = { x: 806, y: 44, w: 118, h: 250 } as const;
-export const MESSAGING_ZONE = { x: 36, y: 310, w: 888, h: 96 } as const;
+export type Box = { x: number; y: number; w: number; h: number };
 
-/** Application inner frame (orange highlight) */
-export const APP = { x: 184, y: 72, w: 592, h: 204 } as const;
+export type BoardLayers = {
+  showMessaging: boolean;
+  ingress: Box;
+  application: Box;
+  systems: Box;
+  messaging: Box | null;
+  statusY: number;
+};
 
-/** Circuit Breaker pattern module inside the Application */
-export const PATTERN = { x: 320, y: 96, w: 300, h: 160 } as const;
+const STATUS_Y = 418;
 
-/** Idempotent Receiver pattern — slightly taller for key + store */
-export const IDEM_PATTERN = { x: 300, y: 88, w: 320, h: 176 } as const;
+/**
+ * When messaging is off, the three top layers grow into that band so the
+ * Application (and nested pattern) get the extra height.
+ */
+export function boardLayers(showMessaging: boolean): BoardLayers {
+  const top = 44;
+  const gap = 14;
+  const colH = showMessaging ? 250 : 358;
+  return {
+    showMessaging,
+    ingress: { x: 36, y: top, w: 118, h: colH },
+    application: { x: 168, y: top, w: 624, h: colH },
+    systems: { x: 806, y: top, w: 118, h: colH },
+    messaging: showMessaging ? { x: 36, y: top + colH + gap, w: 888, h: 96 } : null,
+    statusY: STATUS_Y,
+  };
+}
+
+/** Inner frame of one application inside the Application layer. */
+export function appFrame(layer: Box, index: number, count: number): Box {
+  const padX = 12;
+  const padY = 28;
+  const gap = 10;
+  const innerH = layer.h - padY - 10;
+  const h = count <= 1 ? innerH : (innerH - gap * (count - 1)) / count;
+  return {
+    x: layer.x + padX,
+    y: layer.y + padY + index * (h + gap),
+    w: layer.w - padX * 2,
+    h,
+  };
+}
 
 export type CircuitState = "CLOSED" | "OPEN" | "HALF_OPEN";
 
@@ -48,9 +79,7 @@ export type IdempotentBeat = {
   statusLeft: string;
   statusCenter: string;
   statusTone: "ok" | "warn" | "err" | "muted";
-  /** Packet on consumer → pattern path */
   packetIn: boolean;
-  /** Packet toward Payment Gateway */
   packetToGateway: boolean;
   queueTag: boolean;
 };

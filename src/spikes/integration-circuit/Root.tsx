@@ -4,6 +4,7 @@ import { CB_BEATS } from "./beats";
 import { CircuitBreakerBoard } from "./CircuitBreakerBoard";
 import { IDEM_BEATS } from "./idempotentBeats";
 import { IdempotentReceiverBoard } from "./IdempotentReceiverBoard";
+import { SizingBoard } from "./SizingBoard";
 import { FPS } from "./tokens";
 
 const VIDEO = { width: 1920, height: 1080 } as const;
@@ -26,6 +27,14 @@ const IdemStill: React.FC<{ beatId?: string; layout?: "video" | "home" }> = ({
 
 export const IntegrationCircuitRoot: React.FC = () => (
   <>
+    <Composition
+      id="ic-sizing-all-layers"
+      component={SizingBoard}
+      durationInFrames={1}
+      fps={FPS}
+      {...VIDEO}
+      defaultProps={{ layout: "video" as const }}
+    />
     {CB_BEATS.map((b) => (
       <Composition
         key={`cb-${b.id}`}

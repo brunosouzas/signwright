@@ -75,6 +75,16 @@ Studio: `npm run studio:circuit` → http://localhost:3334
 
 Idempotent Gate 0: [`gate0-idempotent-receiver.md`](./gate0-idempotent-receiver.md) — stills `evidence/idem-*.png` (same card; CB language already validated).
 
+
+## Layers (Bruno, 2026-12-10)
+
+The board is split into **INGRESS · APPLICATION · SYSTEMS**, plus **MESSAGING** only when the story uses it.
+
+- Application holds one or more applications / APIs.
+- Messaging hidden on Circuit Breaker (sync) so Application and the nested pattern gain height.
+- Messaging shown on Idempotent Receiver (Work Queue is part of the path).
+- Sizing still `evidence/sizing.png` (`ic-sizing-all-layers`) puts all four layers and two applications on one board to judge piece sizes.
+
 ## Out of scope
 
 - Editing `motherboard-hero` for this experiment  
