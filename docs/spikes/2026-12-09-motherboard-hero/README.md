@@ -1,5 +1,7 @@
 # Spike: MotherboardHero (2026-12-09)
 
+> **Closed (SW-388, 2026-12-10).** Superseded by the home loop on the circuit board (ADR 0015); the spike's code (`src/spikes/motherboard-hero/`) left this repository and is readable at commit `29827dd`. The board grammar is [docs/circuit-board.md](../../circuit-board.md).
+
 Reusable EIP board: four pillars + five pattern scenes. Packet = brand orange; ingress = caller; systems/messaging = ice; status on pads/borders only (`color.state.*`). Flat ink grammar ([ADR 0009](../../adr/0009-one-piece-grammar.md)): no blur, no gradients, no neon glow.
 
 **Linear:** [SW-383](https://linear.app/brunosouzas/issue/SW-383/signwright-reusable-motherboardhero-home-video-layouts)

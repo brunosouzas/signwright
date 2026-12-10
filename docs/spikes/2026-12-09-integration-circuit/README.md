@@ -1,5 +1,7 @@
 # Spike: Integration Circuit (2026-12-09)
 
+> **Closed (SW-388, 2026-12-10).** The board of this spike is now the module `src/brand/circuit/`, published as `@brunosouzas/signwright/motion`; its grammar is [docs/circuit-board.md](../../circuit-board.md). The spike's code (`src/spikes/integration-circuit/`, the three scenes and the home loop) left this repository; it is readable at commit `29827dd`, and the scenes are rebuilt in `brunosouzas-videos` (SW-389). Commands and paths below describe the spike as it was.
+
 **Linear:** [SW-384](https://linear.app/brunosouzas/issue/SW-384/integration-circuit-validate-l1-l2-l3-with-circuit-breaker-idempotent)  
 **Depends on:** motherboard spike ([SW-383](https://linear.app/brunosouzas/issue/SW-383/signwright-reusable-motherboardhero-home-video-layouts), on `main`)
 
