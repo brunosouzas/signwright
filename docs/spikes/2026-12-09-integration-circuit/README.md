@@ -91,6 +91,22 @@ The board is split into **INGRESS · APPLICATION · SYSTEMS**, plus **MESSAGING*
 - Test scenes: `ic-cb-scene` and `ic-idem-scene`. Camera moves L1 → L2 → L3, then the packet travels the traces through the story beats. Renders: `evidence/ic-cb-scene.mp4` and `evidence/ic-idem-scene.mp4` (`npm run render:circuit`).
 - Circuit Breaker scene accepted for this stage: about 65 seconds, threshold of two failures, scene-specific pace. Behaviour: `pattern-behaviour.md`. Colours: `component-colors.md`. The Idempotent Receiver scene is still the earlier test render.
 
+## Home loop on the circuit module (Bruno, 2026-12-10)
+
+Composition `ic-home-loop` remakes the home banner loop of `motherboard-hero` on this module: the same five scenes and the same words (scene titles, engine operations, step captions, card statuses, HTTP results), drawn with this board's chrome, trace weights, arrival rule and timeline engine (`homeLoop.ts`, `HomeLoopBoard.tsx`). `motherboard-hero` stays as it was; the site keeps its current video until Bruno replaces it.
+
+What changed from the original loop:
+
+- Ingress traces are thin and caller blue; every other trace is thick (`flow`). The legend names both.
+- Pads, cards and the engine change when the packet arrives, not before.
+- The engine has no fixed orange dot: the packet is the only orange on the board, and it is hidden while the engine handles it.
+- The engine is a chip in the middle of its zone, so the traces to Ingress and Systems are long. The queues hang from one bus between the zones.
+- The scene title and the current step sit in the status bar; the HTTP result stays there in its colour at the end of a scene.
+- Parallel calls (scatter-gather, the event fan-out) run as parallel packets (`Builder.moveAll`).
+- About 40 s for the loop (the original ran 37 s), with short reading pauses on each step.
+
+Render: `evidence/ic-home-loop.mp4` (`npm run render:circuit:home`); stills `evidence/home-*.png` (`npm run still:circuit:home`).
+
 ## Reuse report
 
 [`reuse-report.md`](./reuse-report.md): what becomes the standard for the next EIP videos, the trace weights taken back from the home loop (`ingress` thin, `flow` thick), and the split between this package and `brunosouzas-videos` (ADR 0012).

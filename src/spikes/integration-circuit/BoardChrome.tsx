@@ -30,7 +30,7 @@ export function Pad({
   return <rect x={x - 5} y={y - 5} width="10" height="10" rx="2" fill={c.board} stroke={stroke} strokeWidth="2" />;
 }
 
-export function Zone({ box, title }: { box: Box; title: string }) {
+export function Zone({ box, title, subtitle }: { box: Box; title: string; subtitle?: string }) {
   const c = COLORS;
   return (
     <g>
@@ -38,6 +38,11 @@ export function Zone({ box, title }: { box: Box; title: string }) {
       {title ? (
         <text x={box.x + 12} y={box.y + 20} fill={c.text} fontSize="11" fontWeight="700" letterSpacing="1">
           {title}
+        </text>
+      ) : null}
+      {subtitle ? (
+        <text x={box.x + 12} y={box.y + 33} fill={c.muted} fontSize="7">
+          {subtitle}
         </text>
       ) : null}
     </g>
@@ -102,68 +107,85 @@ export function BoardShell({
   );
 }
 
+export type LegendItem = { kind: "line" | "bar" | "square" | "dot"; color: string; label: string };
+
+/** The legend every circuit board starts with: trace weights, layers, the packet, success. */
+export function baseLegend(omit: string[] = []): LegendItem[] {
+  const c = COLORS;
+  const items: LegendItem[] = [
+    { kind: "line", color: c.caller, label: "ingress" },
+    { kind: "bar", color: c.ice, label: "flow" },
+    { kind: "square", color: c.application, label: "application" },
+    { kind: "square", color: c.pattern, label: "pattern" },
+    { kind: "square", color: c.system, label: "system" },
+    { kind: "square", color: c.messaging, label: "messaging" },
+    { kind: "dot", color: c.brand, label: "message" },
+    { kind: "square", color: c.ok, label: "success" },
+  ];
+  return items.filter((item) => !omit.includes(item.label));
+}
+
+/** Mono 9 advance, used to place legend items one after another. */
+const LEGEND_CHAR = 5.4;
+
+function LegendMark({ item }: { item: LegendItem }) {
+  switch (item.kind) {
+    case "line":
+      return <line x1="0" y1="0" x2="14" y2="0" stroke={item.color} strokeWidth={STROKE.ingress} strokeLinecap="round" />;
+    case "bar":
+      return <line x1="0" y1="0" x2="14" y2="0" stroke={item.color} strokeWidth={STROKE.flow} strokeLinecap="round" />;
+    case "dot":
+      return <circle cx="3.5" cy="0" r="3.5" fill={item.color} />;
+    default:
+      return <rect x="0" y="-4" width="7" height="7" rx="1" fill="none" stroke={item.color} strokeWidth="1.5" />;
+  }
+}
+
 export function StatusAndLegend({
   layers,
   left,
   center,
   centerColor,
   centerFontSize = 11,
-  extraLegend,
+  centerX = 200,
+  legend,
 }: {
   layers: BoardLayers;
   left: string;
   center: string;
   centerColor: string;
   centerFontSize?: number;
-  extraLegend?: React.ReactNode;
+  centerX?: number;
+  /** Legend items in order; defaults to `baseLegend()`. */
+  legend?: LegendItem[];
 }) {
   const c = COLORS;
+  const items = legend ?? baseLegend();
+  let x = 0;
+  const placed = items.map((item) => {
+    const at = x;
+    const markW = item.kind === "line" || item.kind === "bar" ? 14 : 7;
+    x += markW + 5 + item.label.length * LEGEND_CHAR + 12;
+    return { item, at, markW };
+  });
   return (
     <g>
       <rect x="36" y={layers.statusY} width="888" height="36" rx="6" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
       <text x="52" y={layers.statusY + 22} fill={c.muted} fontSize="11" style={{ fontFamily: mono }}>
         {left}
       </text>
-      <text x="200" y={layers.statusY + 18 + Math.round(centerFontSize / 3)} fill={centerColor} fontSize={centerFontSize} fontWeight="700" style={{ fontFamily: mono }}>
+      <text x={centerX} y={layers.statusY + 18 + Math.round(centerFontSize / 3)} fill={centerColor} fontSize={centerFontSize} fontWeight="700" style={{ fontFamily: mono }}>
         {center}
       </text>
       <g transform="translate(52, 472)" style={{ fontFamily: mono }}>
-        {/* Trace weights by role, as the home loop names them: ingress thin, flow thick. */}
-        <line x1="0" y1="0" x2="14" y2="0" stroke={c.caller} strokeWidth={STROKE.ingress} strokeLinecap="round" />
-        <text x="18" y="4" fill={c.muted} fontSize="9">
-          ingress
-        </text>
-        <line x1="66" y1="0" x2="80" y2="0" stroke={c.ice} strokeWidth={STROKE.flow} strokeLinecap="round" />
-        <text x="84" y="4" fill={c.muted} fontSize="9">
-          flow
-        </text>
-        <g transform="translate(58, 0)">
-        <rect x="62" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.application} strokeWidth="1.5" />
-        <text x="74" y="4" fill={c.muted} fontSize="9">
-          application
-        </text>
-        <rect x="140" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.pattern} strokeWidth="1.5" />
-        <text x="152" y="4" fill={c.muted} fontSize="9">
-          pattern
-        </text>
-        <rect x="198" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.system} strokeWidth="1.5" />
-        <text x="210" y="4" fill={c.muted} fontSize="9">
-          system
-        </text>
-        <rect x="256" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.messaging} strokeWidth="1.5" />
-        <text x="268" y="4" fill={c.muted} fontSize="9">
-          messaging
-        </text>
-        <circle cx="332" cy="0" r="3.5" fill={c.brand} />
-        <text x="340" y="4" fill={c.muted} fontSize="9">
-          message
-        </text>
-        <rect x="392" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.ok} strokeWidth="1.5" />
-        <text x="404" y="4" fill={c.muted} fontSize="9">
-          success
-        </text>
-        {extraLegend}
-        </g>
+        {placed.map(({ item, at, markW }) => (
+          <g key={item.label} transform={`translate(${at}, 0)`}>
+            <LegendMark item={item} />
+            <text x={markW + 5} y="4" fill={c.muted} fontSize="9">
+              {item.label}
+            </text>
+          </g>
+        ))}
       </g>
       <g transform="translate(892, 458)">
         <rect x="0" y="0" width="28" height="28" rx="6" fill={c.brand} />

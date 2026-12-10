@@ -4,7 +4,7 @@
  */
 import React from "react";
 import { mono, sans } from "../../brand/fonts";
-import { BoardShell, LayerZones, Pad, StatusAndLegend } from "./BoardChrome";
+import { BoardShell, LayerZones, Pad, StatusAndLegend, baseLegend } from "./BoardChrome";
 import { IDEM_PATTERN, cameraFor, type CameraLevel, type CameraRect } from "./camera";
 import { appFrame, boardLayers, type IdempotentBeat } from "./layout";
 import { pointOnPath } from "./path";
@@ -430,14 +430,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         center={beat.statusCenter}
         centerColor={toneColor(beat.statusTone, c)}
         centerFontSize={live ? (beat.statusLarge ? 30 : 14) : undefined}
-        extraLegend={
-          <>
-            <rect x="456" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.blocked} strokeWidth="1.5" />
-            <text x="468" y="4" fill={c.muted} fontSize="9">
-              duplicate
-            </text>
-          </>
-        }
+        legend={[...baseLegend(), { kind: "square", color: c.blocked, label: "duplicate" }]}
       />
     </BoardShell>
   );

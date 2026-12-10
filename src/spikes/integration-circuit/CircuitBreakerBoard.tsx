@@ -4,7 +4,7 @@
  */
 import React from "react";
 import { mono } from "../../brand/fonts";
-import { BoardShell, LayerZones, Pad, StatusAndLegend } from "./BoardChrome";
+import { BoardShell, LayerZones, Pad, StatusAndLegend, baseLegend } from "./BoardChrome";
 import { CB_PATTERN, cameraFor, type CameraLevel, type CameraRect } from "./camera";
 import { appFrame, boardLayers, type CircuitBreakerBeat } from "./layout";
 import { pointOnPath } from "./path";
@@ -377,18 +377,7 @@ export const CircuitBreakerBoard: React.FC<CircuitBreakerBoardProps> = ({
         center={beat.statusCenter}
         centerColor={toneColor(beat.statusTone, c)}
         centerFontSize={largeStatus ? 30 : live ? 14 : undefined}
-        extraLegend={
-          <>
-            <rect x="456" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.warn} strokeWidth="1.5" />
-            <text x="468" y="4" fill={c.muted} fontSize="9">
-              {live ? "transition" : "retry"}
-            </text>
-            <rect x={live ? 536 : 504} y="-4" width="7" height="7" rx="1" fill="none" stroke={c.err} strokeWidth="1.5" />
-            <text x={live ? 548 : 516} y="4" fill={c.muted} fontSize="9">
-              failure
-            </text>
-          </>
-        }
+        legend={[...baseLegend(), { kind: "square", color: c.warn, label: live ? "transition" : "retry" }, { kind: "square", color: c.err, label: "failure" }]}
       />
     </BoardShell>
   );

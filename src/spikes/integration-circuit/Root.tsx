@@ -4,6 +4,7 @@ import { CB_BEATS } from "./beats";
 import { CAMERA_FRAMES, cameraAt, cameraFor, CB_PATTERN, IDEM_PATTERN, type CameraLevel } from "./camera";
 import { CircuitBreakerBoard } from "./CircuitBreakerBoard";
 import { IDEM_BEATS } from "./idempotentBeats";
+import { HomeLoop, HOME_FRAMES } from "./HomeLoopBoard";
 import { IdempotentReceiverBoard } from "./IdempotentReceiverBoard";
 import { appFrame, boardLayers } from "./layout";
 import { CircuitBreakerScene, CB_SCENE_FRAMES, IdempotentScene, IDEM_SCENE_FRAMES } from "./scenes";
@@ -168,5 +169,6 @@ export const IntegrationCircuitRoot: React.FC = () => (
       {...VIDEO}
       defaultProps={{ layout: "video" as const }}
     />
+    <Composition id="ic-home-loop" component={HomeLoop} durationInFrames={HOME_FRAMES} fps={FPS} {...VIDEO} />
   </>
 );

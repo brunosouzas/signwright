@@ -4,6 +4,7 @@
  */
 import { cameraFor, L1_CAMERA, mixCamera, type CameraRect } from "./camera";
 import { appFrame, boardLayers, type CircuitBreakerBeat, type IdempotentBeat } from "./layout";
+import { pointOnPath } from "./path";
 import { appRow, edgeCard, messagingCards } from "./pieces";
 import {
   emptyCbTraces,
@@ -102,7 +103,11 @@ function cam(level: Level, app: ReturnType<typeof appFrame>, pattern: { x: numbe
   return cameraFor("l3", app, pattern);
 }
 
-class Builder<B, K extends string> {
+/**
+ * The timeline engine every circuit scene shares: one or more packets travel on traces,
+ * traces light as they are crossed, and the camera moves between L1 and L3.
+ */
+export class Builder<B, K extends string, L extends object = CbLive | IdemLive> {
   frames: Array<{
     beat: B;
     camera: CameraRect;
@@ -110,12 +115,15 @@ class Builder<B, K extends string> {
     traces: TraceMap<K>;
     leverLift: number;
     cooldown: number;
-    live: CbLive | IdemLive;
+    live: L;
+    /** Packets travelling at the same time as `packet` (a fan-out). */
+    extras: Point[];
   }> = [];
   beat: B;
   packet: Point | null = null;
   traces: TraceMap<K>;
-  live: CbLive | IdemLive;
+  live: L;
+  extras: Point[] = [];
   leverLift = 0;
   camera: CameraRect = L1_CAMERA;
   private camFrom: CameraRect = L1_CAMERA;
@@ -128,7 +136,7 @@ class Builder<B, K extends string> {
   constructor(
     beat: B,
     traces: TraceMap<K>,
-    live: CbLive | IdemLive,
+    live: L,
     app: ReturnType<typeof appFrame>,
     pattern: { x: number; y: number; w: number; h: number },
   ) {
@@ -139,8 +147,8 @@ class Builder<B, K extends string> {
     this.pattern = pattern;
   }
 
-  mark(partial: Partial<CbLive> | Partial<IdemLive>) {
-    this.live = { ...this.live, ...partial } as CbLive | IdemLive;
+  mark(partial: Partial<L>) {
+    this.live = { ...this.live, ...partial } as L;
   }
 
   set(beat: B) {
@@ -173,6 +181,7 @@ class Builder<B, K extends string> {
       leverLift: this.leverLift,
       cooldown: 0,
       live: { ...this.live },
+      extras: [...this.extras],
     });
   }
 
@@ -201,6 +210,26 @@ class Builder<B, K extends string> {
     }
     this.packet = points[points.length - 1] ?? this.packet;
     if (id) this.light(id, 1);
+  }
+
+  /**
+   * Move several packets at once (a fan-out or a gather). Each keeps its own path and they
+   * arrive together; the first route is `packet`, the others are `extras`.
+   */
+  moveAll(routes: Array<{ points: Point[]; id?: K }>, speed: number) {
+    const length = (points: Point[]) => points.slice(1).reduce((sum, point, index) => sum + dist(points[index]!, point), 0);
+    const n = Math.max(4, Math.round(Math.max(...routes.map((route) => length(route.points))) / speed));
+    for (let i = 1; i <= n; i++) {
+      const t = i / n;
+      const at = routes.map((route) => {
+        if (route.id) this.light(route.id, t);
+        return pointOnPath(route.points, t);
+      });
+      this.packet = at[0] ?? null;
+      this.extras = at.slice(1);
+      this.push(this.packet);
+    }
+    this.extras = [];
   }
 
   /** Hide the packet while a component handles the call, then place it on the exit pad. */

@@ -81,7 +81,9 @@ The module moves as a spec change of its own (an OpenSpec change for the `./moti
 Two options, for Bruno:
 
 1. **Keep it as it is.** It is the home banner, it works, and the spike README says not to edit it for this experiment.
-2. **Remake it on the extracted module** (recommended after the module is released). The home then shares one grammar with the EIP videos (trace weights, arrival rule, legend), and its defects above go away. It becomes a scene in `brunosouzas-videos`, like the others.
+2. **Remake it on the extracted module.** The home then shares one grammar with the EIP videos (trace weights, arrival rule, legend), and its defects above go away. It becomes a scene in `brunosouzas-videos`, like the others.
+
+Bruno chose option 2 on 2026-12-10, without waiting for the module to move. The remake is the composition `ic-home-loop` in this spike (see the README, "Home loop on the circuit module"). Building it needed two changes to the shared code, both kept for the module: `Builder` is generic over the scene's live state and moves parallel packets (`moveAll`), and the legend is a list of items (`baseLegend()` plus each scene's own).
 
 ## 6. Checklist for the next EIP video
 
