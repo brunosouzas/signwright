@@ -43,7 +43,7 @@ Rules:
 5. The legend shows `ingress` and `flow` as line samples, as the home loop does, before the colour squares.
 6. Pads stay 10×10 with a 2-unit stroke; a 4.5 trace still lands inside the pad.
 
-Applying this changes the look of both accepted scenes, so it needs stills and Bruno's approval before it is the standard.
+Bruno approved the standard on 2026-12-10, and both scenes now use it (stills and renders in `evidence/`). The table and the rules are kept in `component-colors.md`, section "Trace weights".
 
 ## 3. Other lessons from the home loop
 

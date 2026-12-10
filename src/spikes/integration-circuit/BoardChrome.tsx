@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { mono, sans } from "../../brand/fonts";
 import { viewBoxOf, type CameraRect } from "./camera";
 import { type BoardLayers, type Box } from "./layout";
-import { COLORS } from "./tokens";
+import { COLORS, STROKE } from "./tokens";
 
 export function Pad({
   x,
@@ -128,10 +128,16 @@ export function StatusAndLegend({
         {center}
       </text>
       <g transform="translate(52, 472)" style={{ fontFamily: mono }}>
-        <rect x="0" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.ingress} strokeWidth="1.5" />
-        <text x="12" y="4" fill={c.muted} fontSize="9">
+        {/* Trace weights by role, as the home loop names them: ingress thin, flow thick. */}
+        <line x1="0" y1="0" x2="14" y2="0" stroke={c.caller} strokeWidth={STROKE.ingress} strokeLinecap="round" />
+        <text x="18" y="4" fill={c.muted} fontSize="9">
           ingress
         </text>
+        <line x1="66" y1="0" x2="80" y2="0" stroke={c.ice} strokeWidth={STROKE.flow} strokeLinecap="round" />
+        <text x="84" y="4" fill={c.muted} fontSize="9">
+          flow
+        </text>
+        <g transform="translate(58, 0)">
         <rect x="62" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.application} strokeWidth="1.5" />
         <text x="74" y="4" fill={c.muted} fontSize="9">
           application
@@ -157,6 +163,7 @@ export function StatusAndLegend({
           success
         </text>
         {extraLegend}
+        </g>
       </g>
       <g transform="translate(892, 458)">
         <rect x="0" y="0" width="28" height="28" rx="6" fill={c.brand} />

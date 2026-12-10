@@ -187,13 +187,13 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       <path d={`M ${pattern.x} ${flowY} H ${pattern.x + pattern.w}`} stroke={idle} strokeWidth={STROKE.idle} strokeLinecap="round" />
       <path d={`M ${keyNode.x} ${flowY} V ${storePad.y}`} stroke={idle} strokeWidth={STROKE.idle} strokeLinecap="round" />
       {reveal && lit("patternKey") > 0 ? (
-        <path d={revealedPath([{ x: pattern.x, y: flowY }, keyNode], lit("patternKey"))} stroke={c.ice} strokeWidth={STROKE.system} strokeLinecap="round" />
+        <path d={revealedPath([{ x: pattern.x, y: flowY }, keyNode], lit("patternKey"))} stroke={c.ice} strokeWidth={STROKE.flow} strokeLinecap="round" />
       ) : null}
       {reveal && lit("keyOut") > 0 ? (
-        <path d={revealedPath([keyNode, { x: pattern.x + pattern.w, y: flowY }], lit("keyOut"))} stroke={c.ice} strokeWidth={STROKE.system} strokeLinecap="round" />
+        <path d={revealedPath([keyNode, { x: pattern.x + pattern.w, y: flowY }], lit("keyOut"))} stroke={c.ice} strokeWidth={STROKE.flow} strokeLinecap="round" />
       ) : null}
       {reveal && lit("keyStore") > 0 ? (
-        <path d={revealedPath([keyNode, storePad], lit("keyStore"))} stroke={c.ice} strokeWidth="2" strokeLinecap="round" />
+        <path d={revealedPath([keyNode, storePad], lit("keyStore"))} stroke={c.ice} strokeWidth={STROKE.branch} strokeLinecap="round" />
       ) : null}
 
       <rect x={pattern.x + 28} y={pattern.y + 80} width={pattern.w - 56} height="66" rx="4" fill={c.cardIdle} stroke={storeStroke} strokeWidth="1.4" />
@@ -324,7 +324,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         d={`M ${queueOutX} ${queue!.y} V ${consumer.y + consumer.h}`}
         fill="none"
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -332,28 +332,28 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         <path
           d={`M ${queueOutX} ${queue!.y} V ${queue!.y + (consumer.y + consumer.h - queue!.y) * lit("queueConsumer")}`}
           stroke={c.ice}
-          strokeWidth={STROKE.system}
+          strokeWidth={STROKE.flow}
           strokeLinecap="round"
         />
       ) : null}
       <path
         d={`M ${consumer.x + consumer.w} ${flowY} H ${pattern.x}`}
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
       />
       {reveal && lit("consumerPattern") > 0 ? (
         <path
           d={`M ${consumer.x + consumer.w} ${flowY} H ${consumer.x + consumer.w + (pattern.x - consumer.x - consumer.w) * lit("consumerPattern")}`}
           stroke={c.ice}
-          strokeWidth={STROKE.system}
+          strokeWidth={STROKE.flow}
           strokeLinecap="round"
         />
       ) : null}
       <path
         d={`M ${pattern.x + pattern.w} ${flowY} H ${processor.x}`}
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
         opacity={reveal ? 1 : beat.packetToGateway || beat.gatewayActive ? 1 : 0.25}
       />
@@ -361,7 +361,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         <path
           d={`M ${pattern.x + pattern.w} ${flowY} H ${pattern.x + pattern.w + (processor.x - pattern.x - pattern.w) * lit("patternProcessor")}`}
           stroke={c.ice}
-          strokeWidth={STROKE.system}
+          strokeWidth={STROKE.flow}
           strokeLinecap="round"
         />
       ) : null}
@@ -369,7 +369,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         d={`M ${processor.x + processor.w} ${flowY} H ${gateway.x - 20} V ${gateway.y + gateway.h / 2} H ${gateway.x}`}
         fill="none"
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
         strokeLinejoin="round"
         opacity={reveal ? 1 : beat.packetToGateway || beat.gatewayActive ? 1 : 0.2}
@@ -379,7 +379,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
           d={revealedPath(gatewayPath, lit("processorGateway"))}
           fill="none"
           stroke={c.ice}
-          strokeWidth={STROKE.system}
+          strokeWidth={STROKE.flow}
           strokeLinecap="round"
         />
       ) : null}

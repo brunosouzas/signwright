@@ -210,22 +210,22 @@ export const CircuitBreakerBoard: React.FC<CircuitBreakerBoardProps> = ({
         </text>
       )}
 
-      <path d={`M ${pattern.x} ${flowY} H ${leftContact}`} stroke={reveal ? idle : c.ice} strokeWidth={reveal ? STROKE.idle : 3} strokeLinecap="round" />
-      {reveal && hLine(pattern.x, leftContact, lit("patternIn"), c.ice, 3)}
+      <path d={`M ${pattern.x} ${flowY} H ${leftContact}`} stroke={reveal ? idle : c.ice} strokeWidth={reveal ? STROKE.idle : STROKE.flow} strokeLinecap="round" />
+      {reveal && hLine(pattern.x, leftContact, lit("patternIn"), c.ice, STROKE.flow)}
       <path
         d={`M ${leftContact} ${flowY} L ${leverEndX} ${leverEndY}`}
         stroke={reveal ? (lift > 0 ? stateStroke : idle) : patternStroke}
-        strokeWidth="4"
+        strokeWidth={STROKE.flow}
         strokeLinecap="round"
       />
-      {reveal && lift === 0 && hLine(leftContact, rightContact, lit("lever"), stateStroke, 4)}
+      {reveal && lift === 0 && hLine(leftContact, rightContact, lit("lever"), stateStroke, STROKE.flow)}
       <path
         d={`M ${rightContact} ${flowY} H ${pattern.x + pattern.w}`}
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : 3}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
       />
-      {reveal && hLine(rightContact, pattern.x + pattern.w, lit("patternOut"), c.ice, 3)}
+      {reveal && hLine(rightContact, pattern.x + pattern.w, lit("patternOut"), c.ice, STROKE.flow)}
       <path
         d={`M ${rightContact} ${flowY + 6} V ${flowY + 22} H ${storeX + storeW / 2} V ${pattern.y + 96} M ${rightContact} ${flowY + 22} H ${coolX + coolW / 2} V ${pattern.y + 96}`}
         stroke={reveal ? idle : c.muted}
@@ -234,7 +234,7 @@ export const CircuitBreakerBoard: React.FC<CircuitBreakerBoardProps> = ({
         strokeDasharray="3 3"
       />
       {reveal && lit("store") > 0 ? (
-        <path d={revealedPath(storePath, lit("store"))} stroke={c.ice} fill="none" strokeWidth="2" strokeLinecap="round" />
+        <path d={revealedPath(storePath, lit("store"))} stroke={c.ice} fill="none" strokeWidth={STROKE.branch} strokeLinecap="round" />
       ) : null}
       <circle cx={leftContact} cy={flowY} r="6" fill={c.board} stroke={live?.pattern ? stateStroke : c.border} strokeWidth="2" />
       <circle
@@ -321,26 +321,26 @@ export const CircuitBreakerBoard: React.FC<CircuitBreakerBoardProps> = ({
       <path
         d={`M ${order.x + order.w} ${flowY} H ${pattern.x}`}
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
       />
-      {reveal && hLine(order.x + order.w, pattern.x, lit("orderPattern"), c.ice, STROKE.system)}
+      {reveal && hLine(order.x + order.w, pattern.x, lit("orderPattern"), c.ice, STROKE.flow)}
       <path
         d={`M ${pattern.x + pattern.w} ${flowY} H ${http.x}`}
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
         opacity={reveal ? 1 : beat.switchOpen ? 0.25 : 1}
       />
-      {reveal && hLine(pattern.x + pattern.w, http.x, lit("patternHttp"), c.ice, STROKE.system)}
+      {reveal && hLine(pattern.x + pattern.w, http.x, lit("patternHttp"), c.ice, STROKE.flow)}
       <path
         d={`M ${http.x + http.w} ${flowY} H ${erp.x}`}
         stroke={reveal ? idle : c.ice}
-        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeWidth={reveal ? STROKE.idle : STROKE.flow}
         strokeLinecap="round"
         opacity={reveal ? 1 : beat.packetToErp ? 1 : 0.2}
       />
-      {reveal && hLine(http.x + http.w, erp.x, lit("httpErp"), c.ice, STROKE.system)}
+      {reveal && hLine(http.x + http.w, erp.x, lit("httpErp"), c.ice, STROKE.flow)}
       <Pad x={client.x + client.w} y={flowY} tone={live?.client ? "caller" : "idle"} />
       <Pad x={order.x} y={flowY} tone={live?.order ? "caller" : "idle"} />
       <Pad x={order.x + order.w} y={flowY} tone="idle" />

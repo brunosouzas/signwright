@@ -39,4 +39,9 @@ export const COLORS = {
 } as const;
 
 export const FPS = 30;
-export const STROKE = { ingress: 2.5, system: 2.5, messaging: 2.5, idle: 1.75 } as const;
+/**
+ * Trace weight says what a trace is (reuse report, section 2); state stays in colour.
+ * ingress: caller into the application or its first queue. flow: the message's main path.
+ * branch: a side trip that returns to the main line (store lookup, state read).
+ */
+export const STROKE = { idle: 1.75, ingress: 2.5, flow: 4.5, branch: 2.5 } as const;
