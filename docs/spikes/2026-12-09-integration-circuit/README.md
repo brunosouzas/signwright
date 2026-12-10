@@ -91,6 +91,10 @@ The board is split into **INGRESS · APPLICATION · SYSTEMS**, plus **MESSAGING*
 - Test scenes: `ic-cb-scene` and `ic-idem-scene`. Camera moves L1 → L2 → L3, then the packet travels the traces through the story beats. Renders: `evidence/ic-cb-scene.mp4` and `evidence/ic-idem-scene.mp4` (`npm run render:circuit`).
 - Circuit Breaker scene accepted for this stage: about 65 seconds, threshold of two failures, scene-specific pace. Behaviour: `pattern-behaviour.md`. Colours: `component-colors.md`. The Idempotent Receiver scene is still the earlier test render.
 
+## Reuse report
+
+[`reuse-report.md`](./reuse-report.md): what becomes the standard for the next EIP videos, the trace weights taken back from the home loop (`ingress` thin, `flow` thick), and the split between this package and `brunosouzas-videos` (ADR 0012).
+
 ## Out of scope
 
 - Editing `motherboard-hero` for this experiment  
