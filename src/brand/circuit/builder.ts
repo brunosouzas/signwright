@@ -51,19 +51,22 @@ export class Builder<B, K extends string, L extends object> {
   extras: Point[] = [];
   traces: TraceMap<K>;
   live: L;
-  camera: CameraRect = L1_CAMERA;
-  private camFrom: CameraRect = L1_CAMERA;
-  private camTo: CameraRect = L1_CAMERA;
+  camera: CameraRect = { ...L1_CAMERA };
+  private camFrom: CameraRect = { ...L1_CAMERA };
+  private camTo: CameraRect = { ...L1_CAMERA };
   private camSpan = 0;
   private camStep = 0;
   private readonly app: Box;
   private readonly pattern: Box;
 
-  /** `app` and `pattern` are the boxes the camera frames at L2 and L3. */
+  /**
+   * `app` and `pattern` are the boxes the camera frames at L2 and L3. `traces` and `live` are
+   * copied, so a scene may build its timeline twice from the same starting objects.
+   */
   constructor(beat: B, traces: TraceMap<K>, live: L, app: Box, pattern: Box) {
     this.beat = beat;
-    this.traces = traces;
-    this.live = live;
+    this.traces = { ...traces };
+    this.live = { ...live };
     this.app = app;
     this.pattern = pattern;
   }
@@ -80,6 +83,9 @@ export class Builder<B, K extends string, L extends object> {
 
   /** Start a camera move to `level` that runs across the next `frames` frames, whatever adds them. */
   aim(level: CameraLevel, frames: number) {
+    if (!Number.isFinite(frames) || frames < 0) {
+      throw new RangeError(`Builder.aim: frames must be a finite number of 0 or more, found ${String(frames)}`);
+    }
     this.camFrom = this.camera;
     this.camTo = cameraFor(level, this.app, this.pattern);
     this.camSpan = Math.max(1, frames);

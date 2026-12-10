@@ -24,7 +24,7 @@ function frameAround(box: Box, x: number, w: number): CameraRect {
 export function cameraFor(level: CameraLevel, app: Box, pattern: Box): CameraRect {
   if (level === "l2") return frameAround(app, 150, 660);
   if (level === "l3") return frameAround(pattern, 156, 640);
-  return L1_CAMERA;
+  return { ...L1_CAMERA };
 }
 
 /** Ease from `a` to `b` (smoothstep); `t` is clamped to 0..1. */

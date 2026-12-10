@@ -2,7 +2,7 @@
 // traces", "Timeline frames and state", "Parallel packets", "Camera moves in
 // the timeline"; change circuit-motion, task 2.3).
 import { describe, expect, test } from "vitest";
-import { Builder, appFrame, appRow, boardLayers, cameraFor, L1_CAMERA, type Point } from "../../src/brand/circuit/index.ts";
+import { Builder, appFrame, appRow, boardLayers, cameraFor, L1_CAMERA, type Point, type TraceMap } from "../../src/brand/circuit/index.ts";
 
 type Live = { lit: boolean; lift?: number };
 type Id = "a" | "b";
@@ -100,6 +100,13 @@ describe("Timeline frames and state", () => {
     b.set("next");
     b.hold(1);
     expect(b.frames.map((f) => f.beat)).toEqual(["start", "start", "start", "next"]);
+    b.packet = { x: 1, y: 1 };
+    b.hold(1);
+    b.packet.x = 9;
+    b.camera.x = 99;
+    expect(b.frames[4]!.packet).toEqual({ x: 1, y: 1 });
+    expect(b.frames[4]!.camera.x).toBe(0);
+    expect(L1_CAMERA.x).toBe(0);
   });
 
   test("Animate", () => {
@@ -155,6 +162,26 @@ describe("Camera moves in the timeline", () => {
     expect(b.frames).toHaveLength(20);
     expect(b.frames[8]!.camera).not.toEqual(l3);
     for (const frame of b.frames.slice(9)) expect(frame.camera).toEqual(l3);
+  });
+
+  test("Aim with a bad frame count", () => {
+    expect(() => make().aim("l3", Number.NaN)).toThrow(RangeError);
+    expect(() => make().aim("l3", -1)).toThrow(/frames/);
+  });
+
+  test("Built twice from the same objects", () => {
+    const traces: TraceMap<Id> = { a: 0, b: 0 };
+    const live: Live = { lit: false };
+    const build = () => {
+      const b = new Builder<string, Id, Live>("start", traces, live, app, pattern);
+      b.move(P1, 10, "a");
+      b.mark({ lit: true });
+      b.hold(1);
+      return b.frames;
+    };
+    expect(build()).toEqual(build());
+    expect(traces).toEqual({ a: 0, b: 0 });
+    expect(live).toEqual({ lit: false });
   });
 
   test("Aim over zero frames", () => {

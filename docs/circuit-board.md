@@ -66,7 +66,7 @@ Each scene sets its own pace and reading pauses; the first route is usually slow
 
 ## Every on-screen word
 
-The words on the board come from the article the video illustrates (ADR 0004), listed with their source line in the scene's behaviour page in `brunosouzas-videos`. The layer titles (`INGRESS`, `APPLICATION`, `SYSTEMS`, `MESSAGING`) and the legend labels are the board's own.
+The words on the board come from the article the video illustrates (ADR 0004), listed with their source line in the scene's behaviour page in `brunosouzas-videos`. The layer titles (`INGRESS`, `APPLICATION`, `SYSTEMS`, `MESSAGING`) and the legend labels are part of the board the owner approved from the spike's renders (SW-384); they name the board's parts, not a claim of the article.
 
 ## History
 

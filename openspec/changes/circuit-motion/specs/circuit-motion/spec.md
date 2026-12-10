@@ -196,11 +196,19 @@ Each frame SHALL hold `beat` as given and copies of `camera`, `packet`, `extras`
 - **THEN** no frame is added and `packet` is unchanged
 
 ### Requirement: Camera moves in the timeline
-`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, app, pattern)` (with `l1`, `l2` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; the builder's constructor takes the beat, traces, live state, application frame and pattern box.
+`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, app, pattern)` (with `l1`, `l2` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; n not finite or below 0 throws a `RangeError`. The constructor takes the beat, traces, live state (both copied), application frame and pattern box.
 
 #### Scenario: Zoom while moving
 - **WHEN** `aim("l3", 10)` is followed by a move of 20 frames
 - **THEN** the camera reaches the L3 frame on the tenth of those frames and keeps it on the rest
+
+#### Scenario: Aim with a bad frame count
+- **WHEN** `aim("l3", NaN)` or `aim("l3", -1)` is called
+- **THEN** it throws a `RangeError` naming `frames`
+
+#### Scenario: Built twice from the same objects
+- **WHEN** two builders start from the same traces and live objects and run the same moves
+- **THEN** both give the same frames, and the starting objects are unchanged
 
 #### Scenario: Aim over zero frames
 - **WHEN** `aim("l1", 0)` is followed by one hold frame
