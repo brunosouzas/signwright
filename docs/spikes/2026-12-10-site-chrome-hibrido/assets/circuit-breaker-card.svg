@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="cbc-title cbc-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="cbc-title">An open circuit breaker between a Mule app and a degraded backend</title>
+  <desc id="cbc-desc">Illustration. On the left, a Mule app pushes a pile of retried requests down a pipe. In the middle, an electrical circuit breaker sits open, so nothing reaches the backend and the requests bounce back to the app as fast failures. On the right, a backend server stack with warning lights recovers with no traffic.</desc>
+  <style>@font-face{font-family:'Source Sans 3';font-weight:550 799;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="cbc-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F7C6A1"/>
+  <g clip-path="url(#cbc-frame)">
+    <g fill="none" stroke="#E3AB84" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M470,214 H594" fill="none" stroke="#5C5852" stroke-width="40" stroke-linecap="round"/>
+    <path d="M470,214 H594" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 12"/>
+    <rect x="200" y="192" width="160" height="44" rx="22" fill="#FFFFFF"/>
+    <path d="M230,214 H330" fill="none" stroke="#D7D1C5" stroke-width="3"/>
+    <rect x="230" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="250" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="270" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="290" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="40" y="146" width="190" height="136" rx="22" fill="#F6F3EC"/>
+    <path d="M58,214 H58 M126,214 H140 M208,214 H214" stroke-linecap="round"/>
+    <path d="M132,207 L141,214 L132,221 Z" fill="#121212" stroke-width="2"/>
+    <path d="M206,207 L215,214 L206,221 Z" fill="#121212" stroke-width="2"/>
+    <rect x="64" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <rect x="146" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <path fill="none" stroke-linecap="round" d="M113.2,203.5 A21,21 0 1 1 80.2,199.2"/>
+    <path d="M86.5,192.8 L85.1,204.1 L75.2,194.2 Z" fill="#121212" stroke-width="2"/>
+    <rect x="87" y="206" width="16" height="16" fill="#FFFFFF" stroke-width="3"/>
+    <path fill="none" stroke-linecap="round" d="M150,214 H160 M174,200 L188,214 L174,228 L160,214 Z M188,214 L204,200 M188,214 L204,228"/>
+    <path d="M338,262 C300,316 262,316 226,290" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M229.43,303.57 L226,290 L239.96,288.98" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="596" y="148" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="163" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="168" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="596" y="198" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="213" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="218" r="6" fill="#E04848" stroke-width="3"/>
+    <rect x="596" y="248" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="263" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="268" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <g>
+      <rect x="336" y="150" width="128" height="134" rx="14" fill="#FF8A3D"/>
+      <circle cx="364" cy="226" r="12" fill="#FFFFFF"/>
+      <circle cx="436" cy="226" r="12" fill="#FFFFFF"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke-width="18" stroke-linecap="round"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="364" cy="226" r="7" fill="#121212"/>
+    </g>
+    <rect x="76" y="114" width="118" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="360" y="266" width="80" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="622" y="118" width="112" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="135" y="139">Mule app</text>
+    <text x="400" y="291">OPEN</text>
+    <text x="678" y="143">Backend</text>
+  </g>
+</svg>

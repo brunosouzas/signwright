@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="bds-title bds-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="bds-title">One code source that draws the brand's pieces</title>
+  <desc id="bds-desc">Illustration. On the left, a code panel labelled tokens, the single source. A block arrow leads from it to a group of drawn pieces: a checklist sheet, a gear, a name tag with an integration pattern icon, and a row of three colour swatches for the healthy, blocked and transitional states.</desc>
+  <style>@font-face{font-family:'Source Sans 3';font-weight:550 799;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="bds-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F6F3EC"/>
+  <g clip-path="url(#bds-frame)">
+    <g fill="none" stroke="#D8D6D0" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <rect x="70" y="116" width="180" height="200" rx="14" fill="#1D1C1A"/>
+    <g stroke="none">
+      <rect x="90" y="154" width="80" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="106" y="176" width="106" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="106" y="198" width="70" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="106" y="220" width="96" height="10" rx="5" fill="#F1EEE8"/>
+      <rect x="90" y="242" width="56" height="10" rx="5" fill="#F1EEE8"/>
+    </g>
+    <path d="M272,204 H302 V190 L332,216 L302,242 V228 H272 Z" fill="#E04E17"/>
+    <rect x="372" y="94" width="124" height="152" rx="14" fill="#FFFFFF"/>
+    <g stroke-width="3">
+      <rect x="394" y="140" width="22" height="22" rx="5" fill="#121212"/>
+      <rect x="394" y="178" width="22" height="22" rx="5" fill="#121212"/>
+      <rect x="394" y="216" width="22" height="22" rx="5" fill="#FFFFFF"/>
+    </g>
+    <g fill="none" stroke-width="3.5" stroke-linecap="round">
+      <path d="M399,151 L404,157 L412,145" stroke="#FFFFFF"/>
+      <path d="M399,189 L404,195 L412,183" stroke="#FFFFFF"/>
+    </g>
+    <g stroke="none" fill="#D7D1C5">
+      <rect x="428" y="146" width="54" height="10" rx="5"/>
+      <rect x="428" y="184" width="44" height="10" rx="5"/>
+      <rect x="428" y="222" width="50" height="10" rx="5"/>
+    </g>
+    <polygon points="461.73,295.61 469.84,296.61 469.84,303.39 461.73,304.39 460.21,310.06 466.73,314.99 463.34,320.85 455.82,317.67 451.67,321.82 454.85,329.34 448.99,332.73 444.06,326.21 438.39,327.73 437.39,335.84 430.61,335.84 429.61,327.73 423.94,326.21 419.01,332.73 413.15,329.34 416.33,321.82 412.18,317.67 404.66,320.85 401.27,314.99 407.79,310.06 406.27,304.39 398.16,303.39 398.16,296.61 406.27,295.61 407.79,289.94 401.27,285.01 404.66,279.15 412.18,282.33 416.33,278.18 413.15,270.66 419.01,267.27 423.94,273.79 429.61,272.27 430.61,264.16 437.39,264.16 438.39,272.27 444.06,273.79 448.99,267.27 454.85,270.66 451.67,278.18 455.82,282.33 463.34,279.15 466.73,285.01 460.21,289.94" fill="#FFFFFF"/>
+    <circle cx="434" cy="300" r="12.96" fill="#F6F3EC"/>
+    <path d="M616,96 C603,124 622,132 616,150" fill="none" stroke-width="3"/>
+    <g transform="rotate(-5 616 150)">
+      <path d="M568,144 L586,130 H646 L664,144 V216 Q664,222 658,222 H574 Q568,222 568,216 Z" fill="#FFFFFF"/>
+      <circle cx="616" cy="144" r="5" fill="#FFFFFF" stroke-width="3"/>
+      <g transform="translate(578 157) scale(1.18)" stroke="none">
+        <rect x="6" y="4" width="52" height="30" rx="3" fill="#3DDC84" stroke="#121212" stroke-width="2"/>
+        <rect x="16" y="15.5" width="8" height="8" fill="#FFFFFF" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/>
+        <polyline points="26.5,19.5 35.5,19.5" fill="none" stroke="#121212" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="39.00,19.50 34.00,22.25 34.00,16.75" fill="#121212"/>
+        <rect x="42" y="8" width="6" height="6" fill="#FFFFFF" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="42" y="16.5" width="6" height="6" fill="#FFFFFF" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="42" y="25" width="6" height="6" fill="#FFFFFF" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <rect x="532" y="282" width="148" height="36" rx="18" fill="#FFFFFF"/>
+    <path d="M562,300 H650" fill="none" stroke="#D7D1C5" stroke-width="3"/>
+    <rect x="562" y="290" width="20" height="20" rx="4" fill="#3DDC84" stroke-width="3"/>
+    <rect x="586" y="290" width="20" height="20" rx="4" fill="#FF8A3D" stroke-width="3"/>
+    <rect x="610" y="290" width="20" height="20" rx="4" fill="#FFD25A" stroke-width="3"/>
+    <rect x="105" y="98" width="110" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="160" y="123">tokens</text>
+  </g>
+</svg>
