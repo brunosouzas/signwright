@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { mono, sans } from "../../brand/fonts";
+import { viewBoxOf, type CameraRect } from "./camera";
 import { type BoardLayers, type Box } from "./layout";
 import { COLORS } from "./tokens";
 
@@ -46,10 +47,12 @@ export function Zone({ box, title }: { box: Box; title: string }) {
 export function BoardShell({
   gridId,
   layout = "video",
+  camera,
   children,
 }: {
   gridId: string;
   layout?: "video" | "home";
+  camera?: CameraRect;
   children: React.ReactNode;
 }) {
   const c = COLORS;
@@ -65,7 +68,7 @@ export function BoardShell({
       }}
     >
       <svg
-        viewBox="0 0 960 500"
+        viewBox={viewBoxOf(camera)}
         width="100%"
         height="100%"
         preserveAspectRatio="xMidYMid meet"
@@ -104,12 +107,14 @@ export function StatusAndLegend({
   left,
   center,
   centerColor,
+  centerFontSize = 11,
   extraLegend,
 }: {
   layers: BoardLayers;
   left: string;
   center: string;
   centerColor: string;
+  centerFontSize?: number;
   extraLegend?: React.ReactNode;
 }) {
   const c = COLORS;
@@ -119,20 +124,36 @@ export function StatusAndLegend({
       <text x="52" y={layers.statusY + 22} fill={c.muted} fontSize="11" style={{ fontFamily: mono }}>
         {left}
       </text>
-      <text x="200" y={layers.statusY + 22} fill={centerColor} fontSize="11" fontWeight="700" style={{ fontFamily: mono }}>
+      <text x="200" y={layers.statusY + 18 + Math.round(centerFontSize / 3)} fill={centerColor} fontSize={centerFontSize} fontWeight="700" style={{ fontFamily: mono }}>
         {center}
       </text>
       <g transform="translate(52, 472)" style={{ fontFamily: mono }}>
-        <line x1="0" y1="0" x2="14" y2="0" stroke={c.caller} strokeWidth="2.5" />
-        <text x="18" y="4" fill={c.muted} fontSize="9">
+        <rect x="0" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.ingress} strokeWidth="1.5" />
+        <text x="12" y="4" fill={c.muted} fontSize="9">
           ingress
         </text>
-        <circle cx="78" cy="0" r="3.5" fill={c.brand} />
-        <text x="86" y="4" fill={c.muted} fontSize="9">
+        <rect x="62" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.application} strokeWidth="1.5" />
+        <text x="74" y="4" fill={c.muted} fontSize="9">
+          application
+        </text>
+        <rect x="140" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.pattern} strokeWidth="1.5" />
+        <text x="152" y="4" fill={c.muted} fontSize="9">
+          pattern
+        </text>
+        <rect x="198" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.system} strokeWidth="1.5" />
+        <text x="210" y="4" fill={c.muted} fontSize="9">
+          system
+        </text>
+        <rect x="256" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.messaging} strokeWidth="1.5" />
+        <text x="268" y="4" fill={c.muted} fontSize="9">
+          messaging
+        </text>
+        <circle cx="332" cy="0" r="3.5" fill={c.brand} />
+        <text x="340" y="4" fill={c.muted} fontSize="9">
           message
         </text>
-        <rect x="148" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.ok} strokeWidth="1.5" />
-        <text x="160" y="4" fill={c.muted} fontSize="9">
+        <rect x="392" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.ok} strokeWidth="1.5" />
+        <text x="404" y="4" fill={c.muted} fontSize="9">
           success
         </text>
         {extraLegend}

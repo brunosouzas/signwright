@@ -5,12 +5,25 @@
 import React from "react";
 import { mono, sans } from "../../brand/fonts";
 import { BoardShell, LayerZones, Pad, StatusAndLegend } from "./BoardChrome";
+import { IDEM_PATTERN, cameraFor, type CameraLevel, type CameraRect } from "./camera";
 import { appFrame, boardLayers, type IdempotentBeat } from "./layout";
+import { pointOnPath } from "./path";
+import { appRow, edgeCard, messagingCards } from "./pieces";
 import { COLORS, STROKE } from "./tokens";
+import { revealedPath, type IdemTraceId, type Point, type TraceMap } from "./traces";
+import type { IdemLive } from "./sceneMotion";
 
 export type IdempotentReceiverBoardProps = {
   beat?: IdempotentBeat;
   layout?: "video" | "home";
+  cameraLevel?: CameraLevel;
+  camera?: CameraRect;
+  /** 0–1 along the active trace. When set, the packet travels instead of sitting on a hop. */
+  packetT?: number;
+  /** Explicit packet position. Null hides it. When set, overrides packetT. */
+  packet?: { x: number; y: number } | null;
+  traces?: TraceMap<IdemTraceId>;
+  live?: IdemLive;
 };
 
 const DEFAULT_BEAT: IdempotentBeat = {
@@ -42,29 +55,67 @@ function toneColor(tone: IdempotentBeat["statusTone"], c: typeof COLORS): string
 export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = ({
   beat = DEFAULT_BEAT,
   layout = "video",
+  cameraLevel = "l1",
+  camera,
+  packetT,
+  packet,
+  traces,
+  live,
 }) => {
   const c = COLORS;
   const layers = boardLayers(true);
   const app = appFrame(layers.application, 0, 1);
+  const row = appRow(app, 1, 1);
+  const view = camera ?? cameraFor(cameraLevel, app, IDEM_PATTERN);
   const msg = layers.messaging!;
-  const patternStroke = beat.keyCheckTone === "warn" ? c.warn : c.brand;
-  const gatewayStroke = beat.gatewayActive ? c.ok : c.border;
-  const flowY = 158;
-  const pattern = { x: 292, y: 88, w: 308, h: 180 };
-  const producer = { x: 46, y: 134, w: 96, h: 48 };
-  const consumer = { x: 192, y: 136, w: 74, h: 44 };
-  const processor = { x: 628, y: 136, w: 80, h: 44 };
-  const gateway = { x: 818, y: 96, w: 94, h: 52 };
-  const queue = { x: 120, y: 350, w: 200, h: 38 };
-  const topic = { x: 360, y: 350, w: 200, h: 38 };
-  const dlq = { x: 600, y: 350, w: 200, h: 38 };
-  const queueMidY = queue.y + queue.h / 2;
+  const [queue, topic, dlq] = messagingCards(msg);
+  const patternStroke = live ? (live.pattern ? c.pattern : c.border) : beat.keyCheckTone === "warn" ? c.warn : c.brand;
+  const gatewayStroke = live
+    ? live.gatewayStatus === "ok"
+      ? c.ok
+      : live.gateway
+        ? c.system
+        : c.border
+    : beat.gatewayActive
+      ? c.ok
+      : c.border;
+  const producerStroke = live ? (live.producer ? c.ingress : c.border) : c.caller;
+  const appStroke = live ? (live.app ? c.application : c.border) : c.application;
+  const consumerStroke = live ? (live.consumer ? c.application : c.border) : c.caller;
+  const processorStroke = live ? (live.processor ? c.application : c.border) : c.chipBorder;
+  const queueStroke = live ? (live.queue ? c.messaging : c.border) : c.chipBorder;
+  const flowY = row.flowY;
+  const pattern = row.pattern;
+  const producer = edgeCard(layers.ingress, flowY);
+  const consumer = row.beforeCards[0]!;
+  const processor = row.afterCards[0]!;
+  const gateway = edgeCard(layers.systems, flowY - 28);
+  const queueMidY = queue!.y + queue!.h / 2;
+  const queueInX = producer.x + producer.w + 14;
+  const queueOutX = consumer.x + consumer.w / 2;
+  const reveal = traces !== undefined;
+  const lit = (id: IdemTraceId) => traces?.[id] ?? 0;
+  const idle = c.traceIdle;
+  const producerPath: Point[] = [
+    { x: producer.x + producer.w, y: flowY },
+    { x: queueInX, y: flowY },
+    { x: queueInX, y: queue!.y },
+  ];
+  const gatewayPath: Point[] = [
+    { x: processor.x + processor.w, y: flowY },
+    { x: gateway.x - 20, y: flowY },
+    { x: gateway.x - 20, y: gateway.y + gateway.h / 2 },
+    { x: gateway.x, y: gateway.y + gateway.h / 2 },
+  ];
+  const keyW = Math.min(128, (pattern.w - 48) / 2);
+  const keyGap = 16;
+  const keysX = pattern.x + (pattern.w - keyW * 2 - keyGap) / 2;
 
   return (
-    <BoardShell gridId="ic-idem-grid" layout={layout}>
+    <BoardShell gridId="ic-idem-grid" layout={layout} camera={view}>
       <LayerZones layers={layers} />
 
-      <rect x={producer.x} y={producer.y} width={producer.w} height={producer.h} rx="7" fill={c.cardIdle} stroke={c.caller} strokeWidth="1.6" />
+      <rect x={producer.x} y={producer.y} width={producer.w} height={producer.h} rx="7" fill={c.cardIdle} stroke={producerStroke} strokeWidth="1.6" />
       <text x={producer.x + producer.w / 2} y={flowY - 4} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
         Payment
       </text>
@@ -72,15 +123,12 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         Producer
       </text>
 
-      <rect x={app.x} y={app.y} width={app.w} height={app.h} rx="12" fill={c.cardIdle} stroke={c.brand} strokeWidth="1.8" />
+      <rect x={app.x} y={app.y} width={app.w} height={app.h} rx="12" fill={c.cardIdle} stroke={appStroke} strokeWidth="1.8" />
       <text x={app.x + 14} y={app.y + 18} fill={c.text} fontSize="13" fontWeight="700" style={{ fontFamily: mono }}>
         PAYMENT SERVICE
       </text>
-      <text x={app.x + 14} y={app.y + 32} fill={c.muted} fontSize="10" style={{ fontFamily: mono }}>
-        application
-      </text>
 
-      <rect x={consumer.x} y={consumer.y} width={consumer.w} height={consumer.h} rx="7" fill={c.board} stroke={c.caller} strokeWidth="1.5" />
+      <rect x={consumer.x} y={consumer.y} width={consumer.w} height={consumer.h} rx="7" fill={c.board} stroke={consumerStroke} strokeWidth="1.5" />
       <text x={consumer.x + consumer.w / 2} y={flowY - 4} textAnchor="middle" fill={c.text} fontSize="10">
         MQ
       </text>
@@ -101,25 +149,25 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         opacity="0.55"
       />
       <rect x={pattern.x} y={pattern.y} width={pattern.w} height={pattern.h} rx="10" fill={c.chipBg} stroke={patternStroke} strokeWidth="2" />
-      <text x={pattern.x + pattern.w / 2} y={pattern.y + 18} textAnchor="middle" fill={c.text} fontSize="12" fontWeight="700">
+      <text x={pattern.x + pattern.w / 2} y={pattern.y + 16} textAnchor="middle" fill={c.text} fontSize="12" fontWeight="700">
         Idempotent Receiver
       </text>
 
-      <rect x={pattern.x + 16} y={pattern.y + 28} width="128" height="40" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
-      <text x={pattern.x + 80} y={pattern.y + 44} textAnchor="middle" fill={c.muted} fontSize="9">
+      <rect x={keysX} y={pattern.y + 26} width={keyW} height="36" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
+      <text x={keysX + keyW / 2} y={pattern.y + 40} textAnchor="middle" fill={c.muted} fontSize="9">
         MESSAGE KEY
       </text>
-      <text x={pattern.x + 80} y={pattern.y + 60} textAnchor="middle" fill={c.brand} fontSize="12" fontWeight="700">
+      <text x={keysX + keyW / 2} y={pattern.y + 54} textAnchor="middle" fill={c.brand} fontSize="12" fontWeight="700">
         {beat.messageKey}
       </text>
 
-      <rect x={pattern.x + 160} y={pattern.y + 28} width="132" height="40" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
-      <text x={pattern.x + 226} y={pattern.y + 44} textAnchor="middle" fill={c.muted} fontSize="9">
+      <rect x={keysX + keyW + keyGap} y={pattern.y + 26} width={keyW} height="36" rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
+      <text x={keysX + keyW + keyGap + keyW / 2} y={pattern.y + 40} textAnchor="middle" fill={c.muted} fontSize="9">
         KEY CHECK
       </text>
       <text
-        x={pattern.x + 226}
-        y={pattern.y + 60}
+        x={keysX + keyW + keyGap + keyW / 2}
+        y={pattern.y + 54}
         textAnchor="middle"
         fill={toneColor(beat.keyCheckTone, c)}
         fontSize="12"
@@ -127,32 +175,32 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       >
         {beat.keyCheck}
       </text>
-      <path d={`M ${pattern.x + 144} ${pattern.y + 48} H ${pattern.x + 160}`} stroke={c.ice} strokeWidth="2" />
+      <path d={`M ${keysX + keyW} ${pattern.y + 44} H ${keysX + keyW + keyGap}`} stroke={c.ice} strokeWidth="2" />
 
       <path
-        d={`M ${pattern.x + 226} ${pattern.y + 68} V ${pattern.y + 82} H ${pattern.x + 154} V ${pattern.y + 94}`}
+        d={`M ${keysX + keyW + keyGap + keyW / 2} ${pattern.y + 62} V ${pattern.y + 72} H ${pattern.x + pattern.w / 2} V ${pattern.y + 80}`}
         stroke={c.muted}
         fill="none"
         strokeWidth="1.5"
         strokeDasharray="4 3"
       />
 
-      <rect x={pattern.x + 36} y={pattern.y + 94} width="236" height="68" rx="4" fill={c.cardIdle} stroke={c.chipBorder} strokeWidth="1.4" />
+      <rect x={pattern.x + 28} y={pattern.y + 80} width={pattern.w - 56} height="66" rx="4" fill={c.cardIdle} stroke={c.chipBorder} strokeWidth="1.4" />
       {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const px = pattern.x + 54 + i * 26;
+        const px = pattern.x + 48 + i * ((pattern.w - 96) / 7);
         return (
           <React.Fragment key={i}>
-            <rect x={px - 2} y={pattern.y + 88} width="4" height="6" rx="1" fill={c.traceIdle} />
-            <rect x={px - 2} y={pattern.y + 162} width="4" height="6" rx="1" fill={c.traceIdle} />
+            <rect x={px - 2} y={pattern.y + 74} width="4" height="6" rx="1" fill={c.traceIdle} />
+            <rect x={px - 2} y={pattern.y + 146} width="4" height="6" rx="1" fill={c.traceIdle} />
           </React.Fragment>
         );
       })}
-      <text x={pattern.x + 154} y={pattern.y + 118} textAnchor="middle" fill={c.muted} fontSize="9" style={{ fontFamily: mono }}>
+      <text x={pattern.x + pattern.w / 2} y={pattern.y + 102} textAnchor="middle" fill={c.muted} fontSize="9" style={{ fontFamily: mono }}>
         OBJECT STORE
       </text>
       <text
-        x={pattern.x + 154}
-        y={pattern.y + 142}
+        x={pattern.x + pattern.w / 2}
+        y={pattern.y + 124}
         textAnchor="middle"
         fill={beat.storeFilled ? c.ok : c.muted}
         fontSize="13"
@@ -168,7 +216,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         height={processor.h}
         rx="7"
         fill={c.board}
-        stroke={beat.gatewayActive ? c.chipBorder : c.border}
+        stroke={processorStroke}
         strokeWidth="1.4"
       />
       <text x={processor.x + processor.w / 2} y={flowY - 4} textAnchor="middle" fill={c.text} fontSize="10">
@@ -179,88 +227,153 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       </text>
 
       <rect x={gateway.x} y={gateway.y} width={gateway.w} height={gateway.h} rx="7" fill={c.cardIdle} stroke={gatewayStroke} strokeWidth="1.6" />
-      <text x={gateway.x + gateway.w / 2} y={gateway.y + 22} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
+      <text x={gateway.x + gateway.w / 2} y={gateway.y + 18} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
         Payment
       </text>
-      <text x={gateway.x + gateway.w / 2} y={gateway.y + 38} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
+      <text x={gateway.x + gateway.w / 2} y={gateway.y + 34} textAnchor="middle" fill={c.text} fontSize="11" fontWeight="600">
         Gateway
       </text>
-      <text x={gateway.x + gateway.w / 2} y="176" textAnchor="middle" fill={c.muted} fontSize="8">
+      <text x={gateway.x + gateway.w / 2} y={gateway.y + gateway.h + 16} textAnchor="middle" fill={c.muted} fontSize="8">
         TOTAL CHARGED
       </text>
-      <text x={gateway.x + gateway.w / 2} y="200" textAnchor="middle" fill={c.ok} fontSize="20" fontWeight="800" style={{ fontFamily: sans }}>
+      <text
+        x={gateway.x + gateway.w / 2}
+        y={gateway.y + gateway.h + 38}
+        textAnchor="middle"
+        fill={c.ok}
+        fontSize="20"
+        fontWeight="800"
+        style={{ fontFamily: sans }}
+      >
         {beat.charged}
       </text>
-      <text x={gateway.x + gateway.w / 2} y="216" textAnchor="middle" fill={c.muted} fontSize="8">
+      <text x={gateway.x + gateway.w / 2} y={gateway.y + gateway.h + 52} textAnchor="middle" fill={c.muted} fontSize="8">
         {beat.transactions}
       </text>
 
       <rect
-        x={queue.x}
-        y={queue.y}
-        width={queue.w}
-        height={queue.h}
+        x={queue!.x}
+        y={queue!.y}
+        width={queue!.w}
+        height={queue!.h}
         rx="5"
         fill={c.cardIdle}
-        stroke={beat.queueTag ? c.chipBorder : c.border}
+        stroke={queueStroke}
         strokeWidth="1.3"
       />
-      <text x={queue.x + 14} y={queueMidY + 4} fill={c.text} fontSize="12">
+      <text x={queue!.x + 14} y={queueMidY + 4} fill={c.text} fontSize="12">
         Work Queue
       </text>
       {beat.queueTag && (
         <g>
-          <rect x={queue.x + 128} y={queue.y + 10} width="56" height="18" rx="3" fill={c.board} stroke={c.brand} strokeWidth="1" />
-          <text x={queue.x + 156} y={queue.y + 23} textAnchor="middle" fill={c.brand} fontSize="9" fontWeight="700">
+          <rect x={queue!.x + 128} y={queue!.y + 9} width="56" height="18" rx="3" fill={c.board} stroke={c.brand} strokeWidth="1" />
+          <text x={queue!.x + 156} y={queue!.y + 22} textAnchor="middle" fill={c.brand} fontSize="9" fontWeight="700">
             {beat.messageKey}
           </text>
         </g>
       )}
-      <rect x={topic.x} y={topic.y} width={topic.w} height={topic.h} rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
-      <text x={topic.x + topic.w / 2} y={queueMidY + 4} textAnchor="middle" fill={c.muted} fontSize="12">
+      <rect x={topic!.x} y={topic!.y} width={topic!.w} height={topic!.h} rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
+      <text x={topic!.x + topic!.w / 2} y={queueMidY + 4} textAnchor="middle" fill={c.muted} fontSize="12">
         Event Topic
       </text>
-      <rect x={dlq.x} y={dlq.y} width={dlq.w} height={dlq.h} rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
-      <text x={dlq.x + dlq.w / 2} y={queueMidY + 4} textAnchor="middle" fill={c.muted} fontSize="12">
+      <rect x={dlq!.x} y={dlq!.y} width={dlq!.w} height={dlq!.h} rx="5" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
+      <text x={dlq!.x + dlq!.w / 2} y={queueMidY + 4} textAnchor="middle" fill={c.muted} fontSize="12">
         Dead Letter Queue
       </text>
 
       <path
-        d={`M ${producer.x + producer.w / 2} ${producer.y + producer.h} V ${queueMidY} H ${queue.x}`}
+        d={`M ${producer.x + producer.w} ${flowY} H ${queueInX} V ${queue!.y}`}
         fill="none"
-        stroke={c.caller}
-        strokeWidth={STROKE.ingress}
+        stroke={reveal ? idle : c.caller}
+        strokeWidth={reveal ? STROKE.idle : STROKE.ingress}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      {reveal && lit("producerQueue") > 0 ? (
+        <path d={revealedPath(producerPath, lit("producerQueue"))} fill="none" stroke={c.caller} strokeWidth={STROKE.ingress} strokeLinecap="round" />
+      ) : null}
+      {reveal ? (
+        <path
+          d={`M ${queueInX} ${queue!.y} H ${queueOutX}`}
+          stroke={idle}
+          strokeWidth={STROKE.idle}
+          strokeLinecap="round"
+        />
+      ) : null}
+      {reveal && lit("queueAcross") > 0 ? (
+        <path
+          d={`M ${queueInX} ${queue!.y} H ${queueInX + (queueOutX - queueInX) * lit("queueAcross")}`}
+          stroke={c.caller}
+          strokeWidth={STROKE.ingress}
+          strokeLinecap="round"
+        />
+      ) : null}
       <path
-        d={`M ${queue.x + 100} ${queue.y} V 196 L ${consumer.x + consumer.w / 2} ${consumer.y + consumer.h}`}
+        d={`M ${queueOutX} ${queue!.y} V ${consumer.y + consumer.h}`}
         fill="none"
-        stroke={c.caller}
-        strokeWidth={STROKE.ingress}
+        stroke={reveal ? idle : c.caller}
+        strokeWidth={reveal ? STROKE.idle : STROKE.ingress}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d={`M ${consumer.x + consumer.w} ${flowY} H ${pattern.x}`} stroke={c.ice} strokeWidth={STROKE.system} strokeLinecap="round" />
+      {reveal && lit("queueConsumer") > 0 ? (
+        <path
+          d={`M ${queueOutX} ${queue!.y} V ${queue!.y + (consumer.y + consumer.h - queue!.y) * lit("queueConsumer")}`}
+          stroke={c.caller}
+          strokeWidth={STROKE.ingress}
+          strokeLinecap="round"
+        />
+      ) : null}
+      <path
+        d={`M ${consumer.x + consumer.w} ${flowY} H ${pattern.x}`}
+        stroke={reveal ? idle : c.ice}
+        strokeWidth={reveal ? STROKE.idle : STROKE.system}
+        strokeLinecap="round"
+      />
+      {reveal && lit("consumerPattern") > 0 ? (
+        <path
+          d={`M ${consumer.x + consumer.w} ${flowY} H ${consumer.x + consumer.w + (pattern.x - consumer.x - consumer.w) * lit("consumerPattern")}`}
+          stroke={c.ice}
+          strokeWidth={STROKE.system}
+          strokeLinecap="round"
+        />
+      ) : null}
       <path
         d={`M ${pattern.x + pattern.w} ${flowY} H ${processor.x}`}
-        stroke={c.ice}
-        strokeWidth={STROKE.system}
+        stroke={reveal ? idle : c.ice}
+        strokeWidth={reveal ? STROKE.idle : STROKE.system}
         strokeLinecap="round"
-        opacity={beat.packetToGateway || beat.gatewayActive ? 1 : 0.25}
+        opacity={reveal ? 1 : beat.packetToGateway || beat.gatewayActive ? 1 : 0.25}
       />
+      {reveal && lit("patternProcessor") > 0 ? (
+        <path
+          d={`M ${pattern.x + pattern.w} ${flowY} H ${pattern.x + pattern.w + (processor.x - pattern.x - pattern.w) * lit("patternProcessor")}`}
+          stroke={c.ice}
+          strokeWidth={STROKE.system}
+          strokeLinecap="round"
+        />
+      ) : null}
       <path
-        d={`M ${processor.x + processor.w} ${flowY} H ${gateway.x} L ${gateway.x + 8} ${gateway.y + gateway.h / 2}`}
+        d={`M ${processor.x + processor.w} ${flowY} H ${gateway.x - 20} V ${gateway.y + gateway.h / 2} H ${gateway.x}`}
         fill="none"
-        stroke={c.ice}
-        strokeWidth={STROKE.system}
+        stroke={reveal ? idle : c.ice}
+        strokeWidth={reveal ? STROKE.idle : STROKE.system}
         strokeLinecap="round"
         strokeLinejoin="round"
-        opacity={beat.packetToGateway || beat.gatewayActive ? 1 : 0.2}
+        opacity={reveal ? 1 : beat.packetToGateway || beat.gatewayActive ? 1 : 0.2}
       />
-      <Pad x={producer.x + producer.w / 2} y={producer.y + producer.h} tone="caller" />
-      <Pad x={queue.x} y={queueMidY} tone="caller" />
-      <Pad x={queue.x + 100} y={queue.y} tone="caller" />
+      {reveal && lit("processorGateway") > 0 ? (
+        <path
+          d={revealedPath(gatewayPath, lit("processorGateway"))}
+          fill="none"
+          stroke={c.ice}
+          strokeWidth={STROKE.system}
+          strokeLinecap="round"
+        />
+      ) : null}
+      <Pad x={producer.x + producer.w} y={flowY} tone="caller" />
+      <Pad x={queueInX} y={queue!.y} tone="caller" />
+      <Pad x={queueOutX} y={queue!.y} tone="caller" />
       <Pad x={consumer.x + consumer.w / 2} y={consumer.y + consumer.h} tone="caller" />
       <Pad x={consumer.x + consumer.w} y={flowY} tone="idle" />
       <Pad x={pattern.x} y={flowY} tone="idle" />
@@ -268,8 +381,36 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       <Pad x={processor.x} y={flowY} tone="idle" />
       <Pad x={processor.x + processor.w} y={flowY} tone="idle" />
       <Pad x={gateway.x} y={gateway.y + gateway.h / 2} tone={beat.gatewayActive ? "ok" : "idle"} />
-      {beat.packetIn && <circle cx={(consumer.x + consumer.w + pattern.x) / 2} cy={flowY} r="5" fill={c.brand} />}
-      {beat.packetToGateway && <circle cx={(processor.x + processor.w + gateway.x) / 2} cy={flowY} r="5" fill={c.brand} />}
+      {packet !== undefined ? (
+        packet && <circle cx={packet.x} cy={packet.y} r="5" fill={c.brand} />
+      ) : packetT === undefined ? (
+        <>
+          {beat.packetIn && <circle cx={(consumer.x + consumer.w + pattern.x) / 2} cy={flowY} r="5" fill={c.brand} />}
+          {beat.packetToGateway && <circle cx={(processor.x + processor.w + gateway.x) / 2} cy={flowY} r="5" fill={c.brand} />}
+        </>
+      ) : (
+        (() => {
+          const inbound = [
+            { x: producer.x + producer.w, y: flowY },
+            { x: queueInX, y: flowY },
+            { x: queueInX, y: queue!.y },
+            { x: queueOutX, y: queue!.y },
+            { x: queueOutX, y: consumer.y + consumer.h },
+            { x: consumer.x + consumer.w, y: flowY },
+            { x: pattern.x, y: flowY },
+          ];
+          const outbound = [
+            { x: pattern.x + pattern.w, y: flowY },
+            { x: processor.x, y: flowY },
+            { x: processor.x + processor.w, y: flowY },
+            { x: gateway.x - 20, y: flowY },
+            { x: gateway.x - 20, y: gateway.y + gateway.h / 2 },
+            { x: gateway.x, y: gateway.y + gateway.h / 2 },
+          ];
+          const at = pointOnPath(beat.packetToGateway ? outbound : inbound, packetT);
+          return <circle cx={at.x} cy={at.y} r="5" fill={c.brand} />;
+        })()
+      )}
 
       <StatusAndLegend
         layers={layers}
@@ -278,8 +419,8 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         centerColor={toneColor(beat.statusTone, c)}
         extraLegend={
           <>
-            <rect x="214" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.warn} strokeWidth="1.5" />
-            <text x="226" y="4" fill={c.muted} fontSize="9">
+            <rect x="456" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.warn} strokeWidth="1.5" />
+            <text x="468" y="4" fill={c.muted} fontSize="9">
               duplicate
             </text>
           </>

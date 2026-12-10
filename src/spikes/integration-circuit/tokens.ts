@@ -21,6 +21,12 @@ export const COLORS = {
   caller: state.caller,
   ice: dark.text,
   brand: tokens.illustration.accent,
+  /** Layer colours. Idle components stay on `border` until the packet activates them. */
+  ingress: state.caller,
+  application: tokens.brand.dark.tenavuAccent,
+  pattern: tokens.illustration.accent,
+  system: tokens.brand.dark.stackledgerAccent,
+  messaging: dark.warning,
   ok: state.healthy,
   warn: state.transitional,
   err: state.failure,

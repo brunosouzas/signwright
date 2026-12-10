@@ -85,7 +85,11 @@ The board is split into **INGRESS · APPLICATION · SYSTEMS**, plus **MESSAGING*
 - Messaging shown on Idempotent Receiver (Work Queue is part of the path).
 - Sizing still `evidence/sizing.png` (`ic-sizing-all-layers`) puts all four layers and two applications on one board to judge piece sizes.
 - The strip below Messaging is the **status bar** (theme + current beat). The brand mark sits in the footer with the legend, outside that bar.
-- Layout of this board is closed for Gate 0 (Bruno, 2026-12-10). Camera L1→L2→L3 and scene motion come later.
+- Layout of this board is closed for Gate 0 (Bruno, 2026-12-10).
+- Camera proof (same SVG): L1 full board → L2 Application → L3 Pattern. Stills `evidence/*-cam-l*.png`. Studio compositions `ic-cb-camera` and `ic-idem-camera` play the zoom. Beat motion comes after the camera framing is accepted.
+- Piece sizes (`pieces.ts`): Ingress/Systems cards 96×44; application small cards 80×44; pattern height 160 with width from the row; messaging cards 200×36. Equal gaps place the pattern in the row. The application name has no `application` subtitle.
+- Test scenes: `ic-cb-scene` and `ic-idem-scene`. Camera moves L1 → L2 → L3, then the packet travels the traces through the story beats. Renders: `evidence/ic-cb-scene.mp4` and `evidence/ic-idem-scene.mp4` (`npm run render:circuit`).
+- Circuit Breaker scene accepted for this stage: about 65 seconds, threshold of two failures, scene-specific pace. Behaviour: `pattern-behaviour.md`. Colours: `component-colors.md`. The Idempotent Receiver scene is still the earlier test render.
 
 ## Out of scope
 
