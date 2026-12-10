@@ -527,6 +527,7 @@ const IDEM_TIMING = {
   readProvider: 34,
   readProcess: 30,
   readEnd: 26,
+  readAck: 24,
   between: 20,
   readDuplicate: 48,
   readRecord: 24,
@@ -581,14 +582,24 @@ export function buildIdempotentScene(): IdemFrame[] {
   const b = new Builder<IdempotentBeat, IdemTraceId>(idemBeat({ id: "ready" }), emptyIdemTraces(), idleIdem(), app, pattern);
   b.hold(IDEM_TIMING.intro, null);
 
-  // The Orders API sends order 42 once. The payment queue holds it.
-  b.live = { ...idleIdem(), producer: true };
-  b.set({ ...b.beat, id: "send", statusCenter: "sends order 42 once" });
-  b.packet = producerOut;
-  b.move([producerOut, { x: queueInX, y: flowY }, queueIn], IDEM_PACE.first.outside, "producerQueue", "path");
-  b.mark({ queue: true });
-  b.set({ ...b.beat, queueTag: true });
-  b.hold(IDEM_TIMING.readSend, queueIn);
+  /** The Orders API publishes order 42. The payment queue holds it until a flow acknowledges it. */
+  const send = (id: string, status: string, pace: IdemPace) => {
+    b.live = { ...idleIdem(), producer: true };
+    b.set({ ...b.beat, id, messageKey: "—", keyCheck: "—", keyCheckTone: "muted", statusCenter: status, statusTone: "muted", statusLarge: false });
+    b.packet = producerOut;
+    b.move([producerOut, { x: queueInX, y: flowY }, queueIn], pace.outside, "producerQueue", "path");
+    b.mark({ queue: true });
+    b.set({ ...b.beat, queueTag: true });
+    b.hold(IDEM_TIMING.readSend, queueIn);
+  };
+
+  /** The flow ended as a success: AUTO mode acknowledges the message and it leaves the queue. */
+  const acknowledge = (id: string) => {
+    b.set({ ...b.beat, id, queueTag: false });
+    b.hold(IDEM_TIMING.readAck, null);
+  };
+
+  send("send-1", "order 42", IDEM_PACE.first);
 
   /** The queue delivers order 42: out of its exit pad, into the MQ Subscriber, through the receiver to the processed IDs. */
   const deliver = (n: 1 | 2, pace: IdemPace) => {
@@ -631,7 +642,11 @@ export function buildIdempotentScene(): IdemFrame[] {
   b.move([gatewayIn, gatewayElbow, gatewayJoin, processorOut], IDEM_PACE.first.outside);
   b.packet = null;
   b.hold(IDEM_TIMING.readEnd, null);
+  acknowledge("acknowledged-1");
   b.hold(IDEM_TIMING.between, null);
+
+  // A client that gets no response tries again: the Orders API publishes the same order 42.
+  send("send-2", "tries again", IDEM_PACE.repeat);
 
   // Delivery 2: the same order 42 again. ID 42 is in the processed IDs, so the duplicate is ignored.
   b.mark({ storeEvent: null });
@@ -648,8 +663,8 @@ export function buildIdempotentScene(): IdemFrame[] {
   // On error continue records the duplicate; the flow ends as a success, AUTO mode acknowledges it and the message leaves the queue.
   b.set({ ...b.beat, id: "recorded", rejected: "1" });
   b.hold(IDEM_TIMING.readRecord, null);
-  b.set({ ...b.beat, id: "acknowledged", queueTag: false });
-  b.hold(IDEM_TIMING.final, null);
+  acknowledge("acknowledged-2");
+  b.hold(IDEM_TIMING.final - IDEM_TIMING.readAck, null);
 
   return b.frames.map((frame) => ({
     beat: frame.beat,
