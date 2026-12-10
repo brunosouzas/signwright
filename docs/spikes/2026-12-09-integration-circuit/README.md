@@ -88,7 +88,7 @@ The board is split into **INGRESS · APPLICATION · SYSTEMS**, plus **MESSAGING*
 - Layout of this board is closed for Gate 0 (Bruno, 2026-12-10).
 - Camera proof (same SVG): L1 full board → L2 Application → L3 Pattern. Stills `evidence/*-cam-l*.png`. Studio compositions `ic-cb-camera` and `ic-idem-camera` play the zoom. Beat motion comes after the camera framing is accepted.
 - Piece sizes (`pieces.ts`): Ingress/Systems cards 96×44; application small cards 80×44; pattern height 160 with width from the row; messaging cards 200×36. Equal gaps place the pattern in the row. The application name has no `application` subtitle.
-- Test scenes: `ic-cb-scene` and `ic-idem-scene`. Camera moves L1 → L2 → L3, then the packet travels the traces through the story beats. Renders: `evidence/ic-cb-scene.mp4` and `evidence/ic-idem-scene.mp4` (`npm run render:circuit`).
+- Test scenes: `ic-cb-scene` and `ic-idem-scene`. Camera moves L1 → L2 → L3, then the packet travels the traces through the story beats. Renders: `npm run render:circuit` writes `out/web/ic-cb-scene.mp4` and `out/web/ic-idem-scene.mp4`; they are not committed (ADR 0015, ADR 0012).
 - Circuit Breaker scene accepted for this stage: about 65 seconds, threshold of two failures, scene-specific pace. Behaviour: `pattern-behaviour.md`. Colours: `component-colors.md`. The Idempotent Receiver scene is still the earlier test render.
 
 ## Home loop on the circuit module (Bruno, 2026-12-10)
@@ -106,7 +106,11 @@ What changed from the original loop:
 - In the event scene the publisher does not wait for subscribers (Bruno, 2026-12-10): the event goes to the topic and comes back, `✓ 202 Accepted` returns to the Order API, then the topic delivers the event to the engine, which dispatches it to ERP, Database and Notification. The scene ends at the subscribers. In the original, the packets stopped at the systems and the reply left the engine with nothing returning to it.
 - About 40 s for the loop (the original ran 37 s), with short reading pauses on each step.
 
-Render: `evidence/ic-home-loop.mp4` (`npm run render:circuit:home`); stills `evidence/home-*.png` (`npm run still:circuit:home`).
+Render: `npm run render:circuit:home` writes `out/web/ic-home-loop.mp4` (not committed); stills `evidence/home-*.png` (`npm run still:circuit:home`).
+
+## Where this goes (ADR 0015)
+
+The board becomes a motion module of this package (`src/brand/circuit/`, subpath `./motion`); the three scenes become videos in `brunosouzas-videos`; both spikes leave this repository when the module is extracted. Order and reasons: [ADR 0015](../../adr/0015-circuit-board-module.md).
 
 ## Reuse report
 

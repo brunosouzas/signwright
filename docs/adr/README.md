@@ -18,3 +18,4 @@ Project-wide decisions, one file each (`NNNN-<slug>.md`, with Status, Context, O
 | [0012](0012-videos-in-their-own-repository.md) | Video scenes live in `brunosouzas-videos`; the library keeps pieces, cast, tokens, fonts, the image commands and the motion components | accepted |
 | [0013](0013-one-brand-family.md) | Marks under brunosouzas are one family: cream tile, the product's initial in its colour, the parent's moon | accepted |
 | [0014](0014-site-chrome-ibm-plex.md) | Site chrome (`site.font.*`) is IBM Plex; illustration type (`font.*`, ADR 0008) stays Source | accepted |
+| [0015](0015-circuit-board-module.md) | The Integration Circuit board is a motion module of this library (`src/brand/circuit/`, `./motion`); its scenes, the home loop included, are videos in `brunosouzas-videos` | accepted |

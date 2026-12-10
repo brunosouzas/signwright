@@ -61,6 +61,8 @@ What it does differently from the rules the scenes now follow (to fix if the hom
 
 ## 4. Where the code goes (ADR 0012)
 
+Decided in [ADR 0015](../../adr/0015-circuit-board-module.md) (2026-12-10), as proposed below, with two additions: the MP4 evidence leaves this repository before SW-384 merges, and the module's change removes both spikes.
+
 This spike keeps compositions, a Remotion root and video files in this repository, which ADR 0012 does not allow outside a spike. The split proposed for after the spike:
 
 | Goes to `signwright` (published, `./motion`) | Goes to `brunosouzas-videos` (each video) |
