@@ -15,12 +15,10 @@ const c = COLORS;
 
 export const HOME_FRAMES = HOME_SCENE.length;
 
-function toneStroke(tone: HomeTone, layer: string): string {
+function toneStroke(tone: HomeTone): string {
   switch (tone) {
     case "caller":
       return c.caller;
-    case "live":
-      return layer;
     case "ok":
       return c.ok;
     case "warn":
@@ -33,18 +31,14 @@ function toneStroke(tone: HomeTone, layer: string): string {
 }
 
 function padTone(tone: HomeTone): "idle" | "caller" | "ok" | "warn" | "err" {
-  return tone === "live" ? "idle" : tone;
-}
-
-function layerColor(lane: HomeLane): string {
-  return lane.group === "ingress" ? c.ingress : lane.group === "system" ? c.system : c.messaging;
+  return tone;
 }
 
 function Card({ lane, state }: { lane: HomeLane; state: HomeFrame["live"][keyof HomeFrame["live"]] & object }) {
   const { card } = lane;
   const tone = state.tone;
   const active = tone !== "idle";
-  const stroke = toneStroke(tone, layerColor(lane));
+  const stroke = toneStroke(tone);
   const msg = lane.group === "messaging";
   const statusColor = tone === "caller" ? c.caller : stroke;
   return (
@@ -145,12 +139,11 @@ export const HomeLoopBoard: React.FC<{ state: HomeFrame }> = ({ state }) => {
       ))}
 
       {HOME_LANES.map((lane) => {
-        const lit = traces[lane.id] > 0;
         const tone = live[lane.id].tone;
         return (
           <React.Fragment key={`pads-${lane.id}`}>
             <Pad x={lane.cardPad.x} y={lane.cardPad.y} tone={padTone(tone)} />
-            <Pad x={lane.enginePad.x} y={lane.enginePad.y} tone={traces[lane.id] >= 1 ? padTone(tone) : lit && lane.group === "ingress" ? "caller" : "idle"} />
+            <Pad x={lane.enginePad.x} y={lane.enginePad.y} tone={traces[lane.id] >= 1 ? padTone(tone) : "idle"} />
           </React.Fragment>
         );
       })}
@@ -165,7 +158,7 @@ export const HomeLoopBoard: React.FC<{ state: HomeFrame }> = ({ state }) => {
         centerFontSize={14}
         centerX={260}
         legend={[
-          ...baseLegend(["pattern"]),
+          ...baseLegend(["pattern", "system", "messaging"]),
           { kind: "square", color: c.warn, label: "retry" },
           { kind: "square", color: c.err, label: "failure" },
         ]}

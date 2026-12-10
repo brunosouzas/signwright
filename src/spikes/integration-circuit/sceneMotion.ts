@@ -107,7 +107,7 @@ function cam(level: Level, app: ReturnType<typeof appFrame>, pattern: { x: numbe
  * The timeline engine every circuit scene shares: one or more packets travel on traces,
  * traces light as they are crossed, and the camera moves between L1 and L3.
  */
-export class Builder<B, K extends string, L extends object = CbLive | IdemLive> {
+export class Builder<B, K extends string, L extends object> {
   frames: Array<{
     beat: B;
     camera: CameraRect;
@@ -330,7 +330,7 @@ export function buildCircuitBreakerScene(): CbFrame[] {
   const storePad = { x: storeMid, y: pattern.y + 96 };
   const storePath = [rightContact, { x: right, y: flowY + 22 }, { x: storeMid, y: flowY + 22 }, storePad];
 
-  const b = new Builder<CircuitBreakerBeat, CbTraceId>(
+  const b = new Builder<CircuitBreakerBeat, CbTraceId, CbLive>(
     cbBeat({ id: "closed", state: "CLOSED", statusCenter: "READY" }),
     emptyCbTraces(),
     idleCb(),
@@ -608,7 +608,7 @@ export function buildIdempotentScene(): IdemFrame[] {
   const gatewayElbow = { x: gateway.x - 20, y: gateway.y + gateway.h / 2 };
   const gatewayJoin = { x: gateway.x - 20, y: flowY };
 
-  const b = new Builder<IdempotentBeat, IdemTraceId>(idemBeat({ id: "ready" }), emptyIdemTraces(), idleIdem(), app, pattern);
+  const b = new Builder<IdempotentBeat, IdemTraceId, IdemLive>(idemBeat({ id: "ready" }), emptyIdemTraces(), idleIdem(), app, pattern);
   b.hold(IDEM_TIMING.intro, null);
 
   /** The Orders API publishes order 42. The payment queue holds it until a flow acknowledges it. */
@@ -700,7 +700,7 @@ export function buildIdempotentScene(): IdemFrame[] {
     camera: frame.camera,
     packet: frame.packet,
     traces: frame.traces,
-    live: frame.live as IdemLive,
+    live: frame.live,
   }));
 }
 

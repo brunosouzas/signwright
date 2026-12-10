@@ -16,7 +16,7 @@ The question this report answers: what of this spike becomes the standard for th
 
 The home loop draws traces in two weights, and its legend names them: a **thin blue line, `ingress`**, and a **thick white bar, `flow`**. A caller's request enters on a thin line. The work the engine does with other systems (systems and messaging) runs on a thick one. The viewer sees, before reading any label, where a request comes in and where the integration works.
 
-| Trace | Home (`motherboard-hero/routes.ts`) | Circuit copy today (`tokens.ts`) |
+| Trace | Home (`motherboard-hero/routes.ts`) | Circuit copy before `9251615` (`tokens.ts`) |
 |---|---|---|
 | idle | 1.75 | 1.75 |
 | ingress | 2.5 | 2.5 |
@@ -43,7 +43,7 @@ Rules:
 5. The legend shows `ingress` and `flow` as line samples, as the home loop does, before the colour squares.
 6. Pads stay 10×10 with a 2-unit stroke; a 4.5 trace still lands inside the pad.
 
-Bruno approved the standard on 2026-12-10, and both scenes now use it (stills and renders in `evidence/`). The table and the rules are kept in `component-colors.md`, section "Trace weights".
+Bruno approved the standard on 2026-12-10, and both scenes now use it (stills in `evidence/`; `npm run render:circuit` writes the renders to `out/web/`, not committed). The table and the rules are kept in `component-colors.md`, section "Trace weights".
 
 ## 3. Other lessons from the home loop
 
@@ -53,7 +53,7 @@ What it does well and the scenes should keep:
 - A system card shows the outcome in its own corner (`COMMITTED`, `SENT`, `FAILED`, `IN FLIGHT`), coloured by state. The scenes use counters in the Systems column instead; both work, and a scene may choose either.
 - Layer subtitles (`how integration begins`, `where business happens`) explain the board to a first-time viewer. They are home copy, not article copy, so an EIP scene uses them only if the article says it.
 
-What it does differently from the rules the scenes now follow (to fix if the home is remade, not in this card):
+What it does differently from the rules the scenes now follow (all fixed in the remake, `ic-home-loop`, section 5):
 
 - The engine's entry pad turns blue before the packet arrives (rule: components change on arrival).
 - The engine's centre dot stays brand orange while the packet travels outside the chip, so the viewer sees two "packets".
@@ -71,7 +71,7 @@ This spike keeps compositions, a Remotion root and video files in this repositor
 | Board chrome: `BoardShell`, `Zone`, `LayerZones`, `Pad`, `StatusAndLegend` (legend items as data) | The scene's board: which cards, labels and pattern internals it draws |
 | Layout: `boardLayers`, `appFrame`, `appRow`, `edgeCard`, `messagingCards`, piece sizes | Beats and on-screen strings (from the article) |
 | Camera: L1/L2/L3 framing, `mixCamera`, `viewBoxOf` | The Remotion root, compositions, renders and stills |
-| Timeline engine: a generic `Builder` (move, hold, handle, mark, set, light, aim) and `revealedPath`, `pointOnPath` | `pattern-behaviour.md` for that pattern |
+| Timeline engine: a generic `Builder` (move, moveAll, hold, handle, mark, set, light, aim) and `revealedPath`, `pointOnPath` | `pattern-behaviour.md` for that pattern |
 | Shared pattern pieces once a second pattern needs them: store chip, key node, switch, counter | |
 
 The two boards (`CircuitBreakerBoard`, `IdempotentReceiverBoard`) each draw their own lines and inline widths today. Before the move, the trace drawing becomes one component (`Trace`, with `role` and `progress`), so a scene board only lists its paths.

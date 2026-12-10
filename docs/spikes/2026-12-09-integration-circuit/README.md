@@ -104,7 +104,8 @@ What changed from the original loop:
 - The scene title and the current step sit in the status bar; the HTTP result stays there in its colour at the end of a scene.
 - Parallel calls (scatter-gather, the event fan-out) run as parallel packets (`Builder.moveAll`).
 - In the event scene the publisher does not wait for subscribers (Bruno, 2026-12-10): the event goes to the topic and comes back, `✓ 202 Accepted` returns to the Order API, then the topic delivers the event to the engine, which dispatches it to ERP, Database and Notification. The scene ends at the subscribers. In the original, the packets stopped at the systems and the reply left the engine with nothing returning to it.
-- About 40 s for the loop (the original ran 37 s), with short reading pauses on each step.
+- About 42 s for the loop (the original ran 37 s), with short reading pauses on each step.
+- One exception to the arrival rule, kept from the original: a queue's broker state (`IN FLIGHT`, `RETRY`, `EXHAUSTED`, `ACK`) changes on the Work Queue card while the packet is in the engine or at the ERP, because the broker tracks a message it already delivered. Every other card, pad and status changes only when a packet reaches it. Tests: `test/spikes/integration-circuit-home.test.ts`.
 
 Render: `npm run render:circuit:home` writes `out/web/ic-home-loop.mp4` (not committed); stills `evidence/home-*.png` (`npm run still:circuit:home`).
 

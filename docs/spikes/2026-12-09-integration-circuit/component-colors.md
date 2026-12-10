@@ -32,4 +32,4 @@ A trace's width says what the trace is; its colour and its pads say the state. T
 | `flow` | 4.5 | `ice` | the message's main path: into the application, through the pattern, to messaging and to systems |
 | `branch` | 2.5 | `ice` | a side trip that returns to the main line: a store lookup, a state read |
 
-No board writes a trace width by hand. The Circuit Breaker lever is part of the main line, so it is `flow` too. The legend starts with the `ingress` and `flow` line samples.
+No board writes a trace width by hand. A dashed guide (the Circuit Breaker's store and cooldown branch before it lights, the Idempotent Receiver's muted guides) and the connector between two chips are not traces, and keep their own thin strokes. The Circuit Breaker lever is part of the main line, so it is `flow` too. The legend starts with the `ingress` and `flow` line samples.

@@ -19,7 +19,7 @@ export type HomeNode =
   | "eventTopic"
   | "dlq";
 
-export type HomeTone = "idle" | "caller" | "live" | "ok" | "warn" | "err";
+export type HomeTone = "idle" | "caller" | "ok" | "warn" | "err";
 
 export type HomeCard = { tone: HomeTone; status: string | null };
 
@@ -87,7 +87,9 @@ function msgLane(id: HomeNode, label: string, index: number): HomeLane {
   const x = card.x + card.w / 2;
   const cardPad = { x, y: card.y };
   const enginePad = { x: ENGINE.x + ENGINE.w / 2 + (index - 1) * 100, y: ENGINE.y + ENGINE.h };
-  const path = [cardPad, { x, y: BUS_Y }, { x: enginePad.x, y: BUS_Y }, enginePad];
+  // A queue under the engine's pad runs straight up; drop the corner points that would repeat.
+  const corners = x === enginePad.x ? [] : [{ x, y: BUS_Y }, { x: enginePad.x, y: BUS_Y }];
+  const path = [cardPad, ...corners, enginePad];
   return { id, label, group: "messaging", card, cardPad, enginePad, path };
 }
 
@@ -105,7 +107,7 @@ export const HOME_LANES: HomeLane[] = [
 
 export const lane = (id: HomeNode): HomeLane => HOME_LANES.find((l) => l.id === id)!;
 
-/** The traces are longer than on the old board, so the packet runs faster to keep the loop near its old length (about 37 s). */
+/** The traces are longer than on the old board, so the packet runs faster; the loop lasts about 42 s (the old one about 37 s). */
 const SPEED = 9;
 const READ = 12;
 const END = 30;

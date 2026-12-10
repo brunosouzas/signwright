@@ -67,6 +67,7 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `src/pieces/` | Illustration pieces, node tree, parameter schemas, SVG and React renderers, `pose`, cover specs |
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
 | `src/brand/` | Remotion components and their frame logic; not in the package yet |
+| `src/spikes/` | Remotion spikes (`motherboard-hero`, `integration-circuit`), outside the package build; removed by roadmap item 13m ([ADR 0015](adr/0015-circuit-board-module.md)) |
 | `scripts/cover.ts`, `pieces-sheet.ts`, `png.ts` | Image commands |
 | `scripts/freeze-*.ts` | Write the frozen fixtures that tests compare against |
 | `scripts/release-detect.mjs`, `check-release-tag.mjs`, `release-publish.sh` | Release steps |

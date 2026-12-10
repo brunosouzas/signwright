@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-10
-- Applies: [ADR 0012](0012-videos-in-their-own-repository.md) to the Integration Circuit spike (SW-384); nothing in 0012 changes
+- Amends: [ADR 0012](0012-videos-in-their-own-repository.md), for spikes only: a spike under `src/spikes/` may hold a Remotion root and compositions until roadmap item 13m removes it; no video file is committed
 
 ## Context
 
@@ -18,11 +18,11 @@ ADR 0012 keeps the motion components in this library, to be published as the sub
 
 ## Decision
 
-Option 2, decided by the agent at the owner's request on 2026-12-10.
+Option 2, proposed by the agent at the owner's request on 2026-12-10 and approved by the owner with PR #77.
 
 **In this library** (folder `src/brand/circuit/`, published with the first release that exports `./motion`):
 
-- the board palette and trace weights (`COLORS`, `STROKE`, `FPS`), read from the tokens, with no value of their own;
+- the board palette (`COLORS`), read from the tokens; the trace weights (`STROKE`), which item 13m moves into `tokens/source.json` so they are written in one place; and the frame rate (`FPS`), a module constant;
 - the board chrome: `BoardShell`, `Zone` (with a subtitle), `LayerZones`, `Pad`, `StatusAndLegend` with `baseLegend()` and legend items as data;
 - the layout and piece sizes (`boardLayers`, `appFrame`, `appRow`, `edgeCard`, `messagingCards`, `PIECE`);
 - the camera (L1/L2/L3 framing, `mixCamera`, `viewBoxOf`);
@@ -41,13 +41,14 @@ The home loop is a video like the others; the site plays its MP4.
 
 **What leaves this repository:**
 
+- Until item 13m, `src/spikes/integration-circuit/` and `src/spikes/motherboard-hero/` stay here with their Remotion roots, as `motherboard-hero` already did on `main` (SW-383). That is the one exception to ADR 0012 this record makes; it ends with 13m.
 - Before SW-384 merges, the MP4 evidence under `docs/spikes/2026-12-09-integration-circuit/evidence/` leaves this repository; the PNG stills and the spike's docs stay as its record. The renders are made again in `brunosouzas-videos`.
 - The change that creates `src/brand/circuit/` removes `src/spikes/integration-circuit/` and `src/spikes/motherboard-hero/`. The home loop on the circuit board supersedes `motherboard-hero`.
 
 ## Consequences
 
 - The work runs in this order, each a change of its own:
-  1. SW-384 merges: the spike, this ADR and the reuse report, without video files.
+  1. SW-384 merges (squash, so the MP4s in its branch history stay off `main`): the spike, this ADR and the reuse report, without video files.
   2. A spec change here (`circuit-motion`) extracts the module into `src/brand/circuit/` with its tests, exports `./motion`, removes both spikes, and is released.
   3. `brunosouzas-videos` moves to that release, drops its copy of `src/brand/` (ADR 0012), and adds the three scenes on the package.
   4. brunosouzas.com replaces the home banner MP4 with the new render.
