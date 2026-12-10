@@ -1,8 +1,6 @@
-/**
- * Fixed piece sizes for Integration Circuit boards.
- * Videos assemble these pieces; they do not invent new card sizes per scene.
- */
-import type { Box } from "./layout";
+// Fixed piece sizes of the board. Scenes assemble these pieces; they do not
+// invent card sizes of their own.
+import type { Box } from "./layout.ts";
 
 export const PIECE = {
   /** Ingress and Systems cards share one size. */
@@ -10,17 +8,20 @@ export const PIECE = {
   /** Small cards inside an application share one size. */
   appSmall: { w: 80, h: 44 },
   appSmallCompact: { w: 80, h: 32 },
-  /** Large pattern module: fixed height, width follows the row. */
+  /** Pattern module: fixed height, width follows the row. */
   patternH: 160,
-  /** Taller pattern, height only, for boards without Messaging when the story needs the space. */
+  /** Taller pattern, for boards without Messaging when the story needs the space. */
   patternHTall: 220,
   patternHCompact: 64,
   patternGap: 22,
   patternGapCompact: 10,
+  /** The narrowest pattern a row keeps. */
+  patternMinW: 120,
   /** Messaging cards share one size. */
   msg: { w: 200, h: 36 },
 } as const;
 
+/** A card of `PIECE.edge` centred in its column, on the flow line. */
 export function edgeCard(column: Box, flowY: number): Box {
   return {
     x: column.x + (column.w - PIECE.edge.w) / 2,
@@ -37,12 +38,14 @@ export type AppRow = {
   flowY: number;
 };
 
-/**
- * Place equal small cards and one pattern in an application frame.
- * Left pad, gaps between pieces, and right pad are equal, so the pattern sits centered.
- */
+/** `true` is kept as `compact`. */
 export type PatternSize = "standard" | "tall" | "compact";
 
+/**
+ * Place equal small cards and one pattern in an application frame. The gap before the
+ * first card, between pieces and after the last card is the same, so the pattern sits
+ * centred, while the pattern is at least `PIECE.patternMinW` wide; it never gets narrower.
+ */
 export function appRow(app: Box, before: number, after: number, size: PatternSize | boolean = "standard"): AppRow {
   const compact = size === true || size === "compact";
   const tall = size === "tall";
@@ -63,7 +66,7 @@ export function appRow(app: Box, before: number, after: number, size: PatternSiz
     x += small.w + gap;
   }
 
-  const pattern = { x, y: patternY, w: Math.max(120, patternW), h: patternH };
+  const pattern = { x, y: patternY, w: Math.max(PIECE.patternMinW, patternW), h: patternH };
   x += pattern.w + gap;
 
   const afterCards: Box[] = [];
@@ -75,10 +78,21 @@ export function appRow(app: Box, before: number, after: number, size: PatternSiz
   return { beforeCards, afterCards, pattern, flowY };
 }
 
+/**
+ * Place `count` messaging cards inside a 16-unit inset of the Messaging layer, with equal
+ * gaps before, between and after them. Throws a RangeError when `count` is below 1 or the
+ * cards do not fit.
+ */
 export function messagingCards(msg: Box, count = 3): Box[] {
   const card = PIECE.msg;
   const innerX = msg.x + 16;
   const innerW = msg.w - 32;
+  if (!Number.isInteger(count) || count < 1) {
+    throw new RangeError(`messagingCards: count must be a whole number of at least 1, found ${String(count)}`);
+  }
+  if (count * card.w > innerW) {
+    throw new RangeError(`messagingCards: count ${count} does not fit, at most ${Math.floor(innerW / card.w)} cards`);
+  }
   const gap = (innerW - count * card.w) / (count + 1);
   const y = msg.y + 44;
   return Array.from({ length: count }, (_, i) => ({

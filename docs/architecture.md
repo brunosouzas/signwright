@@ -1,6 +1,6 @@
 # Architecture
 
-One token source and a library of pure drawing functions, published as an npm package, plus motion components that stay in this repository. The video scenes live in the private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](adr/0012-videos-in-their-own-repository.md)). The [README](../README.md) owns usage, commands, the pieces and the motion components; [release.md](release.md) owns releases.
+One token source and a library of pure drawing functions, published as an npm package, with the circuit board motion module (`./motion`) and other motion components that stay in this repository. The video scenes live in the private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](adr/0012-videos-in-their-own-repository.md)). The [README](../README.md) owns usage, commands, the pieces and the motion components; [release.md](release.md) owns releases.
 
 ## Context
 
@@ -20,7 +20,7 @@ flowchart LR
   npm --> site
   npm --> ledger
   npm --> videos
-  repo -.->|copy of src/brand| videos
+  repo -.->|copy of src/brand outside circuit/| videos
 ```
 
 ## How the parts depend on each other
@@ -30,6 +30,7 @@ flowchart LR
   src["tokens/source.json"] -->|npm run tokens| gen["tokens/generated"]
   gen --> pieces["src/pieces"]
   gen --> brand["src/brand"]
+  gen --> circuit["src/brand/circuit<br/>./motion"]
   pieces --> cover["scripts/cover.ts"]
   fonts["src/fonts and fonts/"] --> cover
 ```
@@ -66,8 +67,8 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `scripts/tokens.ts` | Validates the source and generates the exports |
 | `src/pieces/` | Illustration pieces, node tree, parameter schemas, SVG and React renderers, `pose`, cover specs |
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
-| `src/brand/` | Remotion components and their frame logic; not in the package yet |
-| `src/spikes/` | Remotion spikes (`motherboard-hero`, `integration-circuit`), outside the package build; removed by roadmap item 13m ([ADR 0015](adr/0015-circuit-board-module.md)) |
+| `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, layout, camera, traces, chrome and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016) |
+| `src/brand/` (the rest) | Remotion components and their frame logic; not in the package yet |
 | `scripts/cover.ts`, `pieces-sheet.ts`, `png.ts` | Image commands |
 | `scripts/freeze-*.ts` | Write the frozen fixtures that tests compare against |
 | `scripts/release-detect.mjs`, `check-release-tag.mjs`, `release-publish.sh` | Release steps |
@@ -88,3 +89,5 @@ Status and amendments are in the [ADR index](adr/README.md).
 - [ADR 0008](adr/0008-type-inside-the-image.md): a written SVG carries its own font subset.
 - [ADR 0009](adr/0009-one-piece-grammar.md): one grammar for every piece.
 - [ADR 0012](adr/0012-videos-in-their-own-repository.md): the video scenes live in their own repository; the motion components stay here.
+- [ADR 0015](adr/0015-circuit-board-module.md): the circuit board is a motion module; its scenes are videos.
+- [ADR 0016](adr/0016-motion-subpath-starts-with-the-board.md): `./motion` starts with the circuit board, without Remotion.

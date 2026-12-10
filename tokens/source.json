@@ -1053,5 +1053,29 @@
       "$type": "color",
       "$description": "Colour of the dashed motion path on the light stage: equal to brand.light.textMuted (tokens have no aliases; a test keeps the two equal)."
     }
+  },
+  "circuit": {
+    "trace": {
+      "idle": {
+        "$value": 1.75,
+        "$type": "dimension",
+        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): a track not yet lit."
+      },
+      "ingress": {
+        "$value": 2.5,
+        "$type": "dimension",
+        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): the caller to the application, or to the first queue it publishes to."
+      },
+      "flow": {
+        "$value": 4.5,
+        "$type": "dimension",
+        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): the message's main path: into the application, through the pattern, to messaging and to systems."
+      },
+      "branch": {
+        "$value": 2.5,
+        "$type": "dimension",
+        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): a side trip that returns to the main line: a store lookup, a state read."
+      }
+    }
   }
 }

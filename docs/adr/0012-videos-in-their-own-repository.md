@@ -2,6 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-01
+- Amended by: [ADR 0015](0015-circuit-board-module.md) (spikes under `src/spikes/` until roadmap 13m, removed by SW-388) and [ADR 0016](0016-motion-subpath-starts-with-the-board.md) (`./motion` starts with the circuit board; `brunosouzas-videos` keeps its copy of `src/brand/` outside `circuit/`)
 - Amends: [ADR 0001](0001-remotion-for-motion.md), [ADR 0004](0004-scenes-illustrate-published-articles.md), [ADR 0005](0005-neutral-videos-and-the-cast.md) and [ADR 0007](0007-mira-and-the-pillar-cast.md) (where their scene clauses apply)
 
 ## Context

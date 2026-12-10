@@ -1,5 +1,7 @@
 # Component colours
 
+> The current rules are in [docs/circuit-board.md](../../circuit-board.md) (SW-388); this page is the spike's record.
+
 Every Integration Circuit video uses the same component colours, so a layer can be recognised across EIP scenes.
 
 A component starts on the idle border. It takes its layer colour only when the packet reaches the connection that activates it. Colour means the component is in use, or it shows a status.

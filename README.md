@@ -44,7 +44,7 @@ The context, the flows and the module map are in [docs/architecture.md](docs/arc
 
 ```text
 tokens/source.json ──► tokens/generated/tokens.css  ──► brunosouzas.com (site repository)
-                   ├─► tokens/generated/tokens.ts   ──► src/brand (motion components) ──► video scenes (brunosouzas-videos)
+                   ├─► tokens/generated/tokens.ts   ──► src/brand (motion components, circuit board) ──► video scenes (brunosouzas-videos)
                    └─► tokens/generated/tokens.json ──► other scripts
 
 src/pieces (pure functions → SVG node tree) ──► toSvg   ──► covers (npm run cover), diagrams
@@ -55,7 +55,7 @@ The generated files are committed, so a consumer can read them without running N
 
 ## Install
 
-The tokens and the illustration pieces are published on npm as [`@brunosouzas/signwright`](https://www.npmjs.com/package/@brunosouzas/signwright), with provenance; releases follow [docs/release.md](docs/release.md). Its one runtime dependency is `harfbuzzjs`, pinned exactly, which subsets the fonts it ships in `fonts/` (Source Sans 3 and Source Code Pro, under the [SIL Open Font License](fonts/OFL.txt)); Remotion and the motion components stay in this repository, outside the package, and the video scenes live in the private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)).
+The tokens and the illustration pieces are published on npm as [`@brunosouzas/signwright`](https://www.npmjs.com/package/@brunosouzas/signwright), with provenance; releases follow [docs/release.md](docs/release.md). Its one runtime dependency is `harfbuzzjs`, pinned exactly, which subsets the fonts it ships in `fonts/` (Source Sans 3 and Source Code Pro, under the [SIL Open Font License](fonts/OFL.txt)); the circuit board of the EIP videos is published as `./motion` (React only); Remotion and the other motion components stay in this repository, outside the package, and the video scenes live in the private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)).
 
 ```bash
 npm install @brunosouzas/signwright
@@ -66,6 +66,7 @@ npm install @brunosouzas/signwright
 | `@brunosouzas/signwright` | the pieces, `toSvg`, `pose`, the cover spec helpers and `tokens` |
 | `@brunosouzas/signwright/react` | `toReact`, for React and Remotion (needs `react` 19) |
 | `@brunosouzas/signwright/fonts` | `embedFonts`, for Node: embeds the Source faces a tree's text uses (reads `fonts/`, loads WebAssembly) |
+| `@brunosouzas/signwright/motion` | the circuit board of the EIP videos: `COLORS`, `STROKE`, layout, camera, `Trace`, the board chrome and the `Builder` timeline engine (needs `react` 19, not Remotion; [grammar](docs/circuit-board.md)) |
 | `@brunosouzas/signwright/tokens` | the typed `tokens` object |
 | `@brunosouzas/signwright/tokens.css` | the `--ds-*` custom properties |
 | `@brunosouzas/signwright/tokens.json` | the plain values |
@@ -110,7 +111,7 @@ npm run png -- card.svg --out card.png            # a written SVG as PNG, throug
 
 ## Motion components
 
-`src/brand/` holds React components for [Remotion](https://www.remotion.dev) and their frame logic. They are not in the npm package yet; they are to be published as `./motion`. Until then the videos repository keeps a copy of the folder, so a change here is copied there ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)).
+`src/brand/` holds React components for [Remotion](https://www.remotion.dev) and their frame logic. The circuit board (`src/brand/circuit/`) is published as `./motion`; its grammar (trace weights, colour roles, behaviour rules) is [docs/circuit-board.md](docs/circuit-board.md). The rest of the folder is not in the npm package yet, so the videos repository keeps a copy of it, and a change there is copied ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md), [ADR 0016](docs/adr/0016-motion-subpath-starts-with-the-board.md)).
 
 The components take every colour and size from the tokens, and what is visible at a frame (arrow progress, travelling tokens, focus and dimming, captions, countdown, call results) comes from pure functions in `src/brand/motion.ts`, which the tests check without rendering.
 

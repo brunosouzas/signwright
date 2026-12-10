@@ -35,6 +35,7 @@ export const GROUPS = [
   "bodyDiagram",
   "cast",
   "scene",
+  "circuit",
 ] as const;
 export const TYPES = ["color", "dimension", "frames", "number", "opacity", "fontFamily", "fontWeight"] as const;
 export type TokenType = (typeof TYPES)[number];
@@ -246,6 +247,12 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "scene.pathGap": "dimension",
   "scene.pathWidth": "dimension",
   "scene.pathColor": "color",
+  // The trace weights of the Integration Circuit board, in board units of the
+  // 960 x 500 board (change circuit-motion, ADR 0015).
+  "circuit.trace.idle": "dimension",
+  "circuit.trace.ingress": "dimension",
+  "circuit.trace.flow": "dimension",
+  "circuit.trace.branch": "dimension",
 };
 
 // `surface`, `brand`, `map` and `site` are closed: they hold exactly their

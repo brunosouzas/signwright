@@ -48,6 +48,10 @@
   --ds-cast-emote-pop-mass: 0.7;
   --ds-cast-emote-pop-stiffness: 170;
   --ds-cast-eyes: #FFC98A;
+  --ds-circuit-trace-branch: 2.5px;
+  --ds-circuit-trace-flow: 4.5px;
+  --ds-circuit-trace-idle: 1.75px;
+  --ds-circuit-trace-ingress: 2.5px;
   --ds-color-ink: #121212;
   --ds-color-panel: #F6F3EC;
   --ds-color-ring: #EDE8DE;
