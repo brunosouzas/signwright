@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.22.0](https://github.com/brunosouzas/signwright/compare/v0.21.0...v0.22.0) (2026-12-10)
+
+
+### Features
+
+* circuit board motion module, first ./motion export (SW-388) ([#78](https://github.com/brunosouzas/signwright/issues/78)) ([f98d372](https://github.com/brunosouzas/signwright/commit/f98d372ab44a2341a62388528c204d343a5a9b7d))
+* restore MotherboardHero Remotion spike (SW-383) ([#75](https://github.com/brunosouzas/signwright/issues/75)) ([f450436](https://github.com/brunosouzas/signwright/commit/f450436153bf9c3826edf3c5f7780dfd91e06c65))
+
 ## [0.21.0](https://github.com/brunosouzas/signwright/compare/v0.20.0...v0.21.0) (2026-12-09)
 
 
