@@ -36,6 +36,7 @@ const DEFAULT_BEAT: IdempotentBeat = {
   storeFilled: false,
   gatewayActive: false,
   charged: "0",
+  rejected: "0",
   transactions: "",
   statusLeft: "IDEMPOTENT RECEIVER",
   statusCenter: "delivery 1: order 42",
@@ -259,6 +260,24 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
       >
         {beat.charged}
       </text>
+      {beat.rejected !== undefined ? (
+        <>
+          <text x={gateway.x + gateway.w / 2} y={gateway.y + gateway.h + 62} textAnchor="middle" fill={c.muted} fontSize="8">
+            Duplicates rejected
+          </text>
+          <text
+            x={gateway.x + gateway.w / 2}
+            y={gateway.y + gateway.h + 84}
+            textAnchor="middle"
+            fill={beat.rejected === "0" ? c.muted : c.blocked}
+            fontSize="20"
+            fontWeight="800"
+            style={{ fontFamily: sans }}
+          >
+            {beat.rejected}
+          </text>
+        </>
+      ) : null}
 
       <rect
         x={queue!.x}

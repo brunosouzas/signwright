@@ -498,6 +498,7 @@ function idemBeat(over: Partial<IdempotentBeat> & Pick<IdempotentBeat, "id">): I
     storeFilled: false,
     gatewayActive: false,
     charged: "0",
+    rejected: "0",
     transactions: "",
     statusLeft: "IDEMPOTENT RECEIVER",
     statusCenter: "",
@@ -528,6 +529,7 @@ const IDEM_TIMING = {
   readEnd: 26,
   between: 20,
   readDuplicate: 48,
+  readRecord: 24,
   /** SCN-4: the last 90 frames are identical; a few more for safety. */
   final: 96,
 } as const;
@@ -593,7 +595,6 @@ export function buildIdempotentScene(): IdemFrame[] {
     b.live = { ...idleIdem(), producer: true, queue: true };
     b.set({ ...b.beat, id: `delivery-${n}`, messageKey: "—", keyCheck: "—", keyCheckTone: "muted", statusCenter: `delivery ${n}: order 42`, statusTone: "muted", statusLarge: n === 2 });
     b.handle(queueOut);
-    if (n === 2) b.set({ ...b.beat, queueTag: false });
     b.hold(IDEM_TIMING.readDelivery, queueOut);
     b.move([queueOut, consumerIn], pace.outside, "queueConsumer");
     b.mark({ consumer: true, app: true });
@@ -644,6 +645,10 @@ export function buildIdempotentScene(): IdemFrame[] {
   b.packet = null;
   b.aim("l1", IDEM_TIMING.zoom);
   b.hold(IDEM_TIMING.zoom, null);
+  // On error continue records the duplicate; the flow ends as a success, AUTO mode acknowledges it and the message leaves the queue.
+  b.set({ ...b.beat, id: "recorded", rejected: "1" });
+  b.hold(IDEM_TIMING.readRecord, null);
+  b.set({ ...b.beat, id: "acknowledged", queueTag: false });
   b.hold(IDEM_TIMING.final, null);
 
   return b.frames.map((frame) => ({

@@ -79,6 +79,8 @@ export type IdempotentBeat = {
   statusLeft: string;
   statusCenter: string;
   statusTone: "ok" | "warn" | "err" | "muted" | "blocked";
+  /** "Duplicates rejected" in the payment consumer statement. */
+  rejected?: string;
   /** Large status text for the beats that close the story. */
   statusLarge?: boolean;
   packetIn: boolean;
