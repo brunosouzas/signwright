@@ -78,19 +78,19 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 - **WHEN** `boardLayers(true)` is called
 - **THEN** the three layers are 250 tall and Messaging starts 14 units below them, 888 wide and 96 tall
 
-### Requirement: Application frames and messaging cards
-`appFrame(layer, index, count)` SHALL split the Application layer into `count` stacked frames 10 units apart (one fills it); `messagingCards(msg, count)` places `count` cards of `PIECE.msg` (200 x 36) inside a 16-unit inset of the layer, with equal gaps at both ends and between cards. Both throw a `RangeError` when `count` is below 1, `index` is outside 0 to `count - 1`, or the cards do not fit.
+### Requirement: Application frame and messaging cards
+`appFrame(layer)` SHALL return the inner frame of the one application in the Application layer: 12 units in from each side, 28 from the top and 10 from the bottom. `messagingCards(msg, count)` places `count` cards of `PIECE.msg` (200 x 36) inside a 16-unit inset of the layer, with equal gaps at both ends and between cards, and throws a `RangeError` when `count` is below 1 or the cards do not fit.
 
-#### Scenario: Two applications
-- **WHEN** `appFrame` is called for index 0 and 1 of 2 in the Application layer of `boardLayers(false)`
-- **THEN** the two frames have the same height, the second starts 10 units below the first ends, and both are inside the layer
+#### Scenario: One application
+- **WHEN** `appFrame` is called with the Application layer of `boardLayers(false)`
+- **THEN** the frame is x 180, y 72, 600 wide and 320 tall
 
 #### Scenario: Messaging cards
 - **WHEN** `messagingCards` places 3 cards in the Messaging layer of `boardLayers(true)`
 - **THEN** each card is 200 x 36 and, inside the 16-unit inset, the gaps before, between and after the cards are each 64
 
 #### Scenario: Out of range
-- **WHEN** `appFrame` is called with index 2 of 2 or with count 0, or `messagingCards` with 5 cards in that layer
+- **WHEN** `messagingCards` is called with 0 cards, or with 5 cards in that layer
 - **THEN** each throws a `RangeError` naming the input
 
 ### Requirement: Application row and piece sizes

@@ -45,6 +45,10 @@ without a third copy of the board (roadmap item 13m).
 
 ## Out of scope
 
+- More than one application in the Application layer: the spike drew it but no video used it, so `appFrame` places
+  one application. It enters the module when a video needs it (owner at G1, 2026-12-10: a thing enters signwright
+  only when a second video reuses it).
+
 - The devDependencies: `@remotion/cli` stays for the Remotion Studio of later work; no package is added or removed.
 
 - The scenes: their stories, boards (cards, labels, pattern internals), beats, strings, compositions and renders, and
@@ -69,7 +73,7 @@ without a third copy of the board (roadmap item 13m).
 - **Errors and invalid input:** out-of-range progress is clamped (`revealedPath`, `pointOnPath`, `mixCamera`); a
   polyline with fewer than two points gives an empty path or its only point; zero frames and no routes add nothing.
   A missing or mistyped circuit token fails the token build. A `move` with a speed that is not a positive finite
-  number, an `appFrame` index outside its count and messaging cards that do not fit throw a `RangeError`; in the
+  number, messaging cards that do not fit throw a `RangeError`; in the
   spike the first hung and the others drew outside their layer. The palette, the weights and `boardLayers` take no
   input that can be out of range: their scenarios check the values.
 - **Limits:** the board is 960 x 500 units; every camera rectangle keeps that aspect and stays on the board. An

@@ -1,6 +1,6 @@
 # ADR 0016: `./motion` starts with the circuit board, without Remotion
 
-- Status: proposed (accepted at G1 of SW-388)
+- Status: accepted
 - Date: 2026-12-10
 - Amends: [ADR 0012](0012-videos-in-their-own-repository.md) and [ADR 0015](0015-circuit-board-module.md), on what the first `./motion` release holds and what `brunosouzas-videos` keeps copying
 
@@ -17,7 +17,7 @@ The circuit board (`src/brand/circuit/`) needs only React and the tokens. The re
 
 ## Decision
 
-Option 1, proposed by the agent in SW-388. `./motion` exports `src/brand/circuit/` only, with no import of Remotion or of `src/brand/fonts.ts`.
+Option 1, proposed by the agent in SW-388 and approved by the owner at its G1 on 2026-12-10. `./motion` exports `src/brand/circuit/` only, with no import of Remotion or of `src/brand/fonts.ts`.
 
 ## Consequences
 
