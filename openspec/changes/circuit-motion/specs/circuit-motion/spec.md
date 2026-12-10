@@ -5,29 +5,33 @@ The Integration Circuit board as a motion module: palette, trace weights, layout
 ## ADDED Requirements
 
 ### Requirement: Board palette and frame rate
-The module SHALL export `COLORS`, every value read from the tokens (`traceIdle` is `surface.dark.grid`, `caller` and `ingress` are `color.state.caller`, `application` is `brand.dark.tenavuAccent`, `pattern` and `brand` are `illustration.accent`, `system` is `brand.dark.stackledgerAccent`, `messaging` is `brand.dark.warning`, `ok` is `color.state.healthy`, `err` is `color.state.failure`, `blocked` is `color.state.blocked`), and `FPS` 30.
+The module SHALL export `COLORS` with the spike's keys, every value a token: `board`, `cardIdle`, `cardActive`, `border`, `zoneBorder`, `chipBorder`, `chipBg`, `text`, `muted`, `traceIdle`, `caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging`, `ok`, `warn`, `blocked`, `err`, `screw`, `pageBoard`, `ink`, `grid`; and `FPS`, equal to `tokens.motion.fps` (30).
 
 #### Scenario: Colours come from the tokens
 - **WHEN** `COLORS` is read
-- **THEN** each role above equals its token's value, and no file of `src/brand/circuit/` holds a colour literal
+- **THEN** it has exactly those keys; `traceIdle` is `surface.dark.grid`, `caller` and `ingress` are `color.state.caller`, `application` is `brand.dark.tenavuAccent`, `pattern` and `brand` are `illustration.accent`, `system` is `brand.dark.stackledgerAccent`, `messaging` is `brand.dark.warning`, `ok` is `color.state.healthy`, `warn` is `color.state.transitional`, `blocked` is `color.state.blocked`, `err` is `color.state.failure`, `ice` is `brand.dark.text`; and no file of `src/brand/circuit/` holds a colour literal
 
 #### Scenario: Frame rate
 - **WHEN** `FPS` is read
-- **THEN** it is 30
+- **THEN** it is 30, the value of `tokens.motion.fps`
 
 ### Requirement: Trace weights
-The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, equal to the tokens `circuit.trace.*` (1.75, 2.5, 4.5 and 2.5 board units). No other width for a trace is written in the module.
+The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, equal to the tokens `circuit.trace.*` (1.75, 2.5, 4.5 and 2.5 board units). No file of the module writes a trace width as a number; `Trace` and the legend read `STROKE`.
 
 #### Scenario: Weights from the tokens
 - **WHEN** `STROKE` is read
 - **THEN** it equals `tokens.circuit.trace`: idle 1.75, ingress 2.5, flow 4.5, branch 2.5
 
+#### Scenario: No hand-written trace width
+- **WHEN** the source of `Trace.tsx` is read
+- **THEN** every `strokeWidth` it sets is a `STROKE` value
+
 ### Requirement: Revealed path
 `revealedPath(points, progress)` SHALL return the SVG path of the polyline's prefix from its first point through `progress` (0 to 1) of its length; progress above 1 counts as 1. It SHALL return an empty string when progress is 0 or less, or the polyline has fewer than two points.
 
-#### Scenario: Half of an L-shaped path
-- **WHEN** the points are (0,0), (10,0), (10,10) and progress is 0.5
-- **THEN** the path is `M 0 0 L 10 0`
+#### Scenario: A quarter of an L-shaped path
+- **WHEN** the points are (0,0), (10,0), (10,10) and progress is 0.25
+- **THEN** the path is `M 0 0 L 5 0`
 
 #### Scenario: Nothing to draw
 - **WHEN** progress is 0, or the polyline has one point
@@ -35,7 +39,7 @@ The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, eq
 
 #### Scenario: Progress past the end
 - **WHEN** progress is 1.5 on the L-shaped path
-- **THEN** the path ends at (10,10), the same as at progress 1
+- **THEN** the path is the same as at progress 1 and ends at (10,10)
 
 ### Requirement: Point on a path
 `pointOnPath(points, t)` SHALL return the point at `t` (clamped to 0 to 1) of the polyline's length. With no points it returns (0,0); with one point, or a polyline of zero length, its first point.
@@ -49,11 +53,11 @@ The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, eq
 - **THEN** the point is (0,0), (10,10), and (3,4)
 
 ### Requirement: Trace by role
-The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`) with round caps. The lit colour is `caller` for `ingress` and `ice` otherwise, unless a colour is given; `idle={false}` leaves out the track.
+The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`), round caps, `fill="none"`. The lit colour is `caller` for `ingress` and `ice` otherwise, unless `color` is given; `idle={false}` leaves out the track.
 
 #### Scenario: A flow trace half lit
 - **WHEN** a `flow` trace is drawn with progress 0.5
-- **THEN** it has an idle path at width 1.75 and a lit path at width 4.5 in `ice` ending half way
+- **THEN** it has an idle path at width 1.75 and a lit path at width 4.5 in `ice` ending half way, both with `fill="none"`
 
 #### Scenario: Not lit yet
 - **WHEN** an `ingress` trace is drawn with progress 0
@@ -64,7 +68,7 @@ The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` i
 - **THEN** only the lit path is drawn, at width 4.5 in that colour
 
 ### Requirement: Board layers
-`boardLayers(showMessaging)` SHALL place Ingress, Application and Systems side by side on the 960 x 500 board, with the status band at y 418. Without messaging the three layers are 358 units tall and `messaging` is null; with it they are 250 and Messaging spans 888 units under them.
+The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, which places Ingress, Application and Systems side by side, with the status band at y 418. Without messaging the three layers are 358 units tall and `messaging` is null; with it they are 250 and Messaging spans 888 units under them.
 
 #### Scenario: Without messaging
 - **WHEN** `boardLayers(false)` is called
@@ -74,12 +78,27 @@ The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` i
 - **WHEN** `boardLayers(true)` is called
 - **THEN** the three layers are 250 tall and Messaging starts 14 units below them, 888 wide and 96 tall
 
+### Requirement: Application frames and messaging cards
+`appFrame(layer, index, count)` SHALL split the Application layer into `count` stacked frames 10 units apart (one frame fills it); `messagingCards(msg, count)` places `count` cards of `PIECE.msg` (200 x 36) in the Messaging layer with equal gaps.
+
+#### Scenario: Two applications
+- **WHEN** `appFrame` is called for index 0 and 1 of 2 in the Application layer of `boardLayers(false)`
+- **THEN** the two frames have the same height, the second starts 10 units below the first ends, and both are inside the layer
+
+#### Scenario: Messaging cards
+- **WHEN** `messagingCards` places 3 cards in the Messaging layer of `boardLayers(true)`
+- **THEN** each card is 200 x 36 and the gaps between and beside them are equal
+
 ### Requirement: Application row and piece sizes
-`appRow(app, before, after, size)` SHALL place `before` and `after` small cards of one size (`PIECE.appSmall`, or `appSmallCompact`) and one pattern between them, with equal gaps at both ends and between pieces; the pattern height is `PIECE.patternH`, `patternHTall` or `patternHCompact`. `edgeCard` centres a `PIECE.edge` card in its column on the flow line.
+`appRow(app, before, after, size)` SHALL place `before` and `after` small cards (`PIECE.appSmall`, or `appSmallCompact`) and one pattern between them, with equal gaps at both ends and between pieces, while the pattern is at least 120 wide; the pattern is never narrower than 120. Its height is `PIECE.patternH`, `patternHTall` or `patternHCompact`. `edgeCard` centres a `PIECE.edge` card in its column on the flow line.
 
 #### Scenario: Equal gaps
 - **WHEN** one card before and one after are placed in the application frame of `boardLayers(false)`
 - **THEN** the gap before the first card, between the pieces and after the last card is the same, and both cards have the flow line at their vertical centre
+
+#### Scenario: Too many cards
+- **WHEN** four cards before and three after are placed in that frame
+- **THEN** the pattern is 120 wide (the row is wider than the frame; the board must not ask for it)
 
 #### Scenario: Pattern sizes
 - **WHEN** the row is placed with `standard`, `tall` and `compact`
@@ -90,40 +109,52 @@ The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` i
 - **THEN** the card is 96 x 44, centred in the layer and on the line
 
 ### Requirement: Camera framing
-`cameraFor(level, app, pattern)` SHALL return the whole board for `l1`, a frame around the application for `l2` and around the pattern for `l3`, each with the board's aspect and inside the board. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep); `viewBoxOf` writes a rectangle as an SVG `viewBox`.
+`cameraFor(level, app, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`, a frame around the application for `l2` and around the pattern for `l3`, each with the board's aspect and inside the board. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
 
 #### Scenario: Levels keep aspect and stay on the board
 - **WHEN** `cameraFor` is called with `l1`, `l2` and `l3` for the application and pattern of an `appRow`
-- **THEN** `l1` is `0 0 960 500`, and each rectangle has the ratio 960:500 and lies inside the board
+- **THEN** `viewBoxOf` of `l1` is `0 0 960 500`, and each rectangle's ratio is 1.92 within 0.001 and lies inside the board
 
 #### Scenario: Mixing
 - **WHEN** `mixCamera(a, b, t)` is called with t 0, 0.5 and 1
 - **THEN** it returns `a`, the midpoint of `a` and `b`, and `b`
 
+#### Scenario: Mixing out of range
+- **WHEN** `mixCamera(a, b, t)` is called with t -1 and 2, or `viewBoxOf()` with no rectangle
+- **THEN** it returns `a` and `b`, and `0 0 960 500`
+
 ### Requirement: Board chrome and legend
-The module SHALL export `BoardShell` (the board with its grid and screws, framed by a camera), `Zone` (a title and an optional subtitle), `LayerZones`, `Pad` and `StatusAndLegend`. `baseLegend(omit)` lists the legend items in order (the `ingress` line, the `flow` bar, the layer squares, the `message` dot, `success`) without the labels in `omit`.
+The module SHALL export `BoardShell` (props `gridId`, `camera`, `padding`, default `3.5%`: the board with grid and screws in a `div` filling its parent), `Zone` (title, optional subtitle), `LayerZones`, `Pad` and `StatusAndLegend`. `baseLegend(omit)` lists the `ingress` line, the `flow` bar, the layer squares, the `message` dot and `success`, without the labels in `omit`.
 
 #### Scenario: Legend starts with the trace weights
-- **WHEN** `baseLegend()` is read
-- **THEN** its first two items are the `ingress` line and the `flow` bar, and the legend draws them at `STROKE.ingress` and `STROKE.flow`
+- **WHEN** `baseLegend()` is read and `StatusAndLegend` is rendered with it
+- **THEN** its first two items are the `ingress` line and the `flow` bar, drawn at `STROKE.ingress` and `STROKE.flow`
 
 #### Scenario: Omitted items
 - **WHEN** `baseLegend(["pattern", "messaging"])` is read
 - **THEN** neither label is in the list and the others keep their order
 
+#### Scenario: Shell framed by a camera
+- **WHEN** `BoardShell` is rendered with the `l3` camera and no padding
+- **THEN** its `svg` has that camera's `viewBox` and its `div` has padding `3.5%`
+
 ### Requirement: Timeline moves and lit traces
-`Builder` SHALL build a frame list: `move(points, speed, id?, reveal?)` moves the packet along the points, one frame per step of about `speed` units (at least 4 per segment), and lights trace `id` as it is crossed; `light` never lowers a trace's value. Each frame holds the beat, camera, packet, parallel packets, traces and live state.
+`Builder` SHALL build a frame list: `move(points, speed, id?, reveal?)` moves the packet along the points, one frame per step of about `speed` units (at least 4 per segment), and lights trace `id`: per segment (`segment`, the default) or by length along the whole path (`path`). `light` never lowers a trace's value.
 
 #### Scenario: Packet stays on the path and traces never dim
 - **WHEN** a builder moves along a three-point path with a trace id, then along another path that crosses the same trace id again
 - **THEN** every packet lies on its path, the trace's value never decreases from one frame to the next, and it is 1 after the first move
 
+#### Scenario: Reveal by path
+- **WHEN** a two-segment path of equal segments is moved with `reveal` `path`
+- **THEN** the trace value is 0.5 on the frame the packet reaches the middle point
+
 #### Scenario: Short segment
 - **WHEN** a segment shorter than `speed` is moved
 - **THEN** it still takes 4 frames
 
-### Requirement: Timeline holds, handling and state
-`Builder` SHALL add these frames: `hold(n, packet?)` adds n frames; `handle(exit)` hides the packet for 5 frames then shows it on the exit pad; `mark(partial)` merges into the live state and `set(beat)` replaces the beat for the frames that follow; `animate(n, step)` merges `step(t)` into the live state on each of n frames, t from 1/n to 1.
+### Requirement: Timeline frames and state
+Each frame SHALL hold copies of `beat`, `camera`, `packet`, `extras`, `traces` and `live`; these and `frames` are public fields a scene may set or read. `hold(n, packet?)` adds n frames; `handle(exit)` hides the packet for 5 frames then shows it on `exit`; `mark` merges into `live`; `set` replaces `beat`; `animate(n, step)` merges `step(t)` into `live` on each of n frames, t from 1/n to 1, packet unchanged.
 
 #### Scenario: Handling a call
 - **WHEN** `handle(exit)` is called
@@ -134,30 +165,43 @@ The module SHALL export `BoardShell` (the board with its grid and screws, framed
 - **THEN** the earlier frames keep the live state they had
 
 #### Scenario: Animate
-- **WHEN** `animate(4, t => ({ lift: t }))` is called
-- **THEN** 4 frames are added whose `live.lift` is 0.25, 0.5, 0.75 and 1
+- **WHEN** `animate(4, t => ({ lift: t }))` is called while the packet is at a point
+- **THEN** 4 frames are added whose `live.lift` is 0.25, 0.5, 0.75 and 1, each with the packet at that point
+
+#### Scenario: Zero frames
+- **WHEN** `hold(0)` or `animate(0, step)` is called
+- **THEN** no frame is added
 
 ### Requirement: Parallel packets
-`moveAll(routes, speed)` SHALL move one packet per route at once, all arriving on the same frame; the first route's packet is `packet` and the others are `extras`, which are empty again after the move. Each route's trace lights as it is crossed.
+`moveAll(routes, speed)` SHALL move one packet per route at once, all arriving on the same frame; the first route's packet is `packet` and the others are `extras`, which are empty again after the move. Each route's trace lights as it is crossed. With no routes it adds no frame.
 
 #### Scenario: Fan-out arrives together
 - **WHEN** two routes of different lengths are moved together
 - **THEN** on the last frame each packet is at the end of its route, and the frame after the move has no extras
 
+#### Scenario: No routes
+- **WHEN** `moveAll([], 10)` is called
+- **THEN** no frame is added and `packet` is unchanged
+
 ### Requirement: Camera moves in the timeline
-`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, app, pattern)` over the next n frames the builder adds, whatever adds them, and keep it there.
+`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, app, pattern)` (with `l1`, `l2` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; the builder's constructor takes the beat, traces, live state, application frame and pattern box.
 
 #### Scenario: Zoom while moving
 - **WHEN** `aim("l3", 10)` is followed by a move of 20 frames
 - **THEN** the camera reaches the L3 frame on the tenth of those frames and keeps it on the rest
 
-#### Scenario: Zero frames
+#### Scenario: Aim over zero frames
 - **WHEN** `aim("l1", 0)` is followed by one hold frame
 - **THEN** that frame's camera is the L1 frame
 
 ### Requirement: A scene-free, Remotion-free module
-No file of `src/brand/circuit/` SHALL import `remotion`, `@remotion/*`, `src/brand/fonts.ts` or a module outside `src/brand/circuit/` other than React and the generated tokens, and none names a scene (Circuit Breaker, Idempotent Receiver, home).
+No file of `src/brand/circuit/` SHALL import anything but `react`, the generated tokens or a file of the folder, and no file SHALL contain a scene's name (`CircuitBreaker`, `Circuit Breaker`, `Idempotent`, `HomeLoop`, `home loop`, `motherboard`, any case), in code or comments.
 
-#### Scenario: Imports of the module
-- **WHEN** the import specifiers of every file in `src/brand/circuit/` are read
-- **THEN** each is `react`, `react/jsx-runtime`, the generated tokens or a file of the folder
+#### Scenario: Imports and names in the module
+- **WHEN** every file in `src/brand/circuit/` is read
+- **THEN** each import specifier is `react`, `react/jsx-runtime`, the generated tokens or a file of the folder, and no scene name above appears
+
+#### Scenario: A forbidden import
+- **GIVEN** the check run on a text that imports `remotion`, or one with a comment naming the Circuit Breaker
+- **WHEN** the check reads it
+- **THEN** it reports that file
