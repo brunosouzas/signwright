@@ -15,6 +15,7 @@ A component starts on the idle border. It takes its layer colour only when the p
 | Success status | green | `color.state.healthy` |
 | Failure status | red | `color.state.failure` |
 | Transition status | yellow | `color.state.transitional` |
+| Blocked or ignored (Idempotent Receiver duplicate) | orange | `color.state.blocked` |
 
 The application frame uses the application colour, not the pattern orange. The pattern uses brand orange because it is the subject of the video.
 

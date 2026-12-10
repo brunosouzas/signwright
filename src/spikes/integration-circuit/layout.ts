@@ -70,7 +70,7 @@ export type IdempotentBeat = {
   title: string;
   messageKey: string;
   keyCheck: string;
-  keyCheckTone: "ok" | "warn" | "err" | "muted";
+  keyCheckTone: "ok" | "warn" | "err" | "muted" | "blocked";
   storeLabel: string;
   storeFilled: boolean;
   gatewayActive: boolean;
@@ -78,7 +78,9 @@ export type IdempotentBeat = {
   transactions: string;
   statusLeft: string;
   statusCenter: string;
-  statusTone: "ok" | "warn" | "err" | "muted";
+  statusTone: "ok" | "warn" | "err" | "muted" | "blocked";
+  /** Large status text for the beats that close the story. */
+  statusLarge?: boolean;
   packetIn: boolean;
   packetToGateway: boolean;
   queueTag: boolean;

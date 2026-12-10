@@ -29,6 +29,8 @@ export const COLORS = {
   messaging: dark.warning,
   ok: state.healthy,
   warn: state.transitional,
+  /** The book diagram paints "Ignore the duplicate" in the blocked colour. */
+  blocked: state.blocked,
   err: state.failure,
   screw: dark.warning,
   pageBoard: dark.bg,

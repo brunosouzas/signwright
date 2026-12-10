@@ -48,6 +48,7 @@ const DEFAULT_BEAT: IdempotentBeat = {
 function toneColor(tone: IdempotentBeat["statusTone"], c: typeof COLORS): string {
   if (tone === "ok") return c.ok;
   if (tone === "warn") return c.warn;
+  if (tone === "blocked") return c.blocked;
   if (tone === "err") return c.err;
   return c.muted;
 }
@@ -69,7 +70,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
   const view = camera ?? cameraFor(cameraLevel, app, IDEM_PATTERN);
   const msg = layers.messaging!;
   const [queue, topic, dlq] = messagingCards(msg);
-  const patternStroke = live ? (live.pattern ? c.pattern : c.border) : beat.keyCheckTone === "warn" ? c.warn : c.brand;
+  const patternStroke = live ? (live.pattern ? c.pattern : c.border) : beat.keyCheckTone === "blocked" ? c.blocked : c.brand;
   const gatewayStroke = live
     ? live.gatewayStatus === "ok"
       ? c.ok
@@ -110,8 +111,8 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
   const { node: keyNode, storePad, keyW, keyGap, keysX } = idemKeyNode(pattern, flowY);
   const chipY = pattern.y + 20;
   const storeEvent = live?.storeEvent ?? null;
-  const storeStroke = storeEvent === "write" ? c.ok : storeEvent === "hit" ? c.warn : c.chipBorder;
-  const nodeStroke = !live?.pattern ? c.border : storeEvent === "hit" ? c.warn : c.pattern;
+  const storeStroke = storeEvent === "write" ? c.ok : storeEvent === "hit" ? c.blocked : c.chipBorder;
+  const nodeStroke = !live?.pattern ? c.border : storeEvent === "hit" ? c.blocked : c.pattern;
   const patternPad = live?.pattern ? "brand" : "idle";
 
   return (
@@ -251,7 +252,7 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         x={gateway.x + gateway.w / 2}
         y={gateway.y + gateway.h + 38}
         textAnchor="middle"
-        fill={c.ok}
+        fill={beat.charged === "0" ? c.muted : c.ok}
         fontSize="20"
         fontWeight="800"
         style={{ fontFamily: sans }}
@@ -409,9 +410,10 @@ export const IdempotentReceiverBoard: React.FC<IdempotentReceiverBoardProps> = (
         left={beat.statusLeft}
         center={beat.statusCenter}
         centerColor={toneColor(beat.statusTone, c)}
+        centerFontSize={live ? (beat.statusLarge ? 30 : 14) : undefined}
         extraLegend={
           <>
-            <rect x="456" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.warn} strokeWidth="1.5" />
+            <rect x="456" y="-4" width="7" height="7" rx="1" fill="none" stroke={c.blocked} strokeWidth="1.5" />
             <text x="468" y="4" fill={c.muted} fontSize="9">
               duplicate
             </text>
