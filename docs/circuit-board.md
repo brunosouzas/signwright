@@ -4,7 +4,7 @@ The Integration Circuit board is the stage of the EIP videos: one board of 960 x
 
 This page is the board's grammar. Every scene follows it, and a change to it is a visual change the owner approves from renders.
 
-[ADR 0018](adr/0018-motherboard-parts-and-patterns.md) changes how components, patterns and the background are drawn, and behaviour rules 1, 3 and 4. Until its change ships (SW-411), this page describes what is published.
+[ADR 0018](adr/0018-motherboard-parts-and-patterns.md) changes how components, patterns and the background are drawn, and behaviour rules 1 to 4. Until its change ships (SW-411), this page describes what is published.
 
 ## What the module gives a scene
 
