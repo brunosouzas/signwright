@@ -5,6 +5,7 @@
 - Amends: [ADR 0012](0012-videos-in-their-own-repository.md), for spikes only: a spike under `src/spikes/` may hold a Remotion root and compositions until roadmap item 13m removes it; no video file is committed
 - Amended by: [ADR 0016](0016-motion-subpath-starts-with-the-board.md) (consequence step 3: `brunosouzas-videos` keeps its copy of `src/brand/` outside `circuit/`). The spikes were removed by 13m (SW-388)
 - Amended by: [ADR 0017](0017-colour-roles-orange-is-a-state.md) (the board's colour roles: no product, brand or state colour marks a layer)
+- Amended by: [ADR 0018](0018-motherboard-parts-and-patterns.md) (proposed: how components and patterns are drawn, and behaviour rules 1 and 3)
 
 ## Context
 
