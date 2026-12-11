@@ -12,6 +12,8 @@ Orange did six jobs (brand accent, blocked, fail-fast, arrows, the message token
 - `studio-board-r2.html`: round 2, the dead-letter story on a sketch of the motherboard in both themes (`board.py`), the 390 px grayscale test, NACK options, the four states in both themes, the parent colour in chrome only, a data palette.
 - `critique-2026-12-11.md`: both rounds (CRIT-1), with the owner's words.
 
+The boards and the critique are in Portuguese, the owner's studio language (as in the 2026-12-10 site chrome spike). Frames 2 and 5 of the round-2 board show treatments the critique rejected (the consumer green on the happy path; the whole DLQ orange and the Tax service still at full red): ADR 0017 rule 3 is the decision, not these frames.
+
 ## View
 
 ```sh

@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-03
-- Amended by [ADR 0017](0017-colour-roles-orange-is-a-state.md): the parent signs in ink for now; its colour and symbol return in the symbol studio
+- Amended by [ADR 0017](0017-colour-roles-orange-is-a-state.md): outside the marks the parent signs in ink; the marks keep this construction until the symbol studio replaces them
 - Amends: [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (the `tenavuAccent` role), [ADR 0007](0007-mira-and-the-pillar-cast.md) (stackledger has no parent reference), for marks only, and [ADR 0009](0009-one-piece-grammar.md) (one accent)
 
 ## Context
