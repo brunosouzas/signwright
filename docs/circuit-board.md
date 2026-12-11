@@ -52,7 +52,7 @@ A component starts on the idle border. It takes its layer colour only when the p
 | Transition status | yellow | `color.state.transitional` | `warn` |
 | Blocked or ignored | orange | `color.state.blocked` | `blocked` |
 
-The application frame uses the application colour, not the pattern orange; the pattern uses brand orange because it is the subject of the video. Green and red on a system show the outcome of the call and replace the system colour while that status is visible.
+[ADR 0017](adr/0017-colour-roles-orange-is-a-state.md) changes these roles (SW-409): no product, brand or state colour marks a layer, and colour goes only to whoever holds a state. Until that change ships, the values below hold. The application frame uses the application colour, not the pattern orange; the pattern uses brand orange because it is the subject of the video. Green and red on a system show the outcome of the call and replace the system colour while that status is visible.
 
 ## Behaviour rules
 

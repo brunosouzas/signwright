@@ -1,0 +1,155 @@
+{
+  "id": "dlq-b",
+  "format": "diagram",
+  "height": 250,
+  "title": "Dead letter channel, colour sample (exploration)",
+  "description": "Exploration only: a message is rejected by the consumer and the broker moves it to the dead letter queue.",
+  "rings": {
+    "cx": 280,
+    "cy": 125
+  },
+  "pieces": [
+    {
+      "piece": "messageArrow",
+      "from": [
+        140,
+        63
+      ],
+      "to": [
+        208,
+        63
+      ],
+      "curve": "straight",
+      "width": 2.1
+    },
+    {
+      "piece": "messageArrow",
+      "from": [
+        342,
+        63
+      ],
+      "to": [
+        408,
+        63
+      ],
+      "curve": "straight",
+      "width": 2.1
+    },
+    {
+      "piece": "messageArrow",
+      "from": [
+        262,
+        40
+      ],
+      "controls": [
+        [
+          240,
+          2
+        ],
+        [
+          120,
+          2
+        ]
+      ],
+      "to": [
+        90,
+        38
+      ],
+      "kind": "failure",
+      "width": 2.1
+    },
+    {
+      "piece": "messageArrow",
+      "from": [
+        80,
+        88
+      ],
+      "to": [
+        80,
+        168
+      ],
+      "curve": "straight",
+      "dashed": true,
+      "width": 2.1
+    },
+    {
+      "piece": "queueNode",
+      "x": 20,
+      "y": 40,
+      "width": 120,
+      "height": 46,
+      "text": [
+        "invoice queue"
+      ]
+    },
+    {
+      "piece": "diagramBox",
+      "x": 210,
+      "y": 40,
+      "width": 130,
+      "height": 46,
+      "text": [
+        "Invoice consumer"
+      ]
+    },
+    {
+      "piece": "diagramBox",
+      "x": 410,
+      "y": 40,
+      "width": 130,
+      "height": 46,
+      "text": [
+        "Tax service"
+      ]
+    },
+    {
+      "piece": "diagramBox",
+      "x": 150,
+      "y": 6,
+      "width": 58,
+      "height": 22,
+      "text": [
+        "NACK"
+      ],
+      "shape": "pill",
+      "fill": "color.state.failure",
+      "textSize": 10
+    },
+    {
+      "piece": "queueNode",
+      "x": 20,
+      "y": 170,
+      "width": 120,
+      "height": 46,
+      "text": [
+        "DLQ"
+      ],
+      "fill": "illustration.codePanel"
+    },
+    {
+      "piece": "diagramBox",
+      "x": 152,
+      "y": 182,
+      "width": 62,
+      "height": 24,
+      "text": [
+        "order"
+      ],
+      "shape": "pill",
+      "textSize": 11
+    },
+    {
+      "piece": "diagramBox",
+      "x": 440,
+      "y": 100,
+      "width": 100,
+      "height": 28,
+      "text": [
+        "timeout"
+      ],
+      "shape": "pill",
+      "fill": "color.state.failure",
+      "textSize": 11
+    }
+  ]
+}

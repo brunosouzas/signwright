@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estúdio de cor, rodada 2 — exploração (SW-408)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F6F3EC; --card:#FFFFFF; --ink:#121212; --muted:#5C5852; --border:#D7D1C5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 'IBM Plex Sans', sans-serif; }
+  main { max-width:1500px; margin:0 auto; padding:40px 32px 80px; }
+  h1 { font:700 34px/1.15 'IBM Plex Serif', serif; margin:0 0 6px; }
+  h2 { font:600 13px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:48px 0 14px; padding-top:14px; border-top:1px solid var(--border); }
+  h3 { font:700 18px/1.2 'IBM Plex Serif', serif; margin:0 0 6px; }
+  .tag { display:inline-block; font:600 11px/1 'IBM Plex Mono', monospace; padding:5px 8px; border:1.5px solid var(--ink); border-radius:999px; background:#fff; }
+  .lede { max-width:960px; color:var(--muted); }
+  code { font:13px 'IBM Plex Mono', monospace; background:#EDE8DE; padding:1px 4px; border-radius:4px; }
+  .card { background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:16px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; }
+  ul { margin:6px 0; padding-left:20px; } li { margin:3px 0; }
+  .note { font-size:12.5px; color:var(--muted); margin:6px 0 0; }
+  .frames { display:grid; grid-template-columns:110px repeat(5, 1fr); gap:10px; align-items:start; }
+  .frames img { width:100%; display:block; border-radius:10px; }
+  .frames .cap { font-size:12.5px; margin-top:4px; }
+  .rowhead { font:600 12px/1.3 'IBM Plex Mono'; color:var(--muted); padding-top:6px; }
+  .gray img { filter:grayscale(1); }
+  .small { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+  .small figure { margin:0; width:390px; }
+  .small img { width:390px; border-radius:8px; display:block; }
+  figcaption { font-size:12px; color:var(--muted); margin-top:4px; }
+  table { border-collapse:collapse; font-size:13.5px; width:100%; }
+  td, th { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  th { font:600 11.5px 'IBM Plex Mono'; color:var(--muted); }
+  .chip { display:inline-flex; align-items:center; gap:6px; font:700 13px 'IBM Plex Sans'; padding:5px 12px; border-radius:999px; border:2.5px solid #121212; color:#121212; }
+  .dk { background:#121110; border-radius:8px; padding:6px 10px; display:inline-block; }
+  .parents { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .chrome { border-radius:10px; padding:12px; font-size:13px; margin-top:8px; }
+  .chrome .bar { display:flex; align-items:center; gap:8px; padding-bottom:10px; margin-bottom:10px; }
+  .chrome .bar b { font-size:14px; }
+  .chrome .bar span { margin-left:auto; font-size:12px; opacity:.75; }
+  .chrome p { margin:0 0 8px; }
+  .endcard { border-radius:10px; height:110px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; font:600 12px 'IBM Plex Mono'; margin-top:8px; }
+  .sw { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw div { width:92px; font:11px/1.3 'IBM Plex Mono'; }
+  .sw i { display:block; height:40px; border-radius:8px; border:1.5px solid var(--ink); margin-bottom:4px; }
+  .q { background:var(--card); border:1.5px solid var(--ink); border-radius:14px; padding:18px 22px; }
+  .q ol li { margin:10px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<span class="tag">EXPLORAÇÃO · nada daqui vai para o pacote (DIV-2)</span>
+<h1>Estúdio de cor, rodada 2 — o laranja é do estado</h1>
+<p class="lede">SW-408 · 2026-12-11. Rodada 1: <a href="studio-board.html">quadro</a> e <a href="critique-2026-12-11.md">crítica</a>. A placa abaixo é um esboço à mão (<code>board.py</code>) para testar cor; a forma de cada componente é assunto do estúdio da placa, e o <code>b</code> é só um marcador do símbolo, que também vai ser redesenhado.</p>
+
+<h2>O que a rodada 1 decidiu</h2>
+<div class="cards">
+  <div class="card"><ul>
+    <li><b>O laranja sai da marca-mãe e fica com o estado</b> (bloqueado). B saiu.</li>
+    <li><b>O símbolo do pai pode mudar.</b></li>
+    <li><b>A seta laranja não fica:</b> vem do mesmo gesto do elenco, que vai ser refeito. Setas e canos dentro do quadro ficam em tinta.</li>
+  </ul></div>
+  <div class="card"><ul>
+    <li>Uma falha e um sucesso, valores para os dois temas (tabela abaixo).</li>
+    <li>Estado sempre com sinal. Mensagem e papéis neutros: o azul <code>caller</code> e o coral <code>backend</code> saem.</li>
+    <li>Produto é tema, nunca cor de camada da placa.</li>
+  </ul></div>
+</div>
+
+<h2>A placa-mãe: forma diz o que é, cor diz o que aconteceu</h2>
+<p class="lede">A história da dead letter em cinco quadros. Fila = pente de memória (as células guardam as mensagens), aplicação = chip, sistema externo = conector de borda. A mensagem é um pacote branco. O componente inteiro muda de cor no evento e ganha um sinal; o traço só acende (mais grosso, em tinta) onde a mensagem passa. Fundo: furos, capacitores e resistores em baixo contraste, fora de todo caminho.</p>
+<div class="frames">
+  <div></div>
+  <div class="cap"><b>1</b> · a mensagem sai da fila</div>
+  <div class="cap"><b>2</b> · caminho feliz: o sistema respondeu</div>
+  <div class="cap"><b>3</b> · Tax service não respondeu</div>
+  <div class="cap"><b>4</b> · NACK: a mensagem volta (movimento, sem cor)</div>
+  <div class="cap"><b>5</b> · estacionada na DLQ</div>
+  <div class="rowhead">claro</div>
+  <img src="assets/board-claro-1.png" alt=""><img src="assets/board-claro-2.png" alt=""><img src="assets/board-claro-3.png" alt=""><img src="assets/board-claro-4.png" alt=""><img src="assets/board-claro-5.png" alt="">
+  <div class="rowhead">escuro</div>
+  <img src="assets/board-escuro-1.png" alt=""><img src="assets/board-escuro-2.png" alt=""><img src="assets/board-escuro-3.png" alt=""><img src="assets/board-escuro-4.png" alt=""><img src="assets/board-escuro-5.png" alt="">
+</div>
+
+<h3 style="margin-top:28px">O teste: 390 px, parado, em cinza</h3>
+<p class="note">Se em cinza ainda dá para dizer onde a mensagem está e o que aconteceu, a cena conta a história também pela forma e pelo sinal.</p>
+<div class="small gray" style="margin-top:10px">
+  <figure><img src="assets/board-claro-3.png" alt=""><figcaption>3 em cinza: o ✕ diz que o Tax service falhou.</figcaption></figure>
+  <figure><img src="assets/board-claro-5.png" alt=""><figcaption>5 em cinza: o ❚❚ e o pacote na célula dizem “estacionada”.</figcaption></figure>
+  <figure><img src="assets/board-escuro-5.png" alt=""><figcaption>5, placa escura, em cinza.</figcaption></figure>
+</div>
+
+<h2>NACK: o que ele é (decisão sua)</h2>
+<div class="cards">
+  <div class="card"><h3>1 · Neutro com sinal ↩</h3><p><span class="chip" style="background:#fff">↩ NACK</span></p><p class="note">O NACK é um movimento: a mensagem volta para ser entregue de novo. A falha já está no componente que falhou (o ✕ do Tax service). É o que o quadro 4 mostra.</p></div>
+  <div class="card"><h3>2 · Laranja, bloqueado</h3><p><span class="chip" style="background:#FF8A3D">❚❚ NACK</span></p><p class="note">Diz “retido, esperando nova entrega”. Mas o laranja aparece antes de a mensagem estar de fato parada, e depois a DLQ fica com a mesma cor.</p></div>
+  <div class="card"><h3>3 · Vermelho, falha</h3><p><span class="chip" style="background:#E04848">✕ NACK</span></p><p class="note">Diz “deu errado”. Mas quem falhou foi o sistema, não a mensagem; duas coisas vermelhas no quadro dividem a atenção.</p></div>
+</div>
+
+<h2>Os quatro estados, nos dois temas</h2>
+<table>
+  <tr><th>Estado</th><th>Preenchimento (desenho e placa, texto em tinta)</th><th>Texto no claro</th><th>Texto no escuro</th><th>Sinal</th></tr>
+  <tr><td><b>ok</b></td><td><span class="chip" style="background:#3DDC84">#3DDC84</span> 10,5:1</td><td style="color:#2B7A4B;font-weight:700">#2B7A4B · 4,75:1</td><td><span class="dk" style="color:#5BBF86;font-weight:700">#5BBF86 · 8,3:1</span></td><td>✓</td></tr>
+  <tr><td><b>em teste</b></td><td><span class="chip" style="background:#FFD25A">#FFD25A</span> 13,0:1</td><td style="color:#8F5F00;font-weight:700">#8F5F00 · 4,98:1</td><td><span class="dk" style="color:#EBB34B;font-weight:700">#EBB34B · 9,95:1</span></td><td>◐</td></tr>
+  <tr><td><b>bloqueado</b></td><td><span class="chip" style="background:#FF8A3D">#FF8A3D</span> 8,0:1</td><td style="color:#A34A00;font-weight:700">#A34A00 · 5,36:1</td><td><span class="dk" style="color:#FFA366;font-weight:700">#FFA366 · 9,6:1</span></td><td>❚❚</td></tr>
+  <tr><td><b>falhou</b></td><td><span class="chip" style="background:#E04848">#E04848</span> 4,63:1</td><td style="color:#B3261E;font-weight:700">#B3261E · 5,9:1</td><td><span class="dk" style="color:#FF8080;font-weight:700">#FF8080 · 7,8:1</span></td><td>✕</td></tr>
+</table>
+<p class="note">O fail-fast vira “bloqueado” com o próprio rótulo. Saem: o laranja escuro do failFast, o magenta <code>#A1124B</code>, o coral do backend e o azul do caller como estado. Contraste do texto sobre o creme <code>#F6F3EC</code> e sobre a placa escura <code>#121110</code>.</p>
+
+<h2>A cor do pai, só no chrome</h2>
+<p class="lede">Dentro de um quadro, o pai não tem cor em nenhuma das três. A diferença está no cabeçalho, nos links e na assinatura do vídeo. Candidatas longe de todo estado e dos dois produtos (violeta e magenta foram medidos e descartados: o violeta fica perto do azul do stackledger, o magenta escuro se confunde com outra cor sob daltonismo, ΔE 5,8).</p>
+<div class="parents">
+  <div class="card"><h3>Tinta (sem cor)</h3><p class="note">O pai assina como um editor: preto no creme. Toda cor da casa vem do conteúdo e dos produtos.</p>
+    <div class="chrome" style="background:#F6F3EC;border:1px solid #D7D1C5"><div class="bar"><b style="font:800 20px 'IBM Plex Sans'">b<span style="color:#121212">•</span></b><b>Bruno Souza</b><span>Blog · Wiki</span></div><p>Leia o <a href="#" style="color:#121212;text-decoration-thickness:2px">guia de padrões</a>.</p></div>
+    <div class="chrome" style="background:#121110;color:#F1EEE8"><div class="bar"><b style="font:800 20px 'IBM Plex Sans'">b<span style="color:#F1EEE8">•</span></b><b>Bruno Souza</b><span>Blog · Wiki</span></div><p>Leia o <a href="#" style="color:#F1EEE8;text-decoration-thickness:2px">guia de padrões</a>.</p></div>
+    <div class="endcard" style="background:#121110;color:#ADA79D"><b style="font:800 28px 'IBM Plex Sans';color:#F1EEE8">b•</b>by Bruno Souza</div></div>
+  <div class="card"><h3>Ameixa</h3><p class="note">Claro <code>#5B2A86</code> (8,9:1) · escuro <code>#C39BEA</code> (8,3:1). Menor distância de um estado ou produto: ΔE 31; 28 com daltonismo.</p>
+    <div class="chrome" style="background:#F6F3EC;border:1px solid #D7D1C5"><div class="bar"><b style="font:800 20px 'IBM Plex Sans'">b<span style="color:#5B2A86">•</span></b><b>Bruno Souza</b><span>Blog · Wiki</span></div><p>Leia o <a href="#" style="color:#5B2A86">guia de padrões</a>.</p></div>
+    <div class="chrome" style="background:#121110;color:#F1EEE8"><div class="bar"><b style="font:800 20px 'IBM Plex Sans'">b<span style="color:#C39BEA">•</span></b><b>Bruno Souza</b><span>Blog · Wiki</span></div><p>Leia o <a href="#" style="color:#C39BEA">guia de padrões</a>.</p></div>
+    <div class="endcard" style="background:#121110;color:#ADA79D"><b style="font:800 28px 'IBM Plex Sans';color:#F1EEE8">b<span style="color:#C39BEA">•</span></b>by Bruno Souza</div></div>
+  <div class="card"><h3>Berinjela</h3><p class="note">Claro <code>#4A2350</code> (11,5:1) · escuro <code>#D6A6DE</code> (9,3:1). Quase tinta no texto; a cor aparece na lua e nos links. ΔE 54 de tudo; 19 com daltonismo.</p>
+    <div class="chrome" style="background:#F6F3EC;border:1px solid #D7D1C5"><div class="bar"><b style="font:800 20px 'IBM Plex Sans'">b<span style="color:#4A2350">•</span></b><b>Bruno Souza</b><span>Blog · Wiki</span></div><p>Leia o <a href="#" style="color:#4A2350">guia de padrões</a>.</p></div>
+    <div class="chrome" style="background:#121110;color:#F1EEE8"><div class="bar"><b style="font:800 20px 'IBM Plex Sans'">b<span style="color:#D6A6DE">•</span></b><b>Bruno Souza</b><span>Blog · Wiki</span></div><p>Leia o <a href="#" style="color:#D6A6DE">guia de padrões</a>.</p></div>
+    <div class="endcard" style="background:#121110;color:#ADA79D"><b style="font:800 28px 'IBM Plex Sans';color:#F1EEE8">b<span style="color:#D6A6DE">•</span></b>by Bruno Souza</div></div>
+</div>
+
+<h2>Paleta de dados, v2 (linhas do stackledger)</h2>
+<div class="card">
+  <div class="sw">
+    <div><i style="background:#B83280"></i>magenta<br>#B83280</div><div><i style="background:#8A5A2B"></i>marrom<br>#8A5A2B</div><div><i style="background:#3B9DD6"></i>céu<br>#3B9DD6</div><div><i style="background:#6B7A1F"></i>oliva<br>#6B7A1F</div><div><i style="background:#9A7FD1"></i>lilás<br>#9A7FD1</div><div><i style="background:#2F2F2F"></i>grafite<br>#2F2F2F</div>
+  </div>
+  <p class="note">Seis cores escolhidas entre 14 pela maior distância mínima: ΔE 35 entre si e 34 de qualquer estado ou produto (na rodada 1 eram 21,9 e o teal ficava a 13 do tenavu). A linha continua com número e nome. A cor ajuda, o número garante.</p>
+</div>
+
+<h2>Perguntas para você (STU-1)</h2>
+<div class="q"><ol>
+  <li><b>A placa:</b> pente de memória para a fila, chip para a aplicação, conector para o sistema, e o componente inteiro mudando de cor com um sinal. É isso que você imaginou? E o fundo (furos, capacitores, resistores): está no ponto ou já polui?</li>
+  <li><b>NACK:</b> neutro com ↩, laranja ou vermelho?</li>
+  <li><b>A cor do pai:</b> tinta, ameixa ou berinjela? Ou quer ver outro matiz? A escolha volta no estúdio dos símbolos.</li>
+  <li><b>A tabela dos quatro estados e a paleta de dados:</b> aprova para virar ADR?</li>
+</ol></div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estúdio de cor — exploração (SW-408)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F6F3EC; --card:#FFFFFF; --ink:#121212; --muted:#5C5852; --border:#D7D1C5; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 'IBM Plex Sans', sans-serif; }
+  main { max-width:1640px; margin:0 auto; padding:40px 32px 80px; }
+  h1 { font:700 34px/1.15 'IBM Plex Serif', serif; margin:0 0 6px; }
+  h2 { font:600 13px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:48px 0 14px; padding-top:14px; border-top:1px solid var(--border); }
+  h3 { font:700 20px/1.2 'IBM Plex Serif', serif; margin:0 0 6px; }
+  .tag { display:inline-block; font:600 11px/1 'IBM Plex Mono', monospace; padding:5px 8px; border:1.5px solid var(--ink); border-radius:999px; background:#fff; }
+  .lede { max-width:900px; color:var(--muted); }
+  ul { margin:6px 0; padding-left:20px; } li { margin:4px 0; }
+  code { font:13px 'IBM Plex Mono', monospace; background:#EDE8DE; padding:1px 4px; border-radius:4px; }
+  .grid { display:grid; grid-template-columns: 150px repeat(4, 1fr); gap:14px; align-items:start; }
+  .rowhead { font:600 12px/1.3 'IBM Plex Mono', monospace; color:var(--muted); padding-top:6px; }
+  .col { background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:16px; }
+  .col.today { background:#EFEBE2; }
+  .col p { margin:6px 0; font-size:14px; }
+  .col .rule { font-weight:600; }
+  .refs { font-size:12.5px; color:var(--muted); }
+  .refs a { color:var(--muted); }
+  img.sample { width:100%; display:block; border-radius:10px; }
+  .chrome { border:1.5px solid var(--border); border-radius:10px; background:var(--bg); padding:12px; font-size:13px; }
+  .chrome .bar { display:flex; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:10px; }
+  .chrome .bar b { font-weight:700; font-size:14px; }
+  .chrome .bar span { margin-left:auto; color:var(--muted); font-size:12px; }
+  .chrome p { margin:0 0 10px; }
+  .btn { display:inline-block; padding:6px 12px; border-radius:8px; font-weight:600; font-size:13px; }
+  .pill { display:inline-flex; align-items:center; gap:4px; font:600 11.5px/1 'IBM Plex Sans'; padding:4px 8px; border-radius:999px; border:1.5px solid; margin-right:4px; }
+  .endorse { display:flex; align-items:center; gap:8px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border); color:var(--muted); font-size:12px; }
+  .endorse b { color:var(--ink); font-size:13px; }
+  .note { font-size:12px; color:var(--muted); margin-top:6px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap:14px; }
+  .card { background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:16px; }
+  .card h4 { margin:0 0 6px; font-size:15px; }
+  .sw { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .sw div { width:86px; font:11px/1.3 'IBM Plex Mono'; }
+  .sw i { display:block; height:40px; border-radius:8px; border:1.5px solid var(--ink); margin-bottom:4px; }
+  table { border-collapse:collapse; font-size:13.5px; }
+  td, th { text-align:left; padding:6px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { font:600 11.5px 'IBM Plex Mono'; color:var(--muted); }
+  .bad { color:#B3261E; font-weight:600; } .ok { color:#2B7A4B; font-weight:600; }
+  .q { background:var(--card); border:1.5px solid var(--ink); border-radius:14px; padding:18px 22px; }
+  .q ol li { margin:10px 0; }
+  .lines svg { display:block; }
+</style>
+</head>
+<body>
+<main>
+
+<span class="tag">EXPLORAÇÃO · nada daqui vai para o pacote (DIV-2)</span>
+<h1>Estúdio de cor — quem é dono do laranja</h1>
+<p class="lede">SW-408 · 2026-12-11 · art-direction. Amostras feitas pelo comando de capa do signwright a partir de specs reais e recoloridas por troca de hex (rascunho, <code>build.py</code>). A tipografia do quadro é IBM Plex, a das amostras é Source: a decisão de tipo fica para outro estúdio.</p>
+
+<h2>Demanda (DIV-3)</h2>
+<div class="cards">
+  <div class="card"><h4>O que pede cor agora</h4>
+    <ul>
+      <li>Os vídeos de EIP na placa-mãe: componentes reconhecidos pela forma, cor só para estado.</li>
+      <li>Marcas endossadas: stackledger e tenavu com cara própria, assinados “by Bruno Souza”.</li>
+      <li>O site em reestruturação (SW-395 a SW-400), que usa link, botão e etiqueta.</li>
+      <li>O mapa do stackledger: linhas de dados que hoje usam verde e vermelho.</li>
+    </ul></div>
+  <div class="card"><h4>O que está ruim hoje (medido)</h4>
+    <ul>
+      <li>Acento <code>#E04E17</code> × failFast <code>#E0661F</code>: ΔE <b>11,5</b>; com deuteranopia, <b class="bad">3,5</b> (iguais).</li>
+      <li>Laranja em 6 papéis: marca, seta, blocked, failFast, mensagem, NACK.</li>
+      <li>Duas “falhas”: <code>#E04848</code> (diagrama, vermelho) e <code>#A1124B</code> (UI, magenta).</li>
+      <li>backend coral <code>#FF6B6B</code> × failure: ΔE 12,4 — o backend parece estar falhando.</li>
+      <li>Lua <code>#E04E17</code> sobre a placa <code>#B83A0C</code> do cabeçalho: <b class="bad">1,44:1</b>.</li>
+      <li>Texto branco sobre <code>#E04E17</code>: <b class="bad">3,98:1</b> (AA pede 4,5).</li>
+    </ul></div>
+  <div class="card"><h4>O que você já decidiu</h4>
+    <ul>
+      <li>Um design system; cada produto com cara própria, assinado por você.</li>
+      <li>O laranja faz coisa demais e confunde quem vê de fora.</li>
+      <li>A placa-mãe fica nos vídeos de EIP; o componente inteiro muda de cor no evento.</li>
+    </ul></div>
+</div>
+
+<h2>Proposto para qualquer direção (confirme ou corte)</h2>
+<div class="cards">
+  <div class="card"><h4>1. Uma falha, um sucesso</h4>
+    <div class="sw">
+      <div><i style="background:#E04848"></i>falha · preenchimento<br>#E04848</div>
+      <div><i style="background:#B3261E"></i>falha · texto UI<br>#B3261E · 5,9:1</div>
+      <div><i style="background:#3DDC84"></i>sucesso · preench.<br>#3DDC84</div>
+      <div><i style="background:#2B7A4B"></i>sucesso · texto UI<br>#2B7A4B</div>
+    </div>
+    <p class="note">Mesmo matiz, duas luminâncias: o preenchimento para desenho, o escuro para texto pequeno. O magenta <code>#A1124B</code> sai.</p></div>
+  <div class="card"><h4>2. Estado sempre com sinal</h4>
+    <p><span class="pill" style="background:#3DDC84;border-color:#121212">✓ ok</span><span class="pill" style="background:#FFD25A;border-color:#121212">◐ em teste</span><span class="pill" style="background:#FF8A3D;border-color:#121212">❚❚ bloqueado</span><span class="pill" style="background:#E04848;border-color:#121212">✕ falhou</span></p>
+    <p class="note">Cor para ver de longe, sinal para quem não distingue a cor (WCAG 1.4.1). failFast deixa de ser uma cor: é o bloqueado com o sinal de “devolveu na hora”.</p></div>
+  <div class="card"><h4>3. Mensagem e papéis são neutros</h4>
+    <p>A mensagem (<code>order</code>) é branca e só ganha cor quando o estado dela muda. Papéis (caller, backend, aplicação, fila) se reconhecem pela forma — na placa-mãe, cada camada é um tipo de componente. O coral do backend sai.</p></div>
+  <div class="card"><h4>4. Produto é tema, não papel</h4>
+    <p>Azul do stackledger e teal do tenavu só aparecem na casa do produto (<code>data-brand</code>), nunca como cor de camada da placa. A placa deixa de usar <code>tenavuAccent</code> e <code>stackledgerAccent</code>.</p></div>
+</div>
+
+<h2>Três direções — quem é dono do laranja (DIV-1)</h2>
+<div class="grid">
+  <div></div>
+  <div class="col today"><h3>Hoje</h3><p class="rule">O laranja é marca, seta, bloqueio, fail-fast, mensagem e NACK.</p></div>
+  <div class="col"><h3>A · Laranja é estado</h3>
+    <p class="rule">O pai fica sem cor: tinta e creme. Laranja só quer dizer “bloqueado”.</p>
+    <p>A cor do site vem do conteúdo (trilhas das capas) e dos produtos. O <code>b</code> vira só tinta. Setas e canos viram brancos.</p>
+    <p class="refs">Ref.: <a href="https://carbondesignsystem.com/patterns/status-indicator-pattern/">Carbon, status indicators</a> · <a href="https://en.wikipedia.org/wiki/Brand_architecture">arquitetura de marca endossada</a></p></div>
+  <div class="col"><h3>B · Laranja é marca</h3>
+    <p class="rule">Nenhum estado é laranja. Bloqueado vira tinta: parado é preto.</p>
+    <p>O laranja continua sendo a mão do autor: setas da capa, lua, links. Dentro do quadro, só aparece como gesto editorial, nunca como estado.</p>
+    <p class="refs">Ref.: <a href="https://m3.material.io/styles/color/roles">Material 3, color roles</a> · <a href="https://atlassian.design/foundations/color-new">Atlassian, cor semântica</a></p></div>
+  <div class="col"><h3>C · Marca ganha outra cor</h3>
+    <p class="rule">O laranja vai para o estado; o pai ganha um matiz que nenhum estado usa.</p>
+    <p>Candidato: ameixa <code>#5B2A86</code> (8,9:1 no creme). Setas, canos, lua e links em ameixa.</p>
+    <p class="refs">Ref.: <a href="https://primer.style/foundations/color">Primer, cor funcional × marca</a> · <a href="https://jfly.uni-koeln.de/color/">Okabe e Ito, cor para daltonismo</a></p></div>
+
+  <div class="rowhead">Chrome do site<br>e produto endossado</div>
+  <div class="col today"><div class="chrome">
+      <div class="bar"><svg width="26" height="26" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#B83A0C"/><rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/><circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/><circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/></svg><b>Bruno Souza</b><span>Blog · Wiki</span></div>
+      <p>Leia o <a href="#" style="color:#B83A0C">guia de padrões</a> antes.</p>
+      <p><span class="btn" style="background:#E04E17;color:#fff">Assinar</span> <span class="note bad">3,98:1</span></p>
+      <p><span class="pill" style="color:#2B7A4B;border-color:#2B7A4B">ok</span><span class="pill" style="color:#A1124B;border-color:#A1124B">falhou</span></p>
+      <div class="endorse"><svg width="22" height="22" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#F6F3EC" stroke="#D7D1C5"/><text x="9" y="25" font-family="IBM Plex Sans" font-weight="700" font-size="22" fill="#3B5BDB">s</text><circle cx="25" cy="9" r="3" fill="#E04E17"/></svg><b>stackledger</b> s + lua laranja</div>
+    </div><p class="note">A lua some na placa do cabeçalho (1,44:1).</p></div>
+  <div class="col"><div class="chrome">
+      <div class="bar"><svg width="26" height="26" viewBox="0 0 32 32"><rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/><circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/><circle cx="27.5" cy="9" r="2.8" fill="#121212"/></svg><b>Bruno Souza</b><span>Blog · Wiki</span></div>
+      <p>Leia o <a href="#" style="color:#121212;text-decoration-thickness:2px">guia de padrões</a> antes.</p>
+      <p><span class="btn" style="background:#121212;color:#F6F3EC">Assinar</span> <span class="note ok">16,9:1</span></p>
+      <p><span class="pill" style="color:#2B7A4B;border-color:#2B7A4B">✓ ok</span><span class="pill" style="color:#B3261E;border-color:#B3261E">✕ falhou</span></p>
+      <div class="endorse"><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:#3B5BDB"></span><b>stackledger</b> by Bruno Souza <svg width="12" height="12" viewBox="0 0 32 32"><rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#5C5852"/><circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#5C5852" stroke-width="4.6"/><circle cx="27.5" cy="9" r="2.8" fill="#5C5852"/></svg></div>
+    </div><p class="note">O produto traz a cor; o pai assina em cinza. Quadrado azul = lugar do símbolo do produto (próximo estúdio).</p></div>
+  <div class="col"><div class="chrome">
+      <div class="bar"><svg width="26" height="26" viewBox="0 0 32 32"><rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/><circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/><circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/></svg><b>Bruno Souza</b><span>Blog · Wiki</span></div>
+      <p>Leia o <a href="#" style="color:#B83A0C">guia de padrões</a> antes.</p>
+      <p><span class="btn" style="background:#E04E17;color:#121110">Assinar</span> <span class="note ok">4,73:1</span></p>
+      <p><span class="pill" style="color:#2B7A4B;border-color:#2B7A4B">✓ ok</span><span class="pill" style="color:#B3261E;border-color:#B3261E">✕ falhou</span></p>
+      <div class="endorse"><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:#3B5BDB"></span><b>stackledger</b> by Bruno Souza <svg width="12" height="12" viewBox="0 0 32 32"><rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/><circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/><circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/></svg></div>
+    </div><p class="note">O <code>b</code> sai da placa e volta ao creme; o texto do botão vira tinta.</p></div>
+  <div class="col"><div class="chrome">
+      <div class="bar"><svg width="26" height="26" viewBox="0 0 32 32"><rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/><circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/><circle cx="27.5" cy="9" r="2.8" fill="#5B2A86"/></svg><b>Bruno Souza</b><span>Blog · Wiki</span></div>
+      <p>Leia o <a href="#" style="color:#5B2A86">guia de padrões</a> antes.</p>
+      <p><span class="btn" style="background:#5B2A86;color:#fff">Assinar</span> <span class="note ok">9,9:1</span></p>
+      <p><span class="pill" style="color:#2B7A4B;border-color:#2B7A4B">✓ ok</span><span class="pill" style="color:#B3261E;border-color:#B3261E">✕ falhou</span></p>
+      <div class="endorse"><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:#3B5BDB"></span><b>stackledger</b> by Bruno Souza <svg width="12" height="12" viewBox="0 0 32 32"><rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/><circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/><circle cx="27.5" cy="9" r="2.8" fill="#5B2A86"/></svg></div>
+    </div><p class="note">Ameixa fica a 31 ΔE do azul do stackledger; com protanopia, 22 ou mais.</p></div>
+
+  <div class="rowhead">Capa<br>spec-driven</div>
+  <div class="col today"><img class="sample" src="assets/hoje-cover.png" alt=""></div>
+  <div class="col"><img class="sample" src="assets/a-cover.png" alt=""></div>
+  <div class="col"><img class="sample" src="assets/b-cover.png" alt=""><p class="note">Igual a hoje: a seta é o gesto do autor.</p></div>
+  <div class="col"><img class="sample" src="assets/c-cover.png" alt=""></div>
+
+  <div class="rowhead">Banner<br>da home</div>
+  <div class="col today"><img class="sample" src="assets/hoje-banner.png" alt=""></div>
+  <div class="col"><img class="sample" src="assets/a-banner.png" alt=""></div>
+  <div class="col"><img class="sample" src="assets/b-banner.png" alt=""></div>
+  <div class="col"><img class="sample" src="assets/c-banner.png" alt=""></div>
+
+  <div class="rowhead">Diagrama de<br>estados</div>
+  <div class="col today"><img class="sample" src="assets/hoje-cb.png" alt=""></div>
+  <div class="col"><img class="sample" src="assets/a-cb.png" alt=""><p class="note">Igual a hoje: OPEN já é o laranja de bloqueado.</p></div>
+  <div class="col"><img class="sample" src="assets/b-cb.png" alt=""><p class="note">OPEN em tinta: o circuito parou.</p></div>
+  <div class="col"><img class="sample" src="assets/c-cb.png" alt=""></div>
+
+  <div class="rowhead">Dead letter<br>(quadro de vídeo)</div>
+  <div class="col today"><img class="sample" src="assets/hoje-dlq.png" alt=""><p class="note">Cinco tons quentes: NACK, DLQ, order, Tax service, timeout.</p></div>
+  <div class="col"><img class="sample" src="assets/a-dlq.png" alt=""><p class="note">Rejeição em vermelho, fila morta em laranja, mensagem branca.</p></div>
+  <div class="col"><img class="sample" src="assets/b-dlq.png" alt=""><p class="note">A DLQ preta lê como “estacionado”.</p></div>
+  <div class="col"><img class="sample" src="assets/c-dlq.png" alt=""><p class="note">Dentro do quadro, C = A.</p></div>
+
+  <div class="rowhead">Pior par<br>(ΔE, estados<br>e marca)</div>
+  <div class="col today"><p>normal <b class="bad">11,5</b><br>deuteranopia <b class="bad">3,5</b><br>protanopia <b class="bad">6,6</b><br><span class="note">acento × failFast</span></p></div>
+  <div class="col"><p>normal <b class="ok">35,8</b><br>deuteranopia <b class="ok">14,9</b><br>protanopia <b class="ok">22,6</b><br><span class="note">em teste × bloqueado</span></p></div>
+  <div class="col"><p>normal <b class="ok">24,7</b><br>deuteranopia <b class="ok">21,5</b><br>protanopia <b class="ok">25,9</b><br><span class="note">falha × acento</span></p></div>
+  <div class="col"><p>normal <b class="ok">31,2</b><br>deuteranopia <b class="ok">14,9</b><br>protanopia <b class="ok">22,6</b><br><span class="note">ameixa × azul stackledger; em teste × bloqueado</span></p></div>
+</div>
+<p class="note">ΔE CIE76; simulação de Machado et al. (2009), severidade 1. Abaixo de ~12 dois tons se confundem quando aparecem separados.</p>
+
+<h2>Dados: paleta categórica (vale para qualquer direção)</h2>
+<div class="cards">
+  <div class="card"><h4>Linhas do mapa, cor sem significado</h4>
+    <div class="sw">
+      <div><i style="background:#2B6CB0"></i>azul</div><div><i style="background:#6B46C1"></i>violeta</div><div><i style="background:#0E8C8C"></i>teal</div><div><i style="background:#B83280"></i>magenta</div><div><i style="background:#8A5A2B"></i>marrom</div><div><i style="background:#4A5568"></i>ardósia</div><div><i style="background:#3B9DD6"></i>céu</div>
+    </div>
+    <p class="note">Longe dos estados (mínimo ΔE 43; 13,8 com deuteranopia). Entre si, com deuteranopia, chegam a 5,7: por isso a linha continua com número e nome. A cor ajuda, o número garante.</p></div>
+  <div class="card lines"><h4>Hoje × proposta</h4>
+    <svg width="330" height="76" viewBox="0 0 330 76">
+      <text x="10" y="14" font-family="IBM Plex Mono" font-size="11" fill="#5C5852">hoje</text>
+      <line x1="10" y1="34" x2="150" y2="34" stroke="#121212" stroke-width="12" stroke-linecap="round"/><line x1="10" y1="34" x2="150" y2="34" stroke="#08A045" stroke-width="7" stroke-linecap="round"/>
+      <line x1="10" y1="56" x2="150" y2="56" stroke="#121212" stroke-width="12" stroke-linecap="round"/><line x1="10" y1="56" x2="150" y2="56" stroke="#D7261E" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="150" cy="56" r="9" fill="#fff" stroke="#121212" stroke-width="3"/><circle cx="150" cy="56" r="14" fill="none" stroke="#FF8A3D" stroke-width="3"/>
+      <text x="170" y="14" font-family="IBM Plex Mono" font-size="11" fill="#5C5852">proposta</text>
+      <line x1="170" y1="34" x2="310" y2="34" stroke="#121212" stroke-width="12" stroke-linecap="round"/><line x1="170" y1="34" x2="310" y2="34" stroke="#0E8C8C" stroke-width="7" stroke-linecap="round"/>
+      <line x1="170" y1="56" x2="310" y2="56" stroke="#121212" stroke-width="12" stroke-linecap="round"/><line x1="170" y1="56" x2="310" y2="56" stroke="#B83280" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="310" cy="56" r="9" fill="#fff" stroke="#121212" stroke-width="3"/><circle cx="310" cy="56" r="14" fill="none" stroke="#FF8A3D" stroke-width="3"/>
+      </svg>
+    <p class="note">Hoje uma linha verde e uma vermelha parecem “saudável” e “falhou”. O anel de renovação continua laranja: ali ele é estado (atenção).</p></div>
+</div>
+
+<h2>Perguntas para você (STU-1)</h2>
+<div class="q"><ol>
+  <li><b>Quem é dono do laranja?</b> A (estado; o pai fica sem cor), B (marca; nenhum estado é laranja) ou C (estado; o pai ganha outra cor). Se C, ameixa serve ou quer ver outros matizes?</li>
+  <li><b>As quatro propostas comuns</b> (uma falha e um sucesso; estado sempre com sinal; mensagem e papéis neutros; produto é tema) — confirma ou corta alguma?</li>
+  <li><b>failFast</b> deixa de ser uma cor e vira bloqueado + sinal. Ok?</li>
+  <li><b>O que você quer sentir</b> quando alguém abre uma capa ou um vídeo? Duas ou três referências ajudam (um site, uma marca, um vídeo).</li>
+  <li><b>Paleta de dados</b> para as linhas do stackledger: segue para o estúdio da placa e dos símbolos ou quer ver agora no mapa?</li>
+</ol></div>
+
+</main>
+</body>
+</html>
