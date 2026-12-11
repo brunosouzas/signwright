@@ -1,6 +1,6 @@
 # ADR 0018: On the circuit board, what exists is a part and what happens is on the trace
 
-- Status: proposed (accepted when the owner approves the pull request of SW-410); the board changes in its own change (roadmap 13o)
+- Status: proposed (accepted when the owner approves the pull request of SW-410); the board changes in its own change (SW-411, roadmap 13o)
 - Date: 2026-12-11
 - Amends: [ADR 0015](0015-circuit-board-module.md) and its grammar ([circuit-board.md](../circuit-board.md)): how a component and a pattern are drawn, and behaviour rules 1 and 3
 
@@ -42,7 +42,7 @@ Two behaviour rules of the board change:
 ## Consequences
 
 - Until the change ships, the published board keeps its boxes, and [circuit-board.md](../circuit-board.md) describes what is published.
-- The change is an OpenSpec change (roadmap 13o). It depends on SW-409 (the colours and the sign piece). Both are breaking for `./motion`, so the owner may release them together.
+- The change is an OpenSpec change (SW-411, roadmap 13o). It depends on SW-409 (the colours and the sign piece). Both are breaking for `./motion`, so the owner may release them together.
 - A part enters `src/brand/circuit/` only when a second video reuses it (ADR 0015); the sheet lists how many stories use each. A part used once is drawn by its scene, from the sheet.
 - The words on the board still come from the article (ADR 0004). The sheet's stories shorten the numbers (two failures, one test call, three deliveries); a scene uses its article's.
 - The EIP icons (`eip-icons.ts`) stay for covers and diagrams. They are not drawn on the board.
