@@ -73,7 +73,6 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "motion.focus.damping": "number",
   "motion.focus.stiffness": "number",
   "motion.focus.mass": "number",
-  "illustration.accent": "color",
   "illustration.codePanel": "color",
   "illustration.textBar": "color",
   "illustration.road": "color",
@@ -86,6 +85,8 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "cover.ringStep": "dimension",
   "cover.ringWidth": "dimension",
   "cover.ringRadius": "dimension",
+  "cover.traceWidth": "dimension",
+  "cover.tracePadRadius": "dimension",
   "cover.labelWeight": "fontWeight",
   "surface.light.background": "color",
   "surface.light.text": "color",
@@ -200,8 +201,6 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "brand.light.textMuted": "color",
   "brand.light.border": "color",
   "brand.light.borderStrong": "color",
-  "brand.light.accent": "color",
-  "brand.light.accentText": "color",
   "brand.light.success": "color",
   "brand.light.warning": "color",
   "brand.light.blocked": "color",
@@ -218,8 +217,6 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "brand.dark.textMuted": "color",
   "brand.dark.border": "color",
   "brand.dark.borderStrong": "color",
-  "brand.dark.accent": "color",
-  "brand.dark.accentText": "color",
   "brand.dark.success": "color",
   "brand.dark.warning": "color",
   "brand.dark.blocked": "color",
@@ -236,10 +233,9 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "color.state.transitional": "color",
   "color.state.blocked": "color",
   "color.state.failure": "color",
-  // Mira and the pillar cast (AB#268, ADR 0007): one skin shared by all five
-  // characters; body is color.white, outline/visor pick brand.<theme>.text or
-  // .textMuted in the piece's own code by its surface parameter (no separate
-  // per-character or per-theme token needed). Only the eyes are new.
+  // The eyes on the screens of the robot and the bank objects, and the idea
+  // emote (AB#268). Their body, outline and screen pick neutral tokens in the
+  // piece's own code by its surface parameter (src/pieces/skin.ts).
   "cast.eyes": "color",
   // Signature lockup (AB#268): fixed margin from a cover/banner/icon frame's
   // bottom-right corner.

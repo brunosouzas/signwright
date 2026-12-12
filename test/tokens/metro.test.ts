@@ -117,8 +117,8 @@ describe("Site palette tokens", () => {
 describe("Brand colour roles", () => {
   test("Product accent in the CSS", () => {
     const css = readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8");
-    expect(css).toContain("  --ds-brand-light-stackledger-accent: #3B5BDB;\n");
-    expect(css).toContain("  --ds-brand-dark-stackledger-accent: #7D8CFF;\n");
+    expect(css).toContain("  --ds-brand-light-stackledger-accent: #0019A8;\n");
+    expect(css).toContain("  --ds-brand-dark-stackledger-accent: #5B7BFF;\n");
     expect(css).toContain("  --ds-brand-dark-tenavu-accent: #55C2C9;\n");
     expect(css).toContain("  --ds-brand-light-tenavu-accent: #0B6E75;\n");
   });

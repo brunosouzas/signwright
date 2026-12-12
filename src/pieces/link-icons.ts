@@ -2,11 +2,9 @@
 // of stackledger-map-and-link-pieces): the social stickers of brunosouzas.com
 // (public/images/home/social-*.svg at e29b3dd), with every colour replaced by
 // its token, plus a `website` globe in the same style and the family marks:
-// `brunosouzas` (the brand symbol of the favicon and the avatar,
-// `symbolShapes`, change brand-link-icon design §1; the site's own icon, where
-// `website` stays the generic one), `stackledger` and `tenavu` (each product's
-// initial with the moon, `productShapes`, change brand-family-marks design §5),
-// all scaled to the other glyphs' size and centred on the face. `linkIcon` draws the
+// `brunosouzas` (the site's own icon, where `website` stays the generic one),
+// `stackledger` and `tenavu`, each the brand's Signature (`signatureShapes`,
+// symbol.ts, ADR 0021) scaled to the other glyphs' size and centred on the face. `linkIcon` draws the
 // face white with its outline and no frame behind it (ADR 0009: no hard shadow,
 // colour only where it means something), then the glyph, at the site's measures
 // (46 box, face 38 at 2, radius 9, outline 2.5). On the dark surface the face's
@@ -23,7 +21,7 @@ import { drawn, el, g, r2, type SvgNode } from "./node.ts";
 import { pos, size } from "./params.ts";
 import { definePiece } from "./piece.ts";
 import { SURFACES, type SurfaceName } from "./metro.ts";
-import { productShapes, symbolShapes } from "./symbol.ts";
+import { signatureShapes } from "./symbol.ts";
 
 const C = tokens.color;
 const INK = C.ink;
@@ -79,21 +77,19 @@ export const LINK_ICONS: readonly LinkIcon[] = [
     title: "stackledger",
     description: "stackledger icon: the product's mark, an s with the family's moon.",
     // The family mark, its content box centred on the face; the face is white on both surfaces, so the light colours stay.
-    glyph: [g({ transform: "translate(5.16 5.12) scale(0.875)" }, ...productShapes("stackledger", "light"))],
+    glyph: [g({ transform: "translate(7.01 3.26) scale(0.875)" }, ...signatureShapes("stackledger", "light"))],
   },
   {
     name: "brunosouzas",
     title: "brunosouzas.com",
     description: "brunosouzas.com icon: the brand symbol, a b with a moon.",
-    // The symbol's 32-unit box at 0.875, its content box (x 5 to 30.3, y 3 to 30.1) centred on the face's (21, 21).
-    // The face is white on both surfaces, so the glyph keeps the light symbol's colours on both.
-    glyph: [g({ transform: "translate(5.56 6.52) scale(0.875)" }, ...symbolShapes(tokens.brand.light.text, tokens.brand.light.accent))],
+    glyph: [g({ transform: "translate(7.9 7.11) scale(0.875)" }, ...signatureShapes("brunosouzas", "light"))],
   },
   {
     name: "tenavu",
     title: "tenavu",
     description: "tenavu icon: the product's mark, a t with the family's moon.",
-    glyph: [g({ transform: "translate(5.47 6.52) scale(0.875)" }, ...productShapes("tenavu", "light"))],
+    glyph: [g({ transform: "translate(7.63 6.21) scale(0.875)" }, ...signatureShapes("tenavu", "light"))],
   },
 ];
 

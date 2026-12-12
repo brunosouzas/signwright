@@ -173,11 +173,6 @@
     }
   },
   "illustration": {
-    "accent": {
-      "$value": "#E04E17",
-      "$type": "color",
-      "$description": "Default of the marks only (ADR 0017)."
-    },
     "codePanel": {
       "$value": "#1D1C1A",
       "$type": "color",
@@ -238,6 +233,16 @@
       "$value": 90,
       "$type": "dimension",
       "$description": "First ring radius; a cover spec may set its own."
+    },
+    "traceWidth": {
+      "$value": 5,
+      "$type": "dimension",
+      "$description": "Line of a trace, the board's copper behind a mark (a cover spec's `traces`), in the background's ring colour."
+    },
+    "tracePadRadius": {
+      "$value": 8,
+      "$type": "dimension",
+      "$description": "Pad at the end of a trace."
     },
     "signatureMargin": {
       "$value": 24,
@@ -921,16 +926,6 @@
         "$value": "#5C5852",
         "$type": "color"
       },
-      "accent": {
-        "$value": "#E04E17",
-        "$type": "color",
-        "$description": "The marks only: the moon (ADR 0017)."
-      },
-      "accentText": {
-        "$value": "#B83A0C",
-        "$type": "color",
-        "$description": "The marks only: the avatar's ground (ADR 0017)."
-      },
       "success": {
         "$value": "#2B7A4B",
         "$type": "color"
@@ -966,9 +961,9 @@
         "$type": "color"
       },
       "stackledgerAccent": {
-        "$value": "#3B5BDB",
+        "$value": "#0019A8",
         "$type": "color",
-        "$description": "stackledger's product accent, drawn only where a spec names it; 4.5:1 or more on site.light.body and site.light.light (ADR 0006, amended for card 303)."
+        "$description": "stackledger's product accent, drawn by its marks and the line of ledgerMark, or where a spec names it; 4.5:1 or more on site.light.body and site.light.light (ADR 0006, amended for card 303)."
       },
       "tenavuAccent": {
         "$value": "#0B6E75",
@@ -1000,16 +995,6 @@
       "borderStrong": {
         "$value": "#ADA79D",
         "$type": "color"
-      },
-      "accent": {
-        "$value": "#FF7A45",
-        "$type": "color",
-        "$description": "The marks only: the moon (ADR 0017)."
-      },
-      "accentText": {
-        "$value": "#FF7A45",
-        "$type": "color",
-        "$description": "The marks only: the avatar's ground (ADR 0017)."
       },
       "success": {
         "$value": "#5BBF86",
@@ -1046,7 +1031,7 @@
         "$type": "color"
       },
       "stackledgerAccent": {
-        "$value": "#7D8CFF",
+        "$value": "#5B7BFF",
         "$type": "color"
       },
       "tenavuAccent": {

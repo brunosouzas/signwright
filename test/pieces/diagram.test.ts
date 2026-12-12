@@ -109,7 +109,7 @@ describe("Ledger mark", () => {
     const [rect, path, big, small] = children;
     // Change stackledger-product-layer (card 303), task 2.1: the "Folha" page.
     expect(rect.attrs).toEqual({ x: 0.625, y: 0.625, width: 30.75, height: 30.75, rx: 6.6, fill: "#FFFFFF", stroke: "#121212", "stroke-width": 1.25 });
-    expect(path.attrs).toMatchObject({ d: "M7 23 L14 16 L25 16", stroke: "#E04E17", "stroke-width": 4.5 });
+    expect(path.attrs).toMatchObject({ d: "M7 23 L14 16 L25 16", stroke: "#0019A8", "stroke-width": 4.5 });
     expect(big.attrs).toMatchObject({ cx: 14, cy: 16, r: 4 });
     expect(small.attrs).toMatchObject({ cx: 25, cy: 16, r: 2.6 });
   });

@@ -14,7 +14,6 @@ import { PIECE_NAMES, PIECES, rings, type PieceName } from "./library.ts";
 import { EIP_ICON_HEIGHT, EIP_ICON_WIDTH, EIP_ICONS } from "./eip-icons.ts";
 import { CATEGORY_ICON_SIZE } from "./category-icon.ts";
 import { LINK_ICON_SIZE } from "./link-icons.ts";
-import { mira } from "./brand-cast.ts";
 import { BRANDS, SIGNS, symbol, type Brand, type ProductBrand, type Sign } from "./symbol.ts";
 import { el, g, r2, type SvgNode, type SvgTag } from "./node.ts";
 import { UI_ICON_SIZE } from "./ui-icons.ts";
@@ -23,9 +22,9 @@ import { flowProblems, flowTree, type FlowLayoutName, type FlowSpec } from "./fl
 import { COLOUR_TOKENS, CURRENT_COLOUR, checkParams, isColourLiteral, MAX_SIZE, PATH_DATA, type Problem } from "./params.ts";
 
 export { SAFE_ID };
-const TOP_LEVEL = ["id", "title", "description", "format", "background", "rings", "pieces", "custom", "customAt", "height", "text", "signature", "brand", "sign"] as const;
+const TOP_LEVEL = ["id", "title", "description", "format", "background", "rings", "traces", "pieces", "custom", "customAt", "height", "text", "signature", "brand", "sign"] as const;
 /** Cover (800x420, the default), banner (1200x420, rounded corners), body diagram (560 laid out, 800 shown),
- * icon, favicon (the symbol, both themes, or a product's tile), linkedin-card (1080x1080), avatar (500x500, a mark only),
+ * icon, favicon (the Signature, both themes, or a product's tile), linkedin-card (1080x1080), avatar (500x500, the Part only),
  * linkedin-banner (1584x396, a profile background), social (1280x640, a repository's social preview) or flow (a flow
  * diagram from lanes and links, its frame the size of the drawing: spec flow-diagrams): spec cover-cli, "Banner output", "Diagram output",
  * "Icon output", "New icon formats", "LinkedIn banner output". */
@@ -40,10 +39,15 @@ export const OG_HEIGHT = 630;
 /** GitHub's recommended repository social preview (2:1). */
 export const SOCIAL_WIDTH = 1280;
 export const SOCIAL_HEIGHT = 640;
-/** A product's tile (favicon, avatar): the symbol's box at (3, 3) of a 38-unit square (change brand-family-marks, design §3). */
+/** A product's favicon: the mark's 32-unit box at (3, 3) of a 38-unit tile (change brand-family-marks, design §3). */
 const TILE = 38;
 const TILE_INSET = 3;
 const TILE_RADIUS = 7;
+/** An avatar: the mark's box at (9, 9) of a 50-unit square, so its corners clear a round crop (change marks-in-two-forms, "Geometry"). */
+const AVATAR_UNITS = 50;
+const AVATAR_INSET = 9;
+/** The width of the signature of an image, in its units. */
+const SIGNATURE_SIZE = 24;
 /** LinkedIn's recommended upload for a personal profile background (4:1). */
 export const LINKEDIN_BANNER_WIDTH = 1584;
 export const LINKEDIN_BANNER_HEIGHT = 396;
@@ -76,6 +80,10 @@ const TRANSFORM = /^\s*(?:(?:translate|rotate|scale)\(\s*-?[\d.]+(?:[\s,]+-?[\d.
 export type CoverPiece = { piece: PieceName } & Record<string, unknown>;
 export type CustomNode = { tag: string; attrs?: Record<string, unknown>; children?: (CustomNode | string)[] };
 export type CoverRings = { cx: number; cy: number; radius?: number };
+/** A trace behind a mark: a line through `points`, each step straight or at 45 degrees; `pad` ends it in a pad (spec cover-cli, "Traces behind a mark"). */
+export type CoverTrace = { points: [number, number][]; pad?: boolean };
+/** The ground of a frame: the rings, or the traces of a board. */
+type Ground = { rings: CoverRings; traces?: never } | { traces: CoverTrace[]; rings?: never };
 type SpecCommon = {
   id: string;
   pieces: CoverPiece[];
@@ -85,18 +93,17 @@ type SpecCommon = {
 type Framed = SpecCommon & {
   title: string;
   description: string;
-  rings: CoverRings;
   custom?: CustomNode;
   /** `custom` is drawn before `pieces[customAt]`; default after every piece. */
   customAt?: number;
-  /** Mira and the symbol, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
+  /** The Signature of brunosouzas, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
   signature?: boolean;
 };
 /** A cover spec, by format (spec cover-cli, "Cover spec format" and each format's keys). */
 export type CoverSpec =
-  | (Framed & { format?: "cover" | "banner" | "linkedin-card" | "og" | "social"; background: string; height?: never })
-  | (Omit<Framed, "signature"> & { format: "linkedin-banner"; background: string; height?: never; signature?: never })
-  | (Framed & { format: "diagram"; /** Layout units. */ height: number; background?: never })
+  | (Framed & Ground & { format?: "cover" | "banner" | "linkedin-card" | "og" | "social"; background: string; height?: never })
+  | (Omit<Framed, "signature"> & Ground & { format: "linkedin-banner"; background: string; height?: never; signature?: never })
+  | (Framed & { format: "diagram"; rings: CoverRings; traces?: never; /** Layout units. */ height: number; background?: never })
   | (SpecCommon & {
       format: "icon";
       /** Not in an eipIcon spec: the icon's own title and description, with the credit, are drawn. */
@@ -104,6 +111,7 @@ export type CoverSpec =
       description?: string;
       background?: never;
       rings?: never;
+      traces?: never;
       custom?: never;
       customAt?: never;
       height?: never;
@@ -111,13 +119,14 @@ export type CoverSpec =
     })
   | (Omit<SpecCommon, "pieces"> & {
       format: "favicon";
-      /** A product brand draws its cream tile; none or `brunosouzas`, the parent symbol (spec cover-cli, "Brand on favicon and avatar"). */
+      /** A product brand draws its cream tile; none or `brunosouzas`, the parent's Signature (spec cover-cli, "Brand on favicon and avatar"). */
       brand?: Brand;
       pieces?: never[];
       title?: string;
       description?: string;
       background?: never;
       rings?: never;
+      traces?: never;
       custom?: never;
       customAt?: never;
       height?: never;
@@ -126,21 +135,22 @@ export type CoverSpec =
   | (Omit<SpecCommon, "pieces"> & {
       format: "avatar";
       brand?: Brand;
-      /** A tenavu product's sign. */
+      /** A tenavu product's sign, inside the plug. */
       sign?: Sign;
       pieces?: never[];
       title?: string;
       description?: string;
-      /** A `coverBackground` name: the square takes its fill (spec cover-cli, "Avatar ground"). */
+      /** A `coverBackground` name: the square takes its fill (spec cover-cli, "Avatar is the Part on a square"). */
       background?: string;
       rings?: never;
+      traces?: never;
       custom?: never;
       customAt?: never;
       height?: never;
       signature?: never;
     })
   // The keys the other formats share stay readable on a CoverSpec, as they were before this format.
-  | (FlowSpec & { pieces?: never[]; background?: never; rings?: never; custom?: never; customAt?: never; height?: never; signature?: never });
+  | (FlowSpec & { pieces?: never[]; background?: never; rings?: never; traces?: never; custom?: never; customAt?: never; height?: never; signature?: never });
 
 export const backgroundNames = (): string[] => Object.keys(tokens.coverBackground);
 
@@ -376,6 +386,38 @@ const checkRings = (spec: Record<string, unknown>, out: Problem[]): void => {
   if (Object.hasOwn(spec.rings, "count")) out.push({ path: "rings.count", message: "unknown parameter: the ring count comes from the format" });
 };
 
+const MAX_TRACES = 60;
+const MAX_POINTS = 40;
+/** How far a step may be from straight or 45 degrees, a pin's place having two decimals; the rest is the rounding of a subtraction. */
+const STEP_SLACK = 0.01 + 1e-9;
+const isCoordinate = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= MAX_SIZE;
+const isPoint = (value: unknown): value is [number, number] => Array.isArray(value) && value.length === 2 && value.every(isCoordinate);
+const onGrid = ([x0, y0]: [number, number], [x1, y1]: [number, number]): boolean => {
+  const dx = Math.abs(x1 - x0);
+  const dy = Math.abs(y1 - y0);
+  return Math.max(dx, dy) > STEP_SLACK && (dx <= STEP_SLACK || dy <= STEP_SLACK || Math.abs(dx - dy) <= STEP_SLACK);
+};
+
+/** The traces of a spec (spec cover-cli, "Trace keys"). */
+const checkTraces = (traces: unknown, out: Problem[]): void => {
+  if (!Array.isArray(traces) || traces.length < 1 || traces.length > MAX_TRACES) return void out.push({ path: "traces", message: `expected 1 to ${MAX_TRACES} traces` });
+  traces.forEach((trace: unknown, index) => {
+    const at = `traces[${index}]`;
+    if (!isPlainObject(trace)) return void out.push({ path: at, message: "expected an object with points and an optional pad" });
+    for (const key of Object.keys(trace)) {
+      if (key === "color") out.push({ path: `${at}.color`, message: "unknown parameter: the trace colour comes from the background" });
+      else if (key !== "points" && key !== "pad") out.push({ path: `${at}.${key}`, message: "unknown parameter (expected points, pad)" });
+    }
+    if (trace.pad !== undefined && typeof trace.pad !== "boolean") out.push({ path: `${at}.pad`, message: "expected true or false" });
+    const points = trace.points;
+    if (!Array.isArray(points) || points.length < 2 || points.length > MAX_POINTS) return void out.push({ path: `${at}.points`, message: `expected 2 to ${MAX_POINTS} points` });
+    points.forEach((point: unknown, i) => {
+      if (!isPoint(point)) out.push({ path: `${at}.points[${i}]`, message: `expected [x, y], two numbers from -${MAX_SIZE} to ${MAX_SIZE}` });
+      else if (i > 0 && isPoint(points[i - 1]) && !onGrid(points[i - 1], point)) out.push({ path: `${at}.points[${i}]`, message: "a trace runs straight or at 45 degrees from the point before" });
+    });
+  });
+};
+
 const NOT_FOR_ICONS = "not used by the icon format";
 const EIP_TEXT = "comes from the EIP icon, with its CC BY 4.0 credit";
 
@@ -430,11 +472,11 @@ const validateResolved = (spec: Record<string, unknown>, unresolved: boolean): {
 
   if (format === "icon") {
     // signature too since 0.7.0 (0.6.x accepted it and drew nothing).
-    for (const key of ["background", "rings", "custom", "customAt", "height", "signature"]) if (spec[key] !== undefined) out.push({ path: key, message: NOT_FOR_ICONS });
-    for (const key of ["background", "rings", "custom"]) if (spec[key] !== undefined) blocked.push(key);
+    for (const key of ["background", "rings", "traces", "custom", "customAt", "height", "signature"]) if (spec[key] !== undefined) out.push({ path: key, message: NOT_FOR_ICONS });
+    for (const key of ["background", "rings", "traces", "custom"]) if (spec[key] !== undefined) blocked.push(key);
   } else if (format === "favicon" || format === "avatar") {
-    // An avatar takes an optional ground, a coverBackground name (spec cover-cli, "Avatar ground").
-    const refused = format === "avatar" ? ["rings", "custom", "customAt", "height", "signature"] : ["background", "rings", "custom", "customAt", "height", "signature"];
+    // An avatar takes an optional ground, a coverBackground name (spec cover-cli, "Avatar is the Part on a square").
+    const refused = format === "avatar" ? ["rings", "traces", "custom", "customAt", "height", "signature"] : ["background", "rings", "traces", "custom", "customAt", "height", "signature"];
     for (const key of refused) {
       if (spec[key] !== undefined) out.push({ path: key, message: `not used by the ${format} format` });
     }
@@ -445,7 +487,7 @@ const validateResolved = (spec: Record<string, unknown>, unresolved: boolean): {
         out.push({ path: "background", message: `expected one of ${backgroundNames().join(", ")}, found ${describe(spec.background)}` });
       }
     }
-    for (const key of ["background", "rings", "custom"]) if (spec[key] !== undefined && refused.includes(key)) blocked.push(key);
+    for (const key of ["background", "rings", "traces", "custom"]) if (spec[key] !== undefined && refused.includes(key)) blocked.push(key);
   } else {
     if (format === "diagram") {
       if (spec.background !== undefined) out.push({ path: "background", message: "a diagram is drawn on color.panel; background is for covers and banners" });
@@ -457,13 +499,21 @@ const validateResolved = (spec: Record<string, unknown>, unresolved: boolean): {
         out.push({ path: "background", message: `expected one of ${backgroundNames().join(", ")}, found ${describe(spec.background)}` });
       } else if (spec.background === DARK_GROUND && format !== "banner") out.push({ path: "background", message: DARK_ONLY_BANNER });
       if (spec.height !== undefined) out.push({ path: "height", message: "only a diagram takes a height" });
-      // The photo and the name sign a LinkedIn profile already; a 44-unit lockup would show about 12 pt on a phone.
+      // The photo and the name sign a LinkedIn profile already.
       if (format === "linkedin-banner" && spec.signature !== undefined) out.push({ path: "signature", message: "not used by the linkedin-banner format" });
       else if (spec.signature !== undefined && typeof spec.signature !== "boolean") out.push({ path: "signature", message: "expected true or false" });
-      // The lockup draws the light symbol and Mira: ink on a dark ground.
+      // The signature is the light one: ink on a dark ground.
       else if (spec.signature === true && format === "banner" && spec.background === DARK_GROUND) out.push({ path: "signature", message: "not drawn on neutralDark" });
     }
-    checkRings(spec, out);
+    if (format === "diagram" && spec.traces !== undefined) {
+      out.push({ path: "traces", message: "not used by the diagram format" });
+      blocked.push("traces");
+    } else if (spec.traces !== undefined) {
+      checkTraces(spec.traces, out);
+      if (spec.rings !== undefined) out.push({ path: "traces", message: "rings or traces, not both" });
+    }
+    // Traces stand in for the rings; a diagram always has rings.
+    if (spec.rings !== undefined || spec.traces === undefined || format === "diagram") checkRings(spec, out);
     if (!isPlainObject(spec.rings) && spec.rings !== undefined) blocked.push("rings");
     if (spec.custom !== undefined) {
       if (Array.isArray(spec.custom)) {
@@ -609,11 +659,22 @@ const draw = (entry: CoverPiece): Drawing => {
 };
 
 /** The outlined group's children: every body in paint order, `custom` before `pieces[customAt]` (default: last). */
-const bodies = (spec: Extract<CoverSpec, { rings: CoverRings }>, drawnPieces: Drawing[]): (SvgNode | null)[] => {
+const bodies = (spec: Pick<Framed, "custom" | "customAt">, drawnPieces: Drawing[]): (SvgNode | null)[] => {
   const custom = spec.custom ? resolveCustom(spec.custom) : null;
   const at = spec.customAt ?? drawnPieces.length;
   return [...drawnPieces.slice(0, at).flatMap((d) => d.body), custom, ...drawnPieces.slice(at).flatMap((d) => d.body)];
 };
+
+/** The traces of a board behind a mark (spec cover-cli, "Traces behind a mark"): every line, then every pad. */
+const traceGroup = (traces: readonly CoverTrace[], pair: { fill: string; ring: string }): SvgNode =>
+  g(
+    { fill: "none", stroke: pair.ring, "stroke-width": tokens.cover.traceWidth, "stroke-linecap": "round", "stroke-linejoin": "round" },
+    ...traces.map(({ points }) => el("path", { d: points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${r2(x)} ${r2(y)}`).join(" ") })),
+    ...traces.filter((trace) => trace.pad).map(({ points }) => {
+      const [cx, cy] = points[points.length - 1];
+      return el("circle", { cx: r2(cx), cy: r2(cy), r: tokens.cover.tracePadRadius, fill: pair.fill });
+    }),
+  );
 
 const root = (id: string, width: number, height: number, viewBox: string, ...children: (SvgNode | null)[]): SvgNode =>
   el(
@@ -670,30 +731,14 @@ const diagramTree = (spec: Extract<CoverSpec, { format: "diagram" }>): SvgNode =
   );
 };
 
-/** Mira (scale 0.25) and the symbol, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
+/** The Signature of brunosouzas, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
 const signatureGroup = (width: number, height: number): SvgNode => {
-  const margin = tokens.cover.signatureMargin;
-  const miraScale = 0.25;
-  // Mira's own viewBox (sheet7.py's VB): 220 wide, 175 tall, ground at the box's bottom.
-  const miraWidth = 220 * miraScale;
-  const miraHeight = 175 * miraScale;
-  const symbolSize = 24;
-  const gap = 6;
-  const groupWidth = miraWidth + gap + symbolSize;
-  const groupHeight = Math.max(miraHeight, symbolSize);
-  const left = width - margin - groupWidth;
-  const top = height - margin - groupHeight;
-  return g(
-    { "data-piece": "signature" },
-    ...mira({ x: r2(left + miraWidth / 2), y: r2(top + miraHeight), scale: miraScale }).body,
-    ...symbol({ x: r2(left + miraWidth + gap), y: r2(top + (groupHeight - symbolSize) / 2), scale: symbolSize / 32 }).body,
-  );
+  const inset = tokens.cover.signatureMargin + SIGNATURE_SIZE;
+  return g({ "data-piece": "signature" }, ...symbol({ x: r2(width - inset), y: r2(height - inset), scale: SIGNATURE_SIZE / 32 }).body);
 };
 
-/** A product's tile behind its mark, on the light surface, cream in both themes. */
-const productMark = (brand: ProductBrand, sign?: Sign): readonly SvgNode[] => symbol({ x: TILE_INSET, y: TILE_INSET, brand, sign }).body;
-
-/** A favicon (spec cover-cli, "New icon formats"): the symbol, both themes, switched by `prefers-color-scheme`. */
+/** A favicon (spec cover-cli, "New icon formats", "Brand on favicon and avatar"): the parent's Signature in both themes,
+ * switched by `prefers-color-scheme`, or a product's on its cream tile. */
 const faviconTree = (spec: Extract<CoverSpec, { format: "favicon" }>): SvgNode => {
   const size = FAVICON_SIZE;
   if (isProduct(spec.brand)) {
@@ -705,7 +750,7 @@ const faviconTree = (spec: Extract<CoverSpec, { format: "favicon" }>): SvgNode =
       el("title", { id: `${spec.id}-title` }, spec.title),
       el("desc", { id: `${spec.id}-desc` }, spec.description),
       el("rect", { width: TILE, height: TILE, rx: TILE_RADIUS, fill: tokens.brand.light.bg }),
-      ...productMark(spec.brand),
+      ...symbol({ x: TILE_INSET, y: TILE_INSET, brand: spec.brand }).body,
     );
   }
   return root(
@@ -721,13 +766,11 @@ const faviconTree = (spec: Extract<CoverSpec, { format: "favicon" }>): SvgNode =
   );
 };
 
-/** An avatar (spec cover-cli, "New icon formats", "Avatar ground"): the symbol only, filling the frame, on
- * `brand.light.accentText` or on the `background` pair's fill. Without `background` the tree is 0.9.1's. */
+/** An avatar (spec cover-cli, "Avatar is the Part on a square"): the brand's Part, or a tenavu product's plug with its
+ * sign, on `brand.light.bg` or on the `background` pair's fill. */
 const avatarTree = (spec: Extract<CoverSpec, { format: "avatar" }>): SvgNode => {
   const size = AVATAR_SIZE;
-  const product = isProduct(spec.brand) ? spec.brand : undefined;
-  const scale = size / (product ? TILE : 32);
-  const fill = product ? tokens.brand.light.bg : spec.background === undefined ? tokens.brand.light.accentText : tokens.coverBackground[spec.background as keyof typeof tokens.coverBackground].fill;
+  const fill = spec.background === undefined ? tokens.brand.light.bg : tokens.coverBackground[spec.background as keyof typeof tokens.coverBackground].fill;
   return root(
     spec.id,
     size,
@@ -736,7 +779,7 @@ const avatarTree = (spec: Extract<CoverSpec, { format: "avatar" }>): SvgNode => 
     el("title", { id: `${spec.id}-title` }, spec.title),
     el("desc", { id: `${spec.id}-desc` }, spec.description),
     el("rect", { width: size, height: size, fill }),
-    g({ transform: `scale(${scale})` }, ...(product ? productMark(product, spec.sign) : symbol({ x: 0, y: 0, surface: "light" }).body)),
+    g({ transform: `scale(${size / AVATAR_UNITS})` }, ...symbol({ x: AVATAR_INSET, y: AVATAR_INSET, brand: spec.brand, form: "part", sign: spec.sign }).body),
   );
 };
 
@@ -777,11 +820,10 @@ export const coverTree = (input: CoverSpec, options: CoverOptions = {}): SvgNode
   const drawnPieces = spec.pieces.map(draw);
   const ringPath = `coverBackground.${spec.background}.ring`;
   // A banner and a LinkedIn banner draw their rings out to the farthest corner; a cover keeps the default count.
-  const ringCount: { count?: number } = banner
-    ? { count: bannerRingCount(spec.rings.cx, spec.rings.cy, spec.rings.radius) }
-    : linkedinBanner
-      ? { count: bannerRingCount(spec.rings.cx, spec.rings.cy, spec.rings.radius, width, height) }
-      : {};
+  const ringsOf = ({ cx, cy, radius }: CoverRings): readonly SvgNode[] => {
+    const ringCount: { count?: number } = banner ? { count: bannerRingCount(cx, cy, radius) } : linkedinBanner ? { count: bannerRingCount(cx, cy, radius, width, height) } : {};
+    return rings({ cx, cy, ...(radius === undefined ? {} : { radius }), color: ringPath, ...ringCount }).body;
+  };
   const frame = `url(#${spec.id}-frame)`;
   const signature = spec.format !== "linkedin-banner" && spec.signature ? signatureGroup(width, height) : null;
   const outlined = g({ stroke: tokens.color.ink, "stroke-width": tokens.outline.block, "stroke-linejoin": "round" }, ...bodies(spec, drawnPieces), signature);
@@ -798,7 +840,7 @@ export const coverTree = (input: CoverSpec, options: CoverOptions = {}): SvgNode
     el("desc", { id: `${spec.id}-desc` }, spec.description),
     el("defs", {}, el("clipPath", { id: `${spec.id}-frame` }, el("rect", { width, height, ...corner }))),
     el("rect", { width, height, ...corner, fill: pair.fill }),
-    g({ "clip-path": frame }, ...rings({ ...spec.rings, color: ringPath, ...ringCount }).body),
+    g({ "clip-path": frame }, ...(spec.traces ? [traceGroup(spec.traces, pair)] : ringsOf(spec.rings))),
     // On a banner, pieces and labels are clipped too, so nothing pokes past a rounded corner.
     ...(banner ? [g({ "clip-path": frame }, outlined, labels)] : [outlined, labels]),
   );

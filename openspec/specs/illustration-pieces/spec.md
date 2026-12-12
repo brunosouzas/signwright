@@ -105,31 +105,6 @@ A scene SHALL be able to recompute a piece and its pose for every frame from fra
 - **WHEN** a test poses a robot with `hop = 28·sin(π·f/12)` for frames 0 to 19 and renders each frame both ways
 - **THEN** the normal forms match at every frame, each transform carries `translate(400 300−hop)`, and at frame 6 it is `translate(400 272)`
 
-### Requirement: Piece catalogue
-The library SHALL export 68 pieces with the parameters and defaults of their designs, in order: the 26 cover pieces of `illustration-pieces` §4, the nine of `metro-and-diagram-pieces` §3, the six of `stackledger-map-and-link-pieces` §3, the ten of `body-diagram-pieces` §3, `stateStart`, `emote`, `mira`, `visor`, `drone`, `kiu`, `sinal`, `bankObject`, `symbol`, `brandNotationIcon`, `categoryIcon`, `headline`, `questionToken`, `balao`, `chaves`, `keyboard` and `stateSign`.
-
-#### Scenario: Every piece draws with its defaults
-- **WHEN** the catalogue test calls each of the 68 pieces with only its required parameters
-- **THEN** each returns valid tags only and colours that are token values; every piece except `edgeLabel` and `headline` returns a non-empty `body`, and those two return an empty `body` and a non-empty `text`
-
-#### Scenario: Catalogue sheet
-- **WHEN** `npm run pieces:sheet -- --out <file.svg>` runs
-- **THEN** it writes one SVG with every piece once, labelled with its name in the mono font, and prints `wrote <file>`
-
-#### Scenario: Seven-role cast gone
-- **WHEN** the test reads the package root's exports and `PIECE_NAMES`
-- **THEN** `mascot`, `MASCOTS`, `MASCOT_ACTIONS` and `MASCOT_FACES` are absent, while `emote` and `EMOTE_KINDS` are exported
-
-#### Scenario: Question token in the catalogue
-- **GIVEN** the package root's exports
-- **WHEN** the test reads `PIECE_NAMES` and `PIECES`
-- **THEN** `questionToken` is the 64th of the 68 names, after `headline`, and `PIECES.questionToken` is the exported `questionToken`
-
-#### Scenario: Supporting cast in the catalogue
-- **GIVEN** the package root's exports
-- **WHEN** the test reads `PIECE_NAMES` and `PIECES`
-- **THEN** `PIECE_NAMES` has 68 names ending with `headline`, `questionToken`, `balao`, `chaves`, `keyboard`, `stateSign`, each of the first 64 at its 0.12.0 index, and `PIECES.balao`, `PIECES.chaves` and `PIECES.keyboard` are the exported pieces of those names
-
 ### Requirement: Piece parameters checked
 Each piece SHALL check its parameters before drawing and throw a `RangeError` naming the first problem: a missing or unknown parameter, a wrong JSON type, a non-finite or out-of-range number, an unknown enum value, or a colour that is not a token path (except "Line colours from data" and "Current colour on UI icons"). Sizes lie within 10000, counts and lists within the designs' limits, sizes leave room for insets; `road.d` and `pipe.d` take only path characters.
 
@@ -160,32 +135,6 @@ Each piece SHALL check its parameters before drawing and throw a `RangeError` na
 #### Scenario: Pipe path with something else
 - **WHEN** `pipe` gets `d: ""`, `d: "L10,10"` or `d: "M0,0 L10,10\" onload=\"x"`
 - **THEN** each call throws a `RangeError` naming `d`
-
-### Requirement: Words come from the caller
-A piece SHALL draw no word of its own: the only text nodes are the caller's `text`, `word` or label parameters and the glyphs `?` (a question row, on a `sheet` or on the sheet Visor or Chaves holds, and `questionToken`) and the tick path. An empty label is rejected.
-
-#### Scenario: Stamp word
-- **WHEN** `stamp` is called with `word: "GO"`
-- **THEN** its `text` holds exactly one text node, `GO`
-
-#### Scenario: Empty label
-- **WHEN** `pill` is called with `text: ""`
-- **THEN** it throws a `RangeError` naming `text`
-
-#### Scenario: The token's only glyph
-- **GIVEN** `questionToken({ cx: 0, cy: 0 })`
-- **WHEN** the strings of its `text` are listed
-- **THEN** the list is exactly `?`
-
-#### Scenario: Visor's words
-- **GIVEN** Visor holding a sheet with rows `question`, `checkbox` and `none` and `label: "proposal.md"`
-- **WHEN** the strings of its `text` are listed
-- **THEN** the list is exactly `?`, `proposal.md`
-
-#### Scenario: Balão's and Chaves's words
-- **GIVEN** `balao` with `holdsStamp: { word: "GO" }`, `chaves` with a held sheet whose rows are `question` and `none` and `label: "proposal.md"`, `chaves` with `types: true`, and `keyboard({ x: 0, y: 0 })`
-- **WHEN** the strings of their `text` are listed
-- **THEN** they are exactly `GO`; `?`, `proposal.md`; nothing; and nothing
 
 ### Requirement: EIP icons as data
 The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title, description, nodes in a 64x40 box) with token colours, and `eipIcon({ name, x, y, scale })` SHALL place one inside a group with `stroke="none"`. Each icon keeps its CC BY 4.0 credit in its description; an unknown name is rejected.
@@ -345,11 +294,11 @@ The smallest dimension of an outlined shape (`height` of a `lineBadge`, flat or 
 - **THEN** each call throws a `RangeError` naming `to`
 
 ### Requirement: Ledger mark
-`ledgerMark` SHALL draw the 32-unit mark in a group translated to (`x`, `y`) and scaled by `size` / 32: a white page with one outline 1.25 wide, the bent line in `line` and two white ink-outlined stations, no text. `size` is from 12 to 512. The outline is `color.ink` on the light surface and `surface.dark.muted` on the dark one, so the page keeps one outline that reads on either background (ADR 0009).
+`ledgerMark` SHALL draw the 32-unit mark in a group translated to (`x`, `y`) and scaled by `size` / 32: a white page with one outline 1.25 wide, the bent line in `line` (default `brand.light.stackledgerAccent` on both surfaces: the page is white) and two white ink-outlined stations, no text. `size` is from 12 to 512. The outline is `color.ink` on the light surface and `surface.dark.muted` on the dark one, so the page keeps one outline that reads on either background (ADR 0009).
 
 #### Scenario: Favicon size
 - **WHEN** `ledgerMark({ x: 0, y: 0 })` is called
-- **THEN** its group has transform `translate(0 0) scale(1)` and holds, in order, the `rect` at (0.625, 0.625) 30.75 × 30.75 with radius 6.6, fill `#FFFFFF`, stroke `#121212` and stroke-width 1.25, the `path` `M7 23 L14 16 L25 16` with stroke `#E04E17` and width 4.5, and circles at (14, 16) r 4 and (25, 16) r 2.6
+- **THEN** its group has transform `translate(0 0) scale(1)` and holds, in order, the `rect` at (0.625, 0.625) 30.75 × 30.75 with radius 6.6, fill `#FFFFFF`, stroke `#121212` and stroke-width 1.25, the `path` `M7 23 L14 16 L25 16` with stroke `#0019A8` and width 4.5, and circles at (14, 16) r 4 and (25, 16) r 2.6
 
 #### Scenario: Scaled and too small
 - **WHEN** `ledgerMark` gets `size: 16`, and then `size: 8`
@@ -554,7 +503,7 @@ Every shape a new piece draws (`renewalRing`, `suggestedHalo`, `licenceMark`, `z
 - **THEN** the first throws a `RangeError` naming `text`; the second names `width`
 
 ### Requirement: Existing calls unchanged
-Every call valid in 0.2.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree pinned in `test/fixtures/pieces-0.2.0.json` (`stackledger-map-and-link-pieces` design §6b). 0.7.0 regenerated the fixture from the v2 drawing with the same calls except that rewrite, and the proof cover and banner goldens with it; 0.8.1 replaced the trees of its three `ledgerMark` calls (card 303), and ADR 0017 those of its 16 `focus` nodes ("Diagram nodes").
+Every call valid in 0.2.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid, unless it names a token removed since, and draw the tree pinned in `test/fixtures/pieces-0.2.0.json` (`stackledger-map-and-link-pieces` design §6b). 0.7.0 regenerated it from the v2 drawing with that rewrite; 0.8.1 replaced the trees of its three `ledgerMark` calls (card 303), ADR 0017 those of its 16 `focus` nodes, and ADR 0021 the line of two `ledgerMark` calls.
 
 #### Scenario: Goldens unchanged
 - **WHEN** the four golden fixtures are built
@@ -575,6 +524,10 @@ Every call valid in 0.2.0, with each top-level `color.<state>` value written `co
 #### Scenario: Only the focus nodes change with ADR 0017
 - **WHEN** each `focus` tree of the fixture is compared with its 0.8.0 one
 - **THEN** the two differ only in the face's `fill`, `#8FB2FF` then `#FFFFFF`, and its `stroke-width`, 3 then 4.5
+
+#### Scenario: Only the mark lines change with ADR 0021
+- **WHEN** the fixture's three `ledgerMark` trees are compared with those of `main` before this change
+- **THEN** the two calls without `line` differ only in the bent line's stroke, `#E04E17` then `#0019A8`, and the one with `line` is deep-equal
 
 ### Requirement: Current colour on UI icons
 `uiIcon` SHALL accept the exact keyword `currentColor` as `colour` and write it as is as the group's `fill` and `stroke`, with the same children as a token colour, so an icon inline in a page follows its element's text colour. No other spelling is accepted.
@@ -919,7 +872,7 @@ Every `messageArrow` call valid in 0.3.1 SHALL stay valid and draw the tree and 
 - **THEN** the first path has stroke `#E04848` and no `stroke-dasharray`, its head is `#E04848`; the second path has stroke `#121212` and `stroke-dasharray` `6 8` as its last attribute; the third throws a `RangeError` naming `dashed`
 
 ### Requirement: Piece calls of 0.5.0 unchanged
-Every `milestonePin`, `countBadge`, `pill` and `messageArrow` call valid in 0.5.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree and the `toSvg` bytes pinned in `test/fixtures/pieces-0.5.0.json`, regenerated with 0.7.0 output and that rewrite. The `failFast` arrows alone differ from 0.7.0: their paint is that of "Message arrow kinds".
+Every `milestonePin`, `countBadge`, `pill` and `messageArrow` call valid in 0.5.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid, unless it names a token removed since, and draw the tree and the `toSvg` bytes pinned in `test/fixtures/pieces-0.5.0.json`, regenerated with 0.7.0 output and that rewrite. The `failFast` arrows alone differ from 0.7.0: their paint is that of "Message arrow kinds".
 
 #### Scenario: Frozen 0.5.0 calls
 - **WHEN** the test re-calls the 44 calls of `test/fixtures/pieces-0.5.0.json`
@@ -933,40 +886,8 @@ Every `milestonePin`, `countBadge`, `pill` and `messageArrow` call valid in 0.5.
 - **WHEN** the regenerated fixture is compared with the 0.6.1 one
 - **THEN** both list the same 44 calls in the same order with the same parameters, except that each `color.<state>` value (for example a `milestonePin` or `pill` `fill: "color.transitional"`) is now `color.state.<state>`
 
-### Requirement: Mira and the pillar cast pieces
-The package SHALL export `mira` and the pillar pieces `visor`, `drone`, `kiu`, `sinal`: pure functions of their parameters and the tokens, returning `{ body, text }`. Each accepts `x`, `y`, `surface`, `scale` (0.25 to 4), `view` (`front`, `back`) and `expression` (`idle`, `done`, `waiting`, `failed`; none on the back), plus its own actions: `needleAngle`, `carries`, `stride` (Mira); `holds`, `holdsSheet`, `points`, `facing` (Visor); `carries` (Drone); `steps` (Kiu).
-
-#### Scenario: Mira state faces
-- **WHEN** `mira({ x: 0, y: 0, expression: "done" })` and `mira({ x: 0, y: 0, expression: "waiting" })` are called
-- **THEN** both return a valid `{ body, text }` tree, and the trees differ
-
-#### Scenario: Every expression, both themes
-- **WHEN** each of the five pieces is called once for each of `idle`, `done`, `waiting`, `failed`, with `surface: "light"` and again with `surface: "dark"`
-- **THEN** every call returns a valid tree, and for each piece and theme the four trees are pairwise different
-
-#### Scenario: Back view has no face
-- **WHEN** `mira` is called with `view: "back"` and `expression: "done"`, and again with `expression: "failed"`
-- **THEN** the two trees are identical (the back carries no face)
-
-#### Scenario: Scale resizes without changing the drawing
-- **WHEN** `mira({ x: 0, y: 0 })` and `mira({ x: 0, y: 0, scale: 0.25 })` are compared
-- **THEN** the second tree's root group carries `scale(0.25)` in its transform and is otherwise the same tree as the first
-
-#### Scenario: Unknown expression rejected
-- **WHEN** `visor` is called with `expression: "confused"`, and again with an unknown parameter `face`
-- **THEN** each throws a `RangeError` naming the parameter (`expression`, listing the four valid values; `face`, as an unknown parameter)
-
-#### Scenario: Pure and token-only
-- **WHEN** the no-colour-literals test scans `src/pieces/` after this change
-- **THEN** it still finds nothing, including inside the new piece modules
-
-#### Scenario: Visor's schema lists its actions
-- **GIVEN** `PIECES.visor.schema`
-- **WHEN** the test reads its keys
-- **THEN** they include `holds` (boolean), `holdsSheet` (object), `points` (boolean) and `facing` (enum `right`, `left`), and none of `mira`, `drone`, `kiu` and `sinal` has `holdsSheet` or `facing` (the supporting cast's own schemas are in "Supporting cast follows the cast rules")
-
 ### Requirement: Bank objects
-The package SHALL export one `bankObject({ name, x, y, surface, scale })` piece and `BANK_OBJECT_NAMES` (`courier`, `lume`, `carga`, `anel`, `modulo`, `hub`), each object drawn with the cast's idle eyes in `cast.eyes` on its screen and no other expression, for use on track covers; `modulo` has no inner strokes between its legs. A bank object SHALL NOT accept an `expression` or `face` parameter.
+The package SHALL export one `bankObject({ name, x, y, surface, scale })` piece and `BANK_OBJECT_NAMES` (`courier`, `lume`, `carga`, `anel`, `modulo`, `hub`), each object drawn with two idle eyes in `cast.eyes` on its screen and no other expression, for use on track covers; `modulo` has no inner strokes between its legs. A bank object SHALL NOT accept an `expression` or `face` parameter.
 
 #### Scenario: Every bank object draws
 - **WHEN** `bankObject` is called once for each name in `BANK_OBJECT_NAMES`, in both themes
@@ -1224,7 +1145,7 @@ On the dark surface, every ink stroke on the background or a dark face SHALL tak
 - **THEN** both trees of each piece are deep-equal, their ink strokes are `#121212`, and `#ADA79D` appears in neither
 
 ### Requirement: Robot in the v2 grammar
-`robot({ cx, top })` SHALL draw a white body and white ears, a `brand.light.text` visor showing the cast's idle eyes in `cast.eyes`, one grille bar in `brand.light.border`, and an antenna tip in `color.ink`. No shape takes a state colour: the 0.6.1 green body, green ears and eyes, three mouth bars and orange `color.blocked` tip are gone.
+`robot({ cx, top })` SHALL draw a white body and white ears, a `brand.light.text` visor showing two idle eyes in `cast.eyes`, one grille bar in `brand.light.border`, and an antenna tip in `color.ink`. No shape takes a state colour: the 0.6.1 green body, green ears and eyes, three mouth bars and orange `color.blocked` tip are gone.
 
 #### Scenario: V2 robot
 - **WHEN** `robot({ cx: 400, top: 140 })` is called
@@ -1298,18 +1219,18 @@ By default `sheet` SHALL draw a checked box in `color.ink` with a `color.white` 
 - **THEN** the checked box is `#FFD25A`
 
 ### Requirement: Emote colours
-An emote SHALL draw no shadow, its idea bulb in `cast.eyes` and its base in `brand.light.border`, no disc behind a burst (rays only), its drops and Zs in `color.white`, and its heart in `brand.light.accent`; `problem` and `refused` keep `color.state.failure` and `worked` `color.state.healthy`. It reads no `cast` colour other than `cast.eyes`.
+An emote SHALL draw no shadow, its idea bulb in `cast.eyes` and its base in `brand.light.border`, no disc behind a burst (rays only), its drops and Zs in `color.white`, and its heart in `color.ink`; `problem` and `refused` keep `color.state.failure` and `worked` `color.state.healthy`. It reads no `cast` colour other than `cast.eyes`.
 
 #### Scenario: Idea and liked
 - **WHEN** `idea` and `liked` are drawn
-- **THEN** the bulb is `#FFC98A`, its base `#D7D1C5`, the heart `#E04E17`, and no shape is a translated ink copy
+- **THEN** the bulb is `#FFC98A`, its base `#D7D1C5`, the heart `#121212` on both surfaces, and no shape is a translated ink copy
 
 #### Scenario: Every colour is allowed
 - **WHEN** every kind is drawn with and without its burst, on both surfaces
-- **THEN** every `fill` and `stroke` is `none` or the value of `color.white`, `color.ink`, `surface.dark.muted`, `cast.eyes`, `brand.light.border`, `brand.light.accent`, `color.state.failure` or `color.state.healthy`
+- **THEN** every `fill` and `stroke` is `none` or the value of `color.white`, `color.ink`, `surface.dark.muted`, `cast.eyes`, `brand.light.border`, `color.state.failure` or `color.state.healthy`
 
 ### Requirement: Emote look frozen
-For each emote call in `test/fixtures/emote-0.7.0.json` (each kind, with and without its burst, on both surfaces, at scale 1 and 2), the SHA-256 of `toSvg(g({}, ...body, ...text))` SHALL equal the call's recorded hash. The fixture is written once in this change from the drawing the owner approved, and replaces `cast-0.5.0.json` and `cast-dark-0.5.2.json`.
+For each emote call in `test/fixtures/emote-0.7.0.json` (each kind, with and without its burst, on both surfaces, at scale 1 and 2), the SHA-256 of `toSvg(g({}, ...body, ...text))` SHALL equal the call's recorded hash. The fixture was written from the 0.7.0 drawing the owner approved; ADR 0021 regenerated only the hashes of `liked`, whose heart is ink.
 
 #### Scenario: Every call matches
 - **WHEN** the test re-makes each call of the fixture
@@ -1318,6 +1239,10 @@ For each emote call in `test/fixtures/emote-0.7.0.json` (each kind, with and wit
 #### Scenario: A changed drawing is caught
 - **WHEN** one coordinate of the idea's bulb changes
 - **THEN** the test fails and names the calls whose hash differs
+
+#### Scenario: Only the heart changes
+- **WHEN** the regenerated fixture is compared with the one of `main` before this change
+- **THEN** both list the same calls in the same order, and only the hashes of the `liked` calls differ
 
 ### Requirement: Emotes carry their own stroke
 Every shape `emote` draws, on either surface, SHALL carry its own `stroke` or sit in a group of the piece that sets one, so an emote draws the same inside the cover command's outlined group as on its own. No shape SHALL use a colour outside the tokens.
@@ -1349,11 +1274,11 @@ Every shape `emote` draws, on either surface, SHALL carry its own `stroke` or si
 - **THEN** it prints a line naming `--surface` and `blue`, then `usage: npm run pieces:sheet -- --out <file.svg> [--surface light|dark]`, exits 1, and `dark.svg` does not exist
 
 ### Requirement: V2 palette of every piece
-Each piece drawn with its defaults, on both surfaces when it takes one, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the accents and state roles, a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token but `accent`, or `cast.eyes`; the parent accent only where "No parent accent outside the marks" allows it, and a state's colour only where "State colours that keep a meaning" names it.
+Each piece drawn with its defaults, on both surfaces when it takes one, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the product accents and state roles, a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token, or `cast.eyes`; a product's accent only on its own marks (`symbol`, its link icon, `ledgerMark`), and a state's colour only where "State colours only on a state" names it.
 
 #### Scenario: Every piece in the v2 palette
-- **WHEN** the test walks every node of each piece's required-only call of the catalogue test (`REQUIRED_ONLY`), with every required colour parameter (`rail.nodes`, `lineBadge.fill`, `pipe.fill`, `zone.fill`, `phaseBand.fill`) set to `color.ink`, `emote` drawn once per kind, `stateSign` once per kind, `categoryIcon` drawn once per category, `brandNotationIcon` once per name, `messageArrow` once per kind, plus a `sheet` with a `tail` check, a `serverStack` with `failing: 1`, a `visor` holding a sheet with a `question` row and a `tail` check, facing right and facing left, and, on both surfaces and facing both ways, a `balao` speaking, a `balao` holding a stamp, a `chaves` typing, pointing, and holding a sheet with a `question` row and a `tail` check
-- **THEN** each `fill` and `stroke` is `none` or one of those values, a state's colour appears only on a piece's part listed in "State colours that keep a meaning" (the node of that part, not another node of the same piece), and each listed part the call draws holds its state value
+- **WHEN** the test walks every node of each piece's required-only call of the catalogue test (`REQUIRED_ONLY`), with every required colour parameter (`rail.nodes`, `lineBadge.fill`, `pipe.fill`, `zone.fill`, `phaseBand.fill`) set to `color.ink`, `emote` drawn once per kind, `stateSign` once per kind, `categoryIcon` drawn once per category, `brandNotationIcon` once per name, `messageArrow` once per kind, `symbol` once per brand, form and sign, plus a `sheet` with a `tail` check and a `serverStack` with `failing: 1`
+- **THEN** each `fill` and `stroke` is `none` or one of those values, a state's colour appears only on a piece's part listed in "State colours only on a state" (the node of that part, not another node of the same piece), and each listed part the call draws holds its state value
 
 #### Scenario: Dark card on a piece without a surface
 - **WHEN** the check walks `codePanel`, which takes no `surface`, with one line of each `color` and a `tall` line
@@ -1368,29 +1293,8 @@ Each piece drawn with its defaults, on both surfaces when it takes one, SHALL us
 - **THEN** it reports `pill` and `#E0ABC0`, while every `categoryIcon` call passes
 
 #### Scenario: The product accent is caught
-- **WHEN** the palette check is given a `pill` tree filled `#3B5BDB` (`brand.light.stackledgerAccent`), then one filled `#0B6E75` (`brand.light.tenavuAccent`)
-- **THEN** it reports each: a product's accent is drawn only where a call or a spec names its product
-
-### Requirement: State colours that keep a meaning
-A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `blocked`, `failure`) SHALL appear in "V2 palette of every piece" only where it means a state: `checkBadge`'s disc, a `tail` check on a `sheet`, `stamp`'s face (each also when held), `serverStack`'s failing light, the emotes `problem`, `refused` and `worked`, `renewalRing`'s inner band, an owned `licenceMark`, `eipIcon` and `nameTag`'s icon, the `deadLetterChannel` icon, and a `failure` or `failFast` `messageArrow`.
-
-#### Scenario: State colours where they mean a state
-- **WHEN** `checkBadge`, `stamp`, `licenceMark` and `renewalRing` are drawn with their required parameters
-- **THEN** the badge's disc, the stamp's face and the licence's face are `#3DDC84`, and the ring's inner band is `#FF8A3D`
-
-#### Scenario: Failing light only when failing
-- **WHEN** `serverStack` is drawn with `units: 3`, once without `failing` and once with `failing: 1`
-- **THEN** the first holds no `color.state.*` value, and the second holds `#E04848` only on that unit's light
-
-#### Scenario: A held sheet's check
-- **GIVEN** Visor holding a sheet whose only row has `tail: "check"`, and the same Visor without the tail
-- **WHEN** both are drawn
-- **THEN** the first holds `#3DDC84` only on the tail box, and the second holds no `color.state.*` value
-
-#### Scenario: The supporting cast's state colours
-- **GIVEN** `balao` with and without `holdsStamp: { word: "GO" }`, and `chaves` holding a sheet whose only row has `tail: "check"`, with and without the tail
-- **WHEN** they are drawn
-- **THEN** the stamp's face is `#3DDC84` and the call without the stamp holds no `color.state.*` value; the sheet's tail box is `#3DDC84` and the sheet without the tail holds no `color.state.*` value
+- **WHEN** the palette check is given a `pill` tree filled `#0019A8` (`brand.light.stackledgerAccent`), then one filled `#0B6E75` (`brand.light.tenavuAccent`), then a `symbol` tree of tenavu whose moon is `#0019A8`
+- **THEN** it reports each: a product's accent is drawn only on that product's marks
 
 ### Requirement: Headline
 `headline` SHALL draw its 1 to 4 `lines` (non-empty strings, drawn as written) in one `g` with `data-piece` `headline`, returned as its `text` with an empty `body`: `font.serif` at `font.weightBold`, integer `size` 24 to 160 (default 64), `letter-spacing` −`size`/100 in user units, fill `brand.<surface>.text` (`surface` default light), `text-anchor` = `anchor` (default start). Line `i` (from 0) sits at `x` as given and `y` + `i` × 1.1 × `size`, rounded to two decimals.
@@ -1408,7 +1312,7 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 - **THEN** each call throws a `RangeError` naming `lines`, `lines`, `lines[0]`, `size`, `size`, `anchor` and `surface` in turn
 
 ### Requirement: The stackledger link icon
-`linkIcon` with `icon: "stackledger"` SHALL draw, after the face, one group `translate(5.16 5.12) scale(0.875)` holding the stackledger mark's `s` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. Its title is `stackledger` and its description `stackledger icon: the product's mark, an s with the family's moon.`
+`linkIcon` with `icon: "stackledger"` SHALL draw, after the face, one group `translate(7.01 3.26) scale(0.875)` holding the stackledger Signature's `s` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. Its title is `stackledger` and its description `stackledger icon: the product's mark, an s with the family's moon.`
 
 #### Scenario: stackledger on light
 - **WHEN** `linkIcon({ icon: "stackledger", x: 0, y: 0 })` is called
@@ -1416,7 +1320,7 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 
 #### Scenario: stackledger on dark
 - **WHEN** `linkIcon({ icon: "stackledger", x: 0, y: 0, surface: "dark" })` is called
-- **THEN** only the face rect's stroke differs from the light call, `#ADA79D`; the `s` stays `#3B5BDB` and the moon `#E04E17`
+- **THEN** only the face rect's stroke differs from the light call, `#ADA79D`; the `s` stays `#121212` and the moon `#0019A8`
 
 #### Scenario: Glyph inside the face
 - **WHEN** the test computes the box of each glyph shape through the group's transform, widened by half its stroke width
@@ -1431,15 +1335,15 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 - **THEN** the command writes a 46 x 46 SVG holding the icon, and the palette check, admitting `brand.light.stackledgerAccent` for this icon, passes it on both surfaces
 
 ### Requirement: The brunosouzas link icon
-`linkIcon` with `icon: "brunosouzas"` SHALL draw, after the face, one group `translate(5.56 6.52) scale(0.875)` holding the brand symbol's three shapes exactly as `symbol` draws them on the light surface (`brand.light.text` haste and ring, `brand.light.accent` moon), on both surfaces, every shape inside the face. Its title is `brunosouzas.com` and its description `brunosouzas.com icon: the brand symbol, a b with a moon.`
+`linkIcon` with `icon: "brunosouzas"` SHALL draw, after the face, one group `translate(7.9 7.11) scale(0.875)` holding the brand symbol's two shapes exactly as `symbol` draws them on the light surface (letter and moon in `brand.light.text`), on both surfaces, every shape inside the face. Its title is `brunosouzas.com` and its description `brunosouzas.com icon: the brand symbol, a b with a moon.`
 
 #### Scenario: brunosouzas on light
 - **WHEN** `linkIcon({ icon: "brunosouzas", x: 0, y: 0 })` is called
-- **THEN** its group holds, in order, the face rect (2, 2) 38 × 38 radius 9 fill `#FFFFFF` stroke `#121212` at 2.5 and a group `translate(5.56 6.52) scale(0.875)` holding the rect (5, 3) 5.5 × 26 radius 2.75 filled `#121212`, the circle (17.5, 20.5) r 7.3 with no fill stroked `#121212` at 4.6, then the circle (27.5, 9) r 2.8 filled `#E04E17`, and nothing else
+- **THEN** its group holds, in order, the face rect (2, 2) 38 × 38 radius 9 fill `#FFFFFF` stroke `#121212` at 2.5 and a group `translate(7.9 7.11) scale(0.875)` holding the outline of the `b`, then the circle (8, 4.4) r 3.35, both filled `#121212`, and nothing else
 
 #### Scenario: brunosouzas on dark
 - **WHEN** `linkIcon({ icon: "brunosouzas", x: 0, y: 0, surface: "dark" })` is called
-- **THEN** only the face rect's stroke differs from the light call, `#ADA79D`; the haste and ring stay `#121212` and the moon `#E04E17`
+- **THEN** only the face rect's stroke differs from the light call, `#ADA79D`; the letter and the moon stay `#121212`
 
 #### Scenario: Same drawing as the symbol
 - **WHEN** the glyph group's children are compared with the shapes inside the group of `symbol({ x: 0, y: 0 })`
@@ -1447,7 +1351,7 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 
 #### Scenario: Glyph inside the face, brunosouzas
 - **WHEN** the test computes the box of each glyph shape through the group's transform, widened by half its stroke width
-- **THEN** every box lies within 2 to 40 on both axes, and the box of all three (about x 9.9 to 32.1, y 9.1 to 32.9) has its centre within 0.01 of the face's centre (21, 21)
+- **THEN** every box lies within 2 to 40 on both axes, and the box of both (about x 12 to 30, y 8 to 34) has its centre within 0.01 of the face's centre (21, 21)
 
 #### Scenario: brunosouzas in an icon spec
 - **WHEN** an icon spec holds `{ "piece": "linkIcon", "icon": "brunosouzas" }` with a title and a description, on light and with `surface: "dark"`
@@ -1463,141 +1367,6 @@ Each link icon, `brunosouzas` included, SHALL be its own piece call and its own 
 #### Scenario: No combined link icons in the package
 - **WHEN** the package root's exports and the names of `PIECES` are read
 - **THEN** the only export whose name matches `/link.?icon|icon.?row|links/i` are `LINK_ICONS`, `LINK_ICON_NAMES`, `LINK_ICON_SIZE` and `linkIcon`, and the only piece among them is `linkIcon`
-
-### Requirement: Visor holds a sheet
-`visor` SHALL take `holdsSheet`, an object, to hold a sheet in its left hand instead of the card: the page and rows as `sheet` draws them, with the marks on the page in ink, and an optional `label` pill as `pill` draws it, in one group with `data-held` `sheet` (`stroke` the skin's outline, `stroke-width` `outline.block`, round joins), drawn before the body. The card is not drawn; the hand is over the sheet's edge (design §2). Its words (`?`, label), if any, are Visor's `text`.
-
-#### Scenario: Sheet in the left hand
-- **GIVEN** `visor({ x: 0, y: 0, holdsSheet: { width: 130, height: 218, rows: [{ lead: "question", bar: 40 }], label: "proposal.md" } })`
-- **WHEN** it is drawn
-- **THEN** the root group holds two children: first a `g` with `data-held` `sheet`, `stroke` `#121212`, `stroke-width` 4 and `stroke-linejoin` `round`, whose children deep-equal `sheet({ x: -228, y: -222, width: 130, height: 218, rows: [{ lead: "question", bar: 40 }] }).body` with `stroke` `#121212` added to its marks group (the `g` with `stroke-width` 3), followed by `pill({ x: -163, y: -222, text: "proposal.md" }).body`; then the body group, with no transform, whose children deep-equal those of `visor({ x: 0, y: 0, holds: true })`'s body group without the card (the rect filled `#E04E17`, 28 wide and 24 high), so the left hand is the circle at (−92, −66), radius 15
-
-#### Scenario: The sheet's words are Visor's text
-- **GIVEN** the call of "Sheet in the left hand"
-- **WHEN** its `text` is read
-- **THEN** it holds one `g` with `transform` `translate(0 0) scale(1)`, `font-family` `font.sans`, `font-size` 19, `font-weight` 700, `fill` `#121212` and `text-anchor` `middle`, holding the `?` text node at (−198, −158) with `font-size` 19 and `font-weight` 900, then a text node at (−163, −215) holding `proposal.md`
-
-#### Scenario: Held sheet on the dark surface
-- **GIVEN** the call of "Sheet in the left hand" with `surface: "dark"`
-- **WHEN** it is drawn
-- **THEN** the held group's `stroke` is `#ADA79D` (the page's and the pill's outlines, on the dark background), the marks group keeps `stroke` `#121212` (marks over the white page stay ink, ADR 0009), the page is filled `#FFFFFF`, and the text group's `fill` stays `#121212`
-
-#### Scenario: Held sheet scales with Visor
-- **GIVEN** the call of "Sheet in the left hand" with `x: 480`, `y: 440` and `scale: 1.15`
-- **WHEN** it is drawn
-- **THEN** the root group's and the text group's `transform` are both `translate(480 440) scale(1.15)`, and the held group's children are the same as at scale 1
-
-#### Scenario: Answered sheet
-- **GIVEN** `holdsSheet` with `rows: [{ lead: "question", bar: 40, tail: "check" }]`, `width: 150`, `height: 120`
-- **WHEN** Visor is drawn
-- **THEN** the held group holds the tail box filled `#3DDC84` with its tick stroked `#121212`, as `sheet` draws them
-
-#### Scenario: No sheet, no text
-- **GIVEN** `visor({ x: 0, y: 0 })` and `visor({ x: 0, y: 0, holds: true })`
-- **WHEN** they are drawn
-- **THEN** both `text` arrays are empty and neither body holds a `data-held` group
-
-#### Scenario: The hand clears the row marks
-- **GIVEN** `holdsSheet` `{ width: 150, height: 120, rows: [{ lead: "question", bar: 40, tail: "check" }] }`, facing right and facing left
-- **WHEN** Visor is drawn
-- **THEN** the left hand (radius 15, outline 8, at x −92 or 92) overlaps the page's edge, and no lead mark or tail check of the held sheet, with its outline, reaches under it
-
-#### Scenario: Sheet without words
-- **GIVEN** `visor({ x: 0, y: 0, holdsSheet: { width: 130, height: 120, rows: [{ bar: 40 }, { lead: "checked", bar: 30 }] } })`
-- **WHEN** it is drawn
-- **THEN** it draws the held group and its `text` is empty, with no empty text group
-
-### Requirement: Held sheet parameters
-`holdsSheet` SHALL take `width` (80 to 300) and `height` (80 to 400), both required; `rows`, required, 1 to 8 rows of the `sheet` row shape (`lead`, `bar`, `tail`); `top` and `step`, sizes as in `sheet` (defaults 46 and 38); and `label`, a non-empty string. Any other field is unknown. With `holdsSheet`, `holds: true` and `view: "back"` are refused (a card or a sheet, not both; the sheet only in front). A `RangeError` names the first problem, the schema's before these.
-
-#### Scenario: Card and sheet together
-- **GIVEN** `visor({ x: 0, y: 0, holds: true, holdsSheet: { width: 130, height: 218, rows: [{ bar: 40 }] } })`
-- **WHEN** it is called
-- **THEN** it throws a `RangeError` with the message `visor: holdsSheet: Visor holds a card or a sheet, not both`
-
-#### Scenario: Sheet seen from behind
-- **GIVEN** a valid `holdsSheet` with `view: "back"`, then with `view: "back"` and `holds: true`
-- **WHEN** Visor is called
-- **THEN** the first throws a `RangeError` with the message `visor: holdsSheet: Visor holds a sheet only in the front view`; the second names the card first, `visor: holdsSheet: Visor holds a card or a sheet, not both`
-
-#### Scenario: Schema before relation
-- **GIVEN** `holds: true` with `holdsSheet: { width: 79, height: 218, rows: [{ bar: 40 }] }`
-- **WHEN** Visor is called
-- **THEN** it throws naming `holdsSheet.width`
-
-#### Scenario: Sheet with holds false
-- **GIVEN** the same `holdsSheet` with `holds: false`
-- **WHEN** Visor is drawn
-- **THEN** it draws the held sheet, as without `holds`
-
-#### Scenario: Sizes out of range
-- **GIVEN** `holdsSheet` with `width` 79, then 301, then `height` 79, then 401, each with `rows: [{ bar: 40 }]` and the other size valid
-- **WHEN** Visor is called
-- **THEN** each call throws a `RangeError` naming `holdsSheet.width` or `holdsSheet.height`; a call with `width` 80 and `height` 80, and one with `width` 300 and `height` 400, draw
-
-#### Scenario: Rows out of range
-- **GIVEN** `holdsSheet` with no `rows`, with `rows: []`, with nine rows, or with a row `{ lead: "star", bar: 40 }`
-- **WHEN** Visor is called
-- **THEN** each call throws a `RangeError` naming `holdsSheet.rows` (the first three) or `holdsSheet.rows[0].lead`; eight rows draw
-
-#### Scenario: Unknown field and empty label
-- **GIVEN** `holdsSheet` with an extra `fill: "color.white"`, then with `label: ""`, then `holdsSheet: true`
-- **WHEN** Visor is called
-- **THEN** the calls throw a `RangeError` naming `holdsSheet.fill` as an unknown parameter, `holdsSheet.label`, and `holdsSheet`
-
-### Requirement: Visor faces left or right
-`visor` SHALL take `facing`, `right` (the default) or `left`. Facing right it draws as without `facing`. Facing left it draws the mirror image: the root group's only body child, or its second after a held sheet, is the body group with `transform` `scale(-1,1)` holding the same children as facing right, so `points` reaches left and the card sits on the right. Any other value throws a `RangeError` naming `facing`.
-
-#### Scenario: Mirror of the default
-- **GIVEN** `visor({ x: 100, y: 300 })` and `visor({ x: 100, y: 300, facing: "left" })`
-- **WHEN** both are drawn
-- **THEN** both root groups have the same attributes (`data-piece` `visor`, `transform` `translate(100 300) scale(1)`, `stroke` `none`); the second's only child is a `g` whose only attribute is `transform` `scale(-1,1)` and whose children deep-equal the children of the first's only child
-
-#### Scenario: Facing right is the default
-- **GIVEN** each call of `test/fixtures/cast-0.11.0.json` for `visor`
-- **WHEN** it is drawn again with `facing: "right"` added
-- **THEN** its tree is deep-equal to the call without `facing`
-
-#### Scenario: Back view and card mirrored
-- **GIVEN** `visor({ x: 0, y: 0, view: "back", holds: true, points: false, facing: "left" })`
-- **WHEN** it is drawn
-- **THEN** its body group has `transform` `scale(-1,1)` and children deep-equal those of the same call facing right, and the tree holds no face
-
-#### Scenario: Unknown facing
-- **GIVEN** `visor({ x: 0, y: 0, facing: "up" })`
-- **WHEN** it is called
-- **THEN** it throws a `RangeError` naming `facing` and listing `right, left`
-
-### Requirement: Mirrored Visor keeps its outline and words
-Facing left SHALL change no fill, stroke colour or stroke width (ADR 0009): the only negative scale in Visor's tree is the body group's `scale(-1,1)`. A held sheet and every word stay unmirrored: facing left, the held group sits outside the mirrored group with the page's left edge at local x 98, and the `text` group carries the root's transform with no negative scale.
-
-#### Scenario: Same outline both ways
-- **GIVEN** `visor` with each `expression`, on `light` and on `dark`, with `holds: true`, once facing right and once facing left
-- **WHEN** the shapes of both trees are listed as (tag, `fill`, `stroke`, `stroke-width`)
-- **THEN** both lists are equal, and the only `transform` that differs is the body group's `scale(-1,1)`
-
-#### Scenario: Sheet on the right, unmirrored
-- **GIVEN** the call of "Sheet in the left hand" with `facing: "left"`
-- **WHEN** it is drawn
-- **THEN** the held group is the root's first child and has no `transform`; its children deep-equal `sheet({ x: 98, y: -222, width: 130, height: 218, rows: [{ lead: "question", bar: 40 }] }).body` with `stroke` `#121212` added to its marks group, followed by `pill({ x: 163, y: -222, text: "proposal.md" }).body`; the second child is the body group with `transform` `scale(-1,1)`
-
-#### Scenario: Words read the same
-- **GIVEN** the calls of "Sheet in the left hand" facing right and facing left
-- **WHEN** their `text` trees are compared
-- **THEN** they hold the same strings with the same attributes except `x`: each `x` facing left is its value facing right plus 326 (196 plus the sheet's width), so the `?` is at 128 and `proposal.md` at 163, and no `transform` in either `text` holds a negative number
-
-### Requirement: Cast calls of 0.11.0 unchanged
-The five cast pieces SHALL draw, for every call in `test/fixtures/cast-0.11.0.json`, the tree and `toSvg` bytes it pins. The fixture is written once from 0.11.0, before any change to `brand-cast.ts`: at x 100, y 300, every `surface`, `view` and `expression` of `mira`, `drone`, `kiu` and `sinal` (64 calls), the same for `visor` over `holds` and `points` (64), and each piece at `scale` 0.25 and 4 (10): 138 calls.
-
-#### Scenario: Frozen cast calls
-- **GIVEN** the 138 calls of `test/fixtures/cast-0.11.0.json`
-- **WHEN** each call is made again
-- **THEN** its tree is deep-equal to the pinned tree and `toSvg(g({}, ...body, ...text))` equals the pinned string
-
-#### Scenario: A changed cast drawing is caught
-- **GIVEN** a `visor` wrapped so its pointing hand is moved by one unit
-- **WHEN** the frozen comparison runs over the fixture with it
-- **THEN** it reports exactly the 34 `visor` calls whose `points` is not `false` (32 with `points: true` and the two scale calls), and no other call
 
 ### Requirement: Question token
 The package SHALL export `questionToken({ cx, cy, scale, surface })`, the open question as an object (ADR 0009), the mark of a `sheet` question row: a `color.white` circle of radius 13 outlined at `outline.small` (ink on light, `surface.dark.muted` on dark) and a `?` at (`cx`, `cy` + 7), `font.sans` 19 at `font.weightHeavy`, `color.ink`, centred. Body and text each sit in a `g` with `data-piece` `questionToken`, transformed `translate(cx cy) scale(s) translate(-cx -cy)` when `scale` is not 1.
@@ -1645,134 +1414,6 @@ The package SHALL export `questionToken({ cx, cy, scale, surface })`, the open q
 - **WHEN** each is called
 - **THEN** they throw a `RangeError` naming `cy`, `text` as an unknown parameter, `fill` as an unknown parameter, and `surface`
 
-### Requirement: Balão
-The package SHALL export `balao`, the requester and approver (ADR 0007, amended 2026-11-12): a speech balloon on Mira's legs, its tail low on the front side pointing out, the screen face, a request line on its belly and the hood tip, drawn as in `supporting-characters` design §2 with the shared skin. `speaks: true` fills the request line with the skin's accent instead of `illustration.textBar`. The back view draws no face and no request line.
-
-#### Scenario: Balão at rest
-- **GIVEN** `balao({ x: 100, y: 300 })`
-- **WHEN** it is drawn
-- **THEN** its `body` is one `g` with `data-piece` `balao`, `transform` `translate(100 300) scale(1)` and `stroke` `none`, whose only child is a `g` with no attribute holding, in order, the legs, the body path of `supporting-characters` design §2 filled `#FFFFFF` and stroked `#121212` at width 8, the face, the request line `rect` (−30, −88, 60 × 9, radius 4.5) filled `#D7D1C5`, the hood tip filled `#E04E17`, and two hand circles of radius 15 at (−86, −100) and (92, −132); its `text` is empty
-
-#### Scenario: The tail points at the listener
-- **GIVEN** `balao({ x: 0, y: 0 })`
-- **WHEN** the end points of its body path are listed
-- **THEN** the tail's tip, (94, −76), is the point with the largest x, it lies above the hips (y −62), and no end point lies below y −60, where the legs are
-
-#### Scenario: Balão speaks
-- **GIVEN** `balao({ x: 0, y: 0, speaks: true })` on light and on dark
-- **WHEN** they are drawn
-- **THEN** the request line is filled `#E04E17` on light and `#FF7A45` on dark, and every other node is deep-equal to the same call without `speaks`
-
-#### Scenario: Balão holds the stamp
-- **GIVEN** `balao({ x: 0, y: 0, holdsStamp: { word: "GO" } })`
-- **WHEN** it is drawn
-- **THEN** the root group's first child is a `g` with `data-held` `stamp`, `stroke` `#121212`, `stroke-width` 4 and `stroke-linejoin` `round`, whose children deep-equal `stamp({ cx: 132, cy: -70, r: 24, word: "GO" }).body`; the second is the body group, its front hand at (132, −100); its `text` is one `g` with the root's `transform`, `font-family` `font.sans`, `font-size` 19, `font-weight` 700, `fill` `#121212` and `text-anchor` `middle`, holding the stamp's text node `GO` at (132, −60)
-
-#### Scenario: Balão from behind
-- **GIVEN** `balao` with `view: "back"`, once for each `expression` and once with `speaks: true`
-- **WHEN** they are drawn
-- **THEN** every tree is identical, holds no face and no request line, keeps the body path of the front view and draws the hood tip's back (`M-28 -162 Q0 -170 28 -162 Q0 -154 -28 -162 Z`)
-
-### Requirement: Balão parameters
-`balao` SHALL check `x`, `y` (required), `surface`, `scale` (0.25 to 4), `expression` and `view` as the cast pieces do, `facing` (`right`, `left`), `speaks` (boolean) and `holdsStamp` (an object with one field, `word`, a non-empty label), throwing a `RangeError` naming the first problem. After the schema, at most one relation problem, the first of: `holdsStamp` with `speaks: true`, then `holdsStamp` with `view: "back"`, both naming `holdsStamp`.
-
-#### Scenario: Speaking and stamping together
-- **GIVEN** `balao({ x: 0, y: 0, speaks: true, holdsStamp: { word: "GO" } })`, then the same with `view: "back"`
-- **WHEN** each is called
-- **THEN** both throw a `RangeError` with the message `balao: holdsStamp: Balão does one action at a time`, and `PIECES.balao.relations` returns exactly one problem for the second
-
-#### Scenario: Stamp from behind
-- **GIVEN** `balao({ x: 0, y: 0, view: "back", holdsStamp: { word: "GO" } })`
-- **WHEN** it is called
-- **THEN** it throws a `RangeError` with the message `balao: holdsStamp: Balão holds a stamp only in the front view`
-
-#### Scenario: Bad stamp and parameters
-- **GIVEN** `holdsStamp: {}`, `holdsStamp: { word: "" }`, `holdsStamp: { word: "GO", fill: "color.white" }`, `holdsStamp: true`, `scale: 5`, `facing: "up"` and an unknown `colour`, each alone, and `speaks: true` with `holdsStamp: { word: "" }`
-- **WHEN** each is called
-- **THEN** they throw naming `holdsStamp.word`, `holdsStamp.word`, `holdsStamp.fill` (unknown), `holdsStamp`, `scale`, `facing` (listing `right, left`), `colour` (unknown), and `holdsStamp.word` (the schema before the relation)
-
-### Requirement: Chaves
-The package SHALL export `chaves`, the developer (ADR 0007, amended 2026-11-12): a `{ }` body on Mira's legs, the screen face, a cursor in the skin's accent under it and the hood tip, drawn as in `supporting-characters` design §3 with the shared skin. Its actions: `types` draws the `keyboard` under the front hand, `points` swaps the front hand for Visor's pointing hand, `holdsSheet` holds a sheet out in the front hand. The back view draws no face and no cursor.
-
-#### Scenario: Chaves at rest
-- **GIVEN** `chaves({ x: 100, y: 300 })`
-- **WHEN** it is drawn
-- **THEN** its `body` is one `g` with `data-piece` `chaves`, `transform` `translate(100 300) scale(1)` and `stroke` `none`, whose only child is a `g` with no attribute holding, in order, the legs, the body path of `supporting-characters` design §3 filled `#FFFFFF` and stroked `#121212` at width 8, the face, the cursor `rect` (−9, −76, 18 × 8, radius 2) filled `#E04E17`, the hood tip, and two hand circles of radius 15 at (−100, −50) and (100, −50); its `text` is empty
-
-#### Scenario: Chaves types
-- **GIVEN** `chaves({ x: 0, y: 0, types: true })` on light and on dark
-- **WHEN** they are drawn
-- **THEN** the root group's first child is a `g` whose only attribute is `data-held` `keyboard` and whose children deep-equal the children of `keyboard({ x: 98, y: -74, width: 150, surface }).body[0]` for that surface (no `data-piece` inside Chaves but its own), the second is the body group with its front hand at (120, −80), and the `text` is empty
-
-#### Scenario: Chaves points
-- **GIVEN** `chaves({ x: 0, y: 0, points: true })`
-- **WHEN** it is drawn
-- **THEN** the body group's last child is a `g` with `transform` `translate(104,-128) rotate(55)` holding the finger `rect` (−6, −30, 12 × 26, radius 6, stroke width 4.5) and the palm circle (0, 0, radius 15), and no hand circle sits at (100, −50)
-
-#### Scenario: Chaves hands a sheet over
-- **GIVEN** `chaves({ x: 0, y: 0, holdsSheet: { width: 150, height: 160, rows: [{ lead: "question", bar: 40 }], label: "proposal.md" } })`
-- **WHEN** it is drawn
-- **THEN** the root group's first child is a `g` with `data-held` `sheet`, as Visor draws its held sheet, whose children deep-equal `sheet({ x: 118, y: -200, width: 150, height: 160, rows: [{ lead: "question", bar: 40 }] }).body` with `stroke` `#121212` added to its marks group, followed by `pill({ x: 193, y: -200, text: "proposal.md" }).body`; the body group's front hand is at (112, −92); the `text` group, with Visor's text attributes, holds `?` at (148, −136) and `proposal.md` at (193, −193)
-
-#### Scenario: Chaves from behind
-- **GIVEN** `chaves` with `view: "back"`, once for each `expression`, and once with `points: true`
-- **WHEN** they are drawn
-- **THEN** the four trees without `points` are identical and hold no face and no cursor, and draw the hood tip's back (`M-28 -150 Q0 -158 28 -150 Q0 -142 -28 -150 Z`, filled `#E04E17`, stroked `#121212` at width 5, round joins); the call with `points` holds the pointing hand as in "Chaves points"
-
-### Requirement: Chaves's silhouette
-Chaves's body SHALL read as a brace at 24 px tall: its contour is the path of `supporting-characters` design §3, whose two brace points at mid height (y −88) reach x ±90, 36 units outside its corners (x ±54) and 46 units outside its waist (x ±44), each point a corner between two curves.
-
-#### Scenario: Brace points and waist
-- **GIVEN** `chaves({ x: 0, y: 0 })`
-- **WHEN** the end points of its body path's segments are listed
-- **THEN** the points with the largest and smallest x are (90, −88) and (−90, −88); the waist end points (±44, −108) and (±44, −68) have |x| 44, less than the corners' 54 at (±54, −128) and (±54, −48), which is less than the points' 90; on y, −128 < −108 < −88 < −68 < −48; the curves into and out of (90, −88) have the control points (60, −96) and (60, −80); and the path is symmetric about x 0
-
-#### Scenario: Reads at 24 px (local)
-- **GIVEN** the model sheet's small-size row, rendered in Chrome through an `<img>` with Chaves about 24 px and 48 px tall on light and dark
-- **WHEN** the owner looks at it at gate 3
-- **THEN** he accepts the silhouette as a brace, not a pillow; otherwise the path, its scenario and `supporting-characters` design §3 change together
-
-### Requirement: Chaves parameters
-`chaves` SHALL check `x`, `y`, `surface`, `scale` (0.25 to 4), `expression` and `view` as the cast pieces do, `facing` (`right`, `left`), `types` and `points` (booleans) and `holdsSheet` (Visor's held-sheet object), throwing a `RangeError` naming the first problem. After the schema, at most one relation problem, the first of: two actions on (naming the second of `types`, `points`, `holdsSheet` that is on), then `types` or `holdsSheet` with `view: "back"` (naming it).
-
-#### Scenario: One action at a time
-- **GIVEN** `chaves` with `types: true, points: true`, then `points: true` and a valid `holdsSheet`, then all three
-- **WHEN** each is called
-- **THEN** they throw a `RangeError` with the messages `chaves: points: Chaves does one action at a time`, `chaves: holdsSheet: Chaves does one action at a time` and `chaves: points: Chaves does one action at a time`, and `PIECES.chaves.relations` returns exactly one problem for the third, also with `view: "back"` added
-
-#### Scenario: Props from behind
-- **GIVEN** `chaves` with `view: "back"` and `types: true`, then with `view: "back"` and a valid `holdsSheet`
-- **WHEN** each is called
-- **THEN** they throw `chaves: types: Chaves types only in the front view` and `chaves: holdsSheet: Chaves holds a sheet only in the front view`
-
-#### Scenario: Bad held sheet and parameters
-- **GIVEN** the valid held sheet of "Chaves hands a sheet over" with `width: 79`, the same with `rows: []`, the same with an extra `fill`, then `types: "yes"`, `facing: "up"`, `scale: 0.2`, and `types: true` with `points: true` and that sheet with `width: 79`
-- **WHEN** each is called
-- **THEN** they throw naming `holdsSheet.width`, `holdsSheet.rows`, `holdsSheet.fill` (unknown), `types`, `facing`, `scale`, and `holdsSheet.width` (the schema before the relations)
-
-#### Scenario: Actions off by default
-- **GIVEN** `chaves({ x: 0, y: 0 })` and `chaves({ x: 0, y: 0, types: false, points: false, facing: "right" })`
-- **WHEN** both are drawn
-- **THEN** the trees are deep-equal, and so are `balao({ x: 0, y: 0 })` and `balao({ x: 0, y: 0, speaks: false, facing: "right" })`
-
-### Requirement: Supporting characters face left or right
-`balao` and `chaves` SHALL take `facing`, `right` (the default) or `left`. Facing left, the body group carries `transform` `scale(-1,1)` and the same children as facing right, so the tail and the front hand go left; a held stamp, keyboard or sheet sits outside it at the mirrored position (`supporting-characters` design §2, §3), and the `text` group carries the root's transform with no negative scale. No fill, stroke colour or stroke width changes.
-
-#### Scenario: Mirror of the default
-- **GIVEN** `balao({ x: 100, y: 300 })` and `balao({ x: 100, y: 300, facing: "left" })`, the same two calls with `view: "back"`, and the same four calls of `chaves`
-- **WHEN** they are drawn
-- **THEN** for each piece both root groups have the same attributes, and the second's only child is a `g` whose only attribute is `transform` `scale(-1,1)` and whose children deep-equal the children of the first's only child
-
-#### Scenario: Props stay readable facing left
-- **GIVEN** `balao` with `holdsStamp: { word: "GO" }`, `chaves` with `types: true`, and `chaves` with the sheet of "Chaves hands a sheet over", each facing left, and `balao` with `facing: "up"`
-- **WHEN** they are drawn
-- **THEN** the held group is the root's first child with no `transform`, deep-equal to the facing-right group drawn at `stamp` `cx` −132, `keyboard` `x` −248, and `sheet` `x` −268 with the pill at x −193; the stamp's word is at (−132, −60), the `?` at (−238, −136) and `proposal.md` at (−193, −193); the last call throws a `RangeError` naming `facing`
-
-#### Scenario: Same outline both ways
-- **GIVEN** each piece with each `expression`, on light and on dark, facing right and facing left
-- **WHEN** the shapes of both trees are listed as (tag, `fill`, `stroke`, `stroke-width`)
-- **THEN** both lists are equal, and the only `transform` that differs is the body group's `scale(-1,1)`
-
 ### Requirement: Keyboard
 The package SHALL export `keyboard({ x, y, width, surface })`, the laptop's base (`supporting-characters` design §4): one `g` with `data-piece` `keyboard` holding a `rect` at (`x`, `y`), `width` × 16, radius 6, filled `color.white`, stroked at `outline.block` (ink on light, `surface.dark.muted` on dark), then a `g` with `stroke` `none` holding floor((`width` − 44) / 21) + 1 keys, 12 × 4, radius 2, filled `color.ink`, at (`x` + 16 + 21·i, `y` + 6). No `text`.
 
@@ -1794,7 +1435,7 @@ The package SHALL export `keyboard({ x, y, width, surface })`, the laptop's base
 #### Scenario: Keyboard carries its own stroke
 - **GIVEN** the keyboard on light and dark
 - **WHEN** the test walks its body
-- **THEN** the slab has its own `stroke` and `stroke-width`, and every key has a `fill` and an ancestor `g` inside the piece with `stroke` `none`, so no shape takes the cover command's outline ("Supporting cast drawn" checks it in a cover)
+- **THEN** the slab has its own `stroke` and `stroke-width`, and every key has a `fill` and an ancestor `g` inside the piece with `stroke` `none`, so no shape takes the cover command's outline ("Token and keyboard drawn" checks it in a cover)
 
 ### Requirement: Keyboard parameters
 `keyboard` SHALL check `x` and `y` (required, any finite number), `width` (80 to 300, default 150) and `surface` (`light` or `dark`, default `light`) with the shared schema, and throw a `RangeError` naming the first problem. It takes no colour and no text.
@@ -1803,55 +1444,6 @@ The package SHALL export `keyboard({ x, y, width, surface })`, the laptop's base
 - **GIVEN** `keyboard({ x: 0, y: 0 })` with `width` 79, 301, 80 and 300, then `keyboard({ x: 0 })`, `keyboard({ x: 0, y: 0, fill: "color.white" })` and `keyboard({ x: 0, y: 0, surface: "navy" })`
 - **WHEN** each is called
 - **THEN** 79 and 301 throw naming `width`, 80 and 300 draw, and the others throw naming `y`, `fill` (unknown) and `surface`
-
-### Requirement: Supporting cast follows the cast rules
-`balao` and `chaves` SHALL share the cast's skin (ADR 0006, 0009) and take no colour parameter; `expression` changes only the screen face; their anchor is the centre of the ground line and `scale` resizes about it, so `pose` and the timing helpers of `src/brand/cast-motion.ts` apply as to the five cast pieces; every action is off unless set.
-
-#### Scenario: Shared skin in every expression
-- **GIVEN** each piece with each `expression`, on light and on dark
-- **WHEN** they are drawn
-- **THEN** the body is filled `#FFFFFF` and stroked with the skin's outline (`#121212` on light, `#ADA79D` on dark), the visor is the skin's (`#121212` on light, `#121110` on dark), the eyes `#FFC98A`, and for each piece and surface the four trees differ only inside the face group
-
-#### Scenario: Scale about the ground point
-- **GIVEN** `balao({ x: 0, y: 0 })` and `balao({ x: 0, y: 0, scale: 0.25 })`, and the same for `chaves` with `types: true`
-- **WHEN** they are compared
-- **THEN** each second tree's root group carries `scale(0.25)` in its transform and is otherwise the same tree as the first
-
-#### Scenario: Feet on the ground point
-- **GIVEN** `balao({ x: 0, y: 0 })` and `chaves({ x: 0, y: 0 })`
-- **WHEN** their legs path and foot pills are read
-- **THEN** the legs end at (±28, 0) for Balão and (±26, 0) for Chaves, the two foot pills are `rect`s 20 × 7 with `y` −6, symmetric about x 0, and no other shape reaches below y 1, so the anchor (`x`, `y`) is the centre of the ground line as for Mira; posed with `pose` about (`x`, `y`), the feet's centre stays there
-
-#### Scenario: Schemas list the shared and own parameters
-- **GIVEN** `PIECES.balao.schema` and `PIECES.chaves.schema`
-- **WHEN** the test reads their keys
-- **THEN** both hold `x`, `y`, `surface`, `scale`, `expression`, `view` and `facing`; `balao` adds exactly `speaks` and `holdsStamp`, `chaves` exactly `types`, `points` and `holdsSheet`; neither has a colour parameter
-
-### Requirement: Emote spot beside the head
-For `balao` and `chaves` the emote spot SHALL be (116, −200) in local units facing right and (−116, −200) facing left, for an `emote` at the character's `scale` (CAST-3): a disc of radius 44 there clears every shape the piece draws at rest, pointing, typing or holding the stamp, both facings, and the README's typing screen; no `emote` there touches them. A held sheet taller than 114 reaches it, or taller than 96 with a label whose pill is at least as wide as the page.
-
-#### Scenario: Spot clear of the body and props
-- **GIVEN** `balao` at rest and holding a stamp, `chaves` at rest, pointing and typing, each facing right and left at `x` 0, `y` 0, each of the eight `emote` kinds at the spot at scale 1, and the README's screen for Chaves typing (a `codePanel` 132 × 62 at (106, −148), mirrored facing left) in the cover command's 4-unit outline
-- **WHEN** the bounding box of every shape (a path's per segment, from its end and control points; with half its stroke width, the pointing hand's rotation applied) is compared with the disc of radius 44 at the spot, and each emote shape's box with each of the piece's and the screen's (a cubic's box from its two control points, an arc's from its circle)
-- **THEN** none of the piece's shapes nor the screen overlaps the disc, and no emote shape's box meets a box of the piece's shapes or, for Chaves typing, of the screen
-
-#### Scenario: A tall held sheet reaches the spot
-- **GIVEN** `chaves` holding the sheet of "Chaves hands a sheet over" (height 160, width 150, label `proposal.md`, whose pill is as wide as the page), the same without the label at heights 100, 114 and 115, and with the label at heights 96 and 100, each facing right and left
-- **WHEN** the page's and the label pill's boxes are compared with the disc
-- **THEN** the page at 160 and 115 overlaps it, nothing at 100 and 114 without a label nor at 96 with it does, and the pill at 100 does; the README says a scene moves the emote or the sheet then
-
-### Requirement: Existing outputs unchanged by the supporting cast
-Adding the supporting cast SHALL change no existing output: every call and golden that `test/fixtures/` pinned for pieces and covers before it (the cast of 0.11.0 included) draws its pinned tree and bytes; Visor's 0.12.0 scenarios and the pinned ring radii hold unchanged. `stamp`, moved to its own module, draws every call of a new fixture written from 0.12.0 before the move.
-
-#### Scenario: Frozen outputs after the change
-- **GIVEN** the branch with the three new pieces
-- **WHEN** `test/pieces/frozen.test.ts`, `test/brand/stage-rings.test.ts`, the cover goldens of `test/scripts/cover.test.ts` and the Visor tests of `test/pieces/brand-pieces.test.ts` run
-- **THEN** they pass
-
-#### Scenario: Stamp calls of 0.12.0 unchanged
-- **GIVEN** `test/fixtures/stamp-0.12.0.json`, written from `655525d` before the move: `stamp` round and `rect`, at the default `r` and at 24, with the default and a set `rotate` (0) and `fill` (`illustration.accent`), word `GO` (8 calls)
-- **WHEN** each call is made with `stamp` from its new module
-- **THEN** its tree is deep-equal to the pinned tree and its `toSvg` bytes are equal
 
 ### Requirement: Store without words
 `storeNode`'s `text` SHALL be optional. Without it (absent or `undefined`), the piece draws the body the same call draws with `text` (the cylinder face and its lid, on the same surface, fill and ink scale) and no text node. Without `text`, `subtitle` and then `textSize` are rejected naming each, before the room and `ry` limits, which apply as with words; `text: []` is rejected naming `text`.
@@ -1931,7 +1523,7 @@ Every `queueNode` call valid in 0.14.1 SHALL draw the same tree and the same `to
 - **THEN** exactly the 4 calls without `height` differ from their pinned tree
 
 ### Requirement: The tenavu link icon
-`linkIcon` with `icon: "tenavu"` SHALL draw, after the face, one group `translate(5.47 6.52) scale(0.875)` holding the tenavu mark's `t` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. It takes no sign. Its title is `tenavu` and its description `tenavu icon: the product's mark, a t with the family's moon.`
+`linkIcon` with `icon: "tenavu"` SHALL draw, after the face, one group `translate(7.63 6.21) scale(0.875)` holding the tenavu Signature's `t` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. It takes no sign. Its title is `tenavu` and its description `tenavu icon: the product's mark, a t with the family's moon.`
 
 #### Scenario: tenavu on both surfaces
 - **WHEN** `linkIcon({ icon: "tenavu", x: 0, y: 0 })` is called, then with `surface: "dark"`
@@ -1940,36 +1532,6 @@ Every `queueNode` call valid in 0.14.1 SHALL draw the same tree and the same `to
 #### Scenario: tenavu inside the face
 - **WHEN** the test computes the box of each glyph shape through the group's transform, widened by half its stroke width
 - **THEN** every box lies within 2 to 40 on both axes, and the glyph's centre is within 0.01 of (21, 21)
-
-### Requirement: Brand family marks
-`symbol` SHALL take `brand`: `brunosouzas` (default), `tenavu` or `stackledger`. `tenavu` and `stackledger` draw, in one group with `stroke="none"` in the 32 × 32 box, the letter of `brand-family-marks` design §1 (`t`, `s`) stroked `brand.<surface>.tenavuAccent` or `stackledgerAccent`, then the moon circle (27.5, 9) r 2.8 filled `brand.<surface>.accent`. A `brunosouzas` call draws the tree of 0.19.0.
-
-#### Scenario: The parent mark unchanged
-- **WHEN** `symbol` is called with and without `brand: "brunosouzas"`, on light, dark and scaled
-- **THEN** each tree equals the one 0.19.0 draws for the same call without `brand`
-
-#### Scenario: The tenavu mark
-- **WHEN** `symbol({ x: 0, y: 0, brand: "tenavu" })` is called
-- **THEN** its group has `stroke="none"` and holds the stem-and-foot path at width 5.5 and the bar path at 4.6, both stroked `#0B6E75` with round caps and no fill, then the moon filled `#E04E17`, and nothing else
-
-#### Scenario: The stackledger mark on dark
-- **WHEN** `symbol({ x: 0, y: 0, brand: "stackledger", surface: "dark" })` is called
-- **THEN** its group holds the `s` path at width 4.6 stroked `#7D8CFF`, then the moon filled `#FF7A45`
-
-#### Scenario: Unknown brand
-- **WHEN** `symbol` is called with `brand: "acme"`
-- **THEN** it throws a `RangeError` naming `brand` and listing the three brands
-
-### Requirement: Product signs
-`symbol` with `brand: "tenavu"` SHALL take an optional `sign` (`log`, `errors`, `audit`, `contract`), drawn after the moon: the path of `brand-family-marks` design §2, stroked `brand.<surface>.accent` with round caps and joins and no fill, inside x 23.5 to 31.5 and y 20 to 30.1. The moon stays. `sign` with any other brand is refused.
-
-#### Scenario: A sign keeps the moon
-- **WHEN** `symbol` is called with `brand: "tenavu"` and each of the four signs
-- **THEN** each group holds the `t`, the moon, then that sign's path in `#E04E17`, and each sign's box, widened by half its stroke width, lies within x 23.5 to 31.5 and y 20 to 30.1, bounds included
-
-#### Scenario: A sign without tenavu
-- **WHEN** `symbol` is called with `sign: "log"` and no `brand`, or with `brand: "stackledger"`
-- **THEN** it throws a `RangeError` naming `sign`
 
 ### Requirement: State sign
 `stateSign({ kind, cx, cy, r })` SHALL draw a sign of ADR 0017 as paths, never as text: `healthy` ✓, `transitional` ◐, `blocked` ❚❚, `failure` ✕ and `nack` ↩. It is a `color.white` disc of radius `r` (default 18, from 8 to 200) with a `color.ink` outline, then the sign in `color.ink`, scaled with `r`. It takes no colour and no surface, and its group sets `stroke="none"`; on dark too, the white disc tells it from the page. The flow format's badges draw the first four from the same paths.
@@ -1990,13 +1552,172 @@ Every `queueNode` call valid in 0.14.1 SHALL draw the same tree and the same `to
 - **WHEN** `stateSign` gets `kind: "caller"`, then `r: 4`, then `fill: "color.state.blocked"`
 - **THEN** each call throws a `RangeError`, naming `kind` with the five names, then `r`, then `fill` as an unknown parameter
 
-### Requirement: No parent accent outside the marks
-No piece SHALL draw `brand.light.accent`, `brand.light.accentText`, `brand.dark.accent` or `illustration.accent` by default, except the marks (`symbol`, `ledgerMark` and the `brunosouzas`, `tenavu` and `stackledger` link icons), the seven characters and the emote `liked`, which the change `marks-in-two-forms` redraws or removes (ADR 0017, ADR 0021, ADR 0023). A colour a call or a spec passes is drawn as given.
+### Requirement: Pieces of the package
+The library SHALL export 61 pieces with the parameters and defaults of their designs, in order: the 26 cover pieces of `illustration-pieces` §4, the nine of `metro-and-diagram-pieces` §3, the six of `stackledger-map-and-link-pieces` §3, the ten of `body-diagram-pieces` §3, `stateStart`, `emote`, `bankObject`, `symbol`, `brandNotationIcon`, `categoryIcon`, `headline`, `questionToken`, `keyboard` and `stateSign`.
+
+#### Scenario: Every piece draws with its defaults
+- **WHEN** the catalogue test calls each of the 61 pieces with only its required parameters
+- **THEN** each returns valid tags only and colours that are token values; every piece except `edgeLabel` and `headline` returns a non-empty `body`, and those two return an empty `body` and a non-empty `text`
+
+#### Scenario: Catalogue sheet
+- **WHEN** `npm run pieces:sheet -- --out <file.svg>` runs
+- **THEN** it writes one SVG with every piece once, labelled with its name in the mono font, and prints `wrote <file>`
+
+#### Scenario: Seven-role cast gone
+- **WHEN** the test reads the package root's exports and `PIECE_NAMES`
+- **THEN** `mascot`, `MASCOTS`, `MASCOT_ACTIONS` and `MASCOT_FACES` are absent, while `emote` and `EMOTE_KINDS` are exported
+
+#### Scenario: Question token in the catalogue
+- **GIVEN** the package root's exports
+- **WHEN** the test reads `PIECE_NAMES` and `PIECES`
+- **THEN** `questionToken` is the 59th of the 61 names, after `headline`, and `PIECES.questionToken` is the exported `questionToken`
+
+#### Scenario: First cast gone
+- **WHEN** the test reads the package root's exports and `PIECE_NAMES`
+- **THEN** `PIECE_NAMES` ends with `headline`, `questionToken`, `keyboard`, `stateSign`; `mira`, `visor`, `drone`, `kiu`, `sinal`, `balao` and `chaves` are in neither; and `CAST_EXPRESSIONS`, `CAST_VIEWS`, `CAST_FACINGS` and `VISOR_FACINGS` are not exported
+
+### Requirement: Words only from the caller
+A piece SHALL draw no word of its own: the only text nodes are the caller's `text`, `word` or label parameters and the glyphs `?` (a question row of a `sheet`, and `questionToken`) and the tick path. An empty label is rejected.
+
+#### Scenario: Stamp word
+- **WHEN** `stamp` is called with `word: "GO"`
+- **THEN** its `text` holds exactly one text node, `GO`
+
+#### Scenario: Empty label
+- **WHEN** `pill` is called with `text: ""`
+- **THEN** it throws a `RangeError` naming `text`
+
+#### Scenario: The token's only glyph
+- **GIVEN** `questionToken({ cx: 0, cy: 0 })`
+- **WHEN** the strings of its `text` are listed
+- **THEN** the list is exactly `?`
+
+### Requirement: State colours only on a state
+A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `blocked`, `failure`) SHALL appear in "V2 palette of every piece" only where it means a state: `checkBadge`'s disc, a `tail` check on a `sheet`, `stamp`'s face, `serverStack`'s failing light, the emotes `problem`, `refused` and `worked`, `renewalRing`'s inner band, an owned `licenceMark`, `eipIcon` and `nameTag`'s icon, the `deadLetterChannel` icon, and a `failure` or `failFast` `messageArrow`.
+
+#### Scenario: State colours where they mean a state
+- **WHEN** `checkBadge`, `stamp`, `licenceMark` and `renewalRing` are drawn with their required parameters
+- **THEN** the badge's disc, the stamp's face and the licence's face are `#3DDC84`, and the ring's inner band is `#FF8A3D`
+
+#### Scenario: Failing light only when failing
+- **WHEN** `serverStack` is drawn with `units: 3`, once without `failing` and once with `failing: 1`
+- **THEN** the first holds no `color.state.*` value, and the second holds `#E04848` only on that unit's light
+
+#### Scenario: A sheet's check
+- **GIVEN** a `sheet` whose only row has `tail: "check"`, and the same sheet without the tail
+- **WHEN** both are drawn
+- **THEN** the first holds `#3DDC84` only on the tail box, and the second holds no `color.state.*` value
+
+### Requirement: Signature of each brand
+`symbol` SHALL take `brand` (`brunosouzas`, the default, `tenavu`, `stackledger`) and draw by default its Signature: one group with `stroke="none"` in the 32 × 32 box holding the letter, one `path` filled `brand.<surface>.text`, then its moon, a `circle` r 3.35 at the end of the letter's line, after a gap that shows the ground. The moon of `brunosouzas` takes the letter's colour, a product's its accent, `brand.<surface>.tenavuAccent` or `stackledgerAccent`.
+
+#### Scenario: The parent Signature in ink
+- **WHEN** `symbol({ x: 0, y: 0 })` is called on light and on dark, with and without `brand: "brunosouzas"` and `form: "signature"`
+- **THEN** its group has `stroke="none"` and holds the outline of the `b` in design.md of `marks-in-two-forms` ("Geometry"), with `fill-rule` `evenodd`, then the circle (8, 4.4) r 3.35, both `#121212` on light and `#F1EEE8` on dark, and nothing else
+
+#### Scenario: The tenavu mark
+- **WHEN** `symbol({ x: 0, y: 0, brand: "tenavu" })` is called
+- **THEN** its group has `stroke="none"` and holds the outline of the `t` filled `#121212`, then the circle (23, 13.4) r 3.35 filled `#0B6E75`, and nothing else
+
+#### Scenario: The stackledger mark on dark
+- **WHEN** `symbol({ x: 0, y: 0, brand: "stackledger", surface: "dark" })` is called
+- **THEN** its group holds the outline of the `s` filled `#F1EEE8`, then the circle (21.8, 13.3) r 3.35 filled `#5B7BFF`
+
+#### Scenario: Unknown brand
+- **WHEN** `symbol` is called with `brand: "acme"`
+- **THEN** it throws a `RangeError` naming `brand` and listing the three brands
+
+### Requirement: Signs of the tenavu products
+`symbol` with `brand: "tenavu"` SHALL take an optional `sign` (`log`, `errors`, `audit`, `contract`), which draws tenavu's Part with that sign cut out of the plug in place of the letter and the moon (design.md of `marks-in-two-forms`, "Geometry"). A `sign` asks for the Part by itself: `form` may be left out. `sign` with any other brand, or with `form: "signature"`, is refused. Of several refusals only the first is reported: the brand, the form, then the size.
+
+#### Scenario: A sign inside the plug
+- **WHEN** `symbol` is called with `brand: "tenavu"` and each of the four signs, with and without `form: "part"`
+- **THEN** both calls draw the same tree, one path in `#0B6E75` whose outline is the plug's; the points of the sign's strokes lie outside it, and the points of the `t` and the moon that no sign's stroke covers lie inside it
+
+#### Scenario: A sign without tenavu
+- **WHEN** `symbol` is called with `sign: "log"` and no `brand`, or with `brand: "stackledger"`
+- **THEN** it throws a `RangeError` naming `sign`
+
+#### Scenario: A sign on the Signature
+- **WHEN** `symbol` is called with `brand: "tenavu"`, `sign: "log"` and `form: "signature"`
+- **THEN** it throws a `RangeError` naming `sign`: "a sign needs the part"
+
+#### Scenario: Several reasons, one refusal
+- **WHEN** `symbol` is called at `scale` 0.5 with `sign: "log"` and `form: "signature"`, for `stackledger`, then for `tenavu`
+- **THEN** the first error is "only the tenavu mark takes a sign" and the second "a sign needs the part"
+
+### Requirement: Mark parts
+`symbol` SHALL take `form`: `signature` (the default) or `part`. `form: "part"` draws the brand as a piece of the motherboard, brunosouzas a chip, tenavu a network plug, stackledger a memory stick: one group with `stroke="none"` holding one `path` in one colour, `brand.<surface>.text` for `brunosouzas` and the product's accent for a product. The letter, the moon or the sign, and the contacts, are holes or notches of that path. The package exports `MARK_FORMS` and the type `MarkForm`.
+
+#### Scenario: One colour per part
+- **WHEN** the Part of each brand is drawn on light and on dark
+- **THEN** each tree is one group with `stroke="none"` holding one `path` with `fill-rule` `evenodd`, no `stroke`, no `id`, no `mask` and no `clip-path`, filled `#121212`, `#0B6E75` and `#0019A8` on light, and `#F1EEE8`, `#55C2C9` and `#5B7BFF` on dark
+
+#### Scenario: Unknown form
+- **WHEN** `symbol` is called with `form: "chip"`
+- **THEN** it throws a `RangeError` naming `form` and listing `signature, part`, the names in `MARK_FORMS` of the package root
+
+### Requirement: Mark geometry
+Every mark SHALL follow the geometry of `marks-in-two-forms` design.md ("Geometry") in the 32 × 32 box. A point more than 0.05 from every edge is in a letter when it is within half the width of its centre line and more than 4.85 from the moon's centre; it is in a Part when it is in the body or a pin, and not in a contact, the letter, the moon or the sign as the tables place them.
+
+#### Scenario: The path is the mark
+- **GIVEN** the letters of the three Signatures, and the seven Parts: the three brands, and tenavu with each sign
+- **WHEN** a grid of points 0.1 apart over the box is tested against the path and against the tables' shapes (a stroke is every point within half its width of its line), leaving out the points within 0.05 of an edge
+- **THEN** both agree on every point, and every path lies inside the 32 × 32 box
+
+#### Scenario: A moved letter is caught
+- **WHEN** the same test gets the chip with the letter's offset moved by 0.5
+- **THEN** it reports points that disagree
+
+#### Scenario: A notch outside the body is caught
+- **WHEN** the same test gets a memory stick whose notches are holes that run to y 26.2, past the body's edge at 26
+- **THEN** it reports points under the stick, which such a path fills
+
+### Requirement: The Part starts at 24 units
+A Part SHALL be refused below `scale` 0.75, 24 units wide, where its contacts and its letter no longer read: the error names `scale` when `form: "part"` asked for it, and `sign` when only the sign did. The Signature has no such limit.
+
+#### Scenario: Smallest Part
+- **WHEN** `symbol` is called with `form: "part"` at `scale` 0.75, then at 0.74
+- **THEN** the first draws, and the second throws a `RangeError` naming `scale`: "a part needs 24 units: use the signature below scale 0.75"
+
+#### Scenario: Smallest sign
+- **WHEN** `symbol` is called with `brand: "tenavu"` and `sign: "log"` at `scale` 0.5
+- **THEN** it throws a `RangeError` naming `sign`, with the same words
+
+#### Scenario: A small Signature
+- **WHEN** `symbol({ x: 0, y: 0, scale: 0.5 })` is called
+- **THEN** it draws the Signature
+
+#### Scenario: A part too small in a spec
+- **WHEN** a cover spec holds `{ "piece": "symbol", "x": 10, "y": 10, "form": "part", "scale": 0.5 }`
+- **THEN** the command reports `pieces[0].scale: a part needs 24 units: use the signature below scale 0.75`, exits 1 and writes nothing
+
+### Requirement: The old orange is gone
+No token SHALL hold `#E04E17`, `#FF7A45` or `#B83A0C`, the parent accent of 0.23.0, and no piece SHALL draw one of its own, so orange means blocked everywhere in the package (ADR 0017, ADR 0021). A token path that held one is an unknown path. A data colour that a call passes is drawn as given ("Line colours from data").
 
 #### Scenario: The accent is caught
-- **WHEN** the palette check is given a `robot` tree whose antenna tip is filled `#E04E17`, then a `codePanel` tree with a line filled `#FF7A45`
-- **THEN** it reports each, though a `symbol` tree holding either value passes
+- **WHEN** the palette check is given a `robot` tree whose antenna tip is filled `#E04E17`, then a `symbol` tree whose moon is
+- **THEN** it reports each
+
+#### Scenario: No token holds it
+- **WHEN** the values of `tokens.json` are listed
+- **THEN** none is one of the three, in any letter case
+
+#### Scenario: A spec that names the old accent
+- **WHEN** a cover spec gives a `blockArrow` the fill `illustration.accent`
+- **THEN** the command reports `pieces[0].fill` as an unknown colour token, exits 1 and writes nothing
 
 #### Scenario: Bank objects in ink
 - **WHEN** each bank object is drawn in both themes
 - **THEN** no fill or stroke is `#E04E17` or `#FF7A45`, and the parts that held it take the object's outline colour, `#121212` on light and `#ADA79D` on dark
+
+### Requirement: Stamp calls unchanged
+`stamp` SHALL draw, for every call of `test/fixtures/stamp-0.12.0.json`, the pinned tree and `toSvg` bytes: round and `rect`, at the default `r` and at 24, with the default `rotate` and `fill` and with `rotate` 0 and `fill` `color.white`, word `GO` (8 calls). The fixture's set fill was `illustration.accent` until that token left; only that value changed in it.
+
+#### Scenario: Stamp calls of 0.12.0 unchanged
+- **WHEN** each call is made
+- **THEN** its tree is deep-equal to the pinned tree and its `toSvg` bytes are equal
+
+#### Scenario: Only the set fill changes
+- **WHEN** the fixture is compared with the one of `main` before this change
+- **THEN** the four calls without `fill` are deep-equal, and the other four differ only in the fill: as parameter, in the tree and in the pinned SVG

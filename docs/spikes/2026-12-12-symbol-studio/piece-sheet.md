@@ -2,7 +2,7 @@
 
 The contract of SW-416. The drawings are in [piece-sheet.html](piece-sheet.html) (in Portuguese); the decision is [ADR 0021](../../adr/0021-marks-in-two-forms.md). The drawings are studio sketches: they are redrawn as pieces, from the tokens, and the owner approves the renders. Where this page and a drawing differ, this page holds.
 
-Amended by [ADR 0023](../../adr/0023-the-first-cast-retires.md): the cast leaves the package, so its rows and checks below no longer apply, and the Signature signs an image alone, without Mira.
+Amended by [ADR 0023](../../adr/0023-the-first-cast-retires.md): the cast leaves the package, so its rows and checks below no longer apply, and the Signature signs an image alone, without Mira. Amended again on 2026-12-12 (SW-416): the moon is the end of the letter's line. The letters of `piece-sheet.html` are the ones before that; [studio-board-r4.png](studio-board-r4.png) shows the new ones.
 
 ## Which form goes where
 
@@ -43,7 +43,7 @@ The Signature signs; the Part is the subject. The size is the one shown to the r
 
 The dark column is for a mark drawn straight on a dark ground. On a ground that stays light in both themes (the cream tile, a link icon's white face, a light cover background) the light column applies in both; on `neutralDark` the dark column applies.
 
-A mark takes no outline, the parent's included: in a framed image its group sets `stroke: none`. With the frame's outline the ink moon all but touches the ring of the `b`.
+A mark takes no outline, the parent's included: in a framed image its group sets `stroke: none`. With the frame's outline the gap between the moon and the letter closes.
 
 ### What else loses the orange
 
@@ -60,13 +60,33 @@ A part drawn as a stroke takes that outline as a wider stroke underneath. A whit
 
 ## Geometry
 
-All in the 32 x 32 box of `symbol`. The letters and the moon are the ones `src/pieces/symbol.ts` draws today; only their colours change in the Signature. In a Part, letter and moon are one group, scaled and moved together, so the moon keeps its place beside the letter.
+All in the 32 x 32 box of `symbol`. In a Part, the letter and its moon are one group, scaled and moved together.
+
+### The letters and their moon
+
+Each letter is a line that ends at its moon. The line's end is cut by a circle 1.5 wider than the moon, so a gap shows the ground. The moon is a circle of radius 3.35.
+
+| Letter | Centre line | Width | Moon |
+|---|---|---|---|
+| `b` | `M8 4.4 V20.8`, and the circle (15.4, 20.8) r 7.4 | 5 | (8, 4.4) |
+| `t` | `M11.2 5.6 V22.2 A6 6 0 0 0 17.2 28.2 H19.2`, and the bar `M6.6 13.4 H23` at 4.8 | 5 | (23, 13.4) |
+| `s` | `M21.8 13.3 H12.6 A3.4 3.4 0 0 0 11.493 19.915 L16.635 21.685 A3.4 3.4 0 0 1 15.528 28.3 H14.6 A8.5 8.5 0 0 1 9.136 26.311` | 4.6 | (21.8, 13.3) |
+
+Their outlines, the data of the piece:
+
+| Letter | Outline |
+|---|---|
+| `b` | `M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z` |
+| `t` | `M8.7 5.6 A2.5 2.5 0 0 1 13.7 5.6 V11 H18.785 A4.85 4.85 0 0 0 18.785 15.8 H13.7 V22.2 A3.5 3.5 0 0 0 17.2 25.7 H19.2 A2.5 2.5 0 0 1 19.2 30.7 H17.2 A8.5 8.5 0 0 1 8.7 22.2 V15.8 H6.6 A2.4 2.4 0 0 1 6.6 11 H8.7 Z` |
+| `s` | `M17.53 11 H12.6 A5.7 5.7 0 0 0 10.744 22.089 L15.886 23.86 A1.1 1.1 0 0 1 15.528 26 H14.6 A6.2 6.2 0 0 1 10.615 24.549 A2.3 2.3 0 0 0 7.658 28.073 A10.8 10.8 0 0 0 14.6 30.6 H15.528 A5.7 5.7 0 0 0 17.384 19.511 L12.242 17.74 A1.1 1.1 0 0 1 12.6 15.6 H17.53 A4.85 4.85 0 0 1 17.53 11 Z` |
+
+### The parts
 
 | Part | Body | Contacts | Letter and moon |
 |---|---|---|---|
-| Chip (brunosouzas) | 24 x 24 at (4, 4), corner 4 | three pins on each side: bars 2.2 wide and 30 long, from 1 to 31, corner 1, centred at 10.1, 16 and 21.9, across and down | scale 0.62, moved by (6.58, 6.08) |
-| Network plug (tenavu) | `M5.5 2 H26.5 Q29.5 2 29.5 5 V21.5 Q29.5 24 27 24 H23.5 V27 Q23.5 30 20.5 30 H11.5 Q8.5 30 8.5 27 V24 H5 Q2.5 24 2.5 21.5 V5 Q2.5 2 5.5 2 Z` | six cuts 1.15 wide and 3.6 high from y 2, centred at 8, 11.2, 14.4, 17.6, 20.8 and 24 | scale 0.65, moved by (4.43, 6.01) |
-| Memory stick (stackledger) | `M2.5 6 H29.5 Q31.5 6 31.5 8 V12.4 A2 2 0 0 0 31.5 16.4 V26 H20.5 V23.6 H17.4 V26 H0.5 V16.4 A2 2 0 0 0 0.5 12.4 V8 Q0.5 6 2.5 6 Z` | seven cuts 1.15 wide and 3 high from y 23.2, centred at 3.6, 6.6, 9.6, 12.6, 23.4, 26.4 and 29 | scale 0.58, moved by (5.5, 4.04) |
+| Chip (brunosouzas) | 24 x 24 at (4, 4), corner 4 | three pins on each side: bars 2.2 wide and 30 long, from 1 to 31, corner 1, centred at 10.1, 16 and 21.9, across and down | scale 0.66, moved by (6.12, 5.52) |
+| Network plug (tenavu) | `M5.5 2 H26.5 Q29.5 2 29.5 5 V21.5 Q29.5 24 27 24 H23.5 V27 Q23.5 30 20.5 30 H11.5 Q8.5 30 8.5 27 V24 H5 Q2.5 24 2.5 21.5 V5 Q2.5 2 5.5 2 Z` | six cuts 1.15 wide and 3.6 high from y 2, centred at 8, 11.2, 14.4, 17.6, 20.8 and 24 | scale 0.68, moved by (5.61, 5.11) |
+| Memory stick (stackledger) | `M2.5 6 H29.5 Q31.5 6 31.5 8 V12.4 A2 2 0 0 0 31.5 16.4 V26 H20.5 V23.6 H17.4 V26 H0.5 V16.4 A2 2 0 0 0 0.5 12.4 V8 Q0.5 6 2.5 6 Z` | seven cuts 1.15 wide and 3 high from y 23.2, centred at 3.6, 6.6, 9.6, 12.6, 23.4, 26.4 and 29 | scale 0.7, moved by (4.8, 0.41) |
 
 A product's sign takes the place of the letter and the moon: scale 2, moved by (-39, -35), round caps and joins. Widths are before the scale.
 
@@ -79,7 +99,7 @@ A product's sign takes the place of the letter and the moon: scale 2, moved by (
 
 ## Must never
 
-- The Signature: take the colour of a state, or lose its moon.
+- The Signature: take the colour of a state, lose its moon, or take a second one.
 - A Part: be drawn below 24 px, carry an outline, or lose its contacts.
 - The plug: be read as a part of the board. The board's external system is a network port and its caller a USB plug; both have a cable, are neutral and carry no letter.
 - The stick: be shorter than 1.5 times its height; a squarer one reads as a game cartridge.

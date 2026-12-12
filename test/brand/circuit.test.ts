@@ -31,6 +31,8 @@ import {
   type Box,
   type CameraRect,
 } from "../../src/brand/circuit/index.ts";
+import type { SvgNode } from "../../src/pieces/node.ts";
+import { BRANDS, symbol } from "../../src/pieces/symbol.ts";
 import { tokens } from "../../tokens/generated/tokens.ts";
 
 const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -71,7 +73,7 @@ describe("Board palette and frame rate", () => {
     const { light, dark } = tokens.brand;
     const states = new Set<string>(Object.values(tokens.color.state));
     expect(Object.entries(COLORS).filter(([, value]) => states.has(value)).map(([key]) => key).sort()).toEqual(["blocked", "err", "ok", "warn"]);
-    const refused = [light, dark].flatMap((theme) => [theme.stackledgerAccent, theme.tenavuAccent, theme.accent, theme.success, theme.warning, theme.blocked, theme.failure]).concat(tokens.illustration.accent);
+    const refused = [light, dark].flatMap((theme) => [theme.stackledgerAccent, theme.tenavuAccent, theme.success, theme.warning, theme.blocked, theme.failure]);
     for (const [key, value] of Object.entries(COLORS)) expect(refused, key).not.toContain(value);
   });
 
@@ -256,6 +258,40 @@ describe("Camera framing", () => {
   });
 });
 
+/** `StatusAndLegend` in an `svg`, and its last group: the corner that signs the board. */
+const boardMarkup = (centerColor: string) =>
+  renderToStaticMarkup(createElement("svg", null, createElement(StatusAndLegend, { layers: boardLayers(false), left: "L", center: "C", centerColor })));
+const cornerOf = (markup: string) => markup.slice(markup.lastIndexOf('<g transform="translate('));
+
+// Change marks-in-two-forms (SW-416), task 3.2.
+describe("Signature on the board", () => {
+  test("The corner holds the Signature", () => {
+    const corner = cornerOf(boardMarkup(COLORS.ok));
+    const [mark] = symbol({ x: 0, y: 0, surface: "dark", scale: 0.875 }).body;
+    const shapes = mark.children.map((node) => {
+      const { tag, attrs } = node as SvgNode;
+      return `<${tag} ${Object.entries(attrs).map(([key, value]) => `${key}="${value}"`).join(" ")}></${tag}>`;
+    });
+    expect(mark.attrs.transform).toBe("translate(0 0) scale(0.875)");
+    // The same two shapes, in `text`, and nothing else: no square and no text node.
+    expect(corner).toBe(`<g transform="translate(892, 458)"><g transform="scale(0.875)">${shapes.join("")}</g></g></g></svg>`);
+    expect([...corner.matchAll(/fill="([^"]+)"/g)].map((m) => m[1])).toEqual([COLORS.text, COLORS.text]);
+  });
+
+  test("No other mark on the board", () => {
+    const others = BRANDS.flatMap((brand) => {
+      const part = symbol({ x: 0, y: 0, brand, form: "part" }).body[0].children;
+      return [...part, ...(brand === "brunosouzas" ? [] : symbol({ x: 0, y: 0, brand }).body[0].children.slice(0, 1))];
+    }).map((node) => String((node as SvgNode).attrs.d));
+    expect(others).toHaveLength(5);
+    for (const name of readdirSync(circuitDir)) {
+      const text = readFileSync(join(circuitDir, name), "utf8");
+      expect(text, name).not.toMatch(/pieces\//);
+      for (const d of others) expect(text.includes(d), name).toBe(false);
+    }
+  });
+});
+
 describe("Board chrome and legend", () => {
   test("Legend starts with the trace weights", () => {
     const legend = baseLegend();
@@ -277,11 +313,7 @@ describe("Board chrome and legend", () => {
       ["dot", "message", COLORS.lit],
       ["square", "success", COLORS.ok],
     ]);
-    const markup = renderToStaticMarkup(
-      createElement("svg", null, createElement(StatusAndLegend, { layers: boardLayers(false), left: "L", center: "C", centerColor: COLORS.text })),
-    );
-    expect(markup).toContain(`<rect x="0" y="0" width="28" height="28" rx="6" fill="${COLORS.text}"></rect>`);
-    expect(markup).toMatch(new RegExp(`<text [^>]*fill="${COLORS.ink}"[^>]*>b</text>`));
+    expect([...cornerOf(boardMarkup(COLORS.text)).matchAll(/fill="([^"]+)"/g)].map((m) => m[1])).toEqual([COLORS.text, COLORS.text]);
   });
 
   test("A lit pad", () => {

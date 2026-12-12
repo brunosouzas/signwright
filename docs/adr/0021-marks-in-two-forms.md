@@ -1,8 +1,9 @@
 # ADR 0021: Every mark has two forms, a signature and a part, and no orange
 
-- Status: accepted by the owner's approval of the pull request that adds it (SW-415); the pieces change in their own change (SW-416, roadmap 13r)
+- Status: accepted by the owner's approval of the pull request that adds it (SW-415); implemented by the change `marks-in-two-forms` (SW-416, roadmap 13r)
 - Date: 2026-12-12
 - Amended by [ADR 0023](0023-the-first-cast-retires.md): the cast leaves the package instead of going to ink, and an image is signed by the Signature alone, without Mira
+- Amended on 2026-12-12 (SW-416): the moon is the end of the letter's line, and a Part stands on traces, not on rings ([below](#amendment-2026-12-12-sw-416))
 - Amends: [ADR 0013](0013-one-brand-family.md) (the construction and colours of the marks), [ADR 0017](0017-colour-roles-orange-is-a-state.md) (its exception for the marks and the cast ends), [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (`stackledgerAccent`, and the parent accent leaves), [ADR 0007](0007-mira-and-the-pillar-cast.md) (the cast's orange, and where new characters come from) and [ADR 0009](0009-one-piece-grammar.md) (a mark's Part is a solid body with no outline; the one accent of a piece is ink)
 
 ## Context
@@ -76,3 +77,25 @@ Approving this record also confirms what the agent proposed:
 - **A mark is not a board part.** A chip, a stick, a USB plug and a network port also exist on the circuit board, where they are an application, a queue, a caller and an external system (ADR 0018). There they are neutral and carry no letter, so a mark never appears on the board as a part.
 - The owner wants one release for everything still open in the design system: SW-409, SW-416, SW-406, SW-411 with SW-402, and SW-414. The release pull request waits until they are all merged; then each consumer (stackledger, tenavu, the videos, the site, the published images) changes once.
 - A new product needs a letter in the same construction, a part that no other mark uses, and an accent measured like the table above.
+
+## Amendment, 2026-12-12 (SW-416)
+
+Before the build, the owner took the three marks to an image generator (Recraft) and brought back one idea that is better than the drawing this record chose. He approved it from a board that compares both ([board](../spikes/2026-12-12-symbol-studio/studio-board-r4.png), [critique](../spikes/2026-12-12-symbol-studio/critique-2026-12-12-r4.md)).
+
+**The moon is the end of the letter's line, like a station**, and no longer floats beside the letter. It sits on top of the stem of the `b`, at the right end of the bar of the `t` and at the upper end of the `s`, with a thin gap that shows the ground. It grows from 2.8 to 3.35 of radius.
+
+- **Why:** the floating dot said nothing and read as an apostrophe before the name. As the end of a line it says what the three brands share, things that connect, and its colour is easier to see at 16 px.
+- **Rule 1** changes: the Signature and the Part use the same letter with its station, not "the moon in the same place beside the letter".
+- **Rule 5** said that stations drawn on the `s` are noise at 16 px. That holds for stations added to the letter; here the moon is the only one.
+- **The letters are redrawn** in arcs and straight lines, so each has an exact outline. The letter is larger inside its Part. The geometry is in the [piece sheet](../spikes/2026-12-12-symbol-studio/piece-sheet.md).
+- **Accepted limits:** at 16 px on a common screen the gap of the `b` almost closes and it reads as a plain `b`; at 24 px the moon of the `t` almost touches its bar inside the plug.
+- Unchanged: the two forms and where each goes, the colours, the board's parts, the tenavu signs, and 24 units as the smallest Part.
+
+### A Part stands on traces, not on rings
+
+On the renders of SW-416 the owner found that a chip does not suit the rings behind it, and he is right: rings read as radio waves, and a part belongs on a board. He chose from four drawings of the share image: the chip on rings, the chip on traces, the Signature on rings, and the chip with no ground.
+
+- **An image whose subject is a Part stands it on traces:** one line from the end of each pin of the chip, or from the contact edge of the plug or the stick, straight or at 45 degrees, some ending in a pad, in the background's ring colour. It is the ground of [ADR 0018](0018-motherboard-parts-and-patterns.md), copper in a tone close to the board's. It is never a message's trace: it has no state and no packet.
+- **Covers keep their rings**, with the Signature in the corner, and so do diagrams. An avatar keeps its plain tile.
+
+Nothing generated ships: the marks are our own drawing. The trademark search is still not done.

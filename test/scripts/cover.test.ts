@@ -1,7 +1,6 @@
 // Integration tests of `npm run cover` (spec cover-cli; tasks 4.1 and 4.2),
 // run in temporary folders. Each test title is the spec scenario it proves.
 import { chmodSync, cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -9,6 +8,8 @@ import { buildCover, COVER_USAGE, runCover } from "../../scripts/cover";
 import { codePoints } from "../pieces/cmap";
 import { normalForm, type NormalNode } from "../pieces/normal-form";
 import { comparePaths } from "../../src/pieces/cover";
+import { toSvg } from "../../src/pieces/render";
+import { symbol } from "../../src/pieces/symbol";
 import { tokens } from "../../tokens/generated/tokens";
 
 const FIXTURES = new URL("../fixtures/covers/", import.meta.url).pathname;
@@ -237,8 +238,8 @@ describe("Cover spec format", () => {
     const lines = await problems({ ...minimal(), background: "pink", pieces: [{ piece: "rocket" }] });
     expect(lines).toHaveLength(2);
     expect(lines[0]).toBe('background: expected one of aiLilac, aiSky, deliveryMint, deliveryOlive, integrationClay, integrationSand, neutral, neutralDark, personalRose, trackAi, trackDelivery, trackIntegration, trackPersonal, found "pink"');
-    expect(lines[1]).toMatch(/^pieces\[0\]\.piece: unknown piece "rocket" \(expected one of pill, rings, sheet, .*, eipIcon, lineBadge, .*, ledgerMark, renewalRing, suggestedHalo, licenceMark, zone, uiIcon, linkIcon, diagramBox, decisionNode, storeNode, queueNode, exchangeNode, taggedContainer, lifeline, phaseBand, altFrame, edgeLabel, stateStart, emote, mira, visor, drone, kiu, sinal, bankObject, symbol, brandNotationIcon, categoryIcon, headline, questionToken, balao, chaves, keyboard, stateSign\)$/);
-    expect(lines[1].split("expected one of ")[1].replace(/\)$/, "").split(", ")).toHaveLength(68);
+    expect(lines[1]).toMatch(/^pieces\[0\]\.piece: unknown piece "rocket" \(expected one of pill, rings, sheet, .*, eipIcon, lineBadge, .*, ledgerMark, renewalRing, suggestedHalo, licenceMark, zone, uiIcon, linkIcon, diagramBox, decisionNode, storeNode, queueNode, exchangeNode, taggedContainer, lifeline, phaseBand, altFrame, edgeLabel, stateStart, emote, bankObject, symbol, brandNotationIcon, categoryIcon, headline, questionToken, keyboard, stateSign\)$/);
+    expect(lines[1].split("expected one of ")[1].replace(/\)$/, "").split(", ")).toHaveLength(61);
   });
 
   test("Unsafe id", async () => {
@@ -404,9 +405,9 @@ describe("Parity with the published proof covers", () => {
     const banner = await buildCover(readFileSync(join(FIXTURES, "linkedin-banner.json"), "utf8"), "linkedin-banner");
     expect(banner.ok).toBe(true);
     const bannerGolden = readFileSync(join(FIXTURES, "linkedin-banner.svg"), "utf8");
-    const ring = bannerGolden.indexOf('r="60"');
-    const bannerDrifted = `${bannerGolden.slice(0, ring)}r="61"${bannerGolden.slice(ring + 6)}`;
-    if (banner.ok) expect(goldenDrift("linkedin-banner", banner.svg, bannerDrifted)).toEqual([`linkedin-banner: differs from its golden at offset ${ring + 4}`]);
+    const ring = bannerGolden.indexOf('r="8"');
+    const bannerDrifted = `${bannerGolden.slice(0, ring)}r="9"${bannerGolden.slice(ring + 5)}`;
+    if (banner.ok) expect(goldenDrift("linkedin-banner", banner.svg, bannerDrifted)).toEqual([`linkedin-banner: differs from its golden at offset ${ring + 3}`]);
   });
 });
 
@@ -589,8 +590,8 @@ describe("Emote on a cover", () => {
     });
     expect(await ws.run("spec.json", "--out", "cast.svg")).toBe(1);
     expect(ws.err[0]).toMatch(/^pieces\[0\]\.piece: unknown piece "mascot"/);
-    expect(ws.err[0].split(", ")).toHaveLength(68);
-    expect(ws.err[0]).toMatch(/, headline, questionToken, balao, chaves, keyboard, stateSign\)$/);
+    expect(ws.err[0].split(", ")).toHaveLength(61);
+    expect(ws.err[0]).toMatch(/, headline, questionToken, keyboard, stateSign\)$/);
     expect(ws.err[1]).toMatch(/^pieces\[1\]\.kind: expected one of idea, doubt, problem, worked, refused, pressure, liked, waiting, found "zzz"$/);
     expect(readdirSync(ws.root)).toEqual(["spec.json"]);
   });
@@ -607,14 +608,12 @@ describe("Signature lockup", () => {
     const start = svg.indexOf('<g data-piece="signature">');
     expect(start).toBeGreaterThan(0);
     const lockup = svg.slice(start);
-    expect(lockup).toContain('data-piece="mira"');
-    // Anchored by cover.signatureMargin: Mira 55 x 43.75, a gap of 6, the symbol 24 (scale 0.75), on an 800 x 420 frame.
-    const m = tokens.cover.signatureMargin;
-    const left = 800 - m - (220 * 0.25 + 6 + 24);
-    const top = 420 - m - 175 * 0.25;
-    const r2 = (n: number) => Math.round(n * 100) / 100;
-    expect(lockup).toContain(`translate(${r2(left + 27.5)} ${r2(top + 43.75)}) scale(0.25)`);
-    expect(lockup).toContain(`translate(${r2(left + 55 + 6)} ${r2(top + (43.75 - 24) / 2)}) scale(0.75)`);
+    // Only the Signature, 24 wide, `cover.signatureMargin` from both edges of an 800 x 420 frame.
+    const inset = tokens.cover.signatureMargin + 24;
+    const mark = symbol({ x: 800 - inset, y: 420 - inset, scale: 0.75 }).body.map((node) => toSvg(node)).join("");
+    const unspaced = (text: string) => text.replace(/>\s+</g, "><");
+    expect(unspaced(lockup).startsWith(unspaced(`<g data-piece="signature">${mark}</g></g>`))).toBe(true);
+    expect(mark).toContain(`<g transform="translate(${800 - inset} ${420 - inset}) scale(0.75)" stroke="none">`);
   });
 
   test("No signature by default", async () => {
@@ -651,7 +650,7 @@ describe("New icon formats", () => {
     expect(svg).toContain("prefers-color-scheme:dark");
     expect(svg).toContain('class="ds-favicon-light"');
     expect(svg).toContain('class="ds-favicon-dark"');
-    expect(await problems({ ...favicon(), pieces: [{ piece: "mira", x: 0, y: 0 }] })).toEqual(["pieces: not used by the favicon format"]);
+    expect(await problems({ ...favicon(), pieces: [{ piece: "robot", cx: 0, top: 0 }] })).toEqual(["pieces: not used by the favicon format"]);
     for (const key of ["background", "rings", "custom", "customAt", "height", "signature"]) {
       const value = key === "height" ? 100 : key === "signature" ? true : key === "rings" ? { cx: 0, cy: 0 } : "x";
       expect(await problems({ ...favicon(), [key]: value })).toEqual([`${key}: not used by the favicon format`]);
@@ -672,7 +671,7 @@ describe("New icon formats", () => {
   test("Avatar refuses a background and pieces", async () => {
     const backgrounds = Object.keys(tokens.coverBackground).join(", ");
     const cases: [Record<string, unknown>, string][] = [
-      [{ pieces: [{ piece: "mira", x: 0, y: 0 }] }, "pieces: not used by the avatar format"],
+      [{ pieces: [{ piece: "robot", cx: 0, top: 0 }] }, "pieces: not used by the avatar format"],
       [{ rings: { cx: 0, cy: 0 } }, "rings: not used by the avatar format"],
       [{ background: "pink" }, `background: expected one of ${backgrounds}, found "pink"`],
     ];
@@ -691,16 +690,7 @@ describe("New icon formats", () => {
     expect(svg).toContain('width="500" height="500" viewBox="0 0 500 500"');
     expect(svg).toContain('<rect width="500" height="500" fill="#F6F3EC"/>');
     expect(tokens.coverBackground.neutral.fill).toBe("#F6F3EC");
-    const symbolGroup = (text: string) => text.slice(text.indexOf('<g transform="scale(15.625)">'));
-    expect(symbolGroup(svg)).toBe(symbolGroup(plain));
-    expect(svg.replace('fill="#F6F3EC"', `fill="${tokens.brand.light.accentText}"`)).toBe(plain);
-  });
-
-  test("Default avatar unchanged", async () => {
-    const baseline = readFileSync(join(FIXTURES, "avatar-0.9.1.svg"));
-    expect(Buffer.from(await svgOf(avatar())).equals(baseline)).toBe(true);
-    const sha = createHash("sha256").update(baseline).digest("hex");
-    expect(readFileSync(join(FIXTURES, "README.md"), "utf8")).toContain(`SHA-256 \`${sha}\``);
+    expect(svg).toBe(plain);
   });
 });
 
@@ -795,42 +785,84 @@ describe("Brand colour roles", () => {
   test("Product accent in a spec", async () => {
     const svg = await svgOf(banner({ pieces: [{ piece: "pipe", d: "M0,0 L100,0", fill: "brand.light.stackledgerAccent" }] }));
     const pipePaths = [...svg.matchAll(/<path d="M0,0 L100,0"[^>]*>/g)].map((m) => m[0]);
-    expect(pipePaths.some((path) => path.includes('stroke="#3B5BDB"'))).toBe(true);
+    expect(pipePaths.some((path) => path.includes('stroke="#0019A8"'))).toBe(true);
   });
 });
 
-// Spec cover-cli, change sdd-scene-pieces (AB#333), task 6.1: "Question token and held sheet in a spec".
-describe("Question token and held sheet in a spec", () => {
+// Change marks-in-two-forms (SW-416): illustration-pieces "The old orange is gone", "The Part starts at 24 units".
+describe("Marks in a spec", () => {
+  const refused = async (piece: Record<string, unknown>): Promise<string[]> => {
+    const ws = workspace();
+    ws.write("spec.json", { ...minimal(), pieces: [piece] });
+    expect(await ws.run("spec.json", "--out", "cover.svg")).toBe(1);
+    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
+    return ws.err.filter((line) => line.startsWith("pieces"));
+  };
+
+  test("A spec that names the old accent", async () => {
+    expect(await refused({ piece: "blockArrow", x: 10, y: 10, length: 60, fill: "illustration.accent" })).toEqual([expect.stringMatching(/^pieces\[0\]\.fill: expected a colour token path .*found "illustration\.accent"$/)]);
+  });
+
+  test("A part too small in a spec", async () => {
+    expect(await refused({ piece: "symbol", x: 10, y: 10, form: "part", scale: 0.5 })).toEqual(["pieces[0].scale: a part needs 24 units: use the signature below scale 0.75"]);
+  });
+
+  test("Marks in an outlined frame", async () => {
+    const marks = (["brunosouzas", "tenavu", "stackledger"] as const).flatMap((brand, i) => (["signature", "part"] as const).map((form, j) => ({ piece: "symbol", x: 100 + 60 * i, y: 100 + 60 * j, brand, form })));
+    const tree = normalForm(await svgOf({ ...minimal(), pieces: marks, signature: true }));
+    const attr = (node: NormalNode, name: string) => node.attrs.find(([key]) => key === name)?.[1];
+    const groups: NormalNode[] = [];
+    /** The stroke each shape of a mark takes: its own, or its nearest ancestor's. */
+    const strokes = (node: NormalNode, stroke?: string): (string | undefined)[] => {
+      const here = attr(node, "stroke") ?? stroke;
+      return node.tag === "path" || node.tag === "circle" ? [here] : node.children.flatMap((child) => (typeof child === "string" ? [] : strokes(child, here)));
+    };
+    const visit = (node: NormalNode, stroke?: string): void => {
+      const here = attr(node, "stroke") ?? stroke;
+      if (node.tag === "g" && attr(node, "stroke") === "none" && /^translate\([^)]*\) scale\([^)]*\)$/.test(attr(node, "transform") ?? "")) {
+        expect(stroke, "the frame outlines its pieces").toBe(tokens.color.ink);
+        groups.push(node);
+      } else for (const child of node.children) if (typeof child !== "string") visit(child, here);
+    };
+    visit(tree);
+    // Six marks and the signature: two shapes in a Signature, one in a Part, none of them stroked.
+    expect(groups.map((group) => strokes(group))).toEqual([2, 1, 2, 1, 2, 1, 2].map((shapes) => Array(shapes).fill("none")));
+  });
+});
+
+// Spec cover-cli, change marks-in-two-forms: "Question token and keyboard in a spec".
+describe("Question token and keyboard in a spec", () => {
   const attr = (node: NormalNode, name: string) => node.attrs.find(([key]) => key === name)?.[1];
   /** Every element with its ancestors, depth first. */
   const withAncestors = (node: NormalNode, ancestors: NormalNode[] = []): { node: NormalNode; ancestors: NormalNode[] }[] =>
     node.children.flatMap((child) => (typeof child === "string" ? [] : [{ node: child, ancestors }, ...withAncestors(child, [...ancestors, child])]));
   const textOf = (node: NormalNode): string => node.children.map((child) => (typeof child === "string" ? child : textOf(child))).join("");
 
-  test("Token and held sheet drawn", async () => {
+  test("Token and keyboard drawn", async () => {
     const ws = workspace();
     ws.write("spec.json", {
       ...minimal(),
       pieces: [
-        { piece: "visor", x: 520, y: 380, facing: "left", holdsSheet: { width: 120, height: 160, rows: [{ lead: "question", bar: 40 }], label: "proposal.md" } },
         { piece: "questionToken", cx: 200, cy: 120, scale: 1.5 },
+        { piece: "keyboard", x: 300, y: 300 },
       ],
     });
     expect(await ws.run("spec.json", "--out", "sdd.svg")).toBe(0);
-    const tree = normalForm(readFileSync(join(ws.root, "sdd.svg"), "utf8"));
-    const all = withAncestors(tree);
-    const isOutlined = (node: NormalNode) => node.tag === "g" && attr(node, "stroke") === tokens.color.ink && attr(node, "stroke-width") === "4" && attr(node, "stroke-linejoin") === "round" && attr(node, "data-held") === undefined;
-    const outlined = all.find(({ node }) => isOutlined(node))!.node;
-    const inOutlined = withAncestors(outlined).map(({ node }) => node);
-    const visorGroup = inOutlined.find((node) => attr(node, "data-piece") === "visor")!;
-    expect(visorGroup).toBeDefined();
-    const first = visorGroup.children.find((child): child is NormalNode => typeof child !== "string")!;
-    expect(attr(first, "data-held")).toBe("sheet");
-    expect(inOutlined.some((node) => attr(node, "data-piece") === "questionToken" && node.children.some((child) => typeof child !== "string" && child.tag === "circle"))).toBe(true);
+    const all = withAncestors(normalForm(readFileSync(join(ws.root, "sdd.svg"), "utf8")));
+    const isOutlined = (node: NormalNode) => node.tag === "g" && attr(node, "stroke") === tokens.color.ink && attr(node, "stroke-width") === "4" && attr(node, "stroke-linejoin") === "round";
+    const inOutlined = withAncestors(all.find(({ node }) => isOutlined(node))!.node);
+    expect(inOutlined.some(({ node }) => attr(node, "data-piece") === "questionToken" && node.children.some((child) => typeof child !== "string" && child.tag === "circle"))).toBe(true);
+    // Every key of the keyboard has an ancestor inside the keyboard group with `stroke: none`, so none takes the outline.
+    const board = inOutlined.find(({ node }) => attr(node, "data-piece") === "keyboard")!.node;
+    const keys = withAncestors(board).filter(({ node }) => node.tag === "rect" && attr(node, "width") === "12" && attr(node, "height") === "4");
+    expect(keys).toHaveLength(6);
+    for (const { ancestors } of keys) expect(ancestors.some((ancestor) => attr(ancestor, "stroke") === "none")).toBe(true);
     const labels = all.find(({ node }) => node.tag === "g" && attr(node, "font-size") === String(tokens.cover.labelSize) && attr(node, "text-anchor") === "middle" && attr(node, "fill") === tokens.color.ink && attr(node, "stroke") === undefined)!;
     const texts = withAncestors(labels.node, [...labels.ancestors, labels.node]).filter(({ node }) => node.tag === "text");
-    expect(texts.map(({ node }) => textOf(node)).sort()).toEqual(["?", "?", "proposal.md"]);
+    expect(texts.map(({ node }) => textOf(node))).toEqual(["?"]);
     for (const { node, ancestors } of texts) expect(ancestors.filter((ancestor) => attr(ancestor, "stroke") !== undefined), textOf(node)).toEqual([]);
+    // No word sits inside the outlined group.
+    expect(inOutlined.filter(({ node }) => node.tag === "text")).toEqual([]);
   });
 
   test("Problems at their paths", async () => {
@@ -838,82 +870,24 @@ describe("Question token and held sheet in a spec", () => {
     ws.write("spec.json", {
       ...minimal(),
       pieces: [
-        { piece: "visor", x: 200, y: 380, holds: true, holdsSheet: { width: 130, height: 218, rows: [{ bar: 40 }] } },
-        { piece: "visor", x: 400, y: 380, holdsSheet: { width: 130, height: 218, rows: [] } },
         { piece: "questionToken", cx: 200, cy: 120, scale: 0 },
-      ],
-    });
-    expect(await ws.run("spec.json", "--out", "sdd.svg")).toBe(1);
-    expect(ws.err.slice(0, 3)).toEqual([
-      "pieces[0].holdsSheet: Visor holds a card or a sheet, not both",
-      expect.stringMatching(/^pieces\[1\]\.holdsSheet\.rows: /),
-      expect.stringMatching(/^pieces\[2\]\.scale: /),
-    ]);
-    expect(ws.err).toHaveLength(4);
-    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
-  });
-});
-
-// Spec cover-cli, change supporting-characters (AB#337), task 4.1: "Supporting cast in a spec".
-describe("Supporting cast in a spec", () => {
-  const attr = (node: NormalNode, name: string) => node.attrs.find(([key]) => key === name)?.[1];
-  /** Every element with its ancestors, depth first. */
-  const withAncestors = (node: NormalNode, ancestors: NormalNode[] = []): { node: NormalNode; ancestors: NormalNode[] }[] =>
-    node.children.flatMap((child) => (typeof child === "string" ? [] : [{ node: child, ancestors }, ...withAncestors(child, [...ancestors, child])]));
-  const textOf = (node: NormalNode): string => node.children.map((child) => (typeof child === "string" ? child : textOf(child))).join("");
-  const firstChild = (node: NormalNode) => node.children.find((child): child is NormalNode => typeof child !== "string")!;
-
-  test("Supporting cast drawn", async () => {
-    const ws = workspace();
-    ws.write("spec.json", {
-      ...minimal(),
-      pieces: [
-        { piece: "balao", x: 200, y: 380, holdsStamp: { word: "GO" } },
-        { piece: "chaves", x: 560, y: 380, facing: "left", holdsSheet: { width: 150, height: 160, rows: [{ lead: "question", bar: 40 }], label: "proposal.md" } },
-        { piece: "keyboard", x: 300, y: 300 },
-      ],
-    });
-    expect(await ws.run("spec.json", "--out", "cast.svg")).toBe(0);
-    const tree = normalForm(readFileSync(join(ws.root, "cast.svg"), "utf8"));
-    const all = withAncestors(tree);
-    const isOutlined = (node: NormalNode) => node.tag === "g" && attr(node, "stroke") === tokens.color.ink && attr(node, "stroke-width") === "4" && attr(node, "stroke-linejoin") === "round" && attr(node, "data-held") === undefined;
-    const outlined = all.find(({ node }) => isOutlined(node))!.node;
-    const inOutlined = withAncestors(outlined);
-    const group = (name: string) => inOutlined.find(({ node }) => attr(node, "data-piece") === name)!.node;
-    expect(attr(firstChild(group("balao")), "data-held")).toBe("stamp");
-    expect(attr(firstChild(group("chaves")), "data-held")).toBe("sheet");
-    // Every key of the keyboard has an ancestor inside the keyboard group with `stroke: none`, so none takes the outline.
-    const board = group("keyboard");
-    const keys = withAncestors(board).filter(({ node }) => node.tag === "rect" && attr(node, "width") === "12" && attr(node, "height") === "4");
-    expect(keys).toHaveLength(6);
-    for (const { ancestors } of keys) expect(ancestors.some((ancestor) => attr(ancestor, "stroke") === "none")).toBe(true);
-    const labels = all.find(({ node }) => node.tag === "g" && attr(node, "font-size") === String(tokens.cover.labelSize) && attr(node, "text-anchor") === "middle" && attr(node, "fill") === tokens.color.ink && attr(node, "stroke") === undefined)!;
-    const texts = withAncestors(labels.node, [...labels.ancestors, labels.node]).filter(({ node }) => node.tag === "text");
-    expect(texts.map(({ node }) => textOf(node)).sort()).toEqual(["?", "GO", "proposal.md"]);
-    for (const { node, ancestors } of texts) expect(ancestors.filter((ancestor) => attr(ancestor, "stroke") !== undefined), textOf(node)).toEqual([]);
-    // No word sits inside the outlined group.
-    expect(inOutlined.filter(({ node }) => node.tag === "text")).toEqual([]);
-  });
-
-  test("Supporting cast problems at their paths", async () => {
-    const ws = workspace();
-    ws.write("spec.json", {
-      ...minimal(),
-      pieces: [
-        { piece: "balao", x: 200, y: 380, speaks: true, view: "back", holdsStamp: { word: "GO" } },
-        { piece: "chaves", x: 400, y: 380, types: true, points: true, holdsSheet: { width: 150, height: 160, rows: [{ bar: 40 }] } },
         { piece: "keyboard", x: 300, y: 300, width: 79 },
       ],
     });
+    expect(await ws.run("spec.json", "--out", "sdd.svg")).toBe(1);
+    // Two problems, then the command's closing line.
+    expect(ws.err.slice(0, 2)).toEqual([expect.stringMatching(/^pieces\[0\]\.scale: /), expect.stringMatching(/^pieces\[1\]\.width: expected a number at least 80/)]);
+    expect(ws.err).toHaveLength(3);
+    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
+  });
+
+  // ADR 0023: the first cast left the package.
+  test("A character in a spec", async () => {
+    const ws = workspace();
+    ws.write("spec.json", { ...minimal(), pieces: [{ piece: "mira", x: 100, y: 300 }] });
     expect(await ws.run("spec.json", "--out", "cast.svg")).toBe(1);
-    expect(ws.err.slice(0, 3)).toEqual([
-      "pieces[0].holdsStamp: Balão does one action at a time",
-      "pieces[1].points: Chaves does one action at a time",
-      expect.stringMatching(/^pieces\[2\]\.width: expected a number at least 80/),
-    ]);
-    // Three problems, then the command's closing line.
-    expect(ws.err).toHaveLength(4);
-    expect(ws.err[3]).not.toMatch(/^pieces/);
+    expect(ws.err[0]).toMatch(/^pieces\[0\]\.piece: unknown piece "mira" \(expected one of pill, .*, stateSign\)$/);
+    expect(ws.err[0].split(", ")).toHaveLength(61);
     expect(readdirSync(ws.root)).toEqual(["spec.json"]);
   });
 });

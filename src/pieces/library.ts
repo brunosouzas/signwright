@@ -16,7 +16,6 @@ import { DIAGRAM_PIECES, stateStart } from "./diagram.ts";
 import { uiIcon } from "./ui-icons.ts";
 import { linkIcon } from "./link-icons.ts";
 import { emote } from "./emote.ts";
-import { mira, visor, drone, kiu, sinal, type MiraParams, type VisorParams, type DroneParams, type KiuParams, type SinalParams } from "./brand-cast.ts";
 import { bankObject, type BankObjectName, type BankObjectParams } from "./bank-objects.ts";
 import { symbol, type SymbolParams } from "./symbol.ts";
 import { brandNotationIcon, type BrandNotationIconName, type BrandNotationIconParams } from "./brand-notation-icons.ts";
@@ -28,11 +27,10 @@ import { pill, sheet, type PillParams, type SheetParams, type SheetRow } from ".
 import { stamp, type StampParams } from "./stamp.ts";
 import { keyboard, type KeyboardParams } from "./keyboard.ts";
 import { stateSign } from "./state-sign.ts";
-import { balao, chaves, type BalaoParams, type ChavesParams } from "./supporting-cast.ts";
-export { pill, sheet, stamp, keyboard, balao, chaves, stateSign };
-export type { PillParams, SheetParams, SheetRow, StampParams, KeyboardParams, BalaoParams, ChavesParams };
-export { emote, mira, visor, drone, kiu, sinal, bankObject, symbol, brandNotationIcon, categoryIcon, headline, questionToken };
-export type { MiraParams, VisorParams, DroneParams, KiuParams, SinalParams, BankObjectName, BankObjectParams, SymbolParams, BrandNotationIconName, BrandNotationIconParams, CategoryIconParams, HeadlineParams, QuestionTokenParams };
+export { pill, sheet, stamp, keyboard, stateSign };
+export type { PillParams, SheetParams, SheetRow, StampParams, KeyboardParams };
+export { emote, bankObject, symbol, brandNotationIcon, categoryIcon, headline, questionToken };
+export type { BankObjectName, BankObjectParams, SymbolParams, BrandNotationIconName, BrandNotationIconParams, CategoryIconParams, HeadlineParams, QuestionTokenParams };
 
 export * from "./metro.ts";
 export * from "./diagram.ts";
@@ -316,7 +314,7 @@ export const checkBadge = definePiece<CheckBadgeParams>("checkBadge", { cx: pos(
 );
 
 export type RobotParams = { cx: number; top: number };
-/** Robot in the v2 grammar: white body and ears, a dark visor with the cast's idle eyes, one grille bar, an ink antenna tip. Scale it with pose. */
+/** Robot in the v2 grammar: white body and ears, a dark visor with two idle eyes, one grille bar, an ink antenna tip. Scale it with pose. */
 export const robot = definePiece<RobotParams>("robot", { cx: pos(), top: pos() }, ({ cx, top }) => {
   const w = 160;
   const h = 152;
@@ -516,19 +514,12 @@ export const PIECES = {
   ...DIAGRAM_PIECES,
   stateStart,
   emote,
-  mira,
-  visor,
-  drone,
-  kiu,
-  sinal,
   bankObject,
   symbol,
   brandNotationIcon,
   categoryIcon,
   headline,
   questionToken,
-  balao,
-  chaves,
   keyboard,
   stateSign,
 } as const;

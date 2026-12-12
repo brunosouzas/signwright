@@ -1,10 +1,7 @@
-// The `stamp` piece (spec illustration-pieces, "Piece catalogue"), moved
-// unchanged from library.ts by change supporting-characters (card 337): Balão
-// holds a stamp (`holdsStamp`, supporting-cast.ts), and supporting-cast.ts
-// cannot import library.ts, which imports it to list Balão in PIECES (the same
-// cycle paper.ts broke for `pill` and `sheet`). library.ts re-exports it and
-// keeps it at its place in PIECES. test/fixtures/stamp-0.12.0.json pins its
-// 0.12.0 drawings ("Stamp calls of 0.12.0 unchanged").
+// The `stamp` piece (spec illustration-pieces, "Piece catalogue"), in a file of
+// its own since change supporting-characters (card 337). library.ts re-exports
+// it and keeps it at its place in PIECES. test/fixtures/stamp-0.12.0.json pins
+// its 0.12.0 drawings ("Stamp calls of 0.12.0 unchanged").
 //
 // What can go wrong: the schema rejects an empty word, a radius under 12 and an
 // unknown shape, naming the parameter. The word is drawn at size 27 whatever

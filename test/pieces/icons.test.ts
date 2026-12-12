@@ -208,7 +208,7 @@ describe("Link icons as data", () => {
     return [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))];
   };
 
-  for (const [name, transform] of [["stackledger", "translate(5.16 5.12) scale(0.875)"], ["tenavu", "translate(5.47 6.52) scale(0.875)"]] as const) {
+  for (const [name, transform] of [["stackledger", "translate(7.01 3.26) scale(0.875)"], ["tenavu", "translate(7.63 6.21) scale(0.875)"]] as const) {
     test(name === "tenavu" ? "tenavu on both surfaces" : "stackledger on light", () => {
       const light = linkIcon({ icon: name, x: 0, y: 0 }).body[0];
       expect(light.attrs).toEqual({ transform: "translate(0 0) scale(1)", stroke: "none" });
@@ -233,7 +233,7 @@ describe("Link icons as data", () => {
 
   test("stackledger on dark", () => {
     const dark = productGlyph("stackledger", "dark").children as SvgNode[];
-    expect([dark[0].attrs.stroke, dark[1].attrs.fill]).toEqual(["#3B5BDB", "#E04E17"]);
+    expect([dark[0].attrs.fill, dark[1].attrs.fill]).toEqual(["#121212", "#0019A8"]);
     const data = LINK_ICONS.find((icon) => icon.name === "stackledger")!;
     expect([data.title, data.description]).toEqual(["stackledger", "stackledger icon: the product's mark, an s with the family's moon."]);
   });
@@ -260,10 +260,9 @@ describe("Link icons as data", () => {
     expect(group.attrs).toEqual({ transform: "translate(0 0) scale(1)", stroke: "none" });
     expect(group.children).toEqual([
       { tag: "rect", attrs: { x: 2, y: 2, width: 38, height: 38, rx: 9, fill: "#FFFFFF", stroke: "#121212", "stroke-width": 2.5 }, children: [] },
-      { tag: "g", attrs: { transform: "translate(5.56 6.52) scale(0.875)" }, children: [
-        { tag: "rect", attrs: { x: 5, y: 3, width: 5.5, height: 26, rx: 2.75, fill: "#121212" }, children: [] },
-        { tag: "circle", attrs: { cx: 17.5, cy: 20.5, r: 7.3, fill: "none", stroke: "#121212", "stroke-width": 4.6 }, children: [] },
-        { tag: "circle", attrs: { cx: 27.5, cy: 9, r: 2.8, fill: "#E04E17" }, children: [] },
+      { tag: "g", attrs: { transform: "translate(7.9 7.11) scale(0.875)" }, children: [
+        { tag: "path", attrs: { d: "M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z", fill: "#121212", "fill-rule": "evenodd" }, children: [] },
+        { tag: "circle", attrs: { cx: 8, cy: 4.4, r: 3.35, fill: "#121212" }, children: [] },
       ] },
     ]);
     const data = LINK_ICONS.find((icon) => icon.name === "brunosouzas")!;
@@ -275,15 +274,14 @@ describe("Link icons as data", () => {
     const dark = brand("dark").children as SvgNode[];
     expect(dark[0].attrs).toEqual({ ...light[0].attrs, stroke: "#ADA79D" });
     expect(dark.slice(1)).toEqual(light.slice(1));
-    const [haste, ring, moon] = dark[1].children as SvgNode[];
-    expect([haste.attrs.fill, ring.attrs.stroke, moon.attrs.fill]).toEqual(["#121212", "#121212", "#E04E17"]);
+    expect((dark[1].children as SvgNode[]).map((node) => node.attrs.fill)).toEqual(["#121212", "#121212"]);
   });
 
   test("Same drawing as the symbol", () => {
     const glyph = (brand().children as SvgNode[])[1];
     const drawn = symbol({ x: 0, y: 0 }).body[0];
     expect(glyph.children).toEqual(drawn.children);
-    expect(glyph.children).toHaveLength(3);
+    expect(glyph.children).toHaveLength(2);
   });
 
   // Change brand-link-icon, task 1.5: illustration-pieces "Each link icon stands alone".
@@ -294,20 +292,11 @@ describe("Link icons as data", () => {
   });
 
   test("Glyph inside the face, brunosouzas", () => {
-    const glyph = (brand().children as SvgNode[])[1];
-    const [, tx, ty, k] = /^translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)$/.exec(String(glyph.attrs.transform))!.map(Number);
-    const boxes = (glyph.children as SvgNode[]).map((node) => {
-      const half = node.attrs["stroke-width"] === undefined ? 0 : Number(node.attrs["stroke-width"]) / 2;
-      const [x0, y0, x1, y1] = node.tag === "circle"
-        ? [Number(node.attrs.cx) - Number(node.attrs.r), Number(node.attrs.cy) - Number(node.attrs.r), Number(node.attrs.cx) + Number(node.attrs.r), Number(node.attrs.cy) + Number(node.attrs.r)]
-        : [Number(node.attrs.x), Number(node.attrs.y), Number(node.attrs.x) + Number(node.attrs.width), Number(node.attrs.y) + Number(node.attrs.height)];
-      return [x0 - half, y0 - half, x1 + half, y1 + half].map((n, i) => (i % 2 === 0 ? tx : ty) + n * k);
-    });
-    for (const box of boxes) for (const edge of box) expect(edge >= 2 && edge <= 40).toBe(true);
-    const span = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))];
-    expect(span.map((n) => Math.round(n * 10) / 10)).toEqual([9.9, 9.1, 32.1, 32.9]);
-    expect(Math.abs((span[0] + span[2]) / 2 - 21)).toBeLessThan(0.01);
-    expect(Math.abs((span[1] + span[3]) / 2 - 21)).toBeLessThan(0.01);
+    const span = glyphBox("brunosouzas");
+    expect(span.every((edge) => edge >= 2 && edge <= 40)).toBe(true);
+    expect(span.map((n) => Math.round(n))).toEqual([12, 8, 30, 34]);
+    expect(Math.abs((span[0] + span[2]) / 2 - 21)).toBeLessThanOrEqual(0.01);
+    expect(Math.abs((span[1] + span[3]) / 2 - 21)).toBeLessThanOrEqual(0.01);
   });
 });
 

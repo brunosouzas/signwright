@@ -25,7 +25,7 @@ The visual identity of [brunosouzas.com](https://brunosouzas.com): design tokens
 
 ## Status
 
-Early. The first change of the [roadmap](docs/roadmap.md) is implemented: the token source and its CSS, TypeScript and JSON exports, and the motion components. The video scenes are not here: since 2026-12-01 they live in the author's private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)). The illustration pieces (roadmap item 3), the metro and diagram pieces (item 6) stackledger's map markers, zones and icons (AB#167, 0.3.0) and the body diagram pieces (AB#141, 0.3.2) are implemented: the static drawing library that covers, banners, diagrams and videos share, with a command that builds a blog cover from a JSON spec. The published covers are not ported to it yet (item 5). Mira, the four pillar characters, the two supporting characters (Balão and Chaves, 0.13.0), the bank objects and the emotes are pieces too ([ADR 0007](docs/adr/0007-mira-and-the-pillar-cast.md)); new videos are language-neutral by default ([ADR 0005](docs/adr/0005-neutral-videos-and-the-cast.md), applied in the videos repository). Since 0.7.0 every piece follows one grammar ([ADR 0009](docs/adr/0009-one-piece-grammar.md)) and every written SVG carries its Source faces ([ADR 0008](docs/adr/0008-type-inside-the-image.md)); see [Upgrading to 0.7.0](#upgrading-to-070). 0.8.0 maps the site palette onto the brand roles and adds the category badges; see [Upgrading to 0.8.0](#upgrading-to-080). 0.8.1 adds stackledger's accent, retunes the city backdrop to the v2 neutrals and redraws `ledgerMark` as a white page; see [Upgrading to 0.8.1](#upgrading-to-081).
+Early. The first change of the [roadmap](docs/roadmap.md) is implemented: the token source and its CSS, TypeScript and JSON exports, and the motion components. The video scenes are not here: since 2026-12-01 they live in the author's private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)). The illustration pieces (roadmap item 3), the metro and diagram pieces (item 6) stackledger's map markers, zones and icons (AB#167, 0.3.0) and the body diagram pieces (AB#141, 0.3.2) are implemented: the static drawing library that covers, banners, diagrams and videos share, with a command that builds a blog cover from a JSON spec. The published covers are not ported to it yet (item 5). The bank objects and the emotes are pieces too; the first cast of characters left in 0.24.0 ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)). New videos are language-neutral by default ([ADR 0005](docs/adr/0005-neutral-videos-and-the-cast.md), applied in the videos repository). Since 0.7.0 every piece follows one grammar ([ADR 0009](docs/adr/0009-one-piece-grammar.md)) and every written SVG carries its Source faces ([ADR 0008](docs/adr/0008-type-inside-the-image.md)); see [Upgrading to 0.7.0](#upgrading-to-070). 0.8.0 maps the site palette onto the brand roles and adds the category badges; see [Upgrading to 0.8.0](#upgrading-to-080). 0.8.1 adds stackledger's accent, retunes the city backdrop to the v2 neutrals and redraws `ledgerMark` as a white page; see [Upgrading to 0.8.1](#upgrading-to-081). 0.24.0 gives orange one meaning, blocked, and draws every mark again in two forms; see [Upgrading to 0.24.0](#upgrading-to-0240).
 
 ## What it is
 
@@ -34,7 +34,7 @@ The blog's articles explain how systems behave: a circuit breaker opening, a pip
 - **Design tokens, one source.** Colours with fixed meanings (green healthy, yellow transitional, orange blocked, red failure, under `color.state.*`; [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)), the brand palette, two type layers ([ADR 0014](docs/adr/0014-site-chrome-ibm-plex.md)): IBM Plex for `site.font.*` (pages) and Source Sans 3 / Source Code Pro / Source Serif 4 for `font.*` (written SVGs and Remotion, [ADR 0008](docs/adr/0008-type-inside-the-image.md)), the thick ink outline, radii, and motion timings. Exported as CSS variables for the site, TypeScript for the animations and JSON for anything else (the SVG generators of the static diagrams).
 - **Motion components.** React components for [Remotion](https://www.remotion.dev): an ink block, a pill label, an arrow that draws itself, a token travelling along a transition, call-result squares, a countdown ring. Flow primitives in `src/brand/flow-components.tsx` add a white hexagonal `Exchange`, rail-ended `Queue`, white-tab `TaggedContainer` and persistent `PositionedToken` (stationary or path-positioned; an optional `radius`, 17 by default). `FailureRateBar` (`src/brand/rate-bar.tsx`, its pure shapes in `rate-bar-shape.ts`) draws a failure rate against a threshold: a white track, a `color.state.failure` fill at least as wide as its height and never wider than the track, and an ink tick; a rate outside [0, 1], a threshold outside (0, 1) or a size that is not a positive finite number throws a `RangeError` naming the prop. Copy identities, splits and ACK/NACK rules belong to scenes, not to a generic message engine.
 - **Illustration pieces.** The objects the blog's covers and diagrams draw again and again (pill label, sheet, code panel, robot, server stack, gear, road, the 34 EIP icons and more), each a pure TypeScript function that returns an SVG node tree from the tokens. The same tree becomes an SVG file for a cover and React elements for a scene, and a scene animates a piece by recomputing its parameters every frame. See [Illustration pieces and covers](#illustration-pieces-and-covers).
-- **A cast and emotes.** Mira, four pillar characters (Visor, Drone, Kiu, Sinal) and two supporting characters for the human roles (Balão, the requester and approver; Chaves, the developer), six bank objects for scenery, and eight reaction symbols with a fixed meaning, so a video can tell its story without words. See [The cast and the emotes](#the-cast-and-the-emotes).
+- **Emotes and scenery.** Eight reaction symbols with a fixed meaning, and objects with two small eyes: a robot and six bank objects. No character: the first cast left the package in 0.24.0 ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)). See [Emotes and objects](#emotes-and-objects).
 
 The style started from the illustration covers of the [Spotify Engineering blog](https://engineering.atspotify.com/) and, since 0.7.0, follows the brand's own grammar: flat shapes, one rounded ink outline, no hard shadow, white bodies on a warm page, and colour only where it means a state ([ADR 0009](docs/adr/0009-one-piece-grammar.md), [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)).
 
@@ -137,7 +137,7 @@ The stage a video scene is drawn on is in the `scene.*` tokens (0.12.0), in comp
 - `toSvg(node)` writes a tree as SVG text; `toReact(node)` turns the same tree into React elements. Both describe the same elements, attributes and text, which the tests check.
 - `pose(node, { x, y, tilt, squash, hop, scale, shake, opacity })` animates any piece around its base point; a scene recomputes the numbers every frame.
 - Every colour parameter is a token path (`"color.state.healthy"`, `"color.ink"`), never a hex value, except the three data fills of the map pieces below. Each piece checks its parameters before drawing and names the first wrong one. Positions and points take any finite number, because a map has no edge; sizes stay within 10000. A drawing that would hold a non-finite number throws `<piece>: the drawing overflows`.
-- The 68 pieces, with their anchors, parameters and defaults, are listed in [design §4](openspec/changes/archive/2026-10-23-illustration-pieces/design.md) (the 26 cover pieces), in [design §3](openspec/changes/archive/2026-10-23-metro-and-diagram-pieces/design.md) of `metro-and-diagram-pieces` (the nine map and diagram pieces) and in [design §3, §5 and §6](openspec/changes/archive/2026-10-23-stackledger-map-and-link-pieces/design.md) of `stackledger-map-and-link-pieces` (the six markers, zones and icons) and in [design §3 to §5](openspec/changes/archive/2026-10-23-body-diagram-pieces/design.md) of `body-diagram-pieces` (the ten body diagram pieces), plus `stateStart` ([design §4](openspec/changes/archive/2026-10-24-designer-formats/design.md) of `designer-formats`), `headline`, `questionToken`, `balao`, `chaves`, `keyboard` and `stateSign` (below); the rules are in [`openspec/specs/illustration-pieces/`](openspec/specs/illustration-pieces/spec.md). `npm run pieces:sheet -- --out <file.svg>` draws them all, and `--surface dark` draws every piece that takes `surface` on the dark surface.
+- The 61 pieces, with their anchors, parameters and defaults, are listed in [design §4](openspec/changes/archive/2026-10-23-illustration-pieces/design.md) (the 26 cover pieces), in [design §3](openspec/changes/archive/2026-10-23-metro-and-diagram-pieces/design.md) of `metro-and-diagram-pieces` (the nine map and diagram pieces) and in [design §3, §5 and §6](openspec/changes/archive/2026-10-23-stackledger-map-and-link-pieces/design.md) of `stackledger-map-and-link-pieces` (the six markers, zones and icons) and in [design §3 to §5](openspec/changes/archive/2026-10-23-body-diagram-pieces/design.md) of `body-diagram-pieces` (the ten body diagram pieces), plus `stateStart` ([design §4](openspec/changes/archive/2026-10-24-designer-formats/design.md) of `designer-formats`), `headline`, `questionToken`, `keyboard` and `stateSign` (below); the rules are in [`openspec/specs/illustration-pieces/`](openspec/specs/illustration-pieces/spec.md). `npm run pieces:sheet -- --out <file.svg>` draws them all, and `--surface dark` draws every piece that takes `surface` on the dark surface.
 
 ### The signs of a state
 
@@ -155,7 +155,7 @@ Thirteen pieces draw a metro map and its page diagrams, for [stackledger](https:
 - `countBadge` takes `textSize` (6 to 48, default 11): without `height`, the height, width and baseline grow with it.
 - A line's colour comes from the map's data, so `pipe.fill`, `lineBadge.fill` and `zone.fill` also accept `#RRGGBB`. Every other colour is a token path, and a cover spec rejects any hex.
 - `map.bendRadius` (32) is the radius of a bundle's centre line at a 45° or 90° bend; no piece reads it, the map engine draws the arcs (`pipe.d` takes `A`).
-- The `map.*` tokens hold the measures (outline 3, shadow 0, line 12, casing 6, badge 20, node 46, ring 3, halo 1.5, licence 10, zone padding 32, bend radius 32…), `surface.*.zoneOpacity` the zone's opacity (0.12, dark 0.22), `surface.*.backdropWater`, `backdropWaterEdge`, `backdropPark` and `backdropCredit` the colours of a city backdrop behind a map and its OpenStreetMap credit (no piece draws it; stackledger does): since 0.8.1 the v2 neutrals, water `#C7DAEA` / `#1C2733`, its edge `#A9C4DA` / `#2A3846`, parks `#D6E4CF` / `#1A241D`, and the credit the muted text role, `brand.<theme>.textMuted` (`#5C5852` / `#ADA79D`), checked equal by a test. `site.*` holds the page palette, fonts and type scale of brunosouzas.com in light and dark. Since 0.8.0 each `site` colour is the brand role it stands for (ADR 0006, amended): `primary`, `dark`, `text` and `textDark` are `brand.<theme>.text`, `body` is `bg`, `light` is `cardBg`, `border` is `border`, `textLight` is `textMuted` and `link` is `text` (ADR 0017); `site.font` names IBM Plex Sans (`primary`, chrome UI and body), IBM Plex Serif (`secondary`, headings / long-form) and IBM Plex Mono (`mono`) since [ADR 0014](docs/adr/0014-site-chrome-ibm-plex.md); illustration `font.*` stays Source. A link has the colour of the text, so its underline is the only thing that marks it, and a page must keep it (WCAG 1.4.1). `brand.<theme>.stackledgerAccent` (`#3B5BDB` / `#7D8CFF`, `--ds-brand-<theme>-stackledger-accent`) is stackledger's product accent, at least 4.5:1 on `site.<theme>.body` and `site.<theme>.light` (ADR 0006, amended 2026-11-07); no piece draws it by default, a spec names it where the product's line is meant (`pipe` `fill: "brand.light.stackledgerAccent"`).
+- The `map.*` tokens hold the measures (outline 3, shadow 0, line 12, casing 6, badge 20, node 46, ring 3, halo 1.5, licence 10, zone padding 32, bend radius 32…), `surface.*.zoneOpacity` the zone's opacity (0.12, dark 0.22), `surface.*.backdropWater`, `backdropWaterEdge`, `backdropPark` and `backdropCredit` the colours of a city backdrop behind a map and its OpenStreetMap credit (no piece draws it; stackledger does): since 0.8.1 the v2 neutrals, water `#C7DAEA` / `#1C2733`, its edge `#A9C4DA` / `#2A3846`, parks `#D6E4CF` / `#1A241D`, and the credit the muted text role, `brand.<theme>.textMuted` (`#5C5852` / `#ADA79D`), checked equal by a test. `site.*` holds the page palette, fonts and type scale of brunosouzas.com in light and dark. Since 0.8.0 each `site` colour is the brand role it stands for (ADR 0006, amended): `primary`, `dark`, `text` and `textDark` are `brand.<theme>.text`, `body` is `bg`, `light` is `cardBg`, `border` is `border`, `textLight` is `textMuted` and `link` is `text` (ADR 0017); `site.font` names IBM Plex Sans (`primary`, chrome UI and body), IBM Plex Serif (`secondary`, headings / long-form) and IBM Plex Mono (`mono`) since [ADR 0014](docs/adr/0014-site-chrome-ibm-plex.md); illustration `font.*` stays Source. A link has the colour of the text, so its underline is the only thing that marks it, and a page must keep it (WCAG 1.4.1). `brand.<theme>.stackledgerAccent` (`#0019A8` / `#5B7BFF`, `--ds-brand-<theme>-stackledger-accent`) is stackledger's product accent, the blue of London's Metropolitan line and, on dark, New York's line 7 ([ADR 0021](docs/adr/0021-marks-in-two-forms.md)), at least 4.5:1 on `site.<theme>.body` and `site.<theme>.light` (ADR 0006, amended 2026-11-07); only its marks and the line of `ledgerMark` draw it by default, and a spec names it where the product's line is meant (`pipe` `fill: "brand.light.stackledgerAccent"`).
 
 ```ts
 import { lineBadge, pipe, stationMarker, toSvg } from "@brunosouzas/signwright";
@@ -175,54 +175,15 @@ Ten pieces draw what the blog's body diagrams need beyond the map pieces: `diagr
 - A body diagram is 800 wide. Lay it out in 560 units and show it 800 wide: the pieces then come out at the sizes of the published diagrams (text about 18, outline about 4). The cover command does this for you with `"format": "diagram"` (below).
 - `stateStart({ cx, cy, r, surface })` draws the filled start dot of a state machine (7.7 units, 11 at 800), in the surface's text colour, with no outline and no shadow.
 
-### The cast and the emotes
+### Emotes and objects
 
-The cast of [ADR 0007](docs/adr/0007-mira-and-the-pillar-cast.md) shares one skin (white body, ink outline, a near-black visor with the amber idle eyes, `cast.eyes`); a character's identity is its shape, never a colour. Each takes `x`, `y` (the centre of its ground line), `scale`, `surface`, `expression` (`idle`, `done`, `waiting`, `failed`) and `view` (`front`, `back`):
-
-| Character | Piece | Role (ADR 0007) | Actions | Hood tip |
-|---|---|---|---|---|
-| Mira | `mira` | the protagonist, an astrolabe with a screen face | `needleAngle` points the route, `carries` rides a message on the needle's tip, `stride` | yes |
-| Visor | `visor` | AI engineering: the AI agent | `holds`, `holdsSheet`, `points`, `facing` | yes |
-| Drone | `drone` | delivery: DevOps, shipping and running a system | `carries` | yes |
-| Kiu | `kiu` | wiki and series | `steps` | yes |
-| Sinal | `sinal` | stackledger | none | no (the product's own identity) |
-| Balão | `balao` | supporting: the requester and approver | `speaks`, `holdsStamp`, `facing` | yes |
-| Chaves | `chaves` | supporting: the developer, who works with Visor | `types`, `points`, `holdsSheet`, `facing` | yes |
-
-`bankObject({ name, x, y, scale, surface })` draws six objects for scenery, `courier`, `lume`, `carga`, `anel`, `modulo`, `hub`, with the cast's idle eyes on their screen and no expression.
-
-Visor's two actions of 0.12.0, for the SDD scene of AB#144:
-
-- `holdsSheet: { width, height, rows, top, step, label }` puts a sheet in Visor's left hand instead of the card: the `sheet` piece's page (`width` 80 to 300, `height` 80 to 400, 1 to 8 `rows` with `lead`, `bar`, `tail`) and, with `label`, a `pill` on its top edge (a file name such as `proposal.md`). The hand sits over the page's edge; the page's `?` and the label are Visor's `text`, with their own font, so they read the same in a scene. With `holds: true` or `view: "back"` it is refused. The label takes `pill`'s width (150 for `proposal.md`), so give the page at least that width.
-- `facing: "right" | "left"` (default `right`, the drawing of 0.11.0): facing left is the mirror image, so `points` reaches left and the hand holds on the right. Only the body is mirrored: the outline keeps its colour and width, and a held sheet and its words are never mirrored.
+`bankObject({ name, x, y, scale, surface })` draws six objects for scenery, `courier`, `lume`, `carga`, `anel`, `modulo`, `hub`: a white body, an ink outline and two idle eyes (`cast.eyes`) on a near-black screen, with no expression.
 
 `questionToken({ cx, cy, scale, surface })` is the open question as an object: the white disc and `?` of a sheet's question row (radius 13, outline `outline.small`, ink on light and `surface.dark.muted` on dark), sized with `scale` (above 0, at most 10). It takes no colour and no text. `countBadge` stays the map's number sticker.
 
-```ts
-import { questionToken, visor } from "@brunosouzas/signwright";
-const agent = visor({ x: 480, y: 440, scale: 1.15, facing: "left", holdsSheet: { width: 150, height: 204, rows: [{ lead: "question", bar: 44 }], label: "proposal.md" } });
-const question = questionToken({ cx: 300, cy: 120, scale: 1.5 });
-```
+`keyboard({ x, y, width, surface })` is the laptop's base: a white slab (`width` 80 to 300, default 150, 16 high, top-left corner at `x`, `y`) with ink key marks, outlined on both surfaces. It takes no colour and no text; a cover can draw it under a `codePanel`.
 
-The supporting characters of 0.13.0 (card 337, the concept the owner chose in the identity studio of 2026-11-12) are glyphs of their trade on Mira's legs, for the human roles of a scene. Both take the shared parameters and `facing: "right" | "left"` (default `right`; facing left is the mirror image of the body only, and a held prop and its words are never mirrored), do one action at a time and do nothing unless an action is set ([model sheet](docs/spikes/2026-11-12-supporting-characters/README.md)):
-
-- `balao`, the requester and approver: a speech balloon whose tail points at the listener (the side it faces). `speaks: true` lights the request line on its belly in the accent. `holdsStamp: { word }` holds the `stamp` piece in the front hand with the caller's word (the SDD scene's `GO`); the held stamp is always the approval green (`color.state.healthy`), so its word says yes (`GO`, `OK`), never a refusal; the stamp is 24 in radius and draws its word at 27 whatever its length, so keep the word to two or three letters. Refused with `speaks` or from behind. Balão answering is a `sheet` the scene places beside its front hand.
-- `chaves`, the developer: a `{ }` body with sharp brace points and a waist (it reads as a brace at 24 px), and the cursor in the accent. `types: true` puts the `keyboard` under the front hand; the screen above it is a `codePanel` the scene places. `points: true` swaps the front hand for Visor's pointing hand. `holdsSheet` hands a sheet over, as Visor's (`width` 80 to 300, `height` 80 to 400, 1 to 8 `rows`, `label`), held out in the front hand. `types` and `holdsSheet` are refused from behind.
-- `keyboard({ x, y, width, surface })`, the laptop's base: a white slab (`width` 80 to 300, default 150, 16 high, top-left corner at `x`, `y`) with ink key marks, outlined on both surfaces. It takes no colour and no text; a cover can draw it under a `codePanel`.
-
-```ts
-import { balao, chaves, codePanel } from "@brunosouzas/signwright";
-// A cover (a still). In a scene one character acts at a time (motion CAST-4): Balão speaks, then Chaves types.
-const requester = balao({ x: 300, y: 450, scale: 1.25, speaks: true });
-// The developer's screen above the keyboard, drawn before Chaves so the typing hand stays in front: in Chaves's
-// units at scale 1 a panel 132 x 62 at (-238, -148) facing left ((106, -148) facing right), low enough to clear the emote spot.
-const screen = codePanel({ x: 680 - 238 * 1.25, y: 450 - 148 * 1.25, width: 165, height: 77.5, top: 25, step: 25, lines: [{ indent: 0, w: 105, color: "white" }, { indent: 0, w: 50, color: "white", tall: true }] });
-const developer = chaves({ x: 680, y: 450, scale: 1.25, facing: "left", types: true });
-```
-
-**Emote spot.** An emote for Balão or Chaves sits beside the head on the front side, at the character's `scale` (about the head's size, motion CAST-3): its centre at (`x` + 116·`scale`, `y` − 200·`scale`) facing right and (`x` − 116·`scale`, `y` − 200·`scale`) facing left. There every emote, its burst included, clears the body, the hood tip, the hands, the pointing hand, the held stamp, the keyboard and the screen of the example above (a taller screen, like a panel reaching y −178, covers the spot). A sheet Chaves holds taller than 114 reaches the spot, and so does one taller than 96 whose label pill is at least as wide as the page (a narrower pill reaches it only higher: check the stills): then the scene moves the emote or the sheet, on its stills. The five pillar characters have no documented spot.
-
-`emote({ kind, x, y, scale, burst, surface })` draws a reaction beside a head, never over the face. Each kind keeps one meaning in every video, like the colours:
+`emote({ kind, x, y, scale, burst, surface })` draws a reaction beside the object that has it, never over its face. Each kind keeps one meaning in every video, like the colours:
 
 | `kind` | Shape | Meaning |
 |---|---|---|
@@ -232,10 +193,10 @@ const developer = chaves({ x: 680, y: 450, scale: 1.25, facing: "left", types: t
 | `worked` | green check | it worked |
 | `refused` | red cross | refused |
 | `pressure` | white sweat drops | under pressure |
-| `liked` | heart in the accent | liked |
+| `liked` | ink heart | liked |
 | `waiting` | white Z Z Z | waiting |
 
-In a scene, an emote pops in on the frame the face changes (`emotePop` in `src/brand/cast-motion.ts`, with `leave`, `blinking`, `breathe`, `squashAfter` and `hop`), one at a time, and the body acts through `pose`. On a dark page pass `surface: "dark"`: the outlines, rays and Z casings take `surface.dark.muted`, the marks over a fill stay ink.
+In a scene, an emote pops in (`emotePop` in `src/brand/cast-motion.ts`, with `leave`, `blinking`, `breathe`, `squashAfter` and `hop`), one at a time, and the body acts through `pose`. On a dark page pass `surface: "dark"`: the outlines, rays and Z casings take `surface.dark.muted`, the marks over a fill stay ink.
 
 ### A cover
 
@@ -273,6 +234,7 @@ A cover is a JSON spec kept with its article, outside this repository: drafts ar
   | no track | `neutral` | cream (unchanged) | `#F6F3EC` | `#D8D6D0` |
 
 - `pieces` are drawn in order; their words go on top.
+- `traces` takes the place of `rings` behind a Part, in a cover, banner, LinkedIn card, og, social or `linkedin-banner` spec: the copper of a board, so a chip stands on a circuit and not on radio waves. Each is `{ "points": [[x, y], …], "pad": true }`, 1 to 60 of them with 2 to 40 points; a step runs straight or at 45 degrees, and `pad` ends the line in a pad. The colour is the background's ring colour, the line `cover.traceWidth` (5) and the pad `cover.tracePadRadius` (8). Start one at the end of each pin of the chip: in the mark's 32-unit box the pins end at 1 and 31, at 10.1, 16 and 21.9 along each side, so the middle pin on the right ends at `x + scale × 31`, `y + scale × 16`. The plug and the memory stick have no pins: start at their contact edge (y 2 of the plug, y 26 of the stick). Keep the lines off the title and the pieces. A cover without a Part keeps its rings. `test/fixtures/covers/og-headline.json` is an example.
 - The `rings` centre stays within ±10000 in a cover spec, and a piece that overflows is reported at its entry (`pieces[1]: the drawing overflows`).
 - `custom` (optional) is the cover's one free-form object, a JSON node tree limited to drawing tags and a fixed list of attributes, with no external references. An object that repeats becomes a piece instead. It is painted after every piece's shapes; `customAt: <i>` paints it before `pieces[i]` instead, so a pill can sit on top of it (words always stay on top).
 - The three published covers that proved the pieces are the test fixtures in `test/fixtures/covers/`.
@@ -288,22 +250,22 @@ The banner is one image that scales down as a whole. Words in it become small on
 
 ### Signature lockup
 
-A cover, banner, LinkedIn card, og or social spec takes an optional `"signature": true`: Mira (scale 0.25) and the symbol, anchored to the frame's bottom-right corner by `cover.signatureMargin` from both edges. Omit it and nothing is added. A diagram, favicon, avatar, icon or `linkedin-banner` spec refuses the key (an icon accepted it and drew nothing before 0.7.0; on a LinkedIn banner the profile's own photo and name sign the page, and the lockup would show about 12 pt tall on a phone).
+A cover, banner, LinkedIn card, og or social spec takes an optional `"signature": true`: the Signature of brunosouzas ([The brand family](#the-brand-family)), 24 units wide, in the frame's bottom-right corner, `cover.signatureMargin` from both edges. Omit it and nothing is added. A diagram, favicon, avatar, icon or `linkedin-banner` spec refuses the key (an icon accepted it and drew nothing before 0.7.0; on a LinkedIn banner the profile's own photo and name sign the page).
 
 ### Social and platform formats
 
 Six more formats hold a mark or a cover frame, fixed size, no `height`:
 
-- `"format": "linkedin-card"` — 1080x1080, cover frame conventions (`background`, `rings`, `pieces`, `custom`, `signature`). The "new piece" announcement card.
+- `"format": "linkedin-card"` — 1080x1080, cover frame conventions (`background`, `rings` or `traces`, `pieces`, `custom`, `signature`). The "new piece" announcement card.
 - `"format": "og"` — 1200x630, cover frame conventions. The site's generic social-preview image (not an article's own cover, which already serves as its og:image).
 - `"format": "social"` — 1280x640, the og frame at the size GitHub recommends for a repository's social preview.
-- `"format": "favicon"` — 32x32, no `pieces`: the symbol drawn twice, a light-theme group and a dark-theme group switched by a `prefers-color-scheme` media query. This command writes the SVG only; a favicon PNG set (16/32/48/180/192/512) is the consuming site's own build step. With `"brand": "tenavu"` or `"stackledger"` it is the product's mark on its cream tile, the same in both themes (see [The brand family](#the-brand-family)).
-- `"format": "avatar"` — 500x500, no `pieces` or `rings`: the symbol filling the frame on an accent-coloured ground (`brand.light.accentText`), or, with an optional `"background"` naming a cover background, on that pair's fill. One static image (GitHub profile, a GitHub App's logo), not theme-switching. Without `background` the image is byte-identical to 0.9.1's. The release App's icon is `{ "id": "release-app", "format": "avatar", "background": "neutral", … }`, the symbol on the cream ground; `npm run png` makes its PNG. With a product `"brand"` it is the product's mark on the cream tile, with no `background`; tenavu also takes `"sign"`.
+- `"format": "favicon"` — 32x32, no `pieces`: the Signature drawn twice, a light-theme group and a dark-theme group switched by a `prefers-color-scheme` media query. This command writes the SVG only; the PNGs of 16, 32 and 48 px are the consuming site's own build step, and icons of 180 px and up (`apple-touch-icon`, a web app's icon) come from `avatar`. With `"brand": "tenavu"` or `"stackledger"` it is the product's Signature on a cream tile, the same in both themes (see [The brand family](#the-brand-family)).
+- `"format": "avatar"` — 500x500, no `pieces`, `rings` or `traces`: the brand's Part on a cream square (`brand.light.bg`), with a margin that clears a round crop. With no product `"brand"`, an optional `"background"` naming a cover background puts it on that pair's fill. One static image (GitHub profile, a GitHub App's logo), not theme-switching; `npm run png` makes its PNG. With `"brand": "tenavu"` it also takes `"sign"`, the connector drawn inside the plug.
 - `"format": "linkedin-banner"` — 1584x396, a LinkedIn profile background; see the next section.
 
 ### LinkedIn banner
 
-A spec with `"format": "linkedin-banner"` builds the background of a LinkedIn personal profile: 1584x396 (`viewBox="0 0 1584 396"`, LinkedIn's recommended upload, 4:1), square corners (LinkedIn rounds its own card), with cover frame conventions: `background` (required), `rings`, `pieces`, `custom` and `customAt`; pieces and labels are not clipped, as on a cover. The rings go on to the farthest corner, as on a banner (42 rings for a centre at 1188, 198 with radius 60). `height` and `signature` are refused. `test/fixtures/covers/linkedin-banner.json` is the fixture, a banner with no words.
+A spec with `"format": "linkedin-banner"` builds the background of a LinkedIn personal profile: 1584x396 (`viewBox="0 0 1584 396"`, LinkedIn's recommended upload, 4:1), square corners (LinkedIn rounds its own card), with cover frame conventions: `background` (required), `rings` or `traces`, `pieces`, `custom` and `customAt`; pieces and labels are not clipped, as on a cover. The rings go on to the farthest corner, as on a banner (42 rings for a centre at 1188, 198 with radius 60). `height` and `signature` are refused. `test/fixtures/covers/linkedin-banner.json` is the fixture, a banner with no words, with the Part of brunosouzas on traces, above the photo's place.
 
 **The profile photo covers part of it.** LinkedIn publishes the upload size, not the layout around it. The zones were measured by the owner on 2026-11-11 from screenshots of his own profile, converted to banner units, the photo's white ring included, about ±2 units. Each safe radius adds `LINKEDIN_PHOTO_MARGIN` (16) for the measuring error and small drift:
 
@@ -320,7 +282,7 @@ npm run png -- out/linkedin.svg --out out/linkedin-zones.png --width 792 --zones
 npm run png -- out/linkedin.svg --out out/linkedin.png                              # the 1584x396 upload
 ```
 
-![The LinkedIn banner fixture at 792 wide with the photo zones drawn over it](docs/spikes/2026-11-11-presence-formats/linkedin-banner-light.png)
+![The LinkedIn banner fixture at 792 wide with the photo zones drawn over it](docs/images/linkedin-banner-zones.png)
 
 **Words: few, large, in English.** On a phone the banner shows at about 0.28 scale: a cover label (19 units) at about 5 pt, a 44-unit `headline` at about 12 pt, a 64-unit one at about 18 pt (at 0.5 on desktop, a label is about 9.5 px). So words, if any, come from `headline` at 44 units or more, in English (STY-8), from an approved source (ADR 0004). A `text` table is accepted for `en` only: any other language is reported at `text.<lang>` as "a LinkedIn banner's words are English".
 
@@ -333,7 +295,7 @@ npx --yes --package @brunosouzas/signwright@<version> signwright-cover design/<t
 ```
 
 - `"format": "diagram"` takes a `height` in layout units (1 to 10000) and no `background`: the spec is laid out 560 wide and written 800 wide, on the `color.panel` panel with rounded corners (`bodyDiagram.radius`, 14 at 800) and rings in `color.ring` that show at step 28 and width 2, out to the farthest corner. Pieces get the map outline (3) and label size (13), which show at 4.3 and 18.6. `test/fixtures/covers/circuit-breaker-states.json` is the circuit breaker article's state diagram.
-- `"format": "icon"` holds one `eipIcon`, `uiIcon`, `linkIcon` or `categoryIcon` at 0,0 and writes it in a box of its own size (64x40 for an EIP icon, 42 × `scale` for a category badge). An EIP icon takes its title and description, with the CC BY 4.0 credit, from the icon's data, so its spec has neither; a UI, link or category icon spec needs both. No `background`, `rings`, `custom` or `signature`.
+- `"format": "icon"` holds one `eipIcon`, `uiIcon`, `linkIcon` or `categoryIcon` at 0,0 and writes it in a box of its own size (64x40 for an EIP icon, 42 × `scale` for a category badge). An EIP icon takes its title and description, with the CC BY 4.0 credit, from the icon's data, so its spec has neither; a UI, link or category icon spec needs both. No `background`, `rings`, `traces`, `custom` or `signature`.
 - **Text tables.** `"text": { "pt": { "open": ["taxa de falha", "> limite"] }, "en": { ... } }` holds one table per language with the same keys; any string `"@open"` elsewhere in the spec (pieces, `title`, `description`, even `id`) is replaced by that key's value for the language passed with `--lang <code>`. Every language must define every key, and the ids in the output gain the language (`<id>-pt`). Without `text`, strings are drawn as written, so `"@home"` stays a label.
 - `"format": "flow"` draws a flow diagram from lanes, columns and links, with no coordinate: see [Flow diagrams](#flow-diagrams).
 - Like a cover, a diagram or icon is a standalone image: `uiIcon` `colour: "currentColor"` is refused in every format.
@@ -370,7 +332,16 @@ Sequences, states and anything that is not a flow stay in `"format": "diagram"`.
 
 ### The brand family
 
-The marks under brunosouzas are one family ([ADR 0013](docs/adr/0013-one-brand-family.md)): the product's lowercase initial in its own colour, built like the parent `b`, and the parent's moon. `symbol({ x, y, brand })` draws `brunosouzas` (the default), `tenavu` or `stackledger` in a 32-unit box; `brand: "tenavu"` takes a `sign` (`log`, `errors`, `audit`, `contract`) for a product of tenavu. The tile is cream (`brand.light.bg`). At 16 px use the favicon, which takes no sign. The signs reach the tile's corner, so where a platform crops a circle (a GitHub App's logo) use the mark without one. A tenavu avatar for GitHub is `{ "id": "tenavu", "title": "tenavu", "description": "tenavu's mark: a t with a moon.", "format": "avatar", "brand": "tenavu" }`.
+The marks under brunosouzas are one family ([ADR 0013](docs/adr/0013-one-brand-family.md), [ADR 0021](docs/adr/0021-marks-in-two-forms.md)), each in two forms. `symbol({ x, y, brand, form })` draws `brunosouzas` (the default), `tenavu` or `stackledger` in a 32-unit box:
+
+| `form` | What | Where |
+|---|---|---|
+| `signature` (the default) | the lowercase initial and its moon, the end of the letter's own line. The letter takes the text colour; the moon is ink for the parent and the accent for a product | a name beside it, a page header, a favicon, an image's corner, anything under 24 units |
+| `part` | a part of the motherboard in one colour with the letter cut out: brunosouzas is a chip, stackledger a memory stick, tenavu a plug | an avatar, a large mark, 24 units or more (`scale` 0.75) |
+
+The package checks the size in the image only. The size on the screen is the page's choice: below 24 px a page shows the Signature, also for an avatar's file, and for a product of tenavu that is tenavu's own, with no sign.
+
+`brand: "tenavu"` takes a `sign` (`log`, `errors`, `audit`, `contract`) for a product of tenavu: it is cut out of the plug in the letter's place, so it always draws the Part. A mark has no outline and takes none from a cover. A Part is an identity, never a component: on the circuit board a chip, a stick and a plug are neutral, and the board is signed with the Signature. A tenavu avatar for GitHub is `{ "id": "tenavu", "title": "tenavu", "description": "tenavu's mark: a plug with a t cut out.", "format": "avatar", "brand": "tenavu" }`.
 
 ### Titles
 
@@ -383,7 +354,7 @@ Add it to `src/pieces/library.ts` (or `src/pieces/metro.ts` for a map or diagram
 ### UI and link icons
 
 - `uiIcon({ name, x, y, size, colour })` draws one of seven glyphs of the sites' chrome in a 24-unit box and one token colour: `sun`, `moon`, `zoomIn`, `zoomOut`, `reset`, `calendar`, `download` (data in `UI_ICONS`). `colour: "currentColor"` makes the icon follow its element's text colour (a button that inverts on hover, say); it only works when the SVG is inline in the page, since an `<img>` does not inherit the page's colour, and a cover spec refuses it.
-- `linkIcon({ icon, x, y, size, surface })` draws a link sticker in a 46-unit box, a white face with its outline and no frame (on dark the outline takes `surface.dark.muted`): `github`, `linkedin`, `email`, `website`, `stackledger`, `brunosouzas` and `tenavu` (data in `LINK_ICONS`, names in `LINK_ICON_NAMES`). `stackledger` and `tenavu` are the products' family marks, the initial with the moon, on both surfaces in their light colours. `brunosouzas` is the brand symbol, the b with the moon of the favicon and the avatar (`symbol`'s own shapes, at 0.875 and centred on the face), in the light symbol's colours on both surfaces; title `brunosouzas.com`. Use it for every link to brunosouzas.com, so the link needs no words; `website` stays the generic globe for any other site. Every link icon is its own piece and its own file (an icon spec with one `linkIcon` writes it alone); the package has no combined icon or row, so a consumer lays out the separate icons itself. The GitHub mark is from [Font Awesome](https://fontawesome.com/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `linkIcon({ icon, x, y, size, surface })` draws a link sticker in a 46-unit box, a white face with its outline and no frame (on dark the outline takes `surface.dark.muted`): `github`, `linkedin`, `email`, `website`, `stackledger`, `brunosouzas` and `tenavu` (data in `LINK_ICONS`, names in `LINK_ICON_NAMES`). `brunosouzas`, `stackledger` and `tenavu` are the Signatures (`symbol`'s own shapes, at 0.875 and centred on the face), in their light colours on both surfaces, because the face is white on both. The title of `brunosouzas` is `brunosouzas.com`. Use it for every link to brunosouzas.com, so the link needs no words; `website` stays the generic globe for any other site. Every link icon is its own piece and its own file (an icon spec with one `linkIcon` writes it alone); the package has no combined icon or row, so a consumer lays out the separate icons itself. The GitHub mark is from [Font Awesome](https://fontawesome.com/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - `categoryIcon({ category, x, y, scale })` draws the site's category badge in a 42-unit box: a disc in the default tone of the category's track (`coverBackground.<track>.fill`, ringed in its `.ring`) with a glyph on it, the same on light and dark pages. `integration` (`trackIntegration`, the notation's `pointToPointChannel`), `delivery` (`trackDelivery`, `gateToProduction`), `aiEngineering` (`trackAi`, `contextWindow`), `personalTools` (`trackPersonal`, its own wrench and screwdriver), and the projects page's `mulesoft` (`trackIntegration`, its own systems joined by an API) and `contributions` (`trackDelivery`, its own pull request); names in `CATEGORY_ICON_NAMES`. At `scale` 4 it is the 168-pixel badge the site shows.
 - None holds a link, a style, a script or a URL, so a consumer can write one with `toSvg` inside its own `<svg xmlns=…>` and ship it as a static file.
 
@@ -400,28 +371,39 @@ Two patterns have no published icon, so theirs is drawn from the pattern's sketc
 
 ## Upgrading to 0.24.0
 
-0.24.0 is a breaking release. The colour roles change (SW-409, change `colour-roles`, [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)): orange means blocked and nothing else, and only a state has a colour.
+0.24.0 is a breaking release. The colour roles change (SW-409, change `colour-roles`, [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)): orange means blocked and nothing else, and only a state has a colour. The marks change (SW-416, change `marks-in-two-forms`, [ADR 0021](docs/adr/0021-marks-in-two-forms.md)) and the first cast leaves ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)): every mark, avatar, favicon and signed image is drawn again.
 
 | Gone | Use instead |
 |---|---|
 | `color.state.caller`, `color.state.backend` | `color.white`: the piece's shape tells the role |
 | `color.state.failFast` | `color.state.blocked` as a fill, `brand.<theme>.blocked` as text or a line; the arrow `kind: "failFast"` stays and takes that orange |
 | `brand.<theme>.onAccent` | nothing: no text sits on the accent |
-| `illustration.accent` in an arrow, a pipe or an object | `color.ink` for an arrow, `color.white` for a pipe or an object with its own outline, or a state's colour where the object holds that state; the token stays for the marks |
+| `illustration.accent`, `brand.<theme>.accent`, `brand.<theme>.accentText` | `color.ink` for an arrow, `color.white` for a pipe or an object with its own outline, or a state's colour where the object holds that state; on a page, `brand.<theme>.text` |
+| `mira`, `visor`, `drone`, `kiu`, `sinal`, `balao`, `chaves` | nothing yet: a spec that names one is refused; the next characters are parts of the motherboard, drawn when a video needs one |
+| `CAST_EXPRESSIONS`, `CAST_VIEWS`, `CAST_FACINGS`, `VISOR_FACINGS`, and the types `CastExpression`, `CastView`, `CastFacing`, `HeldSheet`, `VisorHeldSheet`, `VisorFacing`, `MiraParams`, `VisorParams`, `DroneParams`, `KiuParams`, `SinalParams`, `BalaoParams`, `ChavesParams` | nothing: they left with the characters |
 | `LinkIcon.face` | nothing: every face is white since 0.7.0 |
 | `COLORS.caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging` (`./motion`) | `COLORS.lit`; a layer has no colour |
 | `Pad` tones `caller`, `brand` (`./motion`) | `lit` |
 | the layer items of `baseLegend()` | nothing: the zone carries its name |
 
-In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-color-state-fail-fast`, `--ds-brand-light-on-accent` and `--ds-brand-dark-on-accent` are gone with their tokens.
+In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-color-state-fail-fast`, `--ds-brand-<theme>-on-accent`, `--ds-brand-<theme>-accent`, `--ds-brand-<theme>-accent-text` and `--ds-illustration-accent` are gone with their tokens.
 
 | New or changed | What it does |
 |---|---|
 | `brand.<theme>.blocked` | `#A34A00`, `#FFA366`: text or a line in the blocked state; a check of the exact list of brand roles must add it |
 | `brand.<theme>.failure` | `#B3261E`, `#FF8080` (was `#A1124B`, `#FF6696`) |
 | `site.<theme>.link` | the text colour: the page must underline its links |
-| the board (`./motion`) | an `ingress` `Trace` is lit in `COLORS.lit`, `COLORS.screw` is the border gray, and the `b` of `StatusAndLegend` sits on a cream square |
-| `stateSign`, `STATE_SIGN_KINDS` | the five signs; `PIECE_NAMES` has 68 names, ending with `stateSign` |
+| the board (`./motion`) | an `ingress` `Trace` is lit in `COLORS.lit`, `COLORS.screw` is the border gray, and `StatusAndLegend` is signed with the Signature of brunosouzas, with no square |
+| `stateSign`, `STATE_SIGN_KINDS` | the five signs |
+| `PIECE_NAMES` | 61 names, ending with `questionToken`, `keyboard`, `stateSign`: a check of the exact list or an exhaustive `switch` over `PieceName` must change |
+| `symbol` `form`, `MARK_FORMS`, `MarkForm` | `signature` (the default) or `part`; the letters are drawn again and the parent has no orange. A `sign` draws the Part; a Part below `scale` 0.75 is refused |
+| `brand.<theme>.stackledgerAccent` | `#0019A8`, `#5B7BFF` (was `#3B5BDB`, `#7D8CFF`) |
+| `favicon`, `avatar` | a favicon is the Signature; an avatar is the Part on a cream square with a wider margin (it was the symbol on the old orange). Icons of 180 px and up come from the avatar now, and a page that shows a mark below 24 px takes the Signature |
+| `traces` | new: the lines of a board behind a Part, in place of `rings`. In TypeScript `CoverSpec` has `rings` or `traces`, so code that reads `spec.rings` of a frame must allow for its absence |
+| `"signature": true` | the Signature alone, 24 units wide, with no character |
+| `linkIcon` `brunosouzas`, `stackledger`, `tenavu` | the new Signatures |
+| `ledgerMark` without `line` | its line is stackledger's accent |
+| `emote` `liked` | an ink heart |
 | `nodeBlock`, `pillNode`, `hexNode` with `state: "focus"` | a white face and an outline 1.5 times as thick, no longer light blue |
 | `magnifier` | white between its ink outlines |
 | `blockArrow`, `robot`, `codePanel`, `categoryIcon`, `brandNotationIcon`, `bankObject` | their orange parts are ink (on dark, the surface's light text or outline); `deadLetterChannel` of the notation takes `brand.<theme>.blocked` |
@@ -452,11 +434,11 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 
 ## Upgrading to 0.13.0
 
-0.13.0 (card 337, change `supporting-characters`) adds the supporting cast. Nothing is removed or renamed, and every 0.12.0 call, spec and scene draws the same: the five cast pieces stay pinned against their 0.11.0 drawings (`test/fixtures/cast-0.11.0.json`), `stamp` against its 0.12.0 drawings (`test/fixtures/stamp-0.12.0.json`), and every other fixture and golden is unchanged.
+0.13.0 (card 337, change `supporting-characters`) adds the supporting cast. Nothing is removed or renamed, and every 0.12.0 call, spec and scene draws the same: the five cast pieces stay pinned against their 0.11.0 drawings, `stamp` against its 0.12.0 drawings (`test/fixtures/stamp-0.12.0.json`), and every other fixture and golden is unchanged.
 
 | Added | What |
 |---|---|
-| `balao`, `chaves` | the supporting characters (see The cast and the emotes), with `BalaoParams`, `ChavesParams`, `CAST_FACINGS` and `CastFacing` from the root entry |
+| `balao`, `chaves` | the supporting characters (gone in 0.24.0), with `BalaoParams`, `ChavesParams`, `CAST_FACINGS` and `CastFacing` from the root entry |
 | `keyboard` | the laptop's base, a prop piece, with `KeyboardParams` |
 | `HeldSheet` | the held-sheet object of Visor and Chaves; `VisorHeldSheet` stays as its alias, and `VISOR_FACINGS` and `VisorFacing` stay |
 | `PIECE_NAMES` | 67 names, ending with `headline`, `questionToken`, `balao`, `chaves`, `keyboard`: a check of the exact list or an exhaustive `switch` over `PieceName` must add them; every other name keeps its index |
@@ -465,11 +447,11 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 
 ## Upgrading to 0.12.0
 
-0.12.0 (card 333, change `sdd-scene-pieces`) adds what the SDD scene of AB#144 needs. Nothing is removed or renamed, and every 0.11.0 call, spec and scene draws the same: the five cast pieces are pinned against their 0.11.0 drawings (`test/fixtures/cast-0.11.0.json`) and the circuit-breaker and publish-subscribe stills are byte-identical.
+0.12.0 (card 333, change `sdd-scene-pieces`) adds what the SDD scene of AB#144 needs. Nothing is removed or renamed, and every 0.11.0 call, spec and scene draws the same: the five cast pieces are pinned against their 0.11.0 drawings and the circuit-breaker and publish-subscribe stills are byte-identical.
 
 | Added | What |
 |---|---|
-| `visor` `holdsSheet`, `facing` | Visor holds a sheet and faces left or right (see The cast and the emotes); `VISOR_FACINGS`, `VisorFacing` and `VisorHeldSheet` from the root entry |
+| `visor` `holdsSheet`, `facing` | Visor holds a sheet and faces left or right (gone in 0.24.0); `VISOR_FACINGS`, `VisorFacing` and `VisorHeldSheet` from the root entry |
 | `questionToken` | the open question as an object; `PIECE_NAMES` has 64 names, ending with `headline`, `questionToken`, so a check of the exact list or an exhaustive `switch` over `PieceName` must add it |
 | `scene.*` tokens | the stage rings and the dashed motion path (see Motion components), the seventeenth token group: `tokens.scene` and `--ds-scene-*` in `tokens.css` |
 
@@ -545,13 +527,14 @@ Project-wide decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md)
 - **One token source.** Colours, type, outline, shadow and motion timings live in one file; the site, the animations and the SVG scripts read generated exports instead of keeping their own copies. [ADR 0002](docs/adr/0002-one-token-source.md)
 - **One visual language, fixed colour meanings.** Green is always healthy, orange always blocked, red always the failure path, so a reader learns the code once. Rotated text is allowed since the 2026-10-23 amendment. [ADR 0003](docs/adr/0003-visual-language-and-colour-meaning.md)
 - **Scenes illustrate an approved source.** Every string on screen comes from a published article, or from a post or page the owner approved, so a scene or piece never says more than the reviewed text. Video scenes still come from published articles. [ADR 0004](docs/adr/0004-scenes-illustrate-published-articles.md)
-- **Neutral videos, told by a fixed cast.** One video for both languages, no words on screen, a caption only when the motion cannot explain itself, and every gesture tied to an article line. [ADR 0005](docs/adr/0005-neutral-videos-and-the-cast.md)
+- **Neutral videos.** One video for both languages, no words on screen, a caption only when the motion cannot explain itself, and every gesture tied to an article line. [ADR 0005](docs/adr/0005-neutral-videos-and-the-cast.md)
 - **Three token layers.** Primitive, semantic and component tokens, with the brand palette measured for AA contrast in both themes and the states under `color.state.*`. [ADR 0006](docs/adr/0006-three-layer-tokens-and-brand-colour.md)
-- **Mira and the pillar cast.** A protagonist and four pillar characters replace the engineering-role cast; since its amendment of 2026-11-12, two supporting characters, Balão and Chaves, tell the requester and the developer. [ADR 0007](docs/adr/0007-mira-and-the-pillar-cast.md)
+- **No cast.** The first characters left the package; the next ones are parts of the motherboard with two ink eyes, drawn when a video needs one. [ADR 0023](docs/adr/0023-the-first-cast-retires.md)
+- **Marks in two forms.** A signature (a letter and its moon) and a part of the motherboard with the letter cut out, with no orange. [ADR 0021](docs/adr/0021-marks-in-two-forms.md)
 - **Type inside the image.** Every written SVG embeds a subset of the Source faces its text uses, so readers see Source through `<img>`. [ADR 0008](docs/adr/0008-type-inside-the-image.md)
 - **One piece grammar.** No hard shadow, white bodies, colour only where it means a state, ink muted on dark; a test checks every piece. [ADR 0009](docs/adr/0009-one-piece-grammar.md)
 - **Orange is a state.** Four states, each with a fill, a text colour and a sign; the part that holds the state takes the colour; a role is told by shape. [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)
-- **Videos in their own repository.** This library keeps the pieces, the cast, the tokens, the fonts, the cover command and the motion components; the scenes live in the private repository `brunosouzas/brunosouzas-videos`, where the scene rules of ADRs 0001, 0004, 0005 and 0007 apply. [ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)
+- **Videos in their own repository.** This library keeps the pieces, the tokens, the fonts, the cover command and the motion components; the scenes live in the private repository `brunosouzas/brunosouzas-videos`, where the scene rules of ADRs 0001, 0004 and 0005 apply. [ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)
 
 ## How this project is built
 

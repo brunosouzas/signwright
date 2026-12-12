@@ -29,7 +29,7 @@
   "text": {
     "pt": {
       "title": "O caminho da mensagem com a DLQ",
-      "description": "Fluxograma. Dentro do Anypoint MQ ficam a fila order-created-invoice (fila de nota fiscal) e a fila order-created-invoice-dlq (DLQ). A fila faz a entrega ao Consumidor de nota fiscal, um flow Mule. Com ACK, quando o flow terminou sem erro, a mensagem é removida da fila. Com NACK, ou nenhuma resposta no acknowledgementTimeout, a mensagem volta para a fila (linha tracejada). Quando esgotou as tentativas de entrega, 10 por padrão, a fila move a mensagem para a DLQ (linha tracejada). Quem cuida da DLQ analisa e reprocessa.",
+      "description": "Fluxograma. Dentro do Anypoint MQ ficam a fila order-created-invoice (fila de nota fiscal) e a fila order-created-invoice-dlq (DLQ). A fila faz a entrega ao Consumidor de nota fiscal, um flow Mule. Com ACK, quando o flow terminou sem erro, a mensagem é removida da fila. Com NACK, ou nenhuma resposta no acknowledgementTimeout, a mensagem volta para a fila (linha tracejada). Quando esgotou as tentativas de entrega, 10 por padrão, a fila move a mensagem para a DLQ (linha contínua). Quem cuida da DLQ analisa e reprocessa.",
       "w1": "fila de nota fiscal",
       "w2": "Consumidor de nota fiscal",
       "w3": "flow Mule",
@@ -44,7 +44,7 @@
     },
     "en": {
       "title": "The message's path with the DLQ",
-      "description": "Flowchart. Inside Anypoint MQ sit the order-created-invoice queue (invoice queue) and the order-created-invoice-dlq queue (DLQ). The queue delivers to the Invoice consumer, a Mule flow. With ACK, when the flow finished without error, the message is removed from the queue. With NACK, or no response within the acknowledgementTimeout, the message goes back to the queue (dashed line). When the delivery attempts are exhausted, 10 by default, the queue moves the message to the DLQ (dashed line). The DLQ owner analyzes and reprocesses.",
+      "description": "Flowchart. Inside Anypoint MQ sit the order-created-invoice queue (invoice queue) and the order-created-invoice-dlq queue (DLQ). The queue delivers to the Invoice consumer, a Mule flow. With ACK, when the flow finished without error, the message is removed from the queue. With NACK, or no response within the acknowledgementTimeout, the message goes back to the queue (dashed line). When the delivery attempts are exhausted, 10 by default, the queue moves the message to the DLQ (solid line). The DLQ owner analyzes and reprocesses.",
       "w1": "invoice queue",
       "w2": "Invoice consumer",
       "w3": "Mule flow",

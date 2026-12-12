@@ -1,14 +1,13 @@
 // The bank of objects for covers (identity studio I10, amended in 0.7.0): six
-// objects that appear on track covers instead of a cast character with a role.
+// objects that appear on track covers instead of a character with a role.
 // Geometry ported from the approved phase-3 source
 // (`~/.hermes/cache/scratch/ab267/casting3.py`: `courier`/`lume`/`carga`/`anel`/`modulo`/`hub`);
-// in 0.7.0 every screen shows the cast's idle eyes and `modulo` loses the two
+// in 0.7.0 every screen shows two idle eyes and `modulo` loses the two
 // inner strokes between its legs (the card 301 preview the owner approved).
 //
 // Why idle eyes and nothing more: an object with a face-like screen and no eyes
 // reads as dead, so the screen is on; but a bank object is scenery, not a
-// character with a story role (Mira, Visor, Drone, Kiu, Sinal), so it takes no
-// expression. If a future piece needs the same object with expressions or a
+// character with a story role, so it takes no expression. If a future piece needs the same object with expressions or a
 // role in two or more places, it becomes a character with its own sheet (E8),
 // not a change to this file.
 import { drawn, el, g, r2, type Drawn, type SvgNode } from "./node.ts";
@@ -20,7 +19,7 @@ import { outlined, skin, type Skin } from "./skin.ts";
 export const BANK_OBJECT_NAMES = ["courier", "lume", "carga", "anel", "modulo", "hub"] as const;
 export type BankObjectName = (typeof BANK_OBJECT_NAMES)[number];
 
-/** The screen: the visor-coloured panel with the cast's idle eyes centred on it, and no other expression. */
+/** The screen: the visor-coloured panel with two idle eyes centred on it, and no other expression. */
 const screen = (x: number, y: number, w: number, h: number, s: Skin, rx?: number): SvgNode => {
   // Two upright pills a fifth of the screen's width either side of its centre, 0.42 of its height.
   const cx = x + w / 2, cy = y + h / 2, dx = w * 0.2, ew = Math.max(5, w * 0.11), eh = h * 0.42;

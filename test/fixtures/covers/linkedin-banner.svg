@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396" role="img" aria-labelledby="linkedin-banner-title linkedin-banner-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
   <title id="linkedin-banner-title">Integration, delivery and AI between systems</title>
-  <desc id="linkedin-banner-desc">Illustration on a peach background with soft rings. Mira stands on the left above the profile photo's place; a white browser window sends a white pipe into a Mule flow with a Choice and a For Each component, and the pipe runs on through two green checks into a white cloud on the right.</desc>
+  <desc id="linkedin-banner-desc">Illustration on a peach background with the soft traces of a circuit board. The mark of brunosouzas, a chip with its letter cut out, stands on the left, above the profile photo's place, and the traces leave its pins; a white browser window sends a white pipe into a Mule flow with a Choice and a For Each component, and the pipe runs on through two green checks into a white cloud on the right.</desc>
   <defs>
     <clipPath id="linkedin-banner-frame">
       <rect width="1584" height="396"/>
@@ -8,70 +8,28 @@
   </defs>
   <rect width="1584" height="396" fill="#F7C6A1"/>
   <g clip-path="url(#linkedin-banner-frame)">
-    <g fill="none" stroke="#E3AB84" stroke-width="2">
-      <circle cx="1188" cy="198" r="60"/>
-      <circle cx="1188" cy="198" r="88"/>
-      <circle cx="1188" cy="198" r="116"/>
-      <circle cx="1188" cy="198" r="144"/>
-      <circle cx="1188" cy="198" r="172"/>
-      <circle cx="1188" cy="198" r="200"/>
-      <circle cx="1188" cy="198" r="228"/>
-      <circle cx="1188" cy="198" r="256"/>
-      <circle cx="1188" cy="198" r="284"/>
-      <circle cx="1188" cy="198" r="312"/>
-      <circle cx="1188" cy="198" r="340"/>
-      <circle cx="1188" cy="198" r="368"/>
-      <circle cx="1188" cy="198" r="396"/>
-      <circle cx="1188" cy="198" r="424"/>
-      <circle cx="1188" cy="198" r="452"/>
-      <circle cx="1188" cy="198" r="480"/>
-      <circle cx="1188" cy="198" r="508"/>
-      <circle cx="1188" cy="198" r="536"/>
-      <circle cx="1188" cy="198" r="564"/>
-      <circle cx="1188" cy="198" r="592"/>
-      <circle cx="1188" cy="198" r="620"/>
-      <circle cx="1188" cy="198" r="648"/>
-      <circle cx="1188" cy="198" r="676"/>
-      <circle cx="1188" cy="198" r="704"/>
-      <circle cx="1188" cy="198" r="732"/>
-      <circle cx="1188" cy="198" r="760"/>
-      <circle cx="1188" cy="198" r="788"/>
-      <circle cx="1188" cy="198" r="816"/>
-      <circle cx="1188" cy="198" r="844"/>
-      <circle cx="1188" cy="198" r="872"/>
-      <circle cx="1188" cy="198" r="900"/>
-      <circle cx="1188" cy="198" r="928"/>
-      <circle cx="1188" cy="198" r="956"/>
-      <circle cx="1188" cy="198" r="984"/>
-      <circle cx="1188" cy="198" r="1012"/>
-      <circle cx="1188" cy="198" r="1040"/>
-      <circle cx="1188" cy="198" r="1068"/>
-      <circle cx="1188" cy="198" r="1096"/>
-      <circle cx="1188" cy="198" r="1124"/>
-      <circle cx="1188" cy="198" r="1152"/>
-      <circle cx="1188" cy="198" r="1180"/>
-      <circle cx="1188" cy="198" r="1208"/>
+    <g fill="none" stroke="#E3AB84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M443.35 67.5 L443.35 44 L399.35 0"/>
+      <path d="M464 67.5 L464 0"/>
+      <path d="M484.65 67.5 L484.65 44 L504.65 24"/>
+      <path d="M516.5 99.35 L540 99.35 L611.35 28 L1584 28"/>
+      <path d="M516.5 120 L572 120"/>
+      <path d="M516.5 140.65 L540 140.65 L572 172.65 L572 268 L614 310 L1380 310"/>
+      <path d="M443.35 172.5 L443.35 240 L413.35 270 L413.35 396"/>
+      <path d="M464 172.5 L464 396"/>
+      <path d="M484.65 172.5 L484.65 300 L534.65 350 L1584 350"/>
+      <path d="M411.5 99.35 L340 99.35 L300 59.35 L0 59.35"/>
+      <path d="M411.5 120 L300 120"/>
+      <path d="M411.5 140.65 L340 140.65 L300 180.65 L0 180.65"/>
+      <circle cx="504.65" cy="24" r="8" fill="#F7C6A1"/>
+      <circle cx="572" cy="120" r="8" fill="#F7C6A1"/>
+      <circle cx="1380" cy="310" r="8" fill="#F7C6A1"/>
+      <circle cx="300" cy="120" r="8" fill="#F7C6A1"/>
     </g>
   </g>
   <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
-    <g data-piece="mira" transform="translate(470 140) scale(0.7)" stroke="none">
-      <g>
-        <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
-        <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
-        <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
-        <g transform="translate(0,-90) rotate(-40)">
-          <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
-          <circle cx="-74" cy="0" r="8" fill="#121212"/>
-          <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
-        </g>
-        <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
-        <g>
-          <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
-          <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
-          <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
-        </g>
-        <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
-      </g>
+    <g transform="translate(408 64) scale(3.5)" stroke="none">
+      <path d="M8 4 H9 V2 A1 1 0 0 1 10 1 H10.2 A1 1 0 0 1 11.2 2 V4 H14.9 V2 A1 1 0 0 1 15.9 1 H16.1 A1 1 0 0 1 17.1 2 V4 H20.8 V2 A1 1 0 0 1 21.8 1 H22 A1 1 0 0 1 23 2 V4 H24 A4 4 0 0 1 28 8 V9 H30 A1 1 0 0 1 31 10 V10.2 A1 1 0 0 1 30 11.2 H28 V14.9 H30 A1 1 0 0 1 31 15.9 V16.1 A1 1 0 0 1 30 17.1 H28 V20.8 H30 A1 1 0 0 1 31 21.8 V22 A1 1 0 0 1 30 23 H28 V24 A4 4 0 0 1 24 28 H23 V30 A1 1 0 0 1 22 31 H21.8 A1 1 0 0 1 20.8 30 V28 H17.1 V30 A1 1 0 0 1 16.1 31 H15.9 A1 1 0 0 1 14.9 30 V28 H11.2 V30 A1 1 0 0 1 10.2 31 H10 A1 1 0 0 1 9 30 V28 H8 A4 4 0 0 1 4 24 V23 H2 A1 1 0 0 1 1 22 V21.8 A1 1 0 0 1 2 20.8 H4 V17.1 H2 A1 1 0 0 1 1 16.1 V15.9 A1 1 0 0 1 2 14.9 H4 V11.2 H2 A1 1 0 0 1 1 10.2 V10 A1 1 0 0 1 2 9 H4 V8 A4 4 0 0 1 8 4 Z M9.75 11.167 V19.248 A6.534 6.534 0 1 0 13.05 13.571 V11.167 A3.201 3.201 0 0 1 9.75 11.167 Z M13.05 19.248 A3.234 3.234 0 1 1 19.518 19.248 A3.234 3.234 0 1 1 13.05 19.248 Z M9.189 8.424 A2.211 2.211 0 1 1 13.611 8.424 A2.211 2.211 0 1 1 9.189 8.424 Z" fill="#121212" fill-rule="evenodd"/>
     </g>
     <path d="M800,120 C900,120 920,200 1000,200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#121212" stroke-width="30"/>
     <path d="M800,120 C900,120 920,200 1000,200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF" stroke-width="22"/>

@@ -1,19 +1,30 @@
 {
   "id": "og-headline",
   "title": "brunosouzas: Code that runs for the problem you have.",
-  "description": "The slogan \"Code that runs for the problem you have.\" in three serif lines on the cream page, the brunosouzas symbol on the right, the badges of the four categories under the slogan, and the signature in the bottom-right corner.",
+  "description": "The slogan \"Code that runs for the problem you have.\" in three serif lines on the cream page, the mark of brunosouzas, a chip with its letter cut out, on the right with the traces of a circuit board leaving its pins, the badges of the four categories under the slogan, and the signature in the bottom-right corner.",
   "format": "og",
   "background": "neutral",
-  "rings": {
-    "cx": 1010,
-    "cy": 150
-  },
+  "traces": [
+    { "points": [[970.5, 140], [970.5, 100], [930.5, 60], [930.5, 0]] },
+    { "points": [[1000, 140], [1000, 70]], "pad": true },
+    { "points": [[1029.5, 140], [1029.5, 100], [1069.5, 60], [1069.5, 0]] },
+    { "points": [[1075, 185.5], [1110, 185.5], [1150, 145.5], [1200, 145.5]] },
+    { "points": [[1075, 215], [1140, 215]], "pad": true },
+    { "points": [[1075, 244.5], [1110, 244.5], [1150, 284.5], [1200, 284.5]] },
+    { "points": [[970.5, 290], [970.5, 340], [920.5, 390], [920.5, 480], [860.5, 540], [860.5, 630]] },
+    { "points": [[1000, 290], [1000, 440]], "pad": true },
+    { "points": [[1029.5, 290], [1029.5, 340], [1079.5, 390], [1079.5, 510]], "pad": true },
+    { "points": [[925, 185.5], [902, 185.5], [864, 147.5], [864, 0]] },
+    { "points": [[925, 215], [888, 215]], "pad": true },
+    { "points": [[925, 244.5], [902, 244.5], [864, 282.5], [864, 406], [780, 490], [780, 560]], "pad": true }
+  ],
   "pieces": [
     {
       "piece": "symbol",
-      "x": 960,
-      "y": 120,
-      "scale": 2.6
+      "form": "part",
+      "x": 920,
+      "y": 135,
+      "scale": 5
     },
     {
       "piece": "categoryIcon",

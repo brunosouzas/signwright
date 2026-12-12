@@ -1,13 +1,13 @@
 // The `keyboard` prop piece (spec illustration-pieces, "Keyboard"; change
 // supporting-characters, design §4): the base of a laptop, a white slab with a
-// row of key marks. Chaves types at it (`types`, supporting-cast.ts); a cover
-// can draw it alone, under a `codePanel` as the screen.
+// row of key marks. A cover can draw it alone, or under a `codePanel` as the
+// screen.
 //
 // Why the keys sit in a `stroke: none` group: the cover command wraps every
 // body in an ink-stroked group (cover.ts, the outlined group), so a key with
 // only a fill would take a 4-unit outline there and blur into a blob; the slab
-// carries its own stroke, so the piece draws the same alone, in a cover and in
-// Chaves's hand (as `sheet` keeps its bars).
+// carries its own stroke, so the piece draws the same alone and in a cover (as
+// `sheet` keeps its bars).
 //
 // What can go wrong: the schema rejects a width outside 80 to 300, a missing x
 // or y, an unknown surface and any other parameter (no colour, no text), naming it.

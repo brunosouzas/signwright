@@ -1,8 +1,6 @@
 // The paper pieces, `pill` and `sheet` (spec illustration-pieces, "Piece
-// catalogue"), moved unchanged from library.ts by change sdd-scene-pieces
-// (card 333): Visor draws them in its hand (`holdsSheet`, brand-cast.ts), and
-// brand-cast.ts cannot import library.ts, which imports it. library.ts
-// re-exports both, so the catalogue and its order are the same.
+// catalogue"), in a file of their own since change sdd-scene-pieces (card 333).
+// library.ts re-exports both, so the catalogue and its order are the same.
 //
 // What can go wrong: the schemas reject an empty label, a sheet narrower than
 // 80 and an unknown row lead or tail, naming the parameter.
@@ -46,8 +44,8 @@ export type SheetParams = {
   leadFill?: string;
   tick?: string;
 };
-/** The shape of one sheet row; Visor's held sheet takes the same rows (brand-cast.ts). */
-export const sheetRowSchema: Schema = {
+/** The shape of one sheet row. */
+const sheetRowSchema: Schema = {
   lead: { kind: "enum", values: ["none", "checkbox", "checked", "question"] },
   bar: size(true),
   tail: { kind: "enum", values: ["none", "check"] },

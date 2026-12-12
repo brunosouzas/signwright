@@ -53,7 +53,7 @@ describe("Token source", () => {
 
   test("New groups accepted", () => {
     const source = sourceWith(
-      set("illustration.accent", token("#1E6FEB", "color")),
+      set("illustration.road", token("#1E6FEB", "color")),
       set("cover.width", token(800, "dimension")),
       set("coverBackground.trackIntegration.fill", token("#F7C6A1", "color")),
       set("coverBackground.trackIntegration.ring", token("#E3AB84", "color")),
@@ -77,7 +77,7 @@ describe("Token source", () => {
     expect(result.outputs["tokens.css"]).toContain("--ds-cast-eyes: #FFC98A;");
     expect(result.outputs["tokens.css"]).toContain("--ds-scene-ring-step: 34px;");
     expect(result.outputs["tokens.css"]).toContain("--ds-circuit-trace-flow: 4.5px;");
-    expect(JSON.parse(result.outputs["tokens.json"]).illustration.accent).toBe("#1E6FEB");
+    expect(JSON.parse(result.outputs["tokens.json"]).illustration.road).toBe("#1E6FEB");
     expect(result.outputs["tokens.ts"]).toContain('"trackIntegration": {');
   });
 });
@@ -92,14 +92,12 @@ describe("Required illustration tokens", () => {
   test("Measured values", () => {
     // The v2 values of ADR 0009, each from a brand role.
     expect(generatedJson.illustration).toEqual({
-      accent: "#E04E17",
       codePanel: "#1D1C1A",
       iconLine: "#D7D1C5",
       road: "#5C5852",
       tape: "#F4E4D8",
       textBar: "#D7D1C5",
     });
-    expect(generatedJson.illustration.accent).toBe(generatedJson.brand.light.accent);
     expect(generatedJson.illustration.codePanel).toBe(generatedJson.brand.dark.cardBg);
     expect(generatedJson.illustration.road).toBe(generatedJson.brand.light.textMuted);
     // tape keeps the pale integration tint the pieces were approved with; the track roles moved to the families (design.md Decision 6).
@@ -131,6 +129,8 @@ describe("Required cover tokens", () => {
       ringStep: 28,
       ringWidth: 2,
       signatureMargin: 24,
+      tracePadRadius: 8,
+      traceWidth: 5,
       width: 800,
     });
   });

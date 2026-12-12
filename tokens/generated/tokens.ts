@@ -26,15 +26,13 @@ export const tokens = {
   },
   "brand": {
     "dark": {
-      "accent": "#FF7A45",
-      "accentText": "#FF7A45",
       "bg": "#121110",
       "blocked": "#FFA366",
       "border": "#3B3834",
       "borderStrong": "#ADA79D",
       "cardBg": "#1D1C1A",
       "failure": "#FF8080",
-      "stackledgerAccent": "#7D8CFF",
+      "stackledgerAccent": "#5B7BFF",
       "success": "#5BBF86",
       "tenavuAccent": "#55C2C9",
       "text": "#F1EEE8",
@@ -46,15 +44,13 @@ export const tokens = {
       "warning": "#EBB34B"
     },
     "light": {
-      "accent": "#E04E17",
-      "accentText": "#B83A0C",
       "bg": "#F6F3EC",
       "blocked": "#A34A00",
       "border": "#D7D1C5",
       "borderStrong": "#5C5852",
       "cardBg": "#FFFFFF",
       "failure": "#B3261E",
-      "stackledgerAccent": "#3B5BDB",
+      "stackledgerAccent": "#0019A8",
       "success": "#2B7A4B",
       "tenavuAccent": "#0B6E75",
       "text": "#121212",
@@ -103,6 +99,8 @@ export const tokens = {
     "ringStep": 28,
     "ringWidth": 2,
     "signatureMargin": 24,
+    "tracePadRadius": 8,
+    "traceWidth": 5,
     "width": 800
   },
   "coverBackground": {
@@ -167,7 +165,6 @@ export const tokens = {
     "weightHeavy": 900
   },
   "illustration": {
-    "accent": "#E04E17",
     "codePanel": "#1D1C1A",
     "iconLine": "#D7D1C5",
     "road": "#5C5852",
