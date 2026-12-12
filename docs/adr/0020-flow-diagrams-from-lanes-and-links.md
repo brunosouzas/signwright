@@ -13,7 +13,7 @@ The owner saw the workflow diagram of [Archify](https://github.com/tt-a1i/archif
 ## Options considered
 
 1. **Use Archify.** Its output is an HTML page of about 1 MB, its small text is 7 to 12 px, and its colour says the kind of a box, where ours says a state.
-2. **Publish Mermaid with a theme.** It stays the draft's language, but its drawing is what the owner does not want on the site.
+2. **Publish Mermaid with a theme.** It stays the draft's language, but the owner keeps it off the site because its drawing is not pretty there (his words when he asked for this, 2026-12-12).
 3. **A general layout engine** (ELK, dagre). It would be a second runtime dependency and it decides the order of the boxes, which the author knows.
 4. **Our own small layout: the author gives lane and column, the program computes the rest.** Chosen.
 
@@ -21,7 +21,7 @@ The owner saw the workflow diagram of [Archify](https://github.com/tt-a1i/archif
 
 1. **The spec says what, never where.** A title and a description that tells the whole flow, per language; lanes, nodes (lane, column, icon, name, second line, state), links (from, to, words, "goes back") and the main path. No coordinate, width or height. Text stays in one table per language.
 2. **One spec, two drawings.** A wide one, columns side by side, and a standing one for a phone, lanes stacked, whose text keeps its size: a name that does not fit breaks into two rows. The standing one takes over before the wide one's small text would show under 12 px.
-3. **The look.** White boxes with one thin ink outline and a line icon; lanes are neutral panels with a name; the main path is heavier than the other links; a link that goes back is dashed. No rings behind the drawing.
+3. **The look.** White boxes with one thin ink outline and a line icon; lanes are neutral panels with a name; the main path, its boxes and its links, is heavier than the rest; a link that goes back is dashed. No rings behind the drawing.
 4. **Colour only for a state**, as the sign of ADR 0017 on whoever holds it. A queue does not hold a state, its message does: the last cell of the queue's icon takes the colour, with the sign beside it on white, as on the board. A lane or a kind of box never has a colour.
 5. **The words come from the approved text** (ADR 0004), the lanes' names and the links' words included.
 6. **The program checks its own drawing** and fails the build: words out of their box, words over words, words out of the frame, a link over a box it does not touch.
@@ -38,7 +38,7 @@ Which drawing for which question:
 
 ### Who decided what
 
-The owner adopted the model from the test page: lanes, columns and links in, our own drawing out, with the standing version. The rest is the agent's proposal, and approving this record confirms it: the checks, the description, when the standing drawing takes over, the state on the message of a queue, and the table of which drawing answers which question.
+The owner adopted the model from the test page: lanes, columns and links in, our own drawing out. That page showed the wide and the standing drawing and the look. The rest is the agent's proposal, and approving this record confirms it: the rules of the look as written here, the optional steps, the checks, the description, when the standing drawing takes over, the state on the message of a queue, and the table of which drawing answers which question.
 
 ## Not decided here
 

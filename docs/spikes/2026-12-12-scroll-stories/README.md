@@ -11,5 +11,5 @@ Exploration only (2026-12-12), never shipped. Two page sketches in Portuguese th
 - `scenes.py` the stories, on the motherboard studio's parts; `scroll.js` the one engine; `build.py` writes the pages (`python3 docs/spikes/2026-12-12-scroll-stories/build.py`).
 - The scroll is the browser's own: `position: sticky` and the distance scrolled, no library.
 - On a phone the pinned scene and the walking text stay, with a camera that follows the message; the index becomes a plain list with its pictures.
-- With reduced motion each step shows its end state; without JavaScript the reader gets the final drawing and the text, and each question its own picture. A window lower than 520 px gets the same still layout.
-- Text sources: the published wiki page `dead-letter-channel-in-mulesoft` (shortened) the contract of `tenavu-contract` and the README of `tenavu-examples`. No `tenavu` connector is released yet.
+- With reduced motion each step shows its end state; without JavaScript the reader gets the final drawing and the text, and each question its own picture. A window lower than 520 px gets the same still layout; so does the walking text on a stacked page wider than it is high, where the drawing would cover the words.
+- Text sources: the published wiki page `dead-letter-channel-in-mulesoft` (shortened), the contract of `tenavu-contract` and the README of `tenavu-examples`. No `tenavu` connector is released yet.

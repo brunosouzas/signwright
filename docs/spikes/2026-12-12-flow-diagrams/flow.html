@@ -6,9 +6,9 @@
 .note{background:#121212;color:#F1EEE8;font-size:16px;padding:8px 24px;text-align:center}
 main{max-width:928px;margin:0 auto;padding:0 24px 30vh}h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:48px 0 16px}h2{font-size:28px;line-height:1.2;margin:72px 0 8px}p{max-width:66ch;margin:0 0 20px}
 svg{display:block;width:100%;height:auto}.tall{display:none}.phones{display:flex;gap:40px;flex-wrap:wrap;justify-content:center}.phones div{width:375px;padding:20px 16px;border:2px solid #D7D1C5;border-radius:28px}.phones .tall{display:block}
-.walk .pic{position:sticky;top:0;background:#F6F3EC;padding:16px 0;z-index:1}.walk section{min-height:62vh;padding-top:24px}.walk h3{font-size:24px;margin:0}
+.tall{max-width:420px;margin:0 auto}.walk .pic{background:#F6F3EC;padding:16px 0;z-index:1}.walk section{padding-top:24px}/* .run: the script is on and the window holds the drawing and its words */.walk.run .pic{position:sticky;top:0}.walk.run section{min-height:62vh}.walk h3{font-size:24px;margin:0}
 .walk [data-n],.walk [data-e]{transition:opacity .25s}.walk .off{opacity:.16}
-@media(max-width:860px){.figure .wide,.walk .wide{display:none}.figure .tall,.walk .tall{display:block}main{padding:0 16px 30vh}.phones div{padding:0;border:0;width:100%}.walk .pic{height:58vh;overflow:hidden;padding:0}.walk .tall{transition:transform .25s ease-out}}
+@media(max-width:860px){.figure .wide,.walk .wide{display:none}.figure .tall,.walk .tall{display:block}main{padding:0 16px 30vh}.phones div{padding:0;border:0;width:100%}.walk .pic{padding:0}.walk.run .pic{height:58vh;overflow:hidden}.walk .tall{transition:transform .25s ease-out}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="note">Teste: nada daqui está publicado.</div><main>
 <h1>Um arquivo, o diagrama inteiro</h1><p>Quem escreve diz as raias, as colunas e as ligações. O programa calcula tamanhos, posições e linhas.</p>
@@ -21,7 +21,10 @@ svg{display:block;width:100%;height:auto}.tall{display:none}.phones{display:flex
 </main><script>
 const story=[["feature", "main", "test"], ["main", "fix", "release", "uat"], ["release", "tag", "uat2", "gate", "prod"], ["prod", "main"]],parts=[...document.querySelectorAll('.walk section')],bits=[...document.querySelectorAll('.walk [data-n],.walk [data-e]')];
 const tall=document.querySelector('.walk .tall'),box=document.querySelector('.walk .pic'),limit=(v,a,b)=>Math.min(b,Math.max(a,v));let now=-1;
+const walk=document.querySelector('.walk'),big=walk.querySelector('.wide');
+const fits=()=>{const h=big.getBoundingClientRect().height;walk.classList.toggle('run',h?h+32<innerHeight*.72:innerHeight>520)};
 const run=()=>{
+  if(!walk.classList.contains('run')){now=-1;bits.forEach(b=>b.classList.remove('off'));tall.style.transform='';return}
   const edge=box.getBoundingClientRect().bottom,line=edge+(innerHeight-edge)*.6;let k=0;
   parts.forEach((p,i)=>{if(p.getBoundingClientRect().top<=line)k=i});
   if(k!==now){now=k;const on=new Set(story[k]);bits.forEach(b=>b.classList.toggle('off',b.dataset.n?!on.has(b.dataset.n):!b.dataset.e.split(' ').every(v=>on.has(v))))}
@@ -33,5 +36,5 @@ const run=()=>{
   tall.style.transform=`translateY(${-limit(y,0,Math.max(0,s.height-box.clientHeight))}px)`;
 };
 let tick=0;const ask=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;run()})};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run();
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{fits();ask()});fits();run();
 </script></body></html>

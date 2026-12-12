@@ -3,10 +3,11 @@
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 760px)'), stacked = matchMedia('(max-width: 1000px)'), low = matchMedia('(max-height: 520px)');
+  const flat = matchMedia('(max-height: 520px), (max-width: 1000px) and (min-aspect-ratio: 1/1)'); // the walking text: no room for the drawing and the words
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const W = 960, H = 540, CROP = 560;
 
-  function scene(svg, look) {
+  function scene(svg, look, whole) {
     const has = (n, a, k) => n.getAttribute(a).split(' ').includes(String(k));
     const els = [...svg.querySelectorAll('[data-s]')], draw = [...svg.querySelectorAll('[data-draw]')];
     const slides = [...svg.querySelectorAll('.slide')], turns = [...svg.querySelectorAll('.turn')];
@@ -16,7 +17,7 @@
     const frame = now => {
       const dt = Math.min(then ? now - then : 16, 400);
       raf = 0;
-      if (!narrow.matches || low.matches) { cam = null; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return; }
+      if (!narrow.matches || whole.matches) { cam = null; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return; }
       const to = clamp(aim - CROP / 2, 0, W - CROP);
       cam = cam === null || still.matches ? to : cam + (to - cam) * (1 - Math.exp(-dt / 90));
       if (Math.abs(to - cam) < 0.5) cam = to;
@@ -25,7 +26,7 @@
       if (cam !== to) raf = requestAnimationFrame(frame);
     };
     const follow = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    narrow.addEventListener('change', follow); low.addEventListener('change', follow);
+    narrow.addEventListener('change', follow); whole.addEventListener('change', follow);
     return (k, p) => {
       if (still.matches) p = 1;
       const key = k + ':' + p.toFixed(3);
@@ -52,7 +53,7 @@
   /* 1. The pinned scene: the whole section is the timeline. */
   document.querySelectorAll('[data-pin]').forEach(box => {
     const steps = JSON.parse(box.querySelector('script').textContent);
-    const paint = scene(box.querySelector('.scene svg'), steps.look), caps = [...box.querySelectorAll('.caps li')], ticks = [...box.querySelectorAll('.ticks button')];
+    const paint = scene(box.querySelector('.scene svg'), steps.look, low), caps = [...box.querySelectorAll('.caps li')], ticks = [...box.querySelectorAll('.ticks button')];
     const n = steps.n;
     const travel = () => box.offsetHeight - innerHeight;
     let now = 0;
@@ -72,9 +73,10 @@
 
   /* 2. The text walks, the drawing stays: each paragraph owns some steps. */
   document.querySelectorAll('[data-walk]').forEach(box => {
-    const paint = scene(box.querySelector('.scene svg'), JSON.parse(box.querySelector('script').textContent).look);
+    const steps = JSON.parse(box.querySelector('script').textContent), paint = scene(box.querySelector('.scene svg'), steps.look, flat);
     const parts = [...box.querySelectorAll('[data-from]')];
     jobs.push(() => {
+      if (flat.matches) { paint(steps.n, 1); parts.forEach(p => p.classList.add('on')); return; }
       const line = stacked.matches ? box.querySelector('.scene').getBoundingClientRect().bottom + (innerHeight - box.querySelector('.scene').getBoundingClientRect().bottom) * 0.55 : innerHeight * 0.55;
       let on = parts[0];
       for (const p of parts) if (p.getBoundingClientRect().top <= line) on = p;

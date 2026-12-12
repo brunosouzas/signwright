@@ -21,6 +21,7 @@ def deadletter(theme):
         sc.els = [(s.replace(a, b) if isinstance(s, str) else s, k, x) for s, k, x in sc.els]
     sc.els = [(s.replace('font-size="26"', 'font-size="22"') if isinstance(s, str) else s, k, x) for s, k, x in sc.els]
     sc.look = {3: 836, 7: 190, 9: 250}
+    sc.told = "Placa de circuito: a mensagem sai da fila, o consumidor chama o serviço de impostos, que está fora do ar, e cada NACK conta uma tentativa; esgotadas, o broker abre o desvio e a mensagem fica guardada na DLQ."
     return sc
 
 
@@ -80,10 +81,11 @@ def timeout(theme):
     sc.step("O tenavu-logger escreve.", f"M{cx},376 V470 H690", e.letter())
     sc.step("Um evento só, com o mesmo id. É por ele que você acha a falha.")
     sc.look = {3: 836, 5: 470, 9: 760}
+    sc.told = "Placa de circuito: o cliente chama a aplicação orders, o sistema de pagamentos não responde, o tenavu-errors devolve 504 Upstream timeout ao cliente e o tenavu-logger escreve um evento com o mesmo id."
     return sc
 
 
-def card(theme, name, left, right, state=None):
+def card(theme, name, left, right, state=None, told=""):
     """One connector: what goes in on the left, what comes out on the right."""
     t = THEME[theme]
     W, H = 880, 480
@@ -94,14 +96,14 @@ def card(theme, name, left, right, state=None):
     out += path("M120,240 H700", t["lit"], 7)
     out += at(420, 240, module(t, name, 250, True), 1.1)
     out += left(t) + at(724, 240, doc(right, 262, state, 25))
-    return d.svg([out], name, W, H)
+    return d.svg([out], f"{name}: {told}", W, H)
 
 
 CARDS = [
     ("O que aconteceu?", "tenavu-logger", "Um evento por registro, em uma linha de JSON. O dado pessoal é mascarado antes de ser escrito.",
-     lambda th: card(th, "tenavu-logger", lambda t: at(138, 240, doc(["orderId A-1", "user.id ana"], 222, None, 24)), ["orderId A-1", "user.id", "[REDACTED]"])),
+     lambda th: card(th, "tenavu-logger", lambda t: at(138, 240, doc(["orderId A-1", "user.id ana"], 222, None, 24)), ["orderId A-1", "user.id", "[REDACTED]"], told="entram orderId A-1 e user.id ana; saem orderId A-1 e user.id [REDACTED].")),
     ("O que o cliente recebe quando falha?", "tenavu-errors", "Toda falha tratada vira uma resposta no mesmo formato, o RFC 9457. Por padrão, o corpo do sistema que falhou não vai junto.",
-     lambda th: card(th, "tenavu-errors", lambda t: at(150, 240, f'<g transform="scale(-1.25 1.25)">{d.p_port(t, "fail")}</g>') + sign("fail", 217, 178), ["504", "Upstream", "timeout"], "fail")),
+     lambda th: card(th, "tenavu-errors", lambda t: at(150, 240, f'<g transform="scale(-1.25 1.25)">{d.p_port(t, "fail")}</g>') + sign("fail", 217, 178), ["504", "Upstream", "timeout"], "fail", "o sistema chamado falha; sai 504 Upstream timeout.")),
     ("Quem fez o quê?", "tenavu-audit", "Quem, qual ação, em qual registro e com que resultado. Um registro de auditoria, separado do log.",
-     lambda th: card(th, "tenavu-audit", lambda t: at(168, 240, d.p_plug(t), 1.25), ["update", "order A-1", "success"], "ok")),
+     lambda th: card(th, "tenavu-audit", lambda t: at(168, 240, d.p_plug(t), 1.25), ["update", "order A-1", "success"], "ok", "um cliente age; sai o registro update, order A-1, success.")),
 ]

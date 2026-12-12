@@ -48,18 +48,19 @@ html:not(.js) .ticks,html:not(.js) .skip,html:not(.js) [data-packet],html:not(.j
 .index{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.25fr);column-gap:64px;max-width:1240px;margin:32px auto 0;padding:0 24px;list-style:none}
 .item{display:contents}.q{grid-column:1;min-height:52vh;display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--line)}.q button{font:700 clamp(25px,2.8vw,34px)/1.15 "Source Sans 3",sans-serif;letter-spacing:-.01em;text-align:left;background:none;border:0;padding:8px 0;color:inherit;cursor:pointer}.q p{margin:8px 0;max-width:40ch}.q code{color:var(--accent);font-weight:700}
 .item figure{grid-column:2;margin:0;align-self:center}.js .item figure{grid-row:1/span 3;position:sticky;top:max(24px,calc(50vh - 220px));align-self:start}.item svg{display:block;width:100%;height:auto;border-radius:16px}
-.js .q{opacity:.6;transition:opacity .2s}.js .on .q{opacity:1}.js .item figure{opacity:0;transition:opacity .25s}.js .item.on figure{opacity:1}
+.js .q button,.js .q p{opacity:.6;transition:opacity .2s}.js .on .q button,.js .on .q p{opacity:1}.js .item figure{opacity:0;transition:opacity .25s}.js .item.on figure{opacity:1}
 
 @media(max-width:1000px){
  .walk{display:block;padding:0}.walk .scene{top:0;z-index:2;background:var(--bg);padding-bottom:12px}.walk .scene svg{border-radius:0}.walk section{margin:0 20px;min-height:64vh}
- .index{display:block}.item{display:block}.q{min-height:0;padding:24px 0 12px}.js .q,.js .item figure{opacity:1}.js .item figure,.item figure{position:static;margin-bottom:24px}
+ .index{display:block}.item{display:block}.q{min-height:0;padding:24px 0 12px}.js .q button,.js .q p,.js .item figure{opacity:1}.js .item figure,.item figure{position:static;margin-bottom:24px}
 }
 @media(max-width:760px){
  body{font-size:18px}.top span{display:none}
  .pin{padding:16px 0}.pin .scene{width:min(100%,calc((100svh - 230px)*560/540))}.pin .scene svg{border-radius:0}.caps{padding:0 20px;min-height:110px}.ticks{padding:0 16px}
 }
 /* A window too low for the drawing and its words: no pin, the last drawing and every step in a list. */
-@media(max-height:520px){.js .pinned{height:auto}.pin{position:static;min-height:0}.pin .scene{width:min(100%,720px)}.js .caps{text-align:left;list-style:decimal;padding-left:32px;font-size:20px;font-weight:400}.js .caps li{grid-area:auto;opacity:1}.ticks,.skip{display:none!important}.walk .scene{position:static!important}}
+@media(max-height:520px){.js .pinned{height:auto}.pin{position:static;min-height:0}.pin .scene{width:min(100%,720px)}.js .caps{text-align:left;list-style:decimal;padding-left:32px;font-size:20px;font-weight:400}.js .caps li{grid-area:auto;opacity:1}.ticks,.skip{display:none!important}}
+@media(max-height:520px),(max-width:1000px) and (min-aspect-ratio:1/1){.walk .scene{position:static!important}.walk section{min-height:0;margin-top:24px;margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 
@@ -76,7 +77,7 @@ def live(sc):
         kind, last = m.group(1), m.group(2).split()[-1]
         move = "translate({}px,{}px)".format(*last.split(",")) if kind == "m" else f"rotate({last}deg)"
         return f'{m.group(0)} style="transform:{move}"'
-    return re.sub(r'data-([ma])="([^"]*)"', rest, sc.live())
+    return re.sub(r'data-([ma])="([^"]*)"', rest, sc.live()).replace('aria-label="', f'aria-label="{sc.told} ', 1)
 
 
 def data(sc):
