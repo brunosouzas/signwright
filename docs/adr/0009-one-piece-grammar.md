@@ -1,6 +1,6 @@
 # ADR 0009: One piece grammar
 
-- Status: accepted
+- Status: accepted; and, once accepted, by [ADR 0020](0020-flow-diagrams-from-lanes-and-links.md) (line weight, lanes and icons of a flow diagram)
 - Amended by [ADR 0013](0013-one-brand-family.md): a product mark draws its own colour and the parent's moon
 - Amended by [ADR 0017](0017-colour-roles-orange-is-a-state.md): no parent accent inside a frame (the cast until it is redone); state colour on whoever holds the state
 - Date: 2026-11-06
