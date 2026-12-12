@@ -15,12 +15,13 @@ Where the cast is drawn today:
 |---|---|
 | 42 cover specs | a small Mira beside the mark, in the signature |
 | brunosouzas.com | the 404 page and the default share image, signed with Mira; the two home banners, which the home no longer shows (SW-396) |
+| stackledger's home page | its banner, with a full-size Sinal |
 | the owner's LinkedIn profile | the banner, from this repository's `linkedin-banner` fixture, with a full-size Mira |
 | the GitHub profile repository | the header, a share image and four article images |
 | the project page of signwright | the picture and the text about the seven characters |
 | three scenes of the spec-driven development article and the Idempotent Receiver in Mule | the scenes' actors |
 
-Every image except the LinkedIn banner, the 404 page, the home banners and the cast picture has Mira only in the signature.
+Every image except stackledger's banner, the LinkedIn banner, the 404 page, the home banners and the cast picture has Mira only in the signature.
 
 ## Options considered
 
@@ -46,6 +47,7 @@ The owner decided that the cast stops and that the board's parts follow it. Appr
 - The 42 covers lose Mira when they are drawn again after the release, with no change in their specs.
 - The site draws its 404 page and its default share image again in the change that takes the release. The home banners are not shown any more, so they and their motion are removed, not redrawn.
 - The `linkedin-banner` fixture and its README picture need a new drawing in SW-416. The owner's own banner is one of the three personal pieces remade after the release (SW-405).
+- stackledger draws its home banner again without Sinal, and changes the spec and the test that ask for it, in the change that takes the release.
 - The GitHub profile's images are drawn again after the release.
 - The project page of signwright loses its cast picture and the text about it, in the content change.
 - A video already published stays as it is until it is redone (SW-407 has the Enterprise Integration Patterns ones). In `brunosouzas-videos`, `sdd-request-relay`, `sdd-scene-2-files`, `sdd-scene-3-archive` and `idempotent-receiver-mule` draw the characters, and the shared scene code uses their types: that repository either retires a scene's source or keeps its own copy, decided when it takes the release.
