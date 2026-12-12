@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0](https://github.com/brunosouzas/signwright/compare/v0.24.0...v0.25.0) (2026-12-12)
+
+
+### Features
+
+* covers drawn with the board parts (SW-417) ([#94](https://github.com/brunosouzas/signwright/issues/94)) ([7d8b7d6](https://github.com/brunosouzas/signwright/commit/7d8b7d6317a87256d3af428c6cd0343968a83902))
+
 ## [0.24.0](https://github.com/brunosouzas/signwright/compare/v0.23.0...v0.24.0) (2026-12-12)
 
 
