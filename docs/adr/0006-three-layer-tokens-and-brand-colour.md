@@ -4,6 +4,7 @@
 - Amended by [ADR 0009](0009-one-piece-grammar.md) (outline, shadow and component values; the state duplicates removed), on 2026-11-06 by the owner's track families, on 2026-11-06 by the site palette on the brand roles, and on 2026-11-07 by the stackledger accent and the v2 backdrop (see the last sections)
 - Amended by [ADR 0013](0013-one-brand-family.md): the `tenavuAccent` role
 - Amended by [ADR 0014](0014-site-chrome-ibm-plex.md): `site.font.*` values only (IBM Plex; illustration `font.*` unchanged)
+- Amended by [ADR 0022](0022-one-type-family-ibm-plex.md): `font.*` becomes IBM Plex too (SW-406)
 - Amended by [ADR 0017](0017-colour-roles-orange-is-a-state.md): orange is the blocked state only; the brand accent leaves every frame; one hue each for success and failure across UI and drawings
 - Amended by [ADR 0021](0021-marks-in-two-forms.md): `stackledgerAccent` becomes London's metro blue and the parent accent loses its orange (SW-416)
 - Date: 2026-11-05

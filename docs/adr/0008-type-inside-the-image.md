@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-11-06
 - Supersedes: ADR 0003's type line ("Type is Lato (bold and black weights)")
+- Amended by [ADR 0022](0022-one-type-family-ibm-plex.md): the faces become IBM Plex (SW-406); how a face reaches an image does not change
 - Amended: 2026-11-08, Source Serif 4 Bold for the headline piece (card 307; see the last section)
 
 ## Context

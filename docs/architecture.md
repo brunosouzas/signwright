@@ -85,11 +85,13 @@ Status and amendments are in the [ADR index](adr/README.md).
 - [ADR 0002](adr/0002-one-token-source.md): one token source with generated exports.
 - [ADR 0003](adr/0003-visual-language-and-colour-meaning.md): the first visual language and fixed colour meanings; superseded by 0006 and amended by 0008 and 0009.
 - [ADR 0004](adr/0004-scenes-illustrate-published-articles.md): on-screen words come from an approved source.
-- [ADR 0005](adr/0005-neutral-videos-and-the-cast.md): language-neutral videos by default; its cast is superseded by 0007.
+- [ADR 0005](adr/0005-neutral-videos-and-the-cast.md): language-neutral videos by default; its cast is superseded by 0007, and that one by 0023.
 - [ADR 0006](adr/0006-three-layer-tokens-and-brand-colour.md): three token layers and the brand colour roles.
-- [ADR 0007](adr/0007-mira-and-the-pillar-cast.md): Mira and the pillar characters are the cast.
-- [ADR 0008](adr/0008-type-inside-the-image.md): a written SVG carries its own font subset.
+- [ADR 0007](adr/0007-mira-and-the-pillar-cast.md): Mira and the pillar characters, the first cast; superseded by 0023.
+- [ADR 0008](adr/0008-type-inside-the-image.md): a written SVG carries its own font subset; its faces become IBM Plex by 0022.
 - [ADR 0009](adr/0009-one-piece-grammar.md): one grammar for every piece.
 - [ADR 0012](adr/0012-videos-in-their-own-repository.md): the video scenes live in their own repository; the motion components stay here.
 - [ADR 0015](adr/0015-circuit-board-module.md): the circuit board is a motion module; its scenes are videos.
 - [ADR 0016](adr/0016-motion-subpath-starts-with-the-board.md): `./motion` starts with the circuit board, without Remotion.
+- [ADR 0022](adr/0022-one-type-family-ibm-plex.md): one type family, IBM Plex, in the site, the images and the videos (SW-406).
+- [ADR 0023](adr/0023-the-first-cast-retires.md): the first cast leaves the package; the next characters are the board's parts (SW-416).
