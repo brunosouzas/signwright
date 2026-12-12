@@ -1,0 +1,48 @@
+/* Exploration only (DIV-2). The still layout comes first: it is what a reader without JavaScript, or with a low window, gets. */
+.ds-scroll-scene{position:relative;aspect-ratio:var(--ds-scroll-ratio,16/9);overflow:hidden;border-radius:16px}
+.ds-scroll-scene [data-to]{display:none}
+.ds-scroll-steps{margin:0;padding-left:1.6em}
+.ds-scroll-skip,.ds-scroll-ticks{display:none}
+
+/* 1. The pinned scene: always on the dark board's ground. */
+[data-scroll=pinned]{position:relative;background:var(--ds-surface-dark-background);color:var(--ds-surface-dark-text)}
+.ds-scroll-stage{max-width:1120px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:20px}
+[data-scroll=pinned][data-live]{height:calc(100svh + var(--steps)*var(--ds-scroll-step))}
+[data-live]>.ds-scroll-stage{position:sticky;top:0;min-height:100svh;box-sizing:border-box;justify-content:center}
+[data-live]>.ds-scroll-stage .ds-scroll-scene{width:min(100%,calc((100svh - 230px)*16/9));margin:0 auto}
+[data-live] .ds-scroll-steps{list-style:none;padding:0;display:grid;font-size:clamp(21px,2.3vw,28px);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
+[data-live] .ds-scroll-steps>li{grid-area:1/1;opacity:0;transition:opacity .3s}[data-live] .ds-scroll-steps>[data-current]{opacity:1}
+[data-live] .ds-scroll-ticks{display:flex;gap:6px;justify-content:center}
+.ds-scroll-ticks button{flex:0 1 56px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.ds-scroll-ticks i{display:block;height:5px;border-radius:3px;background:linear-gradient(var(--ds-surface-dark-text) 0 0) 0/calc(var(--done,0)*100%) 100% no-repeat var(--ds-surface-dark-grid)}
+[data-live] .ds-scroll-skip{display:block;position:absolute;left:24px;top:16px;z-index:3;padding:10px 16px;border-radius:8px;background:var(--ds-color-white);color:var(--ds-color-ink)}
+.ds-scroll-skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+
+/* 2. The walking text. */
+[data-scroll=walk]{display:grid;gap:32px}
+[data-scroll=walk][data-live]{grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:56px}
+[data-scroll=walk][data-live] .ds-scroll-scene{grid-column:2;grid-row:1;position:sticky;top:max(24px,calc(50vh - 260px));align-self:start}
+[data-scroll=walk][data-live] .ds-scroll-text{grid-column:1;grid-row:1}
+[data-live] [data-steps]{min-height:78vh;padding-left:22px;border-left:4px solid var(--ds-scroll-line,currentColor);display:flex;flex-direction:column;justify-content:center;transition:opacity .3s}
+[data-live] [data-steps]:not([data-current]){opacity:.6;border-color:transparent}
+
+/* 3. The question index. */
+[data-scroll=index]{list-style:none;margin:0;padding:0;display:grid;gap:32px}
+[data-scroll=index] figure{margin:0}
+[data-scroll=index][data-live]{grid-template-columns:minmax(280px,1fr) minmax(0,1.25fr);gap:0 64px}
+[data-scroll=index][data-live]>li{display:contents}
+[data-scroll=index][data-live]>li>:first-child{grid-column:1;min-height:56vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .3s}
+[data-scroll=index][data-live]>li:not([data-current])>:first-child{opacity:.6}
+[data-scroll=index][data-live] figure{grid-column:2;grid-row:1/span 99;position:sticky;top:max(24px,calc(50vh - 220px));align-self:start;opacity:0;transition:opacity .3s}
+[data-scroll=index][data-live]>[data-current] figure{opacity:1}
+
+@media(max-width:1000px){
+ [data-scroll=walk][data-live]{display:block}
+ [data-scroll=walk][data-live] .ds-scroll-scene{top:0;z-index:2;border-radius:0}
+ [data-live] [data-steps]{min-height:64vh;margin:0 20px}
+}
+@media(max-width:760px){
+ [data-live]>.ds-scroll-stage{padding:16px 0}[data-live]>.ds-scroll-stage .ds-scroll-scene{width:min(100%,calc((100svh - 230px)*var(--ds-scroll-ratio,16/9)));border-radius:0}
+ [data-live] .ds-scroll-steps{padding:0 20px;min-height:110px}[data-live] .ds-scroll-ticks{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){[data-scroll] *{transition:none!important}}
