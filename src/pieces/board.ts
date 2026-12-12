@@ -9,7 +9,7 @@
 //
 // What can go wrong: a size outside a part's range, a trace off the 45 degree
 // grid, a door whose gaps leave no plate, a letter cell without its letter or a
-// message with one are reported by the cover command and throw from code.
+// text that does not fit its cell are reported by the cover command and throw from code.
 import { tokens } from "../../tokens/generated/tokens.ts";
 import { BOARD_SYMBOL_NAMES, BOARD_SYMBOL_SIZE, BOARD_SYMBOLS, type BoardSymbolName } from "./board-symbols.ts";
 import { limits, words, type Point } from "./ink.ts";
@@ -304,6 +304,7 @@ export const boardStick = definePiece<BoardStickParams>(
       limits(
         kind === "letter" && text === undefined && { path: `cells[${i}].text`, message: "missing required parameter" },
         (kind === "message" || kind === "empty") && text !== undefined && { path: `cells[${i}].text`, message: "only a letter or a gap takes a text" },
+        (kind === "letter" || kind === "gap") && text !== undefined && [...text].length > 1 && { path: `cells[${i}].text`, message: "does not fit its cell: one character" },
         (kind === "empty" || kind === "gap") && state !== undefined && { path: `cells[${i}].state`, message: "a cell that holds nothing has no state" },
       ),
     ),

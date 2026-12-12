@@ -41,6 +41,39 @@ describe("Board parts on a cover", () => {
     }
   });
 
+  test("Strokes of its own", () => {
+    const message = { kind: "message" } as const;
+    const drawings: [string, Drawn][] = [
+      ...BOARD_SYMBOL_NAMES.map((symbol): [string, Drawn] => [symbol, P.boardChip({ cx: 0, cy: 0, width: 250, height: 234, symbol })]),
+      ["word", P.boardChip({ cx: 0, cy: 0, width: 250, height: 234, word: "AI" })],
+      ["door", P.boardDoor({ x: 0, top: 0, bottom: 400, gaps: [200] })],
+      ["switch", P.boardSwitch({ x: 0, y: 0 })],
+      ["plug", P.boardPlug({ cx: 0, cy: 0 })],
+      ["port", P.boardPort({ cx: 0, cy: 0 })],
+      ["socket", P.boardSocket({ cx: 0, cy: 0, width: 100, height: 50 })],
+      ["memory", P.boardMemory({ cx: 0, cy: 0, cells: ["1", "0"] })],
+      ["message", P.boardCard({ cx: 0, cy: 0 })],
+      ...[undefined, ...STATES].flatMap((state): [string, Drawn][] => [
+        ["trace", P.boardTrace({ points: [[0, 0], [9, 0]], state })],
+        ["pad", P.boardPad({ cx: 0, cy: 0, state })],
+        ["numbered pad", P.boardPad({ cx: 0, cy: 0, text: "1", state })],
+        ["card", P.boardCard({ cx: 0, cy: 0, text: "400", state })],
+        ["stick", P.boardStick({ cx: 0, cy: 0, cells: [{ kind: "letter", text: "O", state }, { kind: "empty" }, { kind: "gap", text: "?" }, { ...message, state }, message] })],
+      ]),
+    ];
+    // A shape takes a stroke from itself or from a group of the part; none waits for the cover's.
+    const bare = (nodes: readonly (SvgNode | string)[], inherited: { stroke: boolean; width: boolean }): string[] =>
+      nodes.flatMap((node) => {
+        if (typeof node === "string") return [];
+        const own = { stroke: inherited.stroke || node.attrs.stroke !== undefined, width: inherited.width || node.attrs["stroke-width"] !== undefined || node.attrs.stroke === "none" };
+        return node.tag === "g" ? bare(node.children, own) : own.stroke && own.width ? [] : [JSON.stringify(node)];
+      });
+    for (const [name, drawn] of drawings) {
+      expect(bare(drawn.body, { stroke: false, width: false }), name).toEqual([]);
+      for (const word of drawn.text) expect(word.attrs.stroke, name).toBe("none");
+    }
+  });
+
   test("A part too small for its outline", () => {
     expect(() => P.boardCard({ cx: 0, cy: 0, height: 59 })).toThrow(/^boardCard: height: expected a number at least 60, found 59/);
     // A state on a part larger than any frame keeps the largest sign, and is drawn.
@@ -187,8 +220,10 @@ describe("Board stick", () => {
   test("Wrong cells", () => {
     const message = { kind: "message" } as const;
     expect(() => P.boardStick({ cx: 0, cy: 0, cells: [message, message, message, message] })).toThrow(/^boardStick: cells: expected at least 5/);
-    const cells: P.StickCell[] = [{ kind: "letter" }, { kind: "message", text: "a" }, { kind: "gap", state: "blocked" }, { kind: "empty", text: "a", state: "healthy" }, message];
-    expect(P.boardStick.relations!({ cx: 0, cy: 0, cells }).map((problem) => problem.path)).toEqual(["cells[0].text", "cells[1].text", "cells[2].state", "cells[3].text", "cells[3].state"]);
+    const cells: P.StickCell[] = [{ kind: "letter" }, { kind: "message", text: "a" }, { kind: "gap", state: "blocked" }, { kind: "letter", text: "AB" }, message];
+    expect(P.boardStick.relations!({ cx: 0, cy: 0, cells }).map((problem) => problem.path)).toEqual(["cells[0].text", "cells[1].text", "cells[2].state", "cells[3].text"]);
+    const empty: P.StickCell[] = [{ kind: "empty", text: "a", state: "healthy" }, { kind: "gap", text: "??" }, { kind: "gap", text: "?" }, message, message];
+    expect(P.boardStick.relations!({ cx: 0, cy: 0, cells: empty }).map((problem) => problem.path)).toEqual(["cells[0].text", "cells[0].state", "cells[1].text"]);
   });
 });
 

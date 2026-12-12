@@ -272,12 +272,13 @@ The covers of the site are drawn with the parts of the circuit board, large and 
 | `boardPlug` | who calls | `cx`, `cy`, `to` (`right`, `down`, `left`, `up`), `height` (170) |
 | `boardPort` | a system outside | `cx`, `cy`, `height` (240) |
 | `boardSocket` | an opening on another part | `cx`, `cy`, `width`, `height` |
-| `boardStick` | a queue, or five things in a row: a memory stick of 680 x 206 | `cx`, `cy`, five `cells` of `kind` `message`, `letter`, `empty` or `gap` (the missing one), with `text` and `state` |
+| `boardStick` | a queue, or five things in a row: a memory stick of 680 x 206 | `cx`, `cy`, five `cells` of `kind` `message`, `letter`, `empty` or `gap` (the missing one), with `text` (one character) and `state` |
 | `boardMemory` | a small memory of 640 x 180 | `cx`, `cy`, two or three short texts in `cells` |
 
 - Every part has the same outline, `cover.boardOutline` (10), whatever its size. Only a line inside a part is thinner.
 - A `state` (`healthy`, `transitional`, `blocked`, `failure`) fills the part and draws its sign. A `boardTrace` cannot draw one: end it in a `boardPad` of the same state.
 - Let the frame cut a part, with the pins only on the sides that show. Keep the bottom right corner free for the signature: it takes 24 units, 24 from both edges.
+- The parts are for the light grounds: on `neutralDark` their ink lines vanish.
 - The symbols are `BOARD_SYMBOL_NAMES`, a closed set of 26. A new one enters with a drawing the owner approved.
 - A project's chip is 250 x 234 at the centre. `chipPins(length)` gives the places of the pins of a side from its centre, and `CHIP_PIN` (22) how far they reach, so a trace can start at each. Copy the `traces` of `test/fixtures/covers/board-orders-api.json`.
 - `board-circuit-breaker`, `board-solid` and `board-orders-api` in `test/fixtures/covers/` are the examples. Look at a cover at 800 and at 160 wide: a list shows it that small.

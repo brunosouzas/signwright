@@ -1,8 +1,8 @@
 # ADR 0025: The covers of the site are drawn with the parts of the circuit board
 
-- Status: accepted by the owner, who chose the direction and approved the 42 drawn covers (SW-417)
+- Status: the owner chose the direction (rules 1 to 3) and approved the 42 drawn covers on 2026-12-12; rules 4 to 7 follow from them and are accepted with the approval of the pull request of SW-417
 - Date: 2026-12-12
-- Amends: [ADR 0009](0009-one-piece-grammar.md), for the covers only: a board part on a cover has an outline of 10, not 4
+- Amends, for the covers only: [ADR 0009](0009-one-piece-grammar.md), a board part has an outline of 10, not 4; and [ADR 0017](0017-colour-roles-orange-is-a-state.md), rule 3, the way to a pad that holds a state may take its colour
 
 ## Context
 
@@ -29,6 +29,8 @@ Three directions were drawn on four subjects, light and dark ([studio](../spikes
 3. **The ground is the colour of the text's track**, as before. The dark board stays in the videos.
 4. **One outline for every part**, `cover.boardOutline`, whatever the part's size. Only what is inside a part may be thinner.
 5. **A state has its colour and its sign** (ADR 0017), also on a cover. Everything else is white, ink and the neutral gray.
+   One exception to ADR 0017: the trace that ends in a pad with a state may take the state's colour. On `isp` two orange lines
+   stop at a door among three black ones that pass; with the pad alone in orange, at 160 units wide nobody sees which call stopped.
 6. **The parts are pieces of their own**, in `src/pieces/`, and not the components of `src/brand/circuit/`. The board is React at
    one scale, on a dark ground, with a line of 3; a cover is data, on a light ground, with a line of 10. They share the shapes
    and the meaning of ADR 0018, not the code.

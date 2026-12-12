@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Covers on the board
-The repository SHALL hold three board covers as examples, each with its golden: `board-circuit-breaker` and `board-solid`, with one part on a plain ground, and `board-orders-api`, with a chip on its copper. No part may touch the Signature, and no word may be absent from the published text the cover stands for.
+The repository SHALL hold three board covers as examples, each with its golden: `board-circuit-breaker` and `board-solid`, with one part on a plain ground, and `board-orders-api`, with a chip on its copper.
 
 #### Scenario: Board goldens
 - **WHEN** the test builds the three specs

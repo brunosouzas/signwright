@@ -3,11 +3,15 @@
 ## ADDED Requirements
 
 ### Requirement: Board parts on a cover
-The library SHALL draw eleven parts of the circuit board for a cover (ADR 0025): `boardChip`, `boardTrace`, `boardPad`, `boardDoor`, `boardSwitch`, `boardCard`, `boardPlug`, `boardPort`, `boardSocket`, `boardStick` and `boardMemory`. A part SHALL have a white body, or `brand.light.border` for an opening, and its outline SHALL be `cover.boardOutline` in ink at any size. Every part sets its own stroke, so a surrounding group does not change it.
+The library SHALL draw eleven parts of the circuit board for a cover (ADR 0025): `boardChip`, `boardTrace`, `boardPad`, `boardDoor`, `boardSwitch`, `boardCard`, `boardPlug`, `boardPort`, `boardSocket`, `boardStick` and `boardMemory`. A part with a body SHALL fill it white, or `brand.light.border` for an opening, and outline it in ink at `cover.boardOutline`, whatever its size. Every part sets its own strokes, so a surrounding group changes none.
 
 #### Scenario: One outline at every size
 - **WHEN** a chip, a pad, a card, a plug and a port are drawn at their smallest and at three times that size
 - **THEN** the body of each has `stroke-width` 10 and an ink stroke in both
+
+#### Scenario: Strokes of its own
+- **WHEN** each part is drawn, with every symbol and every state
+- **THEN** every shape with a visible line has its own `stroke`, or is in a group of the part that sets one, and the text of each part has `stroke` `none`
 
 #### Scenario: A part too small for its outline
 - **WHEN** `boardCard` is called with `height: 59`
@@ -92,15 +96,15 @@ The library SHALL draw eleven parts of the circuit board for a cover (ADR 0025):
 - **THEN** it throws `RangeError` naming `boardPlug: to` and the four sides
 
 ### Requirement: Board stick
-`boardStick` SHALL draw a memory stick of 680 by 206 with exactly five `cells`, each a `message` (two lines), a `letter` (its `text`), an `empty` cell, or a `gap`: a dashed place with an optional text, for what is missing. A letter without a text, a text on a message or an empty cell, and a state on an empty cell or a gap are refused at their path.
+`boardStick` SHALL draw a memory stick of 680 by 206 with exactly five `cells`, each a `message` (two lines), a `letter` (its `text`), an `empty` cell, or a `gap`: a dashed place with an optional text, for what is missing. A text is one character. A letter without a text, a text on a message or an empty cell, and a state on an empty cell or a gap are refused at their path.
 
 #### Scenario: Five letters
 - **WHEN** a stick has the letters S, O, L, I and D
 - **THEN** five cells are drawn, 114 apart, with their words in order
 
 #### Scenario: Wrong cells
-- **WHEN** a stick has four cells, then the cells `letter` without a text, `message` with one and `gap` with a state
-- **THEN** the first is refused at `cells`, and the others are reported at `cells[0].text`, `cells[1].text` and `cells[2].state`
+- **WHEN** a stick has four cells, then five: a `letter` without a text, a `message` with one, a `gap` with a state, a `letter` with `text: "AB"` and a `message`
+- **THEN** the first is refused at `cells`, and the second reports `cells[0].text`, `cells[1].text`, `cells[2].state` and `cells[3].text`
 
 ### Requirement: Board memory
 `boardMemory` SHALL draw a small memory of 640 by 180 with two or three `cells`, each a short text in the code face. A text wider than its cell is refused: more than 2 characters with three cells, more than 4 with two.
@@ -114,7 +118,7 @@ The library SHALL draw eleven parts of the circuit board for a cover (ADR 0025):
 - **THEN** it throws `RangeError` `boardMemory: cells[0]: does not fit its cell: at most 2 characters`
 
 ### Requirement: State of a board part
-A pad, a card and a filled cell of a stick SHALL take a `state`, `healthy`, `transitional`, `blocked` or `failure`: the fill is `color.state.<state>` and the part draws the state's sign, inside an empty pad and on a white disc at the top right corner of the others. A part without a state SHALL use no colour of `color.state`; `boardSwitch` is always blocked.
+A pad, a card and a filled cell of a stick SHALL take a `state`, one of the four of `color.state`: the fill is the state's and the part draws its sign, inside an empty pad and on a white disc at the top right corner of the others. A `boardTrace` with a `state` takes the colour alone, for the way to a pad that shows the sign. `boardSwitch` is always blocked, and three symbols hold states ("Board symbols"). Nothing else on a part SHALL use a colour of `color.state`.
 
 #### Scenario: Colour with its sign
 - **WHEN** an empty pad, a pad with a text, a card and a cell are drawn in each of the four states
@@ -149,3 +153,19 @@ The library SHALL export 72 pieces with the parameters and defaults of their des
 #### Scenario: First cast gone
 - **WHEN** the test reads the package root's exports and `PIECE_NAMES`
 - **THEN** `PIECE_NAMES` has `headline`, `questionToken`, `keyboard` and `stateSign` in a row, and ends with the eleven board parts, from `boardChip` to `boardMemory`; `mira`, `visor`, `drone`, `kiu`, `sinal`, `balao` and `chaves` are in neither; and `CAST_EXPRESSIONS`, `CAST_VIEWS`, `CAST_FACINGS` and `VISOR_FACINGS` are not exported
+
+### Requirement: State colours only on a state
+A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `blocked`, `failure`) SHALL appear in "V2 palette of every piece" only where it means a state: `checkBadge`'s disc, a `tail` check on a `sheet`, `stamp`'s face, `serverStack`'s failing light, the emotes `problem`, `refused` and `worked`, `renewalRing`'s inner band, an owned `licenceMark`, `eipIcon` and `nameTag`'s icon, the `deadLetterChannel` icon, a `failure` or `failFast` `messageArrow`, and what "State of a board part" lists.
+
+#### Scenario: State colours where they mean a state
+- **WHEN** `checkBadge`, `stamp`, `licenceMark` and `renewalRing` are drawn with their required parameters
+- **THEN** the badge's disc, the stamp's face and the licence's face are `#3DDC84`, and the ring's inner band is `#FF8A3D`
+
+#### Scenario: Failing light only when failing
+- **WHEN** `serverStack` is drawn with `units: 3`, once without `failing` and once with `failing: 1`
+- **THEN** the first holds no `color.state.*` value, and the second holds `#E04848` only on that unit's light
+
+#### Scenario: A sheet's check
+- **GIVEN** a `sheet` whose only row has `tail: "check"`, and the same sheet without the tail
+- **WHEN** both are drawn
+- **THEN** the first holds `#3DDC84` only on the tail box, and the second holds no `color.state.*` value

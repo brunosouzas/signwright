@@ -25,7 +25,8 @@ The set is closed (ADR 0025, rule 7): one name for each of the 21 projects, and 
 
 `state` is one of the four of `color.state`. The sign goes inside an empty pad, which is already a disc, and on a white disc
 (`stateSign`) at the corner of a pad with a text, a card and a cell. A trace has no place for a sign: it ends in the pad that
-shows it, which the README says and the piece cannot check. `boardSwitch` has no `state`: it is drawn open, the only way a cover
+shows it, which the README says and the piece cannot check. ADR 0017 (rule 3) lights a trace in ink;
+ADR 0025 (rule 5) records the exception, as a fail-fast arrow of a body diagram is already orange whole. `boardSwitch` has no `state`: it is drawn open, the only way a cover
 needed it, so it is always blocked.
 
 ## D4. The ground
@@ -39,5 +40,40 @@ not know.
 
 ## D5. What the piece does not check
 
-A word wider than its chip, its pad or its card is drawn as it is, as in the other pieces; the author sees it on the render.
-Only the small memory refuses it, because its cells are fixed and the text would cover the next cell.
+A word wider than its chip or its pad is drawn as it is, as in the other pieces; the author sees it on the render. A card grows
+with its text. The cells of the two memories are fixed, so a text that would cover the next cell is refused: one character on
+a stick, and what fits on the small memory.
+
+The parts have no dark version. `neutralDark` is a ground for banners alone; a banner there would lose the ink lines, and the
+command does not refuse it, as for the other pieces without `surface`.
+
+## D6. Parameters
+
+Positions are any finite number; a size goes up to 10000. "From" is the smallest accepted value.
+
+| Piece | Required | Optional, with the default |
+|---|---|---|
+| `boardChip` | `cx`, `cy`, `width` and `height` from 120 | `pins` the four sides; `word`, `wordSize` 60 (16 to 200); `symbol`, `symbolSize` 160 (from 60) |
+| `boardTrace` | `points`, 2 to 40 | `state` |
+| `boardPad` | `cx`, `cy` | `r` 36 (from 20); `text`, `textSize` 1.05 x `r` (16 to 200); `state` |
+| `boardDoor` | `x`, `top`, `bottom` | `gaps` none, up to 10; `gap` 92 (from 22) |
+| `boardSwitch` | `x`, `y` | |
+| `boardCard` | `cx`, `cy` | `height` 100 (from 60); `text`; `state` |
+| `boardPlug` | `cx`, `cy` | `to` right; `height` 170 (from 100) |
+| `boardPort` | `cx`, `cy` | `height` 240 (from 160) |
+| `boardSocket` | `cx`, `cy`, `width` and `height` from 30 | |
+| `boardStick` | `cx`, `cy`, `cells`, five | a cell's `text`, `state` |
+| `boardMemory` | `cx`, `cy`, `cells`, two or three | |
+
+Pins of a chip start 34 from each corner, at a step as near 52 as the side allows, and end 22 from the body (`chipPins`,
+`CHIP_PIN`).
+
+The symbols: `arrow`, `book`, `box`, `braces`, `breaker`, `calendar`, `calls`, `catalog`, `checklist`, `clock`, `diagram`,
+`document`, `fan`, `feed`, `flask`, `layers`, `list`, `merge`, `metro`, `padlock`, `pipeline`, `router`, `server`, `shapes`,
+`shield`, `speaker`.
+
+## D7. What is drawn once stays in its spec
+
+The name tag of `integration-patterns` and the sheet and screen of `spec-driven-development` are each on one cover. Each is that
+cover's `custom` object, drawn at the outline of 10; the pieces `nameTag`, `sheet` and `codePanel` have a line of 4 and stay as
+they are. The contract of `lsp` is a chip without pins, with its word as `custom`, because the word sits at the top.
