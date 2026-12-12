@@ -5,6 +5,7 @@
 - Amended by [ADR 0009](0009-one-piece-grammar.md) (bank objects and the robot show the idle eyes; the emotes are kept and restyled)
 - Amended 2026-11-12 (AB#337): the supporting characters Balão and Chaves
 - Amended by [ADR 0013](0013-one-brand-family.md): the products' marks join the parent's family (the cast is unchanged)
+- Amended by [ADR 0021](0021-marks-in-two-forms.md): the cast's accent is drawn in ink (SW-416); new characters come from the parts of the motherboard, with eyes only
 - Date: 2026-11-05
 - Supersedes: ADR 0005 (the cast; its neutral-video and storyboard-gate rules are unchanged, only the characters themselves are replaced)
 

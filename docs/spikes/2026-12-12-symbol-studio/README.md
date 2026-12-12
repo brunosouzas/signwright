@@ -1,5 +1,7 @@
 # Symbol studio (SW-415), exploration
 
+Closed on 2026-12-12 by [ADR 0021](../../adr/0021-marks-in-two-forms.md). The contract for the build is [piece-sheet.md](piece-sheet.md), drawn in `piece-sheet.html` (written by `build_sheet.py`).
+
 Nothing here ships. It closes the exception of [ADR 0017](../../adr/0017-colour-roles-orange-is-a-state.md): the marks and the cast still use orange, which now means blocked.
 
 - `studio-board.html`: today's marks and three directions (A the moon says whose it is, B the letter is a trace, C the mark is a board part), each in light and dark, at 16 and 32 px, in the round crop and with the tenavu signs; then three character families as quick sketches. Written by `build.py`.
