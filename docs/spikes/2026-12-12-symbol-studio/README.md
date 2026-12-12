@@ -6,3 +6,5 @@ Nothing here ships. It closes the exception of [ADR 0017](../../adr/0017-colour-
 - `briefing-personagens.md`: the brief the owner takes to other models and to Recraft for the video characters.
 
 Characters in use on 2026-12-12: of the 170 image specs in `brunosouzas-content`, 7 use a robot or a hub with a face and 1 shows the cast (the design-system project page).
+
+- `studio-board-r2.html` (written by `build2.py`): A and C as one system, the connectors, the metro colours for stackledger and the eyes-only characters. `measure.py` gives the distance of each colour to the state colours, with colour-blind simulation. `critique-2026-12-12.md` records round 1.
