@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 import type { SvgNode } from "../../src/pieces/node";
 import { symbol } from "../../src/pieces/symbol";
 import { subpaths } from "./mark-box";
-import { bodyOf, disagreements, GRID, isInside, letterInPart, minus, signInPart, SIGN_NAMES } from "./mark-geometry";
+import { bodyOf, disagreements, GRID, insides, letterInPart, minus, sides, signInPart, SIGN_NAMES } from "./mark-geometry";
 
 const group = (params: Record<string, unknown>) => symbol({ x: 0, y: 0, ...params } as never).body[0];
 const letter = (d: string, fill: string) => ({ tag: "path", attrs: { d, fill, "fill-rule": "evenodd" }, children: [] });
@@ -62,15 +62,16 @@ describe("Signs of the tenavu products", () => {
       const own = signInPart(sign);
       const seen = { cut: 0, filled: 0 };
       for (const y of GRID) {
-        for (const x of GRID) {
-          if (own(x, y) < -0.05) {
+        const [ownRow, replacedRow, drawnRow] = [sides(own, y), sides(replaced, y), insides(paths, y)];
+        GRID.forEach((x, i) => {
+          if (ownRow[i] < 0) {
             seen.cut++;
-            if (isInside(paths, x, y)) expect.fail(`${sign}: painted at ${x}, ${y}`);
-          } else if (own(x, y) > 0.05 && replaced(x, y) < 0) {
+            if (drawnRow[i]) expect.fail(`${sign}: painted at ${x}, ${y}`);
+          } else if (ownRow[i] > 0 && replacedRow[i] < 0) {
             seen.filled++;
-            if (!isInside(paths, x, y)) expect.fail(`${sign}: the letter is cut at ${x}, ${y}`);
+            if (!drawnRow[i]) expect.fail(`${sign}: the letter is cut at ${x}, ${y}`);
           }
-        }
+        });
       }
       expect(seen.cut > 1000 && seen.filled > 1000, `${sign}: ${JSON.stringify(seen)}`).toBe(true);
     }

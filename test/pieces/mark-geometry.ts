@@ -38,9 +38,9 @@ const box = (x0: number, y0: number, width: number, height: number, r = 0): Dist
   return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
 };
 
-/** Whether a point is inside the subpaths, by the even-odd rule. */
-export const isInside = (paths: readonly (readonly Point[])[], x: number, y: number): boolean => {
-  let inside = false;
+/** Where the subpaths cross the horizontal line at y. */
+const crossings = (paths: readonly (readonly Point[])[], y: number): number[] => {
+  const found: number[] = [];
   for (const points of paths) {
     for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
       const yi = points[i][1];
@@ -48,11 +48,14 @@ export const isInside = (paths: readonly (readonly Point[])[], x: number, y: num
       if (yi > y === yj > y) continue;
       const xi = points[i][0];
       const xj = points[j][0];
-      if (x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      found.push(((xj - xi) * (y - yi)) / (yj - yi) + xi);
     }
   }
-  return inside;
+  return found;
 };
+const odd = (found: readonly number[], x: number): boolean => found.reduce((inside, at) => (x < at ? !inside : inside), false);
+/** Whether a point is inside the subpaths, by the even-odd rule. */
+const isInside = (paths: readonly (readonly Point[])[], x: number, y: number): boolean => odd(crossings(paths, y), x);
 /** A closed outline of one subpath. */
 const outline = (d: string): Distance => {
   const [points] = subpaths(d);
@@ -107,14 +110,33 @@ export const signInPart = (sign: keyof typeof SIGN_LINES): Distance => placed(st
 /** The points of a grid 0.1 apart over the 32 x 32 box. */
 export const GRID: readonly number[] = Array.from({ length: 321 }, (_, i) => i / 10);
 
-/** The grid points, farther than 0.05 from an edge of the shape, where the path and the shape disagree. */
-export const disagreements = (paths: readonly (readonly Point[])[], shape: Distance): Point[] => {
-  const found: Point[] = [];
-  for (const y of GRID) {
-    for (const x of GRID) {
-      const distance = shape(x, y);
-      if (Math.abs(distance) > 0.05 && distance < 0 !== isInside(paths, x, y)) found.push([x, y]);
-    }
+/**
+ * The side of each grid point of a row: -1 inside the shape, 1 outside, 0 within 0.05 of an edge. A signed distance
+ * changes by at most the step taken, so a point at distance d settles every point nearer than |d| - 0.05 without
+ * asking for theirs: the answer is the same as asking at each point, with far fewer questions.
+ */
+export const sides = (shape: Distance, y: number): number[] => {
+  const row: number[] = [];
+  while (row.length < GRID.length) {
+    const distance = shape(GRID[row.length], y);
+    const side = Math.abs(distance) > 0.05 ? Math.sign(distance) : 0;
+    // One point less than the distance allows, for the rounding of the grid.
+    const settled = Math.max(1, Math.floor((Math.abs(distance) - 0.05) / 0.1));
+    for (let i = 0; i < settled && row.length < GRID.length; i++) row.push(side);
   }
-  return found;
+  return row;
 };
+
+/** Whether each grid point of a row is inside the subpaths, by the even-odd rule. */
+export const insides = (paths: readonly (readonly Point[])[], y: number): boolean[] => {
+  const found = crossings(paths, y);
+  return GRID.map((x) => odd(found, x));
+};
+
+/** The grid points, farther than 0.05 from an edge of the shape, where the path and the shape disagree. */
+export const disagreements = (paths: readonly (readonly Point[])[], shape: Distance): Point[] =>
+  GRID.flatMap((y) => {
+    const row = sides(shape, y);
+    const drawn = insides(paths, y);
+    return GRID.flatMap((x, i): Point[] => (row[i] !== 0 && row[i] < 0 !== drawn[i] ? [[x, y]] : []));
+  });
