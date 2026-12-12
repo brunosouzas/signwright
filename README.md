@@ -243,7 +243,7 @@ A cover is a JSON spec kept with its article, outside this repository: drafts ar
 
 ### Covers on the board
 
-The covers of the site are drawn with the parts of the circuit board, large and on the colour of their track ([ADR 0025](docs/adr/0025-covers-on-the-board.md)). An article takes one idea in one or two parts, on a plain ground (`"traces": []`). A project takes one chip with its symbol, on copper that runs from each pin to the edges.
+The covers of the site are drawn with the parts of the circuit board, large and on the colour of their track ([ADR 0025](docs/adr/0025-covers-on-the-board.md)). An article takes one idea in one or two parts, on a plain ground (`"traces": []`). A project takes one chip with its symbol, on copper that runs from each pin to an edge or to a small pad.
 
 ```json
 {
