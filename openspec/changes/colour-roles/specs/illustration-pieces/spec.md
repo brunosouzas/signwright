@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: State sign
-`stateSign({ kind, cx, cy, r })` SHALL draw one of the five signs of ADR 0017 as paths, never as text: `healthy` ✓, `transitional` ◐, `blocked` ❚❚, `failure` ✕ and `nack` ↩. It is a `color.white` disc of radius `r` (default 18, from 8 to 200) with a `color.ink` outline, then the sign in `color.ink`, scaled with `r`. It takes no colour and no surface. The flow format's badges draw the first four from the same paths.
+`stateSign({ kind, cx, cy, r })` SHALL draw one of the five signs of ADR 0017 as paths, never as text: `healthy` ✓, `transitional` ◐, `blocked` ❚❚, `failure` ✕ and `nack` ↩. It is a `color.white` disc of radius `r` (default 18, from 8 to 200) with a `color.ink` outline, then the sign in `color.ink`, scaled with `r`. It takes no colour and no surface, and its group sets `stroke="none"`. The flow format's badges draw the first four from the same paths.
 
 #### Scenario: Five signs
 - **WHEN** each `kind` is drawn at (100, 100)
-- **THEN** each body is one group holding a circle filled `#FFFFFF` and stroked `#121212`, then one or two nodes painted only `#121212` or `none`, all inside the disc; `text` is empty; and no two kinds have the same nodes
+- **THEN** each body is one group with `stroke` `none` holding a circle filled `#FFFFFF` and stroked `#121212`, then one or two nodes painted only `#121212` or `none`, all inside the disc; `text` is empty; and no two kinds have the same nodes
 
 #### Scenario: Scaled with its radius
 - **WHEN** `stateSign({ kind: "blocked", cx: 0, cy: 0, r: 36 })` is compared with the same call at `r: 18`
@@ -82,7 +82,7 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 
 #### Scenario: Geometry of the seven new icons
 - **WHEN** each of the seven new names is drawn with `eipIcon`
-- **THEN** its nodes are those of its row of `seven-eip-icons` design, in order, equal in tag, geometry (points, path data, position and size) and in the `fill`, `stroke`, `stroke-width` and line join and cap the design gives, and every shape, widened by half its stroke width, lies within x 0 to 64 and y 0 to 40
+- **THEN** its nodes are those of its row of `seven-eip-icons` design, in order, equal in tag, geometry (points, path data, position and size) and in the `fill`, `stroke`, `stroke-width` and line join and cap the design gives, except the fill "Roles are white" names, and every shape, widened by half its stroke width, lies within x 0 to 64 and y 0 to 40
 
 #### Scenario: A new icon on a name tag
 - **WHEN** `nameTag` takes `icon: "wire-tap"`
@@ -105,7 +105,7 @@ No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node o
 - **THEN** it finds exactly the 46 nodes of `flat-eip-icons-and-empty-queue` design §1 in the first, and only that copy in the second
 
 ### Requirement: Diagram nodes
-`nodeBlock`, `pillNode` and `hexNode` SHALL draw a box, a pill or a hexagon with `title` and an optional `subtitle` in the states `normal`, `focus` (face `color.white`, ink text, outline 1.5 times `map.outline`) and `placeholder` (dashed `5 4` in `surface.muted`, no fill, no shadow). A placeholder's title is centred when it has no subtitle; with one, both follow `stackledger-map-and-link-pieces` design §4. Width is at least twice the height; `nodeBlock.radius` is at most height / 2.
+`nodeBlock`, `pillNode` and `hexNode` SHALL draw a box, a pill or a hexagon with `title` and an optional `subtitle` in the states `normal`, `focus` (face `color.white`, ink text, outline 1.5 × `map.outline` × `inkScale`) and `placeholder` (dashed `5 4` in `surface.muted`, no fill, no shadow). A placeholder's title is centred when it has no subtitle; with one, both follow `stackledger-map-and-link-pieces` design §4. Width is at least twice the height; `nodeBlock.radius` is at most height / 2.
 
 #### Scenario: Default state
 - **WHEN** `nodeBlock` is called without `state`
@@ -168,6 +168,36 @@ Every `milestonePin`, `countBadge`, `pill` and `messageArrow` call valid in 0.5.
 #### Scenario: Same 0.5.0 calls after the regeneration
 - **WHEN** the regenerated fixture is compared with the 0.6.1 one
 - **THEN** both list the same 44 calls in the same order with the same parameters, except that each `color.<state>` value (for example a `milestonePin` or `pill` `fill: "color.transitional"`) is now `color.state.<state>`
+
+### Requirement: Existing calls unchanged
+Every call valid in 0.2.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree pinned in `test/fixtures/pieces-0.2.0.json` (`stackledger-map-and-link-pieces` design §6b). 0.7.0 regenerated the fixture from the v2 drawing with the same calls except that rewrite, and the proof cover and banner goldens with it; 0.8.1 replaced the trees of its three `ledgerMark` calls (card 303), and ADR 0017 those of its 16 `focus` nodes ("Diagram nodes").
+
+#### Scenario: Goldens unchanged
+- **WHEN** the four golden fixtures are built
+- **THEN** each output equals its regenerated golden byte for byte
+
+#### Scenario: Frozen 0.2.0 calls
+- **WHEN** each call of `test/fixtures/pieces-0.2.0.json` is made again
+- **THEN** its tree is deep-equal to the pinned one, and each `ledgerMark` call with `surface: "light"` added is deep-equal to the same pinned tree
+
+#### Scenario: Same calls after the regeneration
+- **WHEN** the regenerated fixture is compared with the 0.6.1 one
+- **THEN** both list the same calls in the same order with the same parameters, except that each `color.<state>` value (`lineBadge.fill`, `ledgerMark.line`) is now `color.state.<state>`; only the trees differ
+
+#### Scenario: Only the mark trees change in 0.8.1
+- **WHEN** the 0.8.1 fixture is compared with the 0.8.0 one
+- **THEN** both list the same calls with the same parameters in the same order, the trees of the three `ledgerMark` calls differ, and every other tree but those of the 16 `focus` nodes is deep-equal
+
+#### Scenario: Only the focus nodes change with ADR 0017
+- **WHEN** each `focus` tree of the fixture is compared with its 0.8.0 one
+- **THEN** the two differ only in the face's `fill`, `#8FB2FF` then `#FFFFFF`, and its `stroke-width`, 3 then 4.5
+
+### Requirement: New pieces carry their own stroke
+Every shape a new piece draws (`renewalRing`, `suggestedHalo`, `licenceMark`, `zone`, `uiIcon`, `linkIcon`, the `ledgerMark` page, `stateSign`, and the ten body diagram pieces) SHALL carry its own `stroke`, or sit in a group of the piece that sets one, so it draws the same inside the cover command's outlined group (`stroke` ink, width 4) as on its own.
+
+#### Scenario: Inside the outlined group
+- **WHEN** the test walks each new piece's body, drawn with its required parameters on light and dark, plus `zone` with one, two and three points, `altFrame` with a condition and one section, `edgeLabel` with `backdrop: true`, and `stateSign` once per kind
+- **THEN** every `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon` and `path` has a `stroke` attribute or an ancestor `g` inside the piece's body that has one
 
 ### Requirement: Category icon
 The package SHALL export `CATEGORY_ICON_NAMES` and `categoryIcon({ category, x, y, scale })`: one group `translate(x y) scale(scale)` with a disc (centre 21, 21, radius 19.5, ring 1) then a glyph on the light surface at 9, 9, scale 0.5. Each category takes a `coverBackground` pair and a glyph, as in the scenarios; `mulesoft` and `contributions` are the open-source projects page's categories.
@@ -291,7 +321,7 @@ By default `sheet` SHALL draw a checked box in `color.ink` with a `color.white` 
 - **THEN** the checked box is `#FFD25A`
 
 ### Requirement: V2 palette of every piece
-Each of the 68 pieces drawn with its defaults, on `light` and on `dark` when it takes `surface` and once otherwise, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the accents (parent and products), a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token or `cast.eyes`; a `color.state.*` value only where "State colours that keep a meaning" names it.
+Each of the 68 pieces drawn with its defaults, on both surfaces when it takes one, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the accents, a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token but `accent`, or `cast.eyes`; the parent accent only where "No parent accent outside the marks" allows it, and a `color.state.*` value only where "State colours that keep a meaning" names it.
 
 #### Scenario: Every piece in the v2 palette
 - **WHEN** the test walks every node of each piece's required-only call of the catalogue test (`REQUIRED_ONLY`), with every required colour parameter (`rail.nodes`, `lineBadge.fill`, `pipe.fill`, `zone.fill`, `phaseBand.fill`) set to `color.ink`, `emote` drawn once per kind, `stateSign` once per kind, `categoryIcon` drawn once per category, plus a `sheet` with a `tail` check, a `serverStack` with `failing: 1`, a `visor` holding a sheet with a `question` row and a `tail` check, facing right and facing left, and, on both surfaces and facing both ways, a `balao` speaking, a `balao` holding a stamp, a `chaves` typing, pointing, and holding a sheet with a `question` row and a `tail` check

@@ -22,7 +22,7 @@ The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` i
 - **WHEN** a `flow` trace is drawn with progress 0.5
 - **THEN** it has an idle path at width 1.75 and a lit path at width 4.5 in `lit` ending half way, both with `fill="none"`
 
-#### Scenario: Ingress is told by its width
+#### Scenario: Ingress is lit in ink
 - **WHEN** an `ingress` trace is drawn with progress 1
 - **THEN** its lit path is at `STROKE.ingress` in `lit`, the colour of a `flow` trace
 
