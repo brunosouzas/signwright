@@ -88,7 +88,7 @@ Status and amendments are in the [ADR index](adr/README.md).
 - [ADR 0005](adr/0005-neutral-videos-and-the-cast.md): language-neutral videos by default; its cast is superseded by 0007, and that one by 0023.
 - [ADR 0006](adr/0006-three-layer-tokens-and-brand-colour.md): three token layers and the brand colour roles.
 - [ADR 0007](adr/0007-mira-and-the-pillar-cast.md): Mira and the pillar characters, the first cast; superseded by 0023, and out of the package since 0.24.0.
-- [ADR 0008](adr/0008-type-inside-the-image.md): a written SVG carries its own font subset; its faces become IBM Plex by 0022.
+- [ADR 0008](adr/0008-type-inside-the-image.md): a written SVG carries its own font subset; its faces are IBM Plex since 0022.
 - [ADR 0009](adr/0009-one-piece-grammar.md): one grammar for every piece.
 - [ADR 0012](adr/0012-videos-in-their-own-repository.md): the video scenes live in their own repository; the motion components stay here.
 - [ADR 0015](adr/0015-circuit-board-module.md): the circuit board is a motion module; its scenes are videos.

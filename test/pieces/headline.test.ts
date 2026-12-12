@@ -11,7 +11,7 @@ describe("Headline", () => {
     expect(group.tag).toBe("g");
     expect(group.attrs).toEqual({
       "data-piece": "headline",
-      "font-family": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+      "font-family": "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
       "font-size": 96,
       "font-weight": 700,
       "letter-spacing": -0.96,

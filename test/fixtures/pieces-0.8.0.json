@@ -33,7 +33,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -81,7 +81,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -131,7 +131,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -178,7 +178,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -226,7 +226,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -276,7 +276,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -323,7 +323,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -371,7 +371,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -421,7 +421,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -468,7 +468,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -516,7 +516,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -566,7 +566,7 @@
           "attrs": {
             "x": 50,
             "y": 24.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#FFFFFF",
             "font-size": 12,
             "font-weight": 700,
@@ -613,7 +613,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -661,7 +661,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -709,7 +709,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -724,7 +724,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 11,
             "font-weight": 400,
@@ -773,7 +773,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -788,7 +788,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 11,
             "font-weight": 400,
@@ -835,7 +835,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -883,7 +883,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -931,7 +931,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -946,7 +946,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -995,7 +995,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1010,7 +1010,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -1058,7 +1058,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 13,
             "font-weight": 400,
@@ -1107,7 +1107,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 13,
             "font-weight": 400,
@@ -1154,7 +1154,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -1202,7 +1202,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -1250,7 +1250,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -1265,7 +1265,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 11,
             "font-weight": 400,
@@ -1314,7 +1314,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -1329,7 +1329,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 11,
             "font-weight": 400,
@@ -1376,7 +1376,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1424,7 +1424,7 @@
           "attrs": {
             "x": 22,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1472,7 +1472,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1487,7 +1487,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -1536,7 +1536,7 @@
           "attrs": {
             "x": 22,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1551,7 +1551,7 @@
           "attrs": {
             "x": 22,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -1599,7 +1599,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 13,
             "font-weight": 400,
@@ -1648,7 +1648,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 13,
             "font-weight": 400,
@@ -1695,7 +1695,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1743,7 +1743,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1758,7 +1758,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 11,
             "font-weight": 400,
@@ -1805,7 +1805,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1853,7 +1853,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -1868,7 +1868,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -1916,7 +1916,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 13,
             "font-weight": 400,
@@ -1963,7 +1963,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -2011,7 +2011,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -2026,7 +2026,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 11,
             "font-weight": 400,
@@ -2073,7 +2073,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2121,7 +2121,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2136,7 +2136,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -2184,7 +2184,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 13,
             "font-weight": 400,
@@ -2227,7 +2227,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2271,7 +2271,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2286,7 +2286,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 11,
             "font-weight": 400,
@@ -2329,7 +2329,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2373,7 +2373,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2388,7 +2388,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -2432,7 +2432,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#5C5852",
             "font-size": 13,
             "font-weight": 400,
@@ -2475,7 +2475,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -2519,7 +2519,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 13,
             "font-weight": 700,
@@ -2534,7 +2534,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 11,
             "font-weight": 400,
@@ -2577,7 +2577,7 @@
           "attrs": {
             "x": 33,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2621,7 +2621,7 @@
           "attrs": {
             "x": 33,
             "y": 30,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 13,
             "font-weight": 700,
@@ -2636,7 +2636,7 @@
           "attrs": {
             "x": 33,
             "y": 47,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -2680,7 +2680,7 @@
           "attrs": {
             "x": 110,
             "y": 37.5,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#ADA79D",
             "font-size": 13,
             "font-weight": 400,

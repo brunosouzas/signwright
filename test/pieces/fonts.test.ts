@@ -49,7 +49,7 @@ vi.mock("node:module", async (importOriginal) => {
 });
 
 const FONTS = new URL("../../fonts/", import.meta.url).pathname;
-const BOLD = "SourceSans3-Bold.ttf";
+const BOLD = "IBMPlexSans-Bold.ttf";
 const fontReads = () => io.reads.filter((path) => path.endsWith(".ttf"));
 const fresh = async () => {
   vi.resetModules();
@@ -103,7 +103,7 @@ describe("Fonts embedded in an SVG tree", () => {
     expect(tags.slice(0, 3)).toEqual(["title", "desc", "style"]);
     expect(tags.filter((tag) => tag === "style")).toHaveLength(1);
     const rules = rulesOf(result);
-    expect(rules.map(({ family, weight, style }) => ({ family, weight, style }))).toEqual([{ family: "Source Sans 3", weight: "550 799", style: "normal" }]);
+    expect(rules.map(({ family, weight, style }) => ({ family, weight, style }))).toEqual([{ family: "IBM Plex Sans", weight: "550 900", style: "normal" }]);
     expect(sorted(rules[0].characters)).toBe(sorted("request"));
   });
 
@@ -121,7 +121,7 @@ describe("Fonts embedded in an SVG tree", () => {
     const embedFonts = await fresh();
     const result = await embedFonts(svg(text("漢 ok")));
     const rules = rulesOf(result);
-    expect(faces(result)).toEqual(["Source Sans 3 100 549"]);
+    expect(faces(result)).toEqual(["IBM Plex Sans 100 549"]);
     expect(sorted(rules[0].characters)).toBe(sorted(" ko"));
   });
 
@@ -142,7 +142,7 @@ describe("Drawn text", () => {
     const embedFonts = await fresh();
     // A text inside a desc subtree is not drawn either, wherever that subtree sits.
     const rules = rulesOf(await embedFonts(svg(el("text", { "font-weight": 700 }, "a", el("title", {}, "tooltip"), "b"), g({}, el("desc", {}, el("text", { "font-weight": 700 }, "xyz"))))));
-    expect(rules.map((rule) => `${rule.family} ${rule.weight}`)).toEqual(["Source Sans 3 550 799"]);
+    expect(rules.map((rule) => `${rule.family} ${rule.weight}`)).toEqual(["IBM Plex Sans 550 900"]);
     expect(sorted(rules[0].characters)).toBe("ab");
   });
 
@@ -157,12 +157,12 @@ describe("Drawn text", () => {
   });
 });
 
-describe("Face of a text", () => {
+describe("Face of a drawn text", () => {
   test("Label with a code run", async () => {
     const embedFonts = await fresh();
     const label = edgeLabel({ x: 0, y: 0, lines: ["adopts a `correlationId`"] });
     const rules = rulesOf(await embedFonts(svg(...label.text)));
-    expect(rules.map((rule) => `${rule.family} ${rule.weight}`)).toEqual(["Source Code Pro 550 900", "Source Sans 3 550 799"]);
+    expect(rules.map((rule) => `${rule.family} ${rule.weight}`)).toEqual(["IBM Plex Mono 550 900", "IBM Plex Sans 550 900"]);
     expect(sorted(rules[0].characters)).toBe(sorted("correlationId"));
     expect(sorted(rules[1].characters)).toBe(sorted("adopts a "));
   });
@@ -173,17 +173,17 @@ describe("Face of a text", () => {
       el(
         "svg",
         {},
-        text("a", { "font-family": '"Source Sans 3", serif', "font-weight": 400 }),
-        text("b", { "font-family": " 'Source Code Pro' , monospace", "font-weight": 400 }),
-        text("c", { "font-family": "source sans 3, sans-serif", "font-weight": 400 }),
-        text("d", { "font-family": "'Source Serif 4', serif", "font-weight": 400 }),
+        text("a", { "font-family": '"IBM Plex Sans", serif', "font-weight": 400 }),
+        text("b", { "font-family": " 'IBM Plex Mono' , monospace", "font-weight": 400 }),
+        text("c", { "font-family": "ibm plex sans, sans-serif", "font-weight": 400 }),
+        text("d", { "font-family": "'IBM Plex Serif', serif", "font-weight": 400 }),
       ),
     );
-    expect(faces(result)).toEqual(["Source Code Pro 100 549", "Source Sans 3 100 549", "Source Serif 4 100 900"]);
+    expect(faces(result)).toEqual(["IBM Plex Mono 100 549", "IBM Plex Sans 100 549", "IBM Plex Serif 100 900"]);
     expect(rulesOf(result).map((rule) => rule.characters)).toEqual(["b", "a", "d"]);
   });
 
-  test("First family outside Source", async () => {
+  test("First family the package does not ship", async () => {
     const embedFonts = await fresh();
     const tree = el("svg", {}, text("Georgia", { "font-family": "Georgia, serif" }));
     expect(await embedFonts(tree)).toEqual(tree);
@@ -195,7 +195,7 @@ describe("Face of a text", () => {
       svg(g({ "font-style": "oblique", "font-weight": 700 }, text("ab")), text("cd", { "font-style": "italic", "font-weight": 700 }), text("ef", { "font-weight": 700 })),
     );
     const rules = rulesOf(result);
-    expect(rules.map(({ family, weight, style }) => `${family} ${weight} ${style}`)).toEqual(["Source Sans 3 550 799 normal"]);
+    expect(rules.map(({ family, weight, style }) => `${family} ${weight} ${style}`)).toEqual(["IBM Plex Sans 550 900 normal"]);
     expect(sorted(rules[0].characters)).toBe("abcdef");
   });
 
@@ -215,22 +215,20 @@ describe("Face weights", () => {
       svg(
         text("a", { "font-weight": 549 }),
         text("b", { "font-weight": 550 }),
-        text("c", { "font-weight": 799 }),
-        text("d", { "font-weight": 800 }),
+        text("c", { "font-weight": 800 }),
+        text("d", { "font-weight": 900 }),
         text("e", { "font-family": MONO, "font-weight": 549 }),
         text("f", { "font-family": MONO, "font-weight": 550 }),
         text("g", { "font-family": MONO, "font-weight": 900 }),
-        text("h", { "font-weight": 549.5 }),
-        text("i", { "font-weight": "799.5" }),
+        text("h", { "font-weight": "549.5" }),
         text("j", { "font-family": MONO, "font-weight": 549.5 }),
       ),
     );
     expect(rulesOf(result).map((rule) => `${rule.family} ${rule.weight} ${sorted(rule.characters)}`)).toEqual([
-      "Source Code Pro 100 549 e",
-      "Source Code Pro 550 900 fgj",
-      "Source Sans 3 100 549 a",
-      "Source Sans 3 550 799 bch",
-      "Source Sans 3 800 900 di",
+      "IBM Plex Mono 100 549 e",
+      "IBM Plex Mono 550 900 fgj",
+      "IBM Plex Sans 100 549 a",
+      "IBM Plex Sans 550 900 bcdh",
     ]);
   });
 
@@ -246,7 +244,7 @@ describe("Face weights", () => {
         text("f", { "font-weight": "heavy" }),
       ),
     );
-    expect(rulesOf(result).map((rule) => `${rule.family} ${rule.weight} ${sorted(rule.characters)}`)).toEqual(["Source Sans 3 100 549 abdef", "Source Sans 3 550 799 c"]);
+    expect(rulesOf(result).map((rule) => `${rule.family} ${rule.weight} ${sorted(rule.characters)}`)).toEqual(["IBM Plex Sans 100 549 abdef", "IBM Plex Sans 550 900 c"]);
   });
 
   test("One serif face for every weight", async () => {
@@ -255,7 +253,7 @@ describe("Face weights", () => {
     const result = await embedFonts(
       svg(text("a", { "font-family": SERIF, "font-weight": 400 }), text("b", { "font-family": SERIF, "font-weight": 700 }), text("c", { "font-family": SERIF, "font-weight": 900 })),
     );
-    expect(rulesOf(result).map((rule) => `${rule.family} ${rule.weight} ${sorted(rule.characters)}`)).toEqual(["Source Serif 4 100 900 abc"]);
+    expect(rulesOf(result).map((rule) => `${rule.family} ${rule.weight} ${sorted(rule.characters)}`)).toEqual(["IBM Plex Serif 100 900 abc"]);
   });
 });
 
@@ -272,11 +270,11 @@ describe("Order of the faces", () => {
       ),
     );
     expect(rulesOf(result).map((rule) => `${rule.family} ${rule.weight} ${rule.style}`)).toEqual([
-      "Source Code Pro 100 549 normal",
-      "Source Code Pro 550 900 normal",
-      "Source Sans 3 100 549 normal",
-      "Source Sans 3 800 900 normal",
-      "Source Serif 4 100 900 normal",
+      "IBM Plex Mono 100 549 normal",
+      "IBM Plex Mono 550 900 normal",
+      "IBM Plex Sans 100 549 normal",
+      "IBM Plex Sans 550 900 normal",
+      "IBM Plex Serif 100 900 normal",
     ]);
   });
 });
@@ -285,10 +283,10 @@ describe("Fonts loaded on first need", () => {
   const boldTree = () => svg(text("Bold", { "font-weight": 700 }));
 
   test("Only the faces used", async () => {
-    io.failing.add("SourceCodePro-Regular.ttf");
+    io.failing.add("IBMPlexMono-Regular.ttf");
     const embedFonts = await fresh();
-    expect(faces(await embedFonts(boldTree()))).toEqual(["Source Sans 3 550 799"]);
-    expect(faces(await embedFonts(boldTree()))).toEqual(["Source Sans 3 550 799"]);
+    expect(faces(await embedFonts(boldTree()))).toEqual(["IBM Plex Sans 550 900"]);
+    expect(faces(await embedFonts(boldTree()))).toEqual(["IBM Plex Sans 550 900"]);
     expect(fontReads()).toEqual([`${FONTS}${BOLD}`]);
   });
 
@@ -308,7 +306,7 @@ describe("Fonts loaded on first need", () => {
     const embedFonts = await fresh();
     await expect(embedFonts(boldTree())).rejects.toThrow(`${FONTS}${BOLD}`);
     io.failing.clear();
-    expect(faces(await embedFonts(boldTree()))).toEqual(["Source Sans 3 550 799"]);
+    expect(faces(await embedFonts(boldTree()))).toEqual(["IBM Plex Sans 550 900"]);
     expect(fontReads()).toEqual([`${FONTS}${BOLD}`, `${FONTS}${BOLD}`]);
   });
 
@@ -316,7 +314,7 @@ describe("Fonts loaded on first need", () => {
     io.unresolvable = 1;
     const embedFonts = await fresh();
     await expect(embedFonts(svg(text("words")))).rejects.toThrow(/harfbuzzjs/);
-    expect(faces(await embedFonts(svg(text("words"))))).toEqual(["Source Sans 3 100 549"]);
+    expect(faces(await embedFonts(svg(text("words"))))).toEqual(["IBM Plex Sans 100 549"]);
     expect(io.resolves).toEqual(["harfbuzzjs/dist/harfbuzz-subset.wasm", "harfbuzzjs/dist/harfbuzz-subset.wasm"]);
   });
 });
@@ -337,7 +335,7 @@ describe("Font embedding failure", () => {
     await expect(failure).rejects.toBeInstanceOf(Error);
     await expect(failure).rejects.toThrow(/harfbuzzjs/);
     // Not cached either: the next call loads the module.
-    expect(faces(await embedFonts(svg(text("words"))))).toEqual(["Source Sans 3 100 549"]);
+    expect(faces(await embedFonts(svg(text("words"))))).toEqual(["IBM Plex Sans 100 549"]);
   });
 });
 
@@ -348,7 +346,7 @@ describe("Fonts entry point", () => {
     expect(fontReads()).toEqual([]);
     expect(instantiate).not.toHaveBeenCalled();
     await embedFonts(svg(text("one text")));
-    expect(fontReads()).toEqual([`${FONTS}SourceSans3-Regular.ttf`]);
+    expect(fontReads()).toEqual([`${FONTS}IBMPlexSans-Regular.ttf`]);
     expect(instantiate).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,7 +1,7 @@
 // `npm run pieces:sheet -- --out <file.svg> [--surface light|dark]` (spec
-// illustration-pieces, "Piece catalogue", "Catalogue sheet in Source", "Dark
+// illustration-pieces, "Piece catalogue", "Catalogue sheet carries its type", "Dark
 // catalogue sheet"): one SVG with every piece once, labelled with its name, on
-// the neutral panel, its Source faces embedded (`embedFonts`), so the owner
+// the neutral panel, its faces embedded (`embedFonts`), so the owner
 // reviews the pieces from this sheet in Chrome. `--surface dark` draws every
 // piece that takes `surface` with `surface: "dark"` on `surface.dark.background`,
 // and the others as on the light sheet.

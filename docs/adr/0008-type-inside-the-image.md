@@ -3,8 +3,8 @@
 - Status: accepted
 - Date: 2026-11-06
 - Supersedes: ADR 0003's type line ("Type is Lato (bold and black weights)")
-- Amended by [ADR 0022](0022-one-type-family-ibm-plex.md): the faces become IBM Plex (SW-406); how a face reaches an image does not change
-- Amended: 2026-11-08, Source Serif 4 Bold for the headline piece (card 307; see the last section)
+- Amended by [ADR 0022](0022-one-type-family-ibm-plex.md): the faces are IBM Plex since 0.24.0 (SW-406; see the last section); how a face reaches an image does not change
+- Amended: 2026-11-08, Source Serif 4 Bold for the headline piece (card 307)
 
 ## Context
 
@@ -53,3 +53,7 @@ The first piece that draws serif text, `headline`, ships with its face, as the C
 ## Amended, 2026-12-09: site chrome fonts are separate (ADR 0014)
 
 `site.font.*` (the stacks the website theme consumes) became IBM Plex under [ADR 0014](0014-site-chrome-ibm-plex.md). This ADR still governs only the faces embedded in written SVGs and loaded for Remotion text: Source Sans 3, Source Code Pro and Source Serif 4 Bold as above. Do not read `site.font.*` as the illustration stack.
+
+## Amended, 2026-12-12: the faces are IBM Plex (ADR 0022, change `one-type-family`)
+
+Where this record says Source, read IBM Plex: five faces (Sans Regular and Bold, Mono Regular and Bold, Serif Bold), IBM's own static TTF files, unmodified and pinned by SHA-256. The weight ranges are `100 549` and `550 900` for Sans and Mono, and `100 900` for the Serif. The Reserved Font Name is "Plex". The subsetter, the format, the entry point and the licence reading stay as decided above. `font.*` and `site.font.*` name the same families, so the separation of the section before this one ended.

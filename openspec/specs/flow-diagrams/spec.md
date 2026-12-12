@@ -80,8 +80,12 @@ When the wide drawing is wider than `bodyDiagram.flow.wideMax` (933), the comman
 - **THEN** `order-created-` and `inventory` are two rows of one name, `order-created-payment` is one row, and the frame is at most 933 wide
 
 #### Scenario: A drawing that already fits
-- **WHEN** the `orders-api-delivery` fixture is drawn wide in pt and in en
-- **THEN** every name is in one row in both
+- **WHEN** the `orders-api-delivery` fixture is drawn wide in en
+- **THEN** every name is in one row
+
+#### Scenario: One name over the limit
+- **WHEN** the same fixture is drawn wide in pt, whose words are wider
+- **THEN** only `release/X.Y.Z` breaks, after the slash, and the frame is at most 933 wide
 
 #### Scenario: Too many columns
 - **WHEN** a spec has eight columns, each with a name of 13 letters that cannot break
@@ -110,7 +114,7 @@ A text wider than its room SHALL break into at most three rows and never shrink:
 - **THEN** `nodes[<i>].name` is reported as not fitting the standing drawing, the command exits 1 and writes nothing
 
 ### Requirement: Letter widths
-The room of a text SHALL be computed from the advance widths of Source Sans 3 Regular and Bold and Source Code Pro Regular and Bold, at the characters U+0020 to U+02FF, kept in a committed table generated from `fonts/`. A character outside the table counts as one em. Kerning is not counted. `npm test` fails when the table differs from the fonts.
+The room of a text SHALL be computed from the advance widths of IBM Plex Sans Regular and Bold and IBM Plex Mono Regular and Bold, at the characters U+0020 to U+02FF, kept in a committed table generated from `fonts/`. A character outside the table counts as one em. Kerning is not counted. `npm test` fails when the table differs from the fonts.
 
 #### Scenario: Table out of date
 - **WHEN** one width in the table is changed by hand

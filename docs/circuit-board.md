@@ -19,7 +19,7 @@ This page is the board's grammar. Every scene follows it, and a change to it is 
 | Chrome | `BoardShell`, `Zone`, `LayerZones`, `Pad`, `StatusAndLegend`, `baseLegend` |
 | Timeline | `Builder`: `move`, `moveAll`, `hold`, `handle`, `mark`, `set`, `light`, `aim`, `animate` |
 
-The module imports neither Remotion nor a font loader. `BoardShell` is a `div` that fills its parent; the scene puts it in its composition and loads Source Sans 3 and Source Code Pro with `@remotion/google-fonts`, the first families of the `font.sans` and `font.mono` stacks the board names. A scene renders `builder.frames[frame]`.
+The module imports neither Remotion nor a font loader. `BoardShell` is a `div` that fills its parent; the scene puts it in its composition and loads IBM Plex Sans and IBM Plex Mono with `@remotion/google-fonts`, weights 400 and 700. The loader registers them under the first names of the `font.sans` and `font.mono` stacks the board and the pieces use, so no name needs mapping. A scene renders `builder.frames[frame]`.
 
 The board places one application in the Application layer. A piece the board does not have yet (a second application, a store chip, a key node, a switch) is drawn by the scene that needs it, and enters the module when a second video reuses it.
 

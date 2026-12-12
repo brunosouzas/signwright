@@ -112,13 +112,23 @@ describe("State colours", () => {
 const CSS = () => readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8");
 const repoSource = (): Source => JSON.parse(readFileSync(new URL("../../tokens/source.json", import.meta.url), "utf8"));
 
-describe("Source type tokens", () => {
-  test("Source stacks in the outputs", () => {
-    expect(generatedJson.font.sans).toBe("'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif");
-    expect(generatedJson.font.mono).toBe("'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace");
-    expect(CSS()).toContain("  --ds-font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;\n");
+describe("Type tokens", () => {
+  test("IBM Plex stacks in the outputs", () => {
+    expect(generatedJson.font.sans).toBe("'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif");
+    expect(generatedJson.font.mono).toBe("'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace");
+    expect(CSS()).toContain("  --ds-font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;\n");
+  });
+
+  test("One family with the site", () => {
+    const { sans, mono, serif } = generatedJson.font;
+    expect({ primary: sans, mono, secondary: serif }).toEqual(generatedJson.site.font);
+  });
+
+  // Spec "Required tokens" (change one-type-family, design D1).
+  test("The heavy weight is gone", () => {
     expect(generatedJson.font.weightBold).toBe(700);
-    expect(generatedJson.font.weightHeavy).toBe(900);
+    expect(generatedJson.font).not.toHaveProperty("weightHeavy");
+    expect(CSS()).not.toContain("--ds-font-weight-heavy");
   });
 
   test("Missing serif stack", () => {

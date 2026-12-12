@@ -1,5 +1,5 @@
 // Integration test of `npm run pieces:sheet` (spec illustration-pieces,
-// "Piece catalogue", "Catalogue sheet in Source", "Dark catalogue sheet";
+// "Piece catalogue", "Catalogue sheet carries its type", "Dark catalogue sheet";
 // tasks 3.3 of illustration-pieces and 1.5 of identity-v2-type-pieces-cleanup).
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -65,7 +65,7 @@ describe("Piece catalogue", () => {
   });
 });
 
-describe("Catalogue sheet in Source", () => {
+describe("Catalogue sheet carries its type", () => {
   test("Sheet carries its faces", async () => {
     const ws = workspace();
     expect(await ws.run("--out", "sheet.svg")).toBe(0);
@@ -73,16 +73,16 @@ describe("Catalogue sheet in Source", () => {
     const svg = readFileSync(join(ws.root, "sheet.svg"), "utf8");
     // The sheet has no desc: the style is the root's first child.
     expect(svg).toMatch(/^<svg [^>]*>\n  <style>@font-face/);
-    expect(fontFaces(svg)).toEqual(expect.arrayContaining(["Source Code Pro 550 900", "Source Sans 3 550 799"]));
+    expect(fontFaces(svg)).toEqual(expect.arrayContaining(["IBM Plex Mono 550 900", "IBM Plex Sans 550 900"]));
   });
 
   test("Sheet font failure", async () => {
-    fontIo.failing.add("SourceCodePro-Bold.ttf");
+    fontIo.failing.add("IBMPlexMono-Bold.ttf");
     // A fresh module graph: no font loaded yet by an earlier test.
     vi.resetModules();
     const ws = workspace((await import("../../scripts/pieces-sheet")).runPiecesSheet);
     expect(await ws.run("--out", "sheet.svg")).toBe(1);
-    expect(ws.err).toEqual([expect.stringContaining(join(new URL("../../fonts/", import.meta.url).pathname, "SourceCodePro-Bold.ttf"))]);
+    expect(ws.err).toEqual([expect.stringContaining(join(new URL("../../fonts/", import.meta.url).pathname, "IBMPlexMono-Bold.ttf"))]);
     expect(ws.out).toEqual([]);
     expect(existsSync(join(ws.root, "sheet.svg"))).toBe(false);
   });
@@ -105,7 +105,7 @@ describe("Dark catalogue sheet", () => {
     expect(shapes(dark)).toBe(shapes(light));
     expect(cellOf(dark, "gear")).toContain(`fill="${tokens.color.panel}" stroke="${tokens.color.ring}"`);
     expect(dark).toMatch(/^<svg [^>]*>\n  <style>@font-face/);
-    expect(fontFaces(dark)).toContain("Source Code Pro 550 900");
+    expect(fontFaces(dark)).toContain("IBM Plex Mono 550 900");
     const labels = [...dark.matchAll(/<text [^>]*font-size="16"[^>]*fill="([^"]+)">[a-zA-Z]+<\/text>/g)].map((m) => m[1]);
     expect(labels).toHaveLength(PIECE_NAMES.length);
     expect(new Set(labels)).toEqual(new Set([tokens.surface.dark.text, tokens.color.ink]));

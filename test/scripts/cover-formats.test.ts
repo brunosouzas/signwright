@@ -531,7 +531,7 @@ describe("Headline in a written image", () => {
     const spec = JSON.parse(readFileSync(join(FIXTURES, "og-headline.json"), "utf8"));
     const svg = await svgOf(spec);
     expect(rootOf(svg)).toContain('width="1200" height="630" viewBox="0 0 1200 630"');
-    expect(faces(svg)).toEqual(["Source Serif 4 100 900 normal"]);
+    expect(faces(svg)).toEqual(["IBM Plex Serif 100 900 normal"]);
     expect(headlineUnstroked(svg)).toBe(true);
     expect(svg).toBe(readFileSync(join(FIXTURES, "og-headline.svg"), "utf8"));
   });
@@ -543,7 +543,7 @@ describe("Headline in a written image", () => {
     expect(ws.out).toEqual(["wrote d.svg"]);
     const svg = readFileSync(join(ws.root, "d.svg"), "utf8");
     expect(headlineUnstroked(svg)).toBe(true);
-    expect(faces(svg)).toContain("Source Serif 4 100 900 normal");
+    expect(faces(svg)).toContain("IBM Plex Serif 100 900 normal");
   });
 
   test("Headline from text tables", async () => {

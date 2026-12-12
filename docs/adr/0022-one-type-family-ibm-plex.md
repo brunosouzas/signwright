@@ -1,6 +1,6 @@
 # ADR 0022: One type family, IBM Plex, in the site, the images and the videos
 
-- Status: accepted by the owner's approval of the pull request that adds it; the fonts change in their own change (SW-406, roadmap 13s)
+- Status: accepted; implemented by the change `one-type-family` (SW-406, roadmap 13s)
 - Date: 2026-12-12
 - Supersedes: [ADR 0014](0014-site-chrome-ibm-plex.md), the part that keeps the images and the motion text in Source (`site.font.*` stays IBM Plex)
 - Amends: [ADR 0008](0008-type-inside-the-image.md) (the faces; how a face reaches an image does not change)
@@ -53,3 +53,7 @@ The owner chose IBM Plex Sans at today's sizes, with the Serif for titles and th
 - The published images are drawn again from their specs after the one release, with the 20 texts fixed. Eight older specs are refused by the current package and are repaired or drawn again then.
 - **The site's share images need care.** The site draws them with the font files of this package and no other, and its default family is Source Sans 3. With the release those files are gone, so a cover still in Source would lose its words. Either the content and the site change together, or the site keeps its own copy of the Source files until every cover is drawn again; its default family becomes IBM Plex Sans.
 - The GitHub profile repository keeps its own copy of Source Sans 3 Bold for its images, and changes too.
+
+## Implemented, 2026-12-12 (change `one-type-family`)
+
+`font.weightHeavy` left: what was drawn at 900 takes `font.weightBold`. `src/brand/svg-fonts.ts` left too. The literal 900 of the board had already gone with ADR 0021.

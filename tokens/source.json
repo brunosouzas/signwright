@@ -83,26 +83,21 @@
   },
   "font": {
     "sans": {
-      "$value": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "$value": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
       "$type": "fontFamily"
     },
     "mono": {
-      "$value": "'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+      "$value": "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
       "$type": "fontFamily"
     },
     "serif": {
-      "$value": "'Source Serif 4', Georgia, 'Times New Roman', serif",
+      "$value": "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
       "$type": "fontFamily",
-      "$description": "Titles and the wordmark; no piece draws serif text yet (ADR 0008)."
+      "$description": "Titles, in the images as on the site (ADR 0022); the piece `headline` draws it."
     },
     "weightBold": {
       "$value": 700,
       "$type": "fontWeight"
-    },
-    "weightHeavy": {
-      "$value": 900,
-      "$type": "fontWeight",
-      "$description": "Headings and marks (Source Sans 3 Black)."
     }
   },
   "motion": {
@@ -219,7 +214,7 @@
     "labelWeight": {
       "$value": 700,
       "$type": "fontWeight",
-      "$description": "Pill labels: Source Sans 3 Bold (it ships no static 800)."
+      "$description": "Pill labels: IBM Plex Sans Bold."
     },
     "ringStep": {
       "$value": 28,
@@ -714,7 +709,7 @@
       "primary": {
         "$value": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
         "$type": "fontFamily",
-        "$description": "Site chrome UI and sans body (ADR 0014). Illustration faces stay font.sans (Source)."
+        "$description": "Site chrome UI and sans body (ADR 0014); the same family as font.sans (ADR 0022)."
       },
       "secondary": {
         "$value": "'IBM Plex Serif', Georgia, 'Times New Roman', serif",

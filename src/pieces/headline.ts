@@ -1,5 +1,5 @@
-// A title in the brand's serif (change headline-piece, card 307; studio
-// decision I9: Source Serif 4 for titles). The default share image of
+// A title in the brand's serif (change headline-piece, card 307;
+// IBM Plex Serif for titles since ADR 0022). The default share image of
 // brunosouzas.com is its first use: the slogan in three lines on an `og` image.
 //
 // Like `edgeLabel`, it draws nothing in `body`: its group is `text`, which a
@@ -38,7 +38,7 @@ const drawHeadline = ({ x, y, lines, size = 64, anchor = "start", surface = "lig
     ],
   );
 
-/** One to four lines of a title in Source Serif 4 Bold, the first baseline at (x, y). */
+/** One to four lines of a title in IBM Plex Serif Bold, the first baseline at (x, y). */
 export const headline = definePiece<HeadlineParams>(
   "headline",
   {

@@ -181,7 +181,7 @@
           "attrs": {
             "x": 50,
             "y": 4,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -193,7 +193,7 @@
         }
       ]
     },
-    "svg": "<path d=\"M0,0 L87.5,0\" fill=\"none\" stroke=\"#121212\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"100,0 87.5,5 87.5,-5\" fill=\"#121212\" stroke=\"#121212\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"19.6\" y=\"-9\" width=\"60.8\" height=\"18\" rx=\"9\" fill=\"#F6F3EC\" stroke=\"#121212\" stroke-width=\"1.5\"/><text x=\"50\" y=\"4\" font-family=\"'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#121212\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">used by</text>"
+    "svg": "<path d=\"M0,0 L87.5,0\" fill=\"none\" stroke=\"#121212\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"100,0 87.5,5 87.5,-5\" fill=\"#121212\" stroke=\"#121212\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"19.6\" y=\"-9\" width=\"60.8\" height=\"18\" rx=\"9\" fill=\"#F6F3EC\" stroke=\"#121212\" stroke-width=\"1.5\"/><text x=\"50\" y=\"4\" font-family=\"'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#121212\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">used by</text>"
   },
   {
     "piece": "messageArrow",
@@ -329,7 +329,7 @@
           "attrs": {
             "x": 60,
             "y": 34,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#121212",
             "font-size": 11,
             "font-weight": 400,
@@ -341,7 +341,7 @@
         }
       ]
     },
-    "svg": "<path d=\"M0,0 L115.53,57.76\" fill=\"none\" stroke=\"#121212\" stroke-width=\"1\" stroke-linecap=\"round\"/><polygon points=\"120,60 114.63,59.55 116.42,55.98\" fill=\"#121212\" stroke=\"#121212\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"48.8\" y=\"21\" width=\"22.4\" height=\"18\" rx=\"9\" fill=\"#F6F3EC\" stroke=\"#121212\" stroke-width=\"1.5\"/><text x=\"60\" y=\"34\" font-family=\"'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#121212\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">x</text>"
+    "svg": "<path d=\"M0,0 L115.53,57.76\" fill=\"none\" stroke=\"#121212\" stroke-width=\"1\" stroke-linecap=\"round\"/><polygon points=\"120,60 114.63,59.55 116.42,55.98\" fill=\"#121212\" stroke=\"#121212\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"48.8\" y=\"21\" width=\"22.4\" height=\"18\" rx=\"9\" fill=\"#F6F3EC\" stroke=\"#121212\" stroke-width=\"1.5\"/><text x=\"60\" y=\"34\" font-family=\"'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#121212\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">x</text>"
   },
   {
     "piece": "messageArrow",
@@ -402,7 +402,7 @@
           "attrs": {
             "x": 150,
             "y": 104,
-            "font-family": "'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+            "font-family": "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
             "fill": "#F1EEE8",
             "font-size": 11,
             "font-weight": 400,
@@ -414,6 +414,6 @@
         }
       ]
     },
-    "svg": "<path d=\"M300,200 C150,200 150,0 12.5,0\" fill=\"none\" stroke=\"#F1EEE8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"0,0 12.5,-5 12.5,5\" fill=\"#F1EEE8\" stroke=\"#F1EEE8\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"126\" y=\"91\" width=\"48\" height=\"18\" rx=\"9\" fill=\"#121110\" stroke=\"#F1EEE8\" stroke-width=\"1.5\"/><text x=\"150\" y=\"104\" font-family=\"'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#F1EEE8\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">reads</text>"
+    "svg": "<path d=\"M300,200 C150,200 150,0 12.5,0\" fill=\"none\" stroke=\"#F1EEE8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"0,0 12.5,-5 12.5,5\" fill=\"#F1EEE8\" stroke=\"#F1EEE8\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"126\" y=\"91\" width=\"48\" height=\"18\" rx=\"9\" fill=\"#121110\" stroke=\"#F1EEE8\" stroke-width=\"1.5\"/><text x=\"150\" y=\"104\" font-family=\"'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#F1EEE8\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">reads</text>"
   }
 ]

@@ -13,8 +13,8 @@ const NAME = "@brunosouzas/signwright";
 // Where an install puts the package, from the consumer's folder.
 const INSTALLED = `node_modules/${NAME}`;
 const FIXTURE = join(ROOT, "test/fixtures/covers/spec-driven-development.json");
-// The six Adobe files the pieces draw (spec illustration-pieces, "Fonts shipped with the package").
-const FONT_FILES = ["SourceCodePro-Bold.ttf", "SourceCodePro-Regular.ttf", "SourceSans3-Black.ttf", "SourceSans3-Bold.ttf", "SourceSans3-Regular.ttf", "SourceSerif4-Bold.ttf"];
+// The five IBM files the pieces draw (spec illustration-pieces, "Fonts shipped with the package").
+const FONT_FILES = ["IBMPlexMono-Bold.ttf", "IBMPlexMono-Regular.ttf", "IBMPlexSans-Bold.ttf", "IBMPlexSans-Regular.ttf", "IBMPlexSerif-Bold.ttf"];
 let work = "";
 let files: string[] = [];
 
@@ -207,7 +207,7 @@ describe("Installed package", () => {
     `);
     const { css, fromRoot } = JSON.parse(out);
     expect(css.match(/@font-face/g)).toHaveLength(1);
-    expect(css).toContain("font-family:'Source Sans 3'");
+    expect(css).toContain("font-family:'IBM Plex Sans'");
     expect(fromRoot).toBe("undefined");
   });
 

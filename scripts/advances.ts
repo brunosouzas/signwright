@@ -5,7 +5,7 @@
 // that do not fit, and src/pieces reads no file, so the widths are a committed
 // table. Run it after a font in fonts/ changes; a test compares the two.
 //
-// What can go wrong: a font without a format 4 `cmap` (every Source face has
+// What can go wrong: a font without a format 4 `cmap` (every shipped face has
 // one) throws, and nothing is written.
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,10 +15,10 @@ export const FIRST = 0x20;
 export const LAST = 0x2ff;
 /** The faces, by the name the table gives them. */
 export const ADVANCE_FACES = {
-  sans: "SourceSans3-Regular.ttf",
-  sansBold: "SourceSans3-Bold.ttf",
-  mono: "SourceCodePro-Regular.ttf",
-  monoBold: "SourceCodePro-Bold.ttf",
+  sans: "IBMPlexSans-Regular.ttf",
+  sansBold: "IBMPlexSans-Bold.ttf",
+  mono: "IBMPlexMono-Regular.ttf",
+  monoBold: "IBMPlexMono-Bold.ttf",
 } as const;
 
 /** Advance widths of FIRST..LAST in thousandths of an em; 0 where the font has no glyph. */

@@ -2,7 +2,7 @@
 // parameters"; change sdd-scene-pieces, design §4): the open question as an
 // object that travels in a scene or sits on a cover, in the v2 grammar of ADR
 // 0009. Its mark is exactly a `sheet` question row's (a white disc of radius 13
-// outlined at `outline.small`, a `?` at size 19 and weight heavy, baseline +7),
+// outlined at `outline.small`, a `?` at size 19 and weight bold, baseline +7),
 // because in the SDD scene the token travels into a sheet and becomes a row.
 //
 // Why a piece of its own: `countBadge` is a stackledger map sticker (its face is
@@ -46,7 +46,7 @@ const drawQuestionToken = ({ cx, cy, scale = 1, surface = "light" }: QuestionTok
       y: cy + GLYPH_BASELINE,
       "font-family": tokens.font.sans,
       "font-size": GLYPH_SIZE,
-      "font-weight": tokens.font.weightHeavy,
+      "font-weight": tokens.font.weightBold,
       fill: tokens.color.ink,
       "text-anchor": "middle",
     }, "?"))],

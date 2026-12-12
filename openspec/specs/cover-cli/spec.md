@@ -173,7 +173,7 @@ The repository SHALL keep as spec fixtures, with their golden SVG output: the th
 
 #### Scenario: Visual parity (local)
 - **WHEN** the owner renders each golden at its width (800, 1200 for the banner and the og image, 1584 for the LinkedIn banner, 64 for the icon) in headless Chrome through an `<img>`, next to the 0.6.1 golden
-- **THEN** the text shows in Source, the layout, rings and words match the 0.6.1 golden, and the owner approves the pair; no PSNR against the published originals applies, because the v2 colours and type differ from them by design; `og-headline` and `linkedin-banner` have no 0.6.1 golden and are approved from their own renders
+- **THEN** the text shows in IBM Plex, the layout, rings and words match the 0.6.1 golden, and the owner approves the pair; no PSNR against the published originals applies, because the v2 colours and type differ from them by design; `og-headline` and `linkedin-banner` have no 0.6.1 golden and are approved from their own renders
 
 #### Scenario: Golden drifts
 - **WHEN** one byte of a golden differs from what the command writes
@@ -460,15 +460,15 @@ A `cover`, `banner`, `linkedin-card`, `og` or `social` spec SHALL accept an opti
 - **THEN** the command writes the cover with the fill and ring colours of `coverBackground.neutral`
 
 ### Requirement: Fonts embedded in every written image
-Before writing, the command SHALL pass every format's tree through `embedFonts` of `@brunosouzas/signwright/fonts` ("Fonts embedded in an SVG tree"), so the written SVG carries the subset Source faces its text uses and a reader sees Source inside an `<img>` without the fonts installed. A spec whose text needs a character the faces lack is still written; the browser draws that character from the next family of the stack.
+Before writing, the command SHALL pass every format's tree through `embedFonts` of `@brunosouzas/signwright/fonts` ("Fonts embedded in an SVG tree"), so the written SVG carries a subset of the IBM Plex faces its text uses and a reader sees IBM Plex inside an `<img>` without the fonts installed. A spec whose text needs a character the faces lack is still written; the browser draws that character from the next family of the stack.
 
 #### Scenario: Proof cover carries its faces
 - **WHEN** the `spec-driven-development` fixture is built
-- **THEN** the written SVG has exactly one `<style>`, right after `<desc>`, holding two `@font-face` rules in this order: `Source Sans 3` with `font-weight:550 799` and `font-style:normal` (the labels, at `cover.labelWeight` 700), then `Source Sans 3` with `font-weight:800 900` and `font-style:normal` (the `?` marks and the `GO` stamp, at 900); each `src` is a `data:font/ttf;base64,` URL with `format('truetype')`, and the file equals its golden
+- **THEN** the written SVG has exactly one `<style>`, right after `<desc>`, holding one `@font-face` rule, `IBM Plex Sans` with `font-weight:550 900` and `font-style:normal` (the labels, the `?` marks and the `GO` stamp, all at 700); its `src` is a `data:font/ttf;base64,` URL with `format('truetype')`, and the file equals its golden
 
 #### Scenario: Diagram carries its code face
 - **WHEN** the `circuit-breaker-states` fixture is built with `--lang en`
-- **THEN** its `<style>` holds two `@font-face` rules in this order: `Source Code Pro` at `550 900` (the `resetTimeout` run, which inherits weight 700), then `Source Sans 3` at `550 799` (every other word, at 700)
+- **THEN** its `<style>` holds two `@font-face` rules in this order: `IBM Plex Mono` at `550 900` (the `resetTimeout` run, which inherits weight 700), then `IBM Plex Sans` at `550 900` (every other word, at 700)
 
 #### Scenario: Text-free output gets no font style
 - **WHEN** the `eip-splitter` icon fixture and a `favicon` spec are built
@@ -486,7 +486,7 @@ Before writing, the command SHALL pass every format's tree through `embedFonts` 
 When `embedFonts` rejects (a font file cannot be read, or the WebAssembly module fails to load), the command SHALL print the `Error`'s message, which names the file path or `harfbuzzjs`, exit 1 and write nothing: an existing output file keeps its bytes.
 
 #### Scenario: Unreadable font file
-- **WHEN** the test makes the read of the Source Sans 3 Bold file fail and runs the command on the `home-banner` fixture with `--out` naming an existing file
+- **WHEN** the test makes the read of the IBM Plex Sans Bold file fail and runs the command on the `home-banner` fixture with `--out` naming an existing file
 - **THEN** the command prints one line holding that file's path, exits 1, prints no `wrote` line, and the existing file keeps its bytes
 
 #### Scenario: WebAssembly fails to load
@@ -524,15 +524,15 @@ A cover, banner or diagram spec SHALL accept `emote` in `pieces` like any other 
 - **THEN** the command prints `background: expected one of aiLilac, aiSky, deliveryMint, deliveryOlive, integrationClay, integrationSand, neutral, neutralDark, personalRose, trackAi, trackDelivery, trackIntegration, trackPersonal, found "peach"` (or `"navy"`), exits 1 and writes nothing
 
 ### Requirement: Headline in a written image
-Every format that takes `pieces` but `icon` (cover, banner, linkedin-card, og, social, diagram) SHALL accept `headline` like any piece, checked against its parameters. Its group is written in the labels group, outside the outlined group, so its letters are never stroked, and the written SVG embeds the Source Serif 4 face its lines use ("Fonts embedded in every written image").
+Every format that takes `pieces` but `icon` (cover, banner, linkedin-card, og, social, diagram) SHALL accept `headline` like any piece, checked against its parameters. Its group is written in the labels group, outside the outlined group, so its letters are never stroked, and the written SVG embeds the IBM Plex Serif face its lines use ("Fonts embedded in every written image").
 
 #### Scenario: Title on the og image
 - **WHEN** an `og` spec with `background: "neutral"`, `signature: true` and one `headline` with `lines: ["Code that runs", "for the problem", "you have."]` and `size: 96` is built
-- **THEN** the written SVG is 1200×630, its `<style>` holds exactly one `@font-face`, `Source Serif 4` with `font-weight:100 900` and `font-style:normal`, and the `headline` group has no ancestor carrying a `stroke` attribute
+- **THEN** the written SVG is 1200×630, its `<style>` holds exactly one `@font-face`, `IBM Plex Serif` with `font-weight:100 900` and `font-style:normal`, and the `headline` group has no ancestor carrying a `stroke` attribute
 
 #### Scenario: Title on a diagram
 - **WHEN** a `diagram` spec holds one `headline` with `lines: ["States"]`
-- **THEN** the command writes the diagram, its `headline` group has no ancestor carrying a `stroke` attribute, and its `<style>` holds a `Source Serif 4` face at `100 900`
+- **THEN** the command writes the diagram, its `headline` group has no ancestor carrying a `stroke` attribute, and its `<style>` holds an `IBM Plex Serif` face at `100 900`
 
 #### Scenario: Headline from text tables
 - **WHEN** an `og` spec has `text` tables `en` and `pt`, each with `slogan` as an array of three lines, and one `headline` with `lines: "@slogan"`, built with `--lang pt`
