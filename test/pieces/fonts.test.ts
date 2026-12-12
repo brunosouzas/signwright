@@ -220,7 +220,7 @@ describe("Face weights", () => {
         text("e", { "font-family": MONO, "font-weight": 549 }),
         text("f", { "font-family": MONO, "font-weight": 550 }),
         text("g", { "font-family": MONO, "font-weight": 900 }),
-        text("h", { "font-weight": 549.5 }),
+        text("h", { "font-weight": "549.5" }),
         text("j", { "font-family": MONO, "font-weight": 549.5 }),
       ),
     );

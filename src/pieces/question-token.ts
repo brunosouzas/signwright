@@ -2,7 +2,7 @@
 // parameters"; change sdd-scene-pieces, design §4): the open question as an
 // object that travels in a scene or sits on a cover, in the v2 grammar of ADR
 // 0009. Its mark is exactly a `sheet` question row's (a white disc of radius 13
-// outlined at `outline.small`, a `?` at size 19 and weight heavy, baseline +7),
+// outlined at `outline.small`, a `?` at size 19 and weight bold, baseline +7),
 // because in the SDD scene the token travels into a sheet and becomes a row.
 //
 // Why a piece of its own: `countBadge` is a stackledger map sticker (its face is

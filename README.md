@@ -396,9 +396,9 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 
 | New or changed | What it does |
 |---|---|
-| `font.sans`, `font.mono`, `font.serif` | IBM Plex Sans, Mono and Serif first, as in `site.font.*`. A page or a scene that draws a piece in its own document loads these families; IBM Plex Sans is about 6% wider, so check the words that were tight |
+| `font.sans`, `font.mono`, `font.serif` | IBM Plex Sans, Mono and Serif first, as in `site.font.*`. A page or a scene that draws a piece in its own document loads these families; IBM Plex Sans and the titles of `headline` are about 6% wider, so check the words that were tight |
 | `embedFonts` | embeds IBM Plex; a tree whose text names a Source family gets no face, and its words fall back to the reader's fonts |
-| format `flow` | the boxes and the line breaks follow the widths of IBM Plex |
+| format `flow` | the boxes and the line breaks follow the widths of IBM Plex. A spec near the limits can now be refused (a wide drawing over 933, or a text that does not fit the standing one): shorten the word or use fewer columns |
 | `brand.<theme>.blocked` | `#A34A00`, `#FFA366`: text or a line in the blocked state; a check of the exact list of brand roles must add it |
 | `brand.<theme>.failure` | `#B3261E`, `#FF8080` (was `#A1124B`, `#FF6696`) |
 | `site.<theme>.link` | the text colour: the page must underline its links |
