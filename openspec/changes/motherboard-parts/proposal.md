@@ -12,20 +12,25 @@ the owner asked that they be standard, easy to reuse and always drawn the same w
 **BREAKING** for `./motion`, released together with 13n, 13p, 13r and 13s.
 
 - **The parts.** `Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory` and `Wait`, from
-  the [piece sheet](../../../docs/spikes/2026-12-11-motherboard-studio/piece-sheet.md), each with its name, its states and its sign.
+  the [piece sheet](../../../docs/spikes/2026-12-11-motherboard-studio/piece-sheet.md), each with its states and its sign, and its name where the sheet gives one.
 - **The mechanisms.** `Switch` (the trace that lifts) and `Door` (two plates that slide apart), drawn on the trace.
 - **All ten enter the module.** Today a piece waits for a second video. The sheet the owner approved becomes a second way
-  in: what it defines enters at once, so no scene draws its own version (design D1; the owner confirms this at G1).
+  in: what it defines enters at once, so no scene draws its own version (design D1, ADR 0024; the owner confirms this at G1).
 - **The board is 960 x 540**, the shape of a video frame, and fills it. Etched copper, capacitors and resistors replace the grid.
 - **The zones, their titles, the status band and the legend leave.** A part tells what it is and a sign tells its state. One
-  line of text under the parts, `StatusLine`, keeps the words of the band (the owner chooses from renders at G1).
+  line of text under the parts, `StatusLine`, keeps the band's main text; its label on the left (the pattern's name, or a title
+  in the home loop) has no place of its own (the owner chooses from renders at G1).
 - **Two trace weights instead of three.** The message's path is 7, a side trip and a track not yet lit are 4. The `ingress`
   role leaves: the plug already says who calls, and at 390 px wide today's weights almost disappear (the owner chooses from
   renders at G1).
 - **A trace can go back to idle** (`Builder.clear`), for the trace beyond an open switch or a closed door.
-- **The camera frames what it is given.** The application's chip is taller than the fixed frame of today, so a level fits its box.
+- **The camera keeps two levels.** `l1` is the whole board and `l3` the space between the caller and the system. `l2`, the whole
+  application, leaves: with its pins the chip is nearly as high as the board, and no scene uses it (design D8).
 - **The boxes' layout leaves:** `boardLayers`, `appFrame`, `appRow`, `edgeCard`, `messagingCards`, `PIECE`, `Pad`, `Zone`,
   `LayerZones`, `StatusAndLegend`, `baseLegend`. `PART` gives the sizes and `PLACE` the standard places.
+- **Props and colours leave with them:** `gridId` and `padding` of `BoardShell`; the `app` box of `Builder` and `cameraFor`; and from `COLORS`
+  `cardIdle`, `cardActive`, `border`, `zoneBorder`, `chipBorder`, `chipBg`, `screw`, `pageBoard` and `grid`. `body`, `line`, `soft`, `copper`, `fitting` and `white` enter.
+- **A latched stick holds every message in orange.** The sheet's parameter "which one is held" leaves: a message in a dead letter queue is blocked for as long as it is there.
 
 SW-402 (the board's family under Remotion) lost its cause in `one-type-family`; it closes with this change.
 
@@ -54,9 +59,9 @@ none
 ## Implicit requirements
 
 - **Errors and invalid input:** a requirement: a size outside the sheet's range, or a count a part cannot hold, throws a
-  `RangeError` that names the prop and the value ("Part sizes and refusals"). A background group out of range does the same.
+  `RangeError` that names the prop and the value ("Values a part refuses"). A background group out of range does the same.
 - **Limits:** a requirement: a queue draws five cells and stays full past five messages; a memory has two or three cells.
-  A name that is too long is not measured: the module has no font, and the owner sees the scene's stills.
+  The number of a message and the text of a cell have a longest length, because the mono face has one width. A name that is too long is not measured: the module has no font, and the owner sees the scene's stills.
 - **Repetition, idempotency, concurrency:** n/a: pure components and a pure timeline.
 - **Security:** n/a: no input from outside, no dependency added.
 - **Logs and observability:** n/a: nothing runs in production.
@@ -64,15 +69,17 @@ none
 
 ## Open questions
 
-For the owner, at G1, each with renders:
+For the owner, at G1, with the renders of the [board trial](../../../docs/spikes/2026-12-12-motherboard-board/):
 
-1. The board without zones, band and legend, with one status line (proposed), or with them.
+1. The board without zones, band and legend, with one status line (proposed), or with them. One line means the label the band
+   has today on its left leaves.
 2. Two trace weights (proposed), today's three, or the caller's trace thinner than the path.
 3. All ten parts and mechanisms in the module (proposed), or only those a second video already reuses.
 
 ## Documentation
 
-- `docs/circuit-board.md` (the grammar, rewritten), `docs/adr/0018` (what this change settled), `docs/adr/0015` and the index,
+- `docs/circuit-board.md` (the grammar, rewritten), `docs/adr/0024` (new: how a part enters the module; it supersedes that rule of
+  ADR 0015 and ADR 0018), `docs/adr/0018` (what this change settled), `docs/adr/0015` and the index,
   `docs/architecture.md`, `docs/roadmap.md` (13o), `README.md` ("Upgrading to 0.24.0", the `./motion` row), `AGENTS.md`
   (when a piece enters `src/brand/circuit/`).
 - Vault, after the merge: `10-personal/projects/signwright/` (`_index.md`, `changelog.md`, `roadmap.md`).

@@ -8,14 +8,15 @@ The drawings, states and limits of each part are the piece sheet's. This page ho
 unproved drawings out. These ten were proved in the studio, played as three stories and approved as a sheet, and SW-407
 redoes every published video, so the Dead Letter Channel scenes join the home loop in drawing a latched stick. Keeping the
 switch, the battery and the latched stick in their scenes would leave the drawings most worth copying outside the
-place they are copied from. The rule becomes: a second video, or a sheet the owner approved. Alternative: only the seven the
+place they are copied from. The rule becomes: a second video, or a sheet the owner approved. It contradicts ADR 0015 and
+ADR 0018, so it is a new record, ADR 0024. Alternative: only the seven the
 sheet's table gives to two videos; a scene would draw the other three by hand.
 
 **D2. The board is 960 x 540 and fills its parent.** The studio drew the parts on that size, and it is the video's frame, so
 a cable leaves the picture and not a margin. `BoardShell` loses `padding`, `gridId`, its border and its rounded corners.
 Alternative: 960 x 500 with a lower chip; the chip would lose the room its mechanism needs.
 
-**D3. No zones, band or legend.** Measured on the same scene (the renders of G1): the zones cut through the chip's pins and
+**D3. No zones, band or legend.** Measured on the same scene ([the trial's renders](../../../docs/spikes/2026-12-12-motherboard-board/)): the zones cut through the chip's pins and
 the cables, their titles and the legend are 4 to 5 px high at 390 px, and each repeats what a part, a name or a sign
 says. The words of the status band stay in `StatusLine`, 30 units high, about 12 px on a phone.
 
@@ -26,21 +27,28 @@ the question SW-411 inherited is closed.
 
 **D5. Part coordinates are the centre of the body.** The switch is the exception: its x, y is the contact it turns on.
 `PLACE` holds the studio's places (`flowY` 236, `callerX` 110, `externalX` 836, `statusX` 480, `statusY` 504), so two scenes
-put the caller, the system and the path in the same spot. Nothing places a part by itself: the boxes' row helper
-existed because every component was the same card.
+put the caller, the system and the path in the same spot. The chip and
+the sticks have no standard place: their size changes with the story. Nothing places a part by itself: the boxes' row
+helper existed because every component was the same card.
 
 **D6. `event` separates the fill from the sign.** ADR 0017 draws only the current event at full colour; afterwards the part
-keeps its sign. So a part takes its `state` and, while it is the event, `event`. A message, a switch and a latched stick's
-message are coloured for as long as they hold the state, as the sheet says.
+keeps its sign. So an application and a system take their `state` and, while it is the event, `event`. A message, a switch and
+the messages in a latched stick are coloured for as long as they hold the state, as the sheet says, and take no `event`.
 
 **D7. The signs and the Signature are copies.** The module may import only React, the tokens and itself. It already holds a
 copy of the Signature, and a test compares it with the piece; the five signs of `stateSign` get the same.
 
-**D8. The camera fits its box.** L2 and L3 framed a fixed 660 and 640 units; a chip 372 high with its pins does not fit in
-either. A level now frames its box plus 24 units on each side, at the board's shape, never narrower than 640 and never
-past the board. At these sizes the whole board already reads on a phone, so a scene may not need to zoom.
+**D8. The camera has two levels.** L2 framed the application in 660 x 344 units; the chip with its pins is 402 high, so a frame
+that holds it is nearly the board. No scene uses L2, and it leaves. L3 is the space between the plug and the port at their
+standard places, x 158 to 782, so it cuts neither, and its 351 units hold the studio's patterns (about 340 x 260). When a queue
+feeds the application, its stick reaches x 230 and L3 would cut it: that scene stays on the whole board, and the grammar
+says so. At these sizes the whole board reads on a phone.
 
-**D9. The Signature moves to the bottom left.** The second bundle of copper enters at the bottom right, and the background is
+**D9. The background is described, not free.** Groups have one start, one direction and one spacing, so two scenes that give the same
+numbers draw the same thing. The status line crosses the bottom copper past 39 characters, and a latched stick as low as the
+studio's (y 440) past 15: the grammar gives both limits, and the trial's story draws the stick at y 420.
+
+**D10. The Signature moves to the bottom left.** The second bundle of copper enters at the bottom right, and the background is
 never behind a name.
 
 ## Risks
