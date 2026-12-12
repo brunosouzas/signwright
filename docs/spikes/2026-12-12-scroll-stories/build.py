@@ -33,7 +33,7 @@ a{color:inherit;text-underline-offset:3px}code{font-family:"Source Code Pro",mon
 .pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:1120px;margin:0 auto;padding:24px}
 .pin .scene{width:min(100%,calc((100svh - 230px)*16/9));margin:0 auto}
 .caps{list-style:none;margin:0;padding:0;display:grid;font-size:clamp(21px,2.3vw,28px);font-weight:700;line-height:1.25;text-align:center}
-.js .caps li{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s}.js .caps li.on{opacity:1;visibility:visible}
+.js .caps li{grid-area:1/1;opacity:0;transition:opacity .2s}.js .caps li.on{opacity:1}
 .ticks{display:flex;gap:6px;justify-content:center}.ticks button{flex:0 1 56px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
 .ticks i{display:block;height:5px;border-radius:3px;background:linear-gradient(#F1EEE8,#F1EEE8) 0/calc(var(--f,0)*100%) 100% no-repeat #3B3834}
 html:not(.js) .ticks,html:not(.js) .skip,html:not(.js) [data-packet],html:not(.js) .scene [data-s]:not([data-s~="9"]){display:none}html:not(.js) .pin,html:not(.js) .scene{position:static!important}html:not(.js) .caps{text-align:left;list-style:decimal;padding-left:32px;font-size:20px;font-weight:400}
@@ -47,17 +47,19 @@ html:not(.js) .ticks,html:not(.js) .skip,html:not(.js) [data-packet],html:not(.j
 /* 3. index */
 .index{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.25fr);column-gap:64px;max-width:1240px;margin:32px auto 0;padding:0 24px;list-style:none}
 .item{display:contents}.q{grid-column:1;min-height:52vh;display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--line)}.q button{font:700 clamp(25px,2.8vw,34px)/1.15 "Source Sans 3",sans-serif;letter-spacing:-.01em;text-align:left;background:none;border:0;padding:8px 0;color:inherit;cursor:pointer}.q p{margin:8px 0;max-width:40ch}.q code{color:var(--accent);font-weight:700}
-.item figure{grid-column:2;grid-row:1/span 3;margin:0;position:sticky;top:max(24px,calc(50vh - 220px));align-self:start}.item svg{display:block;width:100%;height:auto;border-radius:16px}
+.item figure{grid-column:2;margin:0;align-self:center}.js .item figure{grid-row:1/span 3;position:sticky;top:max(24px,calc(50vh - 220px));align-self:start}.item svg{display:block;width:100%;height:auto;border-radius:16px}
 .js .q{opacity:.6;transition:opacity .2s}.js .on .q{opacity:1}.js .item figure{opacity:0;transition:opacity .25s}.js .item.on figure{opacity:1}
 
 @media(max-width:1000px){
  .walk{display:block;padding:0}.walk .scene{top:0;z-index:2;background:var(--bg);padding-bottom:12px}.walk .scene svg{border-radius:0}.walk section{margin:0 20px;min-height:64vh}
- .index{display:block}.item{display:block}.q{min-height:0;padding:24px 0 12px}.js .q,.js .item figure{opacity:1}.item figure{position:static;margin-bottom:24px}
+ .index{display:block}.item{display:block}.q{min-height:0;padding:24px 0 12px}.js .q,.js .item figure{opacity:1}.js .item figure,.item figure{position:static;margin-bottom:24px}
 }
 @media(max-width:760px){
  body{font-size:18px}.top span{display:none}
- .pin{padding:16px 0}.pin .scene{width:100%}.pin .scene svg{border-radius:0}.caps{padding:0 20px;min-height:110px}.ticks{padding:0 16px}
+ .pin{padding:16px 0}.pin .scene{width:min(100%,calc((100svh - 230px)*560/540))}.pin .scene svg{border-radius:0}.caps{padding:0 20px;min-height:110px}.ticks{padding:0 16px}
 }
+/* A window too low for the drawing and its words: no pin, the last drawing and every step in a list. */
+@media(max-height:520px){.js .pinned{height:auto}.pin{position:static;min-height:0}.pin .scene{width:min(100%,720px)}.js .caps{text-align:left;list-style:decimal;padding-left:32px;font-size:20px;font-weight:400}.js .caps li{grid-area:auto;opacity:1}.ticks,.skip{display:none!important}.walk .scene{position:static!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 
@@ -83,7 +85,7 @@ def data(sc):
 
 def pinned(sc, after):
     caps = "".join(f'<li>{x["caption"]}</li>' for x in sc.steps)
-    ticks = "".join(f'<button type="button" aria-label="Passo {i}"><i></i></button>' for i in range(1, len(sc.steps) + 1))
+    ticks = "".join(f'<button type="button" aria-label="Passo {i}: {x["caption"]}"><i></i></button>' for i, x in enumerate(sc.steps, 1))
     return f"""<div class="pinned" data-pin style="--n:{len(sc.steps)}"><a class="skip" href="#{after}">Pular a animação</a><div class="pin"><div class="scene">{live(sc)}</div><ol class="caps">{caps}</ol><div class="ticks">{ticks}</div></div>{data(sc)}</div>"""
 
 
@@ -99,7 +101,7 @@ PARTS = [
     (4, 4, "O NACK devolve a mensagem", ["Se o flow terminar com um erro propagado, a mensagem recebe um NACK e volta para a fila.", "O flow só decide isto: se confirma ou não cada mensagem."]),
     (5, 6, "O broker conta", ["Um NACK conta como uma tentativa de entrega sem sucesso. O limite é configurado na fila.", "No desenho são três tentativas, para caber. No Anypoint MQ o padrão é 10."]),
     (7, 8, "O desvio abre", ["Esgotadas as tentativas, quem move a mensagem é o broker.", "A aplicação Mule não escreve na DLQ."]),
-    (9, 9, "Guardada, fora do caminho", ["A fila de nota fiscal volta a andar. A mensagem continua guardada na DLQ, e quem cuida dela analisa e reprocessa."]),
+    (9, 9, "Guardada, fora do caminho", ["A mensagem saiu do caminho e continua guardada na DLQ. Quem cuida dela analisa e reprocessa."]),
 ]
 
 page("wiki.html", "Dead Letter Channel no Mule (protótipo)", "", f"""

@@ -2,7 +2,7 @@
    a scene is an inline SVG whose elements name the steps they belong to. */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 760px)'), stacked = matchMedia('(max-width: 1000px)');
+  const narrow = matchMedia('(max-width: 760px)'), stacked = matchMedia('(max-width: 1000px)'), low = matchMedia('(max-height: 520px)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const W = 960, H = 540, CROP = 560;
 
@@ -16,7 +16,7 @@
     const frame = now => {
       const dt = Math.min(then ? now - then : 16, 400);
       raf = 0;
-      if (!narrow.matches) { cam = null; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return; }
+      if (!narrow.matches || low.matches) { cam = null; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return; }
       const to = clamp(aim - CROP / 2, 0, W - CROP);
       cam = cam === null || still.matches ? to : cam + (to - cam) * (1 - Math.exp(-dt / 90));
       if (Math.abs(to - cam) < 0.5) cam = to;
@@ -25,7 +25,7 @@
       if (cam !== to) raf = requestAnimationFrame(frame);
     };
     const follow = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    narrow.addEventListener('change', follow);
+    narrow.addEventListener('change', follow); low.addEventListener('change', follow);
     return (k, p) => {
       if (still.matches) p = 1;
       const key = k + ':' + p.toFixed(3);
@@ -57,11 +57,12 @@
     const travel = () => box.offsetHeight - innerHeight;
     let now = 0;
     jobs.push(() => {
+      if (low.matches) { paint(n, 1); now = 0; return; }
       const r = box.getBoundingClientRect();
       const at = clamp(-r.top / travel(), 0, 0.9999) * n, k = Math.floor(at) + 1, f = at - k + 1;
       paint(k, clamp(f / 0.72, 0, 1));
       ticks.forEach((b, i) => b.style.setProperty('--f', i < k - 1 ? 1 : i === k - 1 ? f : 0));
-      if (k !== now) { now = k; caps.forEach((c, i) => c.classList.toggle('on', i === k - 1)); ticks.forEach((b, i) => b.toggleAttribute('aria-current', i === k - 1)); }
+      if (k !== now) { now = k; caps.forEach((c, i) => c.classList.toggle('on', i === k - 1)); ticks.forEach((b, i) => i === k - 1 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); }
     });
     ticks.forEach((b, i) => b.addEventListener('click', () => {
       const top = box.getBoundingClientRect().top + scrollY + travel() * ((i + 0.75) / n);

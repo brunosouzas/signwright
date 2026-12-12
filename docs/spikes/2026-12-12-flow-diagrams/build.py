@@ -17,7 +17,7 @@ main{max-width:928px;margin:0 auto;padding:0 24px 30vh}h1{font-size:clamp(32px,5
 svg{display:block;width:100%;height:auto}.tall{display:none}.phones{display:flex;gap:40px;flex-wrap:wrap;justify-content:center}.phones div{width:375px;padding:20px 16px;border:2px solid #D7D1C5;border-radius:28px}.phones .tall{display:block}
 .walk .pic{position:sticky;top:0;background:#F6F3EC;padding:16px 0;z-index:1}.walk section{min-height:62vh;padding-top:24px}.walk h3{font-size:24px;margin:0}
 .walk [data-n],.walk [data-e]{transition:opacity .25s}.walk .off{opacity:.16}
-@media(max-width:760px){.figure .wide,.walk .wide{display:none}.figure .tall,.walk .tall{display:block}main{padding:0 16px 30vh}.phones div{padding:0;border:0;width:100%}.walk .pic{height:58vh;overflow:hidden;padding:0}.walk .tall{transition:transform .25s ease-out}}
+@media(max-width:860px){.figure .wide,.walk .wide{display:none}.figure .tall,.walk .tall{display:block}main{padding:0 16px 30vh}.phones div{padding:0;border:0;width:100%}.walk .pic{height:58vh;overflow:hidden;padding:0}.walk .tall{transition:transform .25s ease-out}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 """
 JS = """
@@ -37,11 +37,6 @@ const run=()=>{
 let tick=0;const ask=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;run()})};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run();
 """
-OLD = pathlib.Path.home() / "code/personal/05-content/brunosouzas-content/writing"
-old = [HERE / "today-orders.svg", HERE / "today-dlq.svg"]
-for f, p in zip(old, ("projects/images/orders-api-delivery-pt.svg", "integration-patterns-in-mulesoft/images/dead-letter-channel-in-mulesoft-dlq-path-pt.svg")):
-    if (OLD / p).exists():
-        f.write_text((OLD / p).read_text())
 walk = "".join(f'<section><h3>{s["title"]}</h3><p>{s["text"]}</p></section>' for s in orders["story"])
 (HERE / "flow.html").write_text(f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diagramas de fluxo (teste)</title><style>{CSS}</style></head><body><div class="note">Teste: nada daqui está publicado.</div><main>
 <h1>Um arquivo, o diagrama inteiro</h1><p>Quem escreve diz as raias, as colunas e as ligações. O programa calcula tamanhos, posições e linhas.</p>

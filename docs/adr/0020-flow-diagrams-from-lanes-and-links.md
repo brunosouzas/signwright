@@ -2,13 +2,13 @@
 
 - Status: proposed; accepted by the owner's approval of its pull request. Built in its own change
 - Date: 2026-12-12
-- Amends: [ADR 0009](0009-one-piece-grammar.md) for body diagrams of a flow (line weight, lanes, icons); keeps [ADR 0004](0004-approved-article-is-the-source-of-truth.md) and [ADR 0017](0017-colour-roles-orange-is-a-state.md)
+- Amends: [ADR 0009](0009-one-piece-grammar.md) for body diagrams of a flow (line weight, lanes, icons, no rings behind); keeps [ADR 0004](0004-scenes-illustrate-published-articles.md) and [ADR 0017](0017-colour-roles-orange-is-a-state.md)
 
 ## Context
 
-A body diagram is a JSON spec whose every box, arrow and label has its coordinates written by hand: the two specs of the test carry 120 and 72 numbers. It is laid out once, 560 units wide, so on a phone its text shrinks to 6 to 8 px. 64 of the 72 published diagrams use only boxes, queues, stores, decisions and arrows.
+A body diagram is a JSON spec whose every box, arrow and label has its coordinates written by hand: the two specs of the test carry 120 and 72 numbers, positions and sizes included. It is laid out once, 560 units wide, so on a phone its text shrinks to 6 to 8 px. 64 of the 72 published diagrams use only boxes, containers, queues, stores, exchanges, decisions and arrows.
 
-The owner saw Archify's workflow diagram, liked it, and asked what we could do for ours. In Archify the author writes lanes, columns and links, and a program computes the geometry. The [test](../spikes/2026-12-12-flow-diagrams/) drew two published diagrams again that way, in our language. The owner adopted the model.
+The owner saw the workflow diagram of [Archify](https://github.com/tt-a1i/archify), liked it, and asked what we could do for ours. In Archify the author writes lanes, columns and links, and a program computes the geometry. The [test](../spikes/2026-12-12-flow-diagrams/) drew two published diagrams again that way, in our language. The owner adopted the model.
 
 ## Options considered
 
@@ -19,10 +19,10 @@ The owner saw Archify's workflow diagram, liked it, and asked what we could do f
 
 ## Decision
 
-1. **The spec says what, never where.** Lanes, nodes (lane, column, icon, name, second line, state), links (from, to, words, "goes back") and the main path. No coordinate, width or height. Text stays in one table per language.
-2. **One spec, two drawings.** A wide one, columns side by side, and a standing one for a phone, lanes stacked, whose text keeps its size. A name that does not fit breaks into two rows; nothing shrinks.
+1. **The spec says what, never where.** A title and a description that tells the whole flow, per language; lanes, nodes (lane, column, icon, name, second line, state), links (from, to, words, "goes back") and the main path. No coordinate, width or height. Text stays in one table per language.
+2. **One spec, two drawings.** A wide one, columns side by side, and a standing one for a phone, lanes stacked, whose text keeps its size: a name that does not fit breaks into two rows. The standing one takes over before the wide one's small text would show under 12 px.
 3. **The look.** White boxes with one thin ink outline and a line icon; lanes are neutral panels with a name; the main path is heavier than the other links; a link that goes back is dashed. No rings behind the drawing.
-4. **Colour only for a state**, as the sign of ADR 0017 on the box that holds it. A lane, an icon or a kind of box never has a colour.
+4. **Colour only for a state**, as the sign of ADR 0017 on whoever holds it. A queue does not hold a state, its message does: the last cell of the queue's icon takes the colour, with the sign beside it on white, as on the board. A lane or a kind of box never has a colour.
 5. **The words come from the approved text** (ADR 0004), the lanes' names and the links' words included.
 6. **The program checks its own drawing** and fails the build: words out of their box, words over words, words out of the frame, a link over a box it does not touch.
 7. **Steps are part of the spec, and optional.** The walking text of [ADR 0019](0019-scroll-behaviours.md) lights the nodes each step names.
@@ -36,9 +36,13 @@ Which drawing for which question:
 | Who calls whom over time; which states a thing goes through | The sequence and state pieces of today |
 | Any diagram in a draft | Mermaid, replaced when the text is approved |
 
+### Who decided what
+
+The owner adopted the model from the test page: lanes, columns and links in, our own drawing out, with the standing version. The rest is the agent's proposal, and approving this record confirms it: the checks, the description, when the standing drawing takes over, the state on the message of a queue, and the table of which drawing answers which question.
+
 ## Not decided here
 
-- The shapes of a decision and of a store, and the route of a link around a box in its way: the test has neither. The change that builds this has both before it ships.
+- The shapes of a decision, a store and an exchange, a container that is not a lane, and the route of a link around a box in its way: the test has none of them. The change that builds this has them before it ships.
 - How a page serves the two drawings (`<picture>` with two files, or one inline SVG): the change's design, with the site.
 - The icons: the test's are sketches; the change proposes the set and the owner chooses from renders.
 

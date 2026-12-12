@@ -1,5 +1,6 @@
 {
   "title": "Fluxo de entrega do mulesoft-orders-api",
+  "description": "Diagrama de fluxo. Um pull request de feature/* entra em main, que implanta em TEST. Criar release leva os pull requests escolhidos, sobre a última tag, para release/X.Y.Z, que implanta em UAT; um pull request de fix/* corrige um defeito achado em UAT. Release (Maven release) gera a tag vX.Y.Z, que implanta em UAT, passa por aprovação e implanta em PROD, seguido de um back-merge em main.",
   "lanes": [
     {"id": "main", "label": "main"},
     {"id": "release", "label": "branch de release"},
@@ -12,7 +13,7 @@
     {"id": "fix", "lane": "release", "col": 0, "icon": "branch", "label": "fix/*", "code": true},
     {"id": "release", "lane": "release", "col": 1, "icon": "branch", "label": "release/X.Y.Z", "code": true},
     {"id": "uat", "lane": "release", "col": 2, "icon": "server", "label": "UAT"},
-    {"id": "tag", "lane": "tag", "col": 1, "icon": "tag", "label": "vX.Y.Z", "code": true},
+    {"id": "tag", "lane": "tag", "col": 1, "icon": "tag", "label": "tag vX.Y.Z", "code": true},
     {"id": "uat2", "lane": "tag", "col": 2, "icon": "server", "label": "UAT"},
     {"id": "gate", "lane": "tag", "col": 3, "icon": "person", "label": "aprovação", "state": "test"},
     {"id": "prod", "lane": "tag", "col": 4, "icon": "server", "label": "PROD"}
@@ -24,7 +25,7 @@
     {"from": "main", "to": "release", "label": ["Criar release", "pull requests escolhidos, sobre a última tag"]},
     {"from": "fix", "to": "release", "label": ["PR"]},
     {"from": "release", "to": "uat"},
-    {"from": "release", "to": "tag", "label": ["Release", "Maven release, cria a tag"]},
+    {"from": "release", "to": "tag", "label": ["Release", "Maven release, a tag"]},
     {"from": "tag", "to": "uat2"},
     {"from": "uat2", "to": "gate"},
     {"from": "gate", "to": "prod"},

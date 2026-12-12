@@ -76,6 +76,9 @@ def fit(n, w):
 
 def node(n, x, y, w, h, main):
     out = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="12" fill="#FFFFFF" stroke="{INK}" stroke-width="{2.6 if main else 1.8}"/>'
+    held = n.get("state") and n["icon"] == "queue"  # ADR 0017, rule 3: the message in the queue has the state, not the queue
+    if held:
+        out += f'<path transform="translate({x+25:.1f} {y+h/2})" d="M3.5,-7 h6.5 v14 h-6.5 z" fill="{STATE[n["state"]][0]}"/>'
     out += f'<path transform="translate({x+25:.1f} {y+h/2})" d="{ICON[n["icon"]]}" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
     rows = fit(n, w)
     base = y + h / 2 + 6 - 10 * (len(rows) - 1) - (9 if n.get("sub") else 0)
@@ -86,7 +89,8 @@ def node(n, x, y, w, h, main):
     if n.get("state"):
         colour, sign = STATE[n["state"]]
         half = '<path d="M0,-5.5 A5.5,5.5 0 0 1 0,5.5 Z" fill="#121212"/><circle r="5.5" fill="none" stroke="#121212" stroke-width="2"/>'
-        out += f'<g transform="translate({x+w-6:.1f} {y+4:.1f})"><circle r="13" fill="{colour}" stroke="{INK}" stroke-width="2"/>' + (f'<path d="{sign}" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' if sign else half) + "</g>"
+        place = f"{x+35:.1f} {y+h/2-14:.1f}) scale(.6" if held else f"{x+w-6:.1f} {y+4:.1f}"
+        out += f'<g transform="translate({place})"><circle r="13" fill="{"#FFFFFF" if held else colour}" stroke="{INK}" stroke-width="2"/>' + (f'<path d="{sign}" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' if sign else half) + "</g>"
     return f'<g data-n="{n["id"]}">{out}</g>'
 
 
@@ -120,8 +124,13 @@ def caption(x, y, lines, anchor="start", wrap=None, halo=BG):
     return "".join(words(x, y + i * 18, s, S, w, c, anchor, halo=halo) for i, (s, w, c) in enumerate(rows)), len(rows)
 
 
+drawn = 0
+
+
 def svg(w, h, body, spec, kind):
-    return f'<svg class="{kind}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="{spec["title"]}">{body}</svg>'
+    global drawn
+    drawn += 1
+    return f'<svg class="{kind}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-labelledby="t{drawn} d{drawn}"><title id="t{drawn}">{spec["title"]}</title><desc id="d{drawn}">{spec["description"]}</desc>{body}</svg>'
 
 
 def prepare(spec):
@@ -218,7 +227,7 @@ def tall(spec, W=343):
             for e in home:
                 beside = into and width(into[-1]["label"]) + width(e["label"]) + 16 < w
                 top = y + 26 if beside else at
-                g, k = caption(x + w, top, e["label"], "end")
+                g, k = caption(x + w, top, e["label"], "end", wrap=w)
                 text += f'<g data-e="{e["from"]} {e["to"]}">{g}</g>'
                 at = max(at, top + 18 * k + 8)
             y = at - 8 if into or home else y + 22
