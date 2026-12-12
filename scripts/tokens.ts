@@ -249,12 +249,14 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "scene.pathGap": "dimension",
   "scene.pathWidth": "dimension",
   "scene.pathColor": "color",
-  // The trace weights of the Integration Circuit board, in board units of the
-  // 960 x 500 board (change circuit-motion, ADR 0015).
+  // The Integration Circuit board: its trace weights, in units of the 960 x 540
+  // board, and the two tones of its background (changes circuit-motion and
+  // motherboard-parts, ADR 0015, ADR 0018).
   "circuit.trace.idle": "dimension",
-  "circuit.trace.ingress": "dimension",
   "circuit.trace.flow": "dimension",
   "circuit.trace.branch": "dimension",
+  "circuit.board.copper": "color",
+  "circuit.board.fitting": "color",
 };
 
 // `surface`, `brand`, `map` and `site` are closed: they hold exactly their

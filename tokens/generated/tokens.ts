@@ -71,11 +71,14 @@ export const tokens = {
     "eyes": "#FFC98A"
   },
   "circuit": {
+    "board": {
+      "copper": "#1A1917",
+      "fitting": "#2A2825"
+    },
     "trace": {
-      "branch": 2.5,
-      "flow": 4.5,
-      "idle": 1.75,
-      "ingress": 2.5
+      "branch": 4,
+      "flow": 7,
+      "idle": 4
     }
   },
   "color": {

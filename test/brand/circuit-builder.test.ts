@@ -1,15 +1,14 @@
 // The circuit timeline engine (spec circuit-motion: "Timeline moves and lit
 // traces", "Timeline frames and state", "Parallel packets", "Camera moves in
-// the timeline"; change circuit-motion, task 2.3).
+// the timeline", "Trace back to idle"; changes circuit-motion, motherboard-parts).
 import { describe, expect, test } from "vitest";
-import { Builder, appFrame, appRow, boardLayers, cameraFor, L1_CAMERA, type Point, type TraceMap } from "../../src/brand/circuit/index.ts";
+import { Builder, cameraFor, L1_CAMERA, type Point, type TraceMap } from "../../src/brand/circuit/index.ts";
 
 type Live = { lit: boolean; lift?: number };
 type Id = "a" | "b";
 
-const app = appFrame(boardLayers(false).application);
-const { pattern } = appRow(app, 1, 1);
-const make = () => new Builder<string, Id, Live>("start", { a: 0, b: 0 }, { lit: false }, app, pattern);
+const pattern = { x: 292, y: 122, w: 340, h: 260 };
+const make = () => new Builder<string, Id, Live>("start", { a: 0, b: 0 }, { lit: false }, pattern);
 
 function onSegment(p: Point, a: Point, b: Point): boolean {
   const cross = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
@@ -77,6 +76,30 @@ describe("Timeline moves and lit traces", () => {
     const b = make();
     b.move([{ x: 0, y: 0 }, { x: 3, y: 0 }], 10);
     expect(b.frames).toHaveLength(4);
+  });
+});
+
+// Change motherboard-parts (SW-411), task 2.4; ADR 0018, behaviour rule 3.
+describe("Trace back to idle", () => {
+  test("The trace beyond an open switch", () => {
+    const b = make();
+    b.move(P1, 10, "a");
+    b.move(P2, 10, "b");
+    const before = structuredClone(b.frames);
+    b.clear("b");
+    b.hold(1);
+    expect(b.frames.at(-1)!.traces).toEqual({ a: 1, b: 0 });
+    expect(b.frames.slice(0, -1)).toEqual(before);
+  });
+
+  test("Lit again", () => {
+    const b = make();
+    b.move(P2, 10, "b");
+    b.clear("b");
+    const from = b.frames.length;
+    b.move(P2, 10, "b");
+    const values = b.frames.slice(from).map((frame) => frame.traces.b);
+    expect(values).toEqual([0.25, 0.5, 0.75, 1]);
   });
 });
 
@@ -159,7 +182,7 @@ describe("Parallel packets", () => {
 describe("Camera moves in the timeline", () => {
   test("Zoom while moving", () => {
     const b = make();
-    const l3 = cameraFor("l3", app, pattern);
+    const l3 = cameraFor("l3", pattern);
     b.aim("l3", 10);
     b.move([{ x: 0, y: 0 }, { x: 200, y: 0 }], 10);
     expect(b.frames).toHaveLength(20);
@@ -176,7 +199,7 @@ describe("Camera moves in the timeline", () => {
     const traces: TraceMap<Id> = { a: 0, b: 0 };
     const live: Live = { lit: false };
     const build = () => {
-      const b = new Builder<string, Id, Live>("start", traces, live, app, pattern);
+      const b = new Builder<string, Id, Live>("start", traces, live, pattern);
       b.move(P1, 10, "a");
       b.mark({ lit: true });
       b.hold(1);
@@ -189,9 +212,9 @@ describe("Camera moves in the timeline", () => {
 
   test("Aim over zero frames", () => {
     const b = make();
-    b.aim("l2", 3);
+    b.aim("l3", 3);
     b.hold(3);
-    expect(b.frames[2]!.camera).toEqual(cameraFor("l2", app, pattern));
+    expect(b.frames[2]!.camera).toEqual(cameraFor("l3", pattern));
     b.aim("l1", 0);
     b.hold(1);
     expect(b.frames[3]!.camera).toEqual(L1_CAMERA);

@@ -53,6 +53,9 @@ task 3.3 draws the stick at y 420.
 **D10. The Signature moves to the bottom left.** The second bundle of copper enters at the bottom right, and the background is
 never behind a name.
 
+**D11. A message's sign stands off its corner.** The sheet centres a sign on the corner. On a card as small as a message the disc
+then covers the number, as the trial showed, so it moves 6 right and 7 up. Agreed with the owner at G1.
+
 ## Risks
 
 - **The parts are redrawn from hand sketches.** The owner approves renders of every part and state, and of the three stories, before the pull request is ready.

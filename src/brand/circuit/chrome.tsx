@@ -1,146 +1,72 @@
-// The board's chrome: the board with its grid and screws, the layer zones, pads,
-// and the status band with its legend. Text uses the token font stacks; the scene
-// loads the web fonts (ADR 0016), so this module imports no font loader.
+// The board's chrome: the board with its background, the Signature, and the
+// status line. Text uses the token font stacks; the scene loads the web fonts
+// (ADR 0016), so this module imports no font loader.
 import type { ReactNode } from "react";
 import { tokens } from "../../../tokens/generated/tokens.ts";
 import { viewBoxOf, type CameraRect } from "./camera.ts";
-import type { BoardLayers, Box } from "./layout.ts";
-import { COLORS, STROKE } from "./tokens.ts";
+import { BOARD, PLACE } from "./layout.ts";
+import { COLORS } from "./tokens.ts";
 
-const mono = tokens.font.mono;
+const c = COLORS;
+const { mono, weightBold } = tokens.font;
 
-export type PadTone = "idle" | "lit" | "ok" | "warn" | "err";
+/** `x`, `y` is the centre of the group's first item. */
+export type GroundGroup = { x: number; y: number; count: number };
 
-/** A 10 x 10 pad where a trace meets a component. */
-export function Pad({ x, y, tone = "idle" }: { x: number; y: number; tone?: PadTone }) {
-  const c = COLORS;
-  const stroke = { idle: c.chipBorder, lit: c.lit, ok: c.ok, warn: c.warn, err: c.err }[tone];
-  return <rect x={x - 5} y={y - 5} width="10" height="10" rx="2" fill={c.board} stroke={stroke} strokeWidth="2" />;
+/** The background of a scene: the copper it keeps (both bundles by default) and its groups of fittings. */
+export type Ground = {
+  copper?: readonly ("top" | "bottom")[];
+  /** A row to the right, 44 apart: 2 to 6. */
+  capacitors?: readonly GroundGroup[];
+  /** Pairs, one 20 under the other, each pair 48 to the right: 2, 4 or 6. */
+  resistors?: readonly GroundGroup[];
+};
+
+/** Five etched lines with 45 degree bends: in from the top edge and away to the right. */
+const COPPER = [0, 1, 2, 3, 4].map((i) => `M ${60 + i * 14} 0 V ${26 + i * 6} L ${100 + i * 14} ${66 + i * 6} H ${330 - i * 10}`);
+
+function checkGroup(name: string, { count }: GroundGroup, counts: readonly number[]): void {
+  if (!counts.includes(count)) throw new RangeError(`BoardShell: a group of ${name} has ${counts.join(", ")} items, found ${String(count)}`);
 }
 
-/** A layer of the board: its outline, title and optional subtitle. */
-export function Zone({ box, title, subtitle }: { box: Box; title: string; subtitle?: string }) {
-  const c = COLORS;
+function Capacitor({ x, y }: { x: number; y: number }) {
   return (
-    <g>
-      <rect x={box.x} y={box.y} width={box.w} height={box.h} rx="10" fill="none" stroke={c.zoneBorder} strokeWidth="1.2" />
-      {title ? (
-        <text x={box.x + 12} y={box.y + 20} fill={c.text} fontSize="11" fontWeight="700" letterSpacing="1">
-          {title}
-        </text>
-      ) : null}
-      {subtitle ? (
-        <text x={box.x + 12} y={box.y + 33} fill={c.muted} fontSize="7">
-          {subtitle}
-        </text>
-      ) : null}
+    <g data-ground="capacitor" transform={`translate(${x} ${y})`}>
+      <circle r="17" fill={c.board} stroke={c.fitting} strokeWidth="4" />
+      <path d="M -12 12 A 17 17 0 0 0 12 12 Z" fill={c.fitting} />
     </g>
   );
 }
 
-/**
- * The board, framed by a camera, in a `div` that fills its parent (position absolute,
- * inset 0). `gridId` names the grid pattern; it must be unique on the page.
- */
-export function BoardShell({
-  gridId,
-  camera,
-  padding = "3.5%",
-  children,
-}: {
-  gridId: string;
-  camera?: CameraRect;
-  /** Space around the board inside the frame. */
-  padding?: string;
-  children?: ReactNode;
-}) {
-  const c = COLORS;
+function Resistor({ x, y }: { x: number; y: number }) {
   return (
-    <div
-      style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: c.pageBoard,
-        justifyContent: "center",
-        alignItems: "center",
-        padding,
-        boxSizing: "border-box",
-      }}
-    >
-      <svg
-        viewBox={viewBoxOf(camera)}
-        width="100%"
-        height="100%"
-        preserveAspectRatio="xMidYMid meet"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ display: "block", fontFamily: mono }}
-      >
-        <defs>
-          <pattern id={gridId} width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke={c.grid} strokeOpacity="0.45" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect x="8" y="8" width="944" height="484" rx="16" fill={c.board} stroke={c.border} strokeWidth="2" />
-        <rect x="8" y="8" width="944" height="484" rx="16" fill={`url(#${gridId})`} />
-        {(
-          [
-            [28, 28],
-            [932, 28],
-            [28, 472],
-            [932, 472],
-          ] as const
-        ).map(([cx, cy], i) => (
-          <g key={i}>
-            <circle cx={cx} cy={cy} r="7" fill={c.board} stroke={c.screw} strokeWidth="2.5" />
-            <circle cx={cx} cy={cy} r="2" fill={c.screw} />
-          </g>
-        ))}
-        {children}
-      </svg>
-    </div>
+    <g data-ground="resistor" transform={`translate(${x} ${y})`}>
+      <rect x="-16" y="-6" width="32" height="12" rx="2" fill={c.board} stroke={c.fitting} strokeWidth="3" />
+      <path d="M -16 -6 h 8 v 12 h -8 Z M 8 -6 h 8 v 12 h -8 Z" fill={c.fitting} />
+    </g>
   );
 }
 
-export type LegendItem = { kind: "line" | "bar" | "square" | "dot"; color: string; label: string };
-
-/**
- * The legend every board starts from: the trace weights (`ingress` line, `flow` bar),
- * the message and success, without the labels in `omit`. A layer has no colour, so it
- * has no item: its zone carries its name.
- */
-export function baseLegend(omit: string[] = []): LegendItem[] {
-  const c = COLORS;
-  const items: LegendItem[] = [
-    { kind: "line", color: c.lit, label: "ingress" },
-    { kind: "bar", color: c.lit, label: "flow" },
-    { kind: "dot", color: c.lit, label: "message" },
-    { kind: "square", color: c.ok, label: "success" },
-  ];
-  return items.filter((item) => !omit.includes(item.label));
-}
-
-/** Mono 9 advance, used to place legend items one after another. */
-const LEGEND_CHAR = 5.4;
-
-function LegendMark({ item }: { item: LegendItem }) {
-  switch (item.kind) {
-    case "line":
-      return <line x1="0" y1="0" x2="14" y2="0" stroke={item.color} strokeWidth={STROKE.ingress} strokeLinecap="round" />;
-    case "bar":
-      return <line x1="0" y1="0" x2="14" y2="0" stroke={item.color} strokeWidth={STROKE.flow} strokeLinecap="round" />;
-    case "dot":
-      return <circle cx="3.5" cy="0" r="3.5" fill={item.color} />;
-    default:
-      return <rect x="0" y="-4" width="7" height="7" rx="1" fill="none" stroke={item.color} strokeWidth="1.5" />;
-  }
+function Background({ copper = ["top", "bottom"], capacitors = [], resistors = [] }: Ground) {
+  for (const group of capacitors) checkGroup("capacitors", group, [2, 3, 4, 5, 6]);
+  for (const group of resistors) checkGroup("resistors", group, [2, 4, 6]);
+  const items = (count: number) => Array.from({ length: count }, (_, i) => i);
+  return (
+    <g data-element="ground">
+      {(["top", "bottom"] as const)
+        .filter((bundle) => copper.includes(bundle))
+        .map((bundle) => (
+          <g key={bundle} transform={bundle === "bottom" ? `rotate(180 ${BOARD.w / 2} ${BOARD.h / 2})` : undefined}>
+            {COPPER.map((d) => (
+              <path key={d} data-ground="copper" d={d} stroke={c.copper} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            ))}
+          </g>
+        ))}
+      {capacitors.flatMap(({ x, y, count }, g) => items(count).map((i) => <Capacitor key={`${g}-${i}`} x={x + i * 44} y={y} />))}
+      {resistors.flatMap(({ x, y, count }, g) => items(count).map((i) => <Resistor key={`${g}-${i}`} x={x + Math.floor(i / 2) * 48} y={y + (i % 2) * 20} />))}
+      {[28, BOARD.w - 28].flatMap((x) => [28, BOARD.h - 28].map((y) => <circle key={`${x}-${y}`} data-ground="hole" cx={x} cy={y} r="11" stroke={c.fitting} strokeWidth="5" />))}
+    </g>
+  );
 }
 
 /**
@@ -152,71 +78,42 @@ const SIGNATURE = {
   moon: { cx: 8, cy: 4.4, r: 3.35 },
 } as const;
 
-/** The status band (a label and a status) and the legend under it, signed in the corner. */
-export function StatusAndLegend({
-  layers,
-  left,
-  center,
-  centerColor,
-  centerFontSize = 11,
-  centerX = 200,
-  legend,
-}: {
-  layers: BoardLayers;
-  left: string;
-  center: string;
-  centerColor: string;
-  centerFontSize?: number;
-  centerX?: number;
-  /** Legend items in order; defaults to `baseLegend()`. */
-  legend?: LegendItem[];
-}) {
-  const c = COLORS;
-  const items = legend ?? baseLegend();
-  let x = 0;
-  const placed = items.map((item) => {
-    const at = x;
-    const markW = item.kind === "line" || item.kind === "bar" ? 14 : 7;
-    x += markW + 5 + item.label.length * LEGEND_CHAR + 12;
-    return { item, at, markW };
-  });
+/**
+ * The board, framed by a camera, in a `div` that fills its parent (position absolute, inset 0).
+ * It draws the background and the Signature, then the scene. Keep a group of the background
+ * off the parts, the names, the traces and the Signature (x 52 to 80, y 498 to 526).
+ */
+export function BoardShell({ camera, ground = {}, children }: { camera?: CameraRect; ground?: Ground; children?: ReactNode }) {
   return (
-    <g>
-      <rect x="36" y={layers.statusY} width="888" height="36" rx="6" fill={c.cardIdle} stroke={c.border} strokeWidth="1.2" />
-      <text x="52" y={layers.statusY + 22} fill={c.muted} fontSize="11" style={{ fontFamily: mono }}>
-        {left}
-      </text>
-      <text x={centerX} y={layers.statusY + 18 + Math.round(centerFontSize / 3)} fill={centerColor} fontSize={centerFontSize} fontWeight="700" style={{ fontFamily: mono }}>
-        {center}
-      </text>
-      <g transform="translate(52, 472)" style={{ fontFamily: mono }}>
-        {placed.map(({ item, at, markW }) => (
-          <g key={item.label} transform={`translate(${at}, 0)`}>
-            <LegendMark item={item} />
-            <text x={markW + 5} y="4" fill={c.muted} fontSize="9">
-              {item.label}
-            </text>
+    <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", backgroundColor: c.board }}>
+      <svg
+        viewBox={viewBoxOf(camera)}
+        width="100%"
+        height="100%"
+        preserveAspectRatio="xMidYMid meet"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        style={{ display: "block", fontFamily: mono }}
+      >
+        <Background {...ground} />
+        <g transform="translate(52, 498)">
+          <g transform="scale(0.875)">
+            <path d={SIGNATURE.letter} fill={c.text} fillRule="evenodd" />
+            <circle cx={SIGNATURE.moon.cx} cy={SIGNATURE.moon.cy} r={SIGNATURE.moon.r} fill={c.text} />
           </g>
-        ))}
-      </g>
-      <g transform="translate(892, 458)">
-        <g transform="scale(0.875)">
-          <path d={SIGNATURE.letter} fill={c.text} fillRule="evenodd" />
-          <circle cx={SIGNATURE.moon.cx} cy={SIGNATURE.moon.cy} r={SIGNATURE.moon.r} fill={c.text} />
         </g>
-      </g>
-    </g>
+        {children}
+      </svg>
+    </div>
   );
 }
 
-/** The layer zones of a board: Ingress, Application, Systems and, when shown, Messaging. */
-export function LayerZones({ layers }: { layers: BoardLayers }) {
+/** One line of text under the parts: what is going on. A state's words take its colour. */
+export function StatusLine({ text, color = c.text }: { text: string; color?: string }) {
+  if (text === "") return null;
   return (
-    <g>
-      <Zone box={layers.ingress} title="INGRESS" />
-      <Zone box={layers.application} title="APPLICATION" />
-      <Zone box={layers.systems} title="SYSTEMS" />
-      {layers.messaging && <Zone box={layers.messaging} title="MESSAGING" />}
-    </g>
+    <text x={PLACE.statusX} y={PLACE.statusY} textAnchor="middle" fill={color} fontSize="30" fontWeight={weightBold} style={{ fontFamily: mono }}>
+      {text}
+    </text>
   );
 }

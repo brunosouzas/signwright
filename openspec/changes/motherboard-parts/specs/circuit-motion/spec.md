@@ -185,7 +185,7 @@ The module SHALL export `StateSign` (`kind`, `x`, `y`), which draws the five sig
 - **THEN** the shapes, widths and colours are equal
 
 ### Requirement: Message
-`Message` SHALL draw a white card with ink lines, or, with its `number` (one to three characters, in ink, 24 units, the mono face), a numbered card. With `state="blocked"` the card is `blocked` for as long as it holds the state, with the ❚❚ sign on its top right corner; with `state="returning"` it stays white with the ↩ sign there. It takes no other state or colour.
+`Message` SHALL draw a white card with ink lines, or, with its `number` (one to three characters, in ink, 24 units, the mono face), a numbered card. With `state="blocked"` the card is `blocked` for as long as it holds the state, with the ❚❚ sign; with `state="returning"` it stays white with the ↩ sign. Either sign is centred 6 right of and 7 above its top right corner, clear of the number. It takes no other state or colour.
 
 #### Scenario: A message and a numbered one
 - **WHEN** `Message` is rendered with no number, then with `number="42"`

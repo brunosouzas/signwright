@@ -56,18 +56,16 @@ export class Builder<B, K extends string, L extends object> {
   private camTo: CameraRect = { ...L1_CAMERA };
   private camSpan = 0;
   private camStep = 0;
-  private readonly app: Box;
   private readonly pattern: Box;
 
   /**
-   * `app` and `pattern` are the boxes the camera frames at L2 and L3. `traces` and `live` are
-   * copied, so a scene may build its timeline twice from the same starting objects.
+   * `pattern` is the box the camera frames at L3. `traces` and `live` are copied, so a scene
+   * may build its timeline twice from the same starting objects.
    */
-  constructor(beat: B, traces: TraceMap<K>, live: L, app: Box, pattern: Box) {
+  constructor(beat: B, traces: TraceMap<K>, live: L, pattern: Box) {
     this.beat = beat;
     this.traces = { ...traces };
     this.live = { ...live };
-    this.app = app;
     this.pattern = pattern;
   }
 
@@ -87,7 +85,7 @@ export class Builder<B, K extends string, L extends object> {
       throw new RangeError(`Builder.aim: frames must be a finite number of 0 or more, found ${String(frames)}`);
     }
     this.camFrom = this.camera;
-    this.camTo = cameraFor(level, this.app, this.pattern);
+    this.camTo = cameraFor(level, this.pattern);
     this.camSpan = Math.max(1, frames);
     this.camStep = 0;
   }
@@ -118,9 +116,17 @@ export class Builder<B, K extends string, L extends object> {
     for (let i = 0; i < frames; i++) this.push(this.packet);
   }
 
-  /** Light a trace to at least `value`; a lit trace never dims. */
+  /** Light a trace to at least `value`; only `clear` dims one. */
   light(id: K, value: number) {
     this.traces[id] = Math.max(this.traces[id] ?? 0, value);
+  }
+
+  /**
+   * Put traces back to idle from the next frame on: the trace beyond an open switch or a closed
+   * door, because a lit trace says the message can pass. Every other trace stays lit.
+   */
+  clear(...ids: K[]) {
+    for (const id of ids) this.traces[id] = 0;
   }
 
   /**

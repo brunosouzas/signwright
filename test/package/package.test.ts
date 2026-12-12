@@ -231,13 +231,15 @@ describe("Installed package", () => {
     const out = run("node", ["--input-type=module", "-e", `
       import { createElement } from "react";
       import { renderToStaticMarkup } from "react-dom/server";
-      import { STROKE, Trace } from "${NAME}/motion";
+      import { Queue, STROKE, Trace } from "${NAME}/motion";
       const markup = renderToStaticMarkup(createElement("svg", null, createElement(Trace, { points: [{ x: 0, y: 0 }, { x: 10, y: 0 }], role: "flow", progress: 1 })));
-      console.log(JSON.stringify({ flow: STROKE.flow, markup }));
+      const queue = renderToStaticMarkup(createElement("svg", null, createElement(Queue, { x: 200, y: 200, messages: 2 })));
+      console.log(JSON.stringify({ flow: STROKE.flow, markup, queue }));
     `], consumerDir);
-    const { flow, markup } = JSON.parse(out);
-    expect(flow).toBe(4.5);
-    expect(markup).toMatch(/<path [^>]*stroke-width="4.5"/);
+    const { flow, markup, queue } = JSON.parse(out);
+    expect(flow).toBe(7);
+    expect(markup).toMatch(/<path [^>]*stroke-width="7"/);
+    expect(queue.match(/data-cell=/g)).toHaveLength(5);
   });
 
   test("The type declarations compile in a TypeScript consumer", () => {

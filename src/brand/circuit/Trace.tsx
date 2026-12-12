@@ -3,7 +3,8 @@
 import { revealedPath, type Point } from "./path.ts";
 import { COLORS, STROKE } from "./tokens.ts";
 
-export type TraceRole = "ingress" | "flow" | "branch";
+/** `flow` is the message's path, `branch` a side trip back to it. */
+export type TraceRole = "flow" | "branch";
 
 export type TraceProps = {
   points: Point[];

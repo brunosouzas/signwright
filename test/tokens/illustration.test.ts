@@ -330,13 +330,14 @@ describe("Required circuit tokens", () => {
     expect(problemsOf(sourceWith(remove("circuit.trace.flow")))).toEqual(["circuit.trace.flow: missing required token (type dimension)"]);
   });
   test("Circuit token with the wrong type", () => {
-    const result = buildFromText(JSON.stringify(sourceWith(set("circuit.trace.idle", token(1.75, "number")))));
+    const result = buildFromText(JSON.stringify(sourceWith(set("circuit.trace.idle", token(4, "number")))));
     expect(result.ok).toBe(false);
-    expect(problemsOf(sourceWith(set("circuit.trace.idle", token(1.75, "number"))))).toEqual(["circuit.trace.idle: expected type dimension, found number"]);
+    expect(problemsOf(sourceWith(set("circuit.trace.idle", token(4, "number"))))).toEqual(["circuit.trace.idle: expected type dimension, found number"]);
   });
   test("Circuit values", () => {
-    expect(tokens.circuit.trace).toEqual({ idle: 1.75, ingress: 2.5, flow: 4.5, branch: 2.5 });
+    expect(tokens.circuit).toEqual({ trace: { idle: 4, flow: 7, branch: 4 }, board: { copper: "#1A1917", fitting: "#2A2825" } });
     const css = readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8");
-    expect(css).toContain("--ds-circuit-trace-flow: 4.5px;");
+    expect(css).toContain("--ds-circuit-trace-flow: 7px;");
+    expect(css).toContain("--ds-circuit-board-copper: #1A1917;");
   });
 });
