@@ -234,6 +234,16 @@
       "$type": "dimension",
       "$description": "First ring radius; a cover spec may set its own."
     },
+    "traceWidth": {
+      "$value": 5,
+      "$type": "dimension",
+      "$description": "Line of a trace, the board's copper behind a mark (a cover spec's `traces`), in the background's ring colour."
+    },
+    "tracePadRadius": {
+      "$value": 8,
+      "$type": "dimension",
+      "$description": "Pad at the end of a trace."
+    },
     "signatureMargin": {
       "$value": 24,
       "$type": "dimension"

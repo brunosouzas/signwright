@@ -34,6 +34,17 @@ The source SHALL define these `color` tokens: `illustration` codePanel, textBar,
 - **WHEN** a source has the five illustration tokens and no `illustration.accent`, `illustration.healthyShade` or `illustration.transitionalShade`
 - **THEN** the build accepts it
 
+### Requirement: Required cover tokens
+The source SHALL define `cover` width, height, pillHeight, labelSize, ringStep, ringWidth, ringRadius, traceWidth, tracePadRadius (`dimension`) and labelWeight (`fontWeight`). A missing one, or one with another type, is an error. Values: 800, 420, 36, 19, 28, 2, 90, 5, 8 and 700 (Source Sans 3 ships no static 800).
+
+#### Scenario: Cover token with the wrong type
+- **WHEN** `cover.labelWeight` is declared `dimension`
+- **THEN** the build fails, naming `cover.labelWeight` and the expected type `fontWeight`, and writes no file
+
+#### Scenario: Measured cover values
+- **WHEN** the build runs on the repository's source
+- **THEN** `tokens.ts` exports `tokens.cover.width` 800, `height` 420, `pillHeight` 36, `labelSize` 19, `ringStep` 28, `ringWidth` 2, `ringRadius` 90, `traceWidth` 5, `tracePadRadius` 8 and `labelWeight` 700
+
 ### Requirement: Brand colour roles
 The source SHALL define a `brand` group with exactly the entries `light` and `dark`, each with exactly `bg`, `cardBg`, `text`, `textMuted`, `border`, `borderStrong`, `success`, `warning`, `blocked`, `failure`, `trackIntegration`, `trackDelivery`, `trackAi`, `trackPersonal`, `stackledgerAccent`, `tenavuAccent` (`color`). A missing or extra entry, a wrong type, or another theme than `light` and `dark` is an error naming the path.
 

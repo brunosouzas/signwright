@@ -25,7 +25,9 @@ every signed image. Orange now means blocked (ADR 0017), so the ✓ of `audit` i
 - **The old orange leaves:** the tokens `illustration.accent`, `brand.<theme>.accent` and `brand.<theme>.accentText` are
   removed, and the heart of the emote `liked` is ink.
 - **The circuit board is signed by the Signature**, not by a `b` typed on a square.
-- The examples follow: `linkedin-banner` has the chip where Mira stood, `og-headline` draws the Part, and the
+- **Traces, a second ground for an image:** `traces` in place of `rings` draws the lines of a board behind a Part. The owner
+  asked for it on the renders: rings read as radio waves and do not suit a chip. Covers keep their rings.
+- The examples follow: `linkedin-banner` has the chip where Mira stood, `og-headline` draws the Part, both on traces, and the
   description of `dead-letter-path` says that the line to the DLQ is solid, as drawn (it said dashed). This last one is a
   correction found while reading the fixtures; no ADR asks for it.
 
@@ -38,8 +40,8 @@ none
 ### Modified Capabilities
 
 - `illustration-pieces`: the marks in two forms, the old orange gone, the cast removed, the catalogue of 61 pieces.
-- `cover-cli`: the signature, the avatar, the favicon, the sign on an avatar, and the specs that named a character.
-- `design-tokens`: the parent accent roles leave; stackledger's accent changes.
+- `cover-cli`: the traces, the signature, the avatar, the favicon, the sign on an avatar, and the specs that named a character.
+- `design-tokens`: the parent accent roles leave; stackledger's accent changes; the traces' two measures.
 - `circuit-motion`: the mark in the board's corner.
 
 ## Out of scope
@@ -55,7 +57,7 @@ none
 - **Errors and invalid input:** an unknown `form`, a `sign` on the Signature or on another brand, and a Part under 24
   units are `RangeError`s naming the parameter; in a spec, the same words at the JSON path. A spec that names a character
   or a token that left is refused as an unknown piece or token, and nothing is written.
-- **Limits:** a Part from `scale` 0.75. The upper limit of `scale`, 20, stays.
+- **Limits:** 1 to 60 traces of 2 to 40 points, within ±10000. A Part from `scale` 0.75. The upper limit of `scale`, 20, stays.
 - **Repetition, idempotency, concurrency:** n/a: pure functions and static data.
 - **Security:** n/a: no new input, no new dependency.
 - **Logs and observability:** n/a: the commands' messages are the existing ones.

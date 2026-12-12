@@ -39,10 +39,54 @@ Every format that takes `pieces` but `icon` SHALL accept `questionToken` and `ke
 - **WHEN** a cover spec holds `{ "piece": "mira", "x": 100, "y": 300 }`
 - **THEN** `pieces[0].piece` is reported as `unknown piece "mira"`, listing the 61 piece names, the command exits 1 and writes nothing
 
+### Requirement: Traces behind a mark
+A `cover`, `banner`, `linkedin-card`, `og`, `linkedin-banner` or `social` spec SHALL take `traces` in place of `rings`: the copper of a board, drawn in the rings' layer and clipped like them. Each trace is a line through its `points`, in the background's ring colour at `cover.traceWidth`, with round caps and joins. With `pad: true` it ends in a circle of `cover.tracePadRadius` at its last point, stroked like the line and filled with the background. Pads are drawn after every line.
+
+#### Scenario: Traces drawn
+- **WHEN** an `og` spec with `background: "trackIntegration"` has `traces` `[{ "points": [[0, 100], [100, 100], [150, 150]], "pad": true }, { "points": [[300, 0], [300, 80]] }]`
+- **THEN** the frame's clipped group holds the paths `M0 100 L100 100 L150 150` and `M300 0 L300 80`, stroked `#E3AB84` at 5, then one circle at (150, 150) of radius 8 filled `#F7C6A1`, and no ring
+
+#### Scenario: Traces under the pieces
+- **WHEN** a `banner` spec has `traces` and a `pill`
+- **THEN** the traces come before the outlined group
+
+### Requirement: Rings or traces
+A spec of those formats SHALL have `rings` or `traces`, not both: with both, `traces` is reported as "rings or traces, not both"; with neither, `rings` is reported as before. A `diagram`, `icon`, `favicon` or `avatar` spec SHALL refuse `traces` with "not used by the <format> format".
+
+#### Scenario: Both grounds
+- **WHEN** a cover spec has valid `rings` and valid `traces`
+- **THEN** only `traces` is reported, as "rings or traces, not both", the command exits 1 and writes nothing
+
+#### Scenario: Neither ground
+- **WHEN** a cover spec has neither
+- **THEN** `rings` is reported as "missing or not an object (expected cx, cy and an optional radius)"
+
+#### Scenario: Traces refused by the other formats
+- **WHEN** a `diagram`, an `icon`, a `favicon` and an `avatar` spec have `traces`
+- **THEN** each run reports `traces` as "not used by the <format> format" and writes nothing
+
+### Requirement: Trace keys
+`traces` SHALL be an array of 1 to 60 objects with `points`, 2 to 40 pairs of numbers within ±10000, and an optional boolean `pad`. Each step between two points is horizontal, vertical or at 45°, within 0.01, and has a length. Every problem is reported at its JSON path, and a `color` as "unknown parameter: the trace colour comes from the background".
+
+#### Scenario: Traces that are not traces
+- **WHEN** a cover spec has `traces: []`, then `traces: [1, { "points": [[0, 0]] }, { "points": [[0, 0], [1, "a"]], "pad": 1, "color": "color.ink" }]`
+- **THEN** the first run reports `traces` as "expected 1 to 60 traces", and the second reports `traces[0]` as "expected an object with points and an optional pad", `traces[1].points` as "expected 2 to 40 points", `traces[2].color`, `traces[2].pad` as "expected true or false" and `traces[2].points[1]` as "expected [x, y], two numbers from -10000 to 10000"
+
+#### Scenario: A bend off the grid
+- **WHEN** a trace has `points` `[[0, 0], [100, 0], [150, 20], [150, 20]]`
+- **THEN** `points[2]` and `points[3]` are reported as "a trace runs straight or at 45 degrees from the point before"
+
+### Requirement: The mark's images stand on traces
+`og-headline` and `linkedin-banner`, the fixtures whose subject is a Part, SHALL stand it on `traces`, not on `rings`, and every pin of the chip SHALL have one trace that starts at its end.
+
+#### Scenario: A trace at every pin
+- **WHEN** the test reads the two specs
+- **THEN** neither has `rings`, and the first points of the first twelve traces are the twelve pin ends of the chip at the symbol's `x`, `y` and `scale`, within 0.01
+
 ## MODIFIED Requirements
 
 ### Requirement: Cover spec format
-A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (non-empty strings), optional `format` (`cover`, `banner`, `diagram`, `icon`, `favicon`, `linkedin-card`, `og`, `avatar`, `linkedin-banner`, `social`, `flow`; default `cover`) and the keys its format allows: `background`, `rings` (`cx`, `cy`, optional `radius`), `pieces`, `custom`, `customAt`, `height`, `text`, `signature`, `brand`, `sign`. `flow` has its own ("Flow spec keys"). Any other key is an error.
+A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (non-empty strings), optional `format` (`cover`, `banner`, `diagram`, `icon`, `favicon`, `linkedin-card`, `og`, `avatar`, `linkedin-banner`, `social`, `flow`; default `cover`) and the keys its format allows: `background`, `rings` (`cx`, `cy`, optional `radius`), `traces`, `pieces`, `custom`, `customAt`, `height`, `text`, `signature`, `brand`, `sign`. `flow` has its own ("Flow spec keys"). Any other key is an error.
 
 #### Scenario: Unknown background and piece
 - **WHEN** a spec has `background: "pink"` and a piece `{ "piece": "rocket" }`
@@ -150,6 +194,36 @@ An `avatar` spec with `brand: "tenavu"` SHALL accept `sign` (`log`, `errors`, `a
 #### Scenario: Removed background refused
 - **WHEN** a cover spec has `background: "peach"`, or a banner spec `background: "navy"`
 - **THEN** the command prints `background: expected one of aiLilac, aiSky, deliveryMint, deliveryOlive, integrationClay, integrationSand, neutral, neutralDark, personalRose, trackAi, trackDelivery, trackIntegration, trackPersonal, found "peach"` (or `"navy"`), exits 1 and writes nothing
+
+### Requirement: LinkedIn banner keys
+A `linkedin-banner` spec SHALL need `background` (a `coverBackground` name), `rings` or `traces`, and `pieces`, and accept `custom` and `customAt` as a cover does. It SHALL accept `text` with one table, `en`, because the words in the image are English (STY-8); any other language is reported at `text.<lang>` as "a LinkedIn banner's words are English". It SHALL refuse `height` with "only a diagram takes a height" and `signature` with "not used by the linkedin-banner format".
+
+#### Scenario: Missing background
+- **WHEN** a `linkedin-banner` spec has no `background`
+- **THEN** `background` is reported as `expected one of <the cover background names>, found nothing`, the command exits 1 and writes nothing
+
+#### Scenario: Height on a LinkedIn banner
+- **WHEN** a `linkedin-banner` spec has `height: 396`
+- **THEN** `height` is reported as "only a diagram takes a height" and nothing is written
+
+#### Scenario: English table
+- **WHEN** a `linkedin-banner` spec has `text.en.claim: "Integration"` and a `headline` with `lines: ["@claim"]`, built with `--lang en`
+- **THEN** the image is written with the headline `Integration` and ids `<id>-en`
+
+#### Scenario: Another language on a LinkedIn banner
+- **WHEN** a `linkedin-banner` spec has tables `en` and `pt` with the same keys
+- **THEN** `text.pt` is reported as "a LinkedIn banner's words are English", whatever `--lang` names, and nothing is written
+
+### Requirement: Social preview format
+`format: "social"` SHALL write a 1280 × 640 image (`viewBox="0 0 1280 640"`), a repository's social preview, with the keys, layers and rules of an `og` image: `background`, `rings` or `traces`, `pieces`, `custom`, `customAt`, `text` and `signature`, without rounded corners; `height` is refused.
+
+#### Scenario: Social size
+- **WHEN** a `social` spec with `background: "neutral"` holds a tenavu `symbol` and a `headline`
+- **THEN** the SVG has `width="1280" height="640" viewBox="0 0 1280 640"`, the symbol's group has no ink outline, and the headline is outside the outlined group
+
+#### Scenario: Social without a background
+- **WHEN** a `social` spec has no `background`, and `height: 100`
+- **THEN** `background` and `height` are reported, and nothing is written
 
 ## REMOVED Requirements
 

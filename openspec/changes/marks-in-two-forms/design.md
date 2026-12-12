@@ -46,6 +46,14 @@ rule: the folder holds its own two shapes, and "The corner holds the Signature" 
 take their place. In `stamp-0.12.0.json`, `pieces-0.2.0.json` and `emote-0.7.0.json` only the values that held the old
 accent change, and a script compares each with `main`.
 
+**D9. The traces are a ground of the spec, written point by point** (added after G1: the owner asked for it on the renders,
+chose it among four, and covers keep their rings). As `custom` they would take the one free-form object, sit above the
+ground's layer and need a colour token for a line that must follow the background. Drawn by the package from the chip's
+place, they would need a router that knows the title and the other pieces. So the author writes the points, the package
+gives the colour, the weight and the pads, and refuses a bend that a board does not have. A trace behind a title or against
+a piece is the author's to avoid, seen in the render. The grammar is the ground of ADR 0018 (copper in a tone close to the
+board's), never a message's trace: no state, no packet.
+
 ## Geometry
 
 All in the 32 × 32 box of `symbol`.
@@ -108,8 +116,8 @@ The avatar's tile is 50 units: the corner of the mark's box is 22.6 from its cen
 | `scripts/tokens.ts` | five accent paths | removed |
 | `scripts/freeze-cast.ts`, `cast-0.11.0.json`, `test/pieces/supporting-cast.test.ts` | the cast's freeze and tests | removed |
 | `scripts/freeze-stamp.ts`, `stamp-0.12.0.json` | `fill: illustration.accent` | `color.white` |
-| `linkedin-banner.json` and `.svg`, and the README's text on it | Mira at (470, 140) | the chip, at a size the owner sees in the renders, outside `LINKEDIN_PHOTO_ZONES` |
-| `og-headline.json` and `.svg` | `symbol`, signed with Mira | `symbol` with `form: "part"`, signed by the Signature |
+| `linkedin-banner.json` and `.svg`, and the README's text on it | Mira at (470, 140) | the chip, at a size the owner sees in the renders, outside `LINKEDIN_PHOTO_ZONES`, on traces (D9) |
+| `og-headline.json` and `.svg` | `symbol`, signed with Mira | `symbol` with `form: "part"` on traces (D9), signed by the Signature |
 | `dead-letter-path.json` and its four goldens | in both languages, the sentence on the link to the DLQ says "dashed line" | it says solid, as drawn; the NACK sentence keeps "dashed", which is true; no shape changes |
 
 Consumers, for the release notes: `brunosouzas.com` (404 page, share image, header, home banners, icons),

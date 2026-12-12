@@ -8,7 +8,7 @@ Two goldens were regenerated again for the release after 0.14.1 (change `flat-ei
 
 Six goldens were regenerated for ADR 0017 (change `colour-roles`, SW-409, task 4.1): `spec-driven-development`, `ai-writes-code`, `integration-patterns`, `home-banner`, `og-headline` and `linkedin-banner`. Only fills and strokes changed (the orange arrows and object parts in ink, the pipes and the magnifier white, the dead letter's stop sign in the blocked orange), and the descriptions that named those colours.
 
-Two goldens were drawn again for ADR 0021 (change `marks-in-two-forms`, SW-416, task 3.3): `linkedin-banner`, with the Part of brunosouzas where a character of the first cast stood, and `og-headline`, with the Part at the centre of its rings and the new signature. In the four goldens of `dead-letter-path` only the `<desc>` changed: the line to the DLQ is solid, as it was drawn.
+Two goldens were drawn again for ADR 0021 (change `marks-in-two-forms`, SW-416, task 3.3): `linkedin-banner`, with the Part of brunosouzas where a character of the first cast stood, and `og-headline`, with the Part and the new signature. Both stand on `traces` where they had rings. In the four goldens of `dead-letter-path` only the `<desc>` changed: the line to the DLQ is solid, as it was drawn.
 
 These are the only cover specs in this public repository: they describe images already published on brunosouzas.com. Every other cover spec lives with its article in the author's private vault.
 
@@ -38,7 +38,7 @@ Published sources of the `designer-formats` fixtures (brain vault commit `016a99
 
 | File | SHA-256 |
 |---|---|
-| `linkedin-banner.json` | `65613e054b112ece0ff16b3896e3ea032dfd9b31a21af738688a40942ca80b24` |
-| `linkedin-banner.svg` | `af78af18b9776d59e68fa32ca2369b1688c301b7a01611a58bc57ceff33edf30` |
+| `linkedin-banner.json` | `31b1d1bb4d6949ff8638878092c86548828386a34bcba6c2bc5ba849d710f6fe` |
+| `linkedin-banner.svg` | `21ccb37b77134a3b6b2457891e09751022961359beaa7cf99e9a41406cafac82` |
 
 `orders-api-delivery.json`, `dead-letter-path.json`, `invalid-message-channel.json` and `publish-subscribe.json` (change `flow-diagram-format`, SW-413) are the four flow diagrams (format `flow`), each with four goldens, `<name>-<pt|en>-<wide|standing>.svg`, written with `--lang` and `--layout`. They may be public because the diagrams they redraw are already published, on the projects page and on the Dead Letter Channel, Invalid Message Channel and Publish-Subscribe Channel pages of brunosouzas.com. They are test copies: the published images have not changed. Their words are those of the published diagrams, except the names of the lanes of `orders-api-delivery`, which are words of its article's opening sentence.

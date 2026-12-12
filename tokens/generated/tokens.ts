@@ -99,6 +99,8 @@ export const tokens = {
     "ringStep": 28,
     "ringWidth": 2,
     "signatureMargin": 24,
+    "tracePadRadius": 8,
+    "traceWidth": 5,
     "width": 800
   },
   "coverBackground": {

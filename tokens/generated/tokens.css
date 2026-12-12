@@ -73,6 +73,8 @@
   --ds-cover-ring-step: 28px;
   --ds-cover-ring-width: 2px;
   --ds-cover-signature-margin: 24px;
+  --ds-cover-trace-pad-radius: 8px;
+  --ds-cover-trace-width: 5px;
   --ds-cover-width: 800px;
   --ds-cover-background-ai-lilac-fill: #DCC7F0;
   --ds-cover-background-ai-lilac-ring: #C3A9DC;

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396" role="img" aria-labelledby="linkedin-banner-title linkedin-banner-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
   <title id="linkedin-banner-title">Integration, delivery and AI between systems</title>
-  <desc id="linkedin-banner-desc">Illustration on a peach background with soft rings. The mark of brunosouzas, a chip with its letter cut out, stands on the left, above the profile photo's place; a white browser window sends a white pipe into a Mule flow with a Choice and a For Each component, and the pipe runs on through two green checks into a white cloud on the right.</desc>
+  <desc id="linkedin-banner-desc">Illustration on a peach background with the soft traces of a circuit board. The mark of brunosouzas, a chip with its letter cut out, stands on the left, above the profile photo's place, and the traces leave its pins; a white browser window sends a white pipe into a Mule flow with a Choice and a For Each component, and the pipe runs on through two green checks into a white cloud on the right.</desc>
   <defs>
     <clipPath id="linkedin-banner-frame">
       <rect width="1584" height="396"/>
@@ -8,49 +8,23 @@
   </defs>
   <rect width="1584" height="396" fill="#F7C6A1"/>
   <g clip-path="url(#linkedin-banner-frame)">
-    <g fill="none" stroke="#E3AB84" stroke-width="2">
-      <circle cx="1188" cy="198" r="60"/>
-      <circle cx="1188" cy="198" r="88"/>
-      <circle cx="1188" cy="198" r="116"/>
-      <circle cx="1188" cy="198" r="144"/>
-      <circle cx="1188" cy="198" r="172"/>
-      <circle cx="1188" cy="198" r="200"/>
-      <circle cx="1188" cy="198" r="228"/>
-      <circle cx="1188" cy="198" r="256"/>
-      <circle cx="1188" cy="198" r="284"/>
-      <circle cx="1188" cy="198" r="312"/>
-      <circle cx="1188" cy="198" r="340"/>
-      <circle cx="1188" cy="198" r="368"/>
-      <circle cx="1188" cy="198" r="396"/>
-      <circle cx="1188" cy="198" r="424"/>
-      <circle cx="1188" cy="198" r="452"/>
-      <circle cx="1188" cy="198" r="480"/>
-      <circle cx="1188" cy="198" r="508"/>
-      <circle cx="1188" cy="198" r="536"/>
-      <circle cx="1188" cy="198" r="564"/>
-      <circle cx="1188" cy="198" r="592"/>
-      <circle cx="1188" cy="198" r="620"/>
-      <circle cx="1188" cy="198" r="648"/>
-      <circle cx="1188" cy="198" r="676"/>
-      <circle cx="1188" cy="198" r="704"/>
-      <circle cx="1188" cy="198" r="732"/>
-      <circle cx="1188" cy="198" r="760"/>
-      <circle cx="1188" cy="198" r="788"/>
-      <circle cx="1188" cy="198" r="816"/>
-      <circle cx="1188" cy="198" r="844"/>
-      <circle cx="1188" cy="198" r="872"/>
-      <circle cx="1188" cy="198" r="900"/>
-      <circle cx="1188" cy="198" r="928"/>
-      <circle cx="1188" cy="198" r="956"/>
-      <circle cx="1188" cy="198" r="984"/>
-      <circle cx="1188" cy="198" r="1012"/>
-      <circle cx="1188" cy="198" r="1040"/>
-      <circle cx="1188" cy="198" r="1068"/>
-      <circle cx="1188" cy="198" r="1096"/>
-      <circle cx="1188" cy="198" r="1124"/>
-      <circle cx="1188" cy="198" r="1152"/>
-      <circle cx="1188" cy="198" r="1180"/>
-      <circle cx="1188" cy="198" r="1208"/>
+    <g fill="none" stroke="#E3AB84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M443.35 67.5 L443.35 44 L399.35 0"/>
+      <path d="M464 67.5 L464 0"/>
+      <path d="M484.65 67.5 L484.65 44 L504.65 24"/>
+      <path d="M516.5 99.35 L540 99.35 L611.35 28 L1584 28"/>
+      <path d="M516.5 120 L572 120"/>
+      <path d="M516.5 140.65 L540 140.65 L572 172.65 L572 268 L614 310 L1380 310"/>
+      <path d="M443.35 172.5 L443.35 240 L413.35 270 L413.35 396"/>
+      <path d="M464 172.5 L464 396"/>
+      <path d="M484.65 172.5 L484.65 300 L534.65 350 L1584 350"/>
+      <path d="M411.5 99.35 L340 99.35 L300 59.35 L0 59.35"/>
+      <path d="M411.5 120 L300 120"/>
+      <path d="M411.5 140.65 L340 140.65 L300 180.65 L0 180.65"/>
+      <circle cx="504.65" cy="24" r="8" fill="#F7C6A1"/>
+      <circle cx="572" cy="120" r="8" fill="#F7C6A1"/>
+      <circle cx="1380" cy="310" r="8" fill="#F7C6A1"/>
+      <circle cx="300" cy="120" r="8" fill="#F7C6A1"/>
     </g>
   </g>
   <g stroke="#121212" stroke-width="4" stroke-linejoin="round">

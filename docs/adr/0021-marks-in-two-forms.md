@@ -91,4 +91,11 @@ Before the build, the owner took the three marks to an image generator (Recraft)
 - **Accepted limits:** at 16 px on a common screen the gap of the `b` almost closes and it reads as a plain `b`; at 24 px the moon of the `t` almost touches its bar inside the plug.
 - Unchanged: the two forms and where each goes, the colours, the board's parts, the tenavu signs, and 24 units as the smallest Part.
 
+### A Part stands on traces, not on rings
+
+On the renders of SW-416 the owner found that a chip does not suit the rings behind it, and he is right: rings read as radio waves, and a part belongs on a board. He chose from four drawings of the share image: the chip on rings, the chip on traces, the Signature on rings, and the chip with no ground.
+
+- **An image whose subject is a Part stands it on traces:** one line from the end of each pin, straight or at 45 degrees, some ending in a pad, in the background's ring colour. It is the ground of [ADR 0018](0018-motherboard-parts-and-patterns.md), copper in a tone close to the board's. It is never a message's trace: it has no state and no packet.
+- **Covers keep their rings**, with the Signature in the corner, and so do diagrams. An avatar keeps its plain tile.
+
 Nothing generated ships: the marks are our own drawing. The trademark search is still not done.

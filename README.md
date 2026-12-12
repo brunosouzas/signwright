@@ -234,6 +234,7 @@ A cover is a JSON spec kept with its article, outside this repository: drafts ar
   | no track | `neutral` | cream (unchanged) | `#F6F3EC` | `#D8D6D0` |
 
 - `pieces` are drawn in order; their words go on top.
+- `traces` takes the place of `rings` behind a Part, in a cover, banner, LinkedIn card, og, social or `linkedin-banner` spec: the copper of a board, so a chip stands on a circuit and not on radio waves. Each is `{ "points": [[x, y], …], "pad": true }`, 1 to 60 of them with 2 to 40 points; a step runs straight or at 45 degrees, and `pad` ends the line in a pad. The colour is the background's ring colour, the line `cover.traceWidth` (5) and the pad `cover.tracePadRadius` (8). Start a trace at the end of each pin of the mark, and keep the lines off the title and the pieces. A cover without a Part keeps its rings. `test/fixtures/covers/og-headline.json` is an example.
 - The `rings` centre stays within ±10000 in a cover spec, and a piece that overflows is reported at its entry (`pieces[1]: the drawing overflows`).
 - `custom` (optional) is the cover's one free-form object, a JSON node tree limited to drawing tags and a fixed list of attributes, with no external references. An object that repeats becomes a piece instead. It is painted after every piece's shapes; `customAt: <i>` paints it before `pieces[i]` instead, so a pill can sit on top of it (words always stay on top).
 - The three published covers that proved the pieces are the test fixtures in `test/fixtures/covers/`.
@@ -255,16 +256,16 @@ A cover, banner, LinkedIn card, og or social spec takes an optional `"signature"
 
 Six more formats hold a mark or a cover frame, fixed size, no `height`:
 
-- `"format": "linkedin-card"` — 1080x1080, cover frame conventions (`background`, `rings`, `pieces`, `custom`, `signature`). The "new piece" announcement card.
+- `"format": "linkedin-card"` — 1080x1080, cover frame conventions (`background`, `rings` or `traces`, `pieces`, `custom`, `signature`). The "new piece" announcement card.
 - `"format": "og"` — 1200x630, cover frame conventions. The site's generic social-preview image (not an article's own cover, which already serves as its og:image).
 - `"format": "social"` — 1280x640, the og frame at the size GitHub recommends for a repository's social preview.
 - `"format": "favicon"` — 32x32, no `pieces`: the Signature drawn twice, a light-theme group and a dark-theme group switched by a `prefers-color-scheme` media query. This command writes the SVG only; the PNGs of 16, 32 and 48 px are the consuming site's own build step, and icons of 180 px and up (`apple-touch-icon`, a web app's icon) come from `avatar`. With `"brand": "tenavu"` or `"stackledger"` it is the product's Signature on a cream tile, the same in both themes (see [The brand family](#the-brand-family)).
-- `"format": "avatar"` — 500x500, no `pieces` or `rings`: the brand's Part on a cream square (`brand.light.bg`), with a margin that clears a round crop. With no product `"brand"`, an optional `"background"` naming a cover background puts it on that pair's fill. One static image (GitHub profile, a GitHub App's logo), not theme-switching; `npm run png` makes its PNG. With `"brand": "tenavu"` it also takes `"sign"`, the connector drawn inside the plug.
+- `"format": "avatar"` — 500x500, no `pieces`, `rings` or `traces`: the brand's Part on a cream square (`brand.light.bg`), with a margin that clears a round crop. With no product `"brand"`, an optional `"background"` naming a cover background puts it on that pair's fill. One static image (GitHub profile, a GitHub App's logo), not theme-switching; `npm run png` makes its PNG. With `"brand": "tenavu"` it also takes `"sign"`, the connector drawn inside the plug.
 - `"format": "linkedin-banner"` — 1584x396, a LinkedIn profile background; see the next section.
 
 ### LinkedIn banner
 
-A spec with `"format": "linkedin-banner"` builds the background of a LinkedIn personal profile: 1584x396 (`viewBox="0 0 1584 396"`, LinkedIn's recommended upload, 4:1), square corners (LinkedIn rounds its own card), with cover frame conventions: `background` (required), `rings`, `pieces`, `custom` and `customAt`; pieces and labels are not clipped, as on a cover. The rings go on to the farthest corner, as on a banner (42 rings for a centre at 1188, 198 with radius 60). `height` and `signature` are refused. `test/fixtures/covers/linkedin-banner.json` is the fixture, a banner with no words, with the Part of brunosouzas above the photo's place.
+A spec with `"format": "linkedin-banner"` builds the background of a LinkedIn personal profile: 1584x396 (`viewBox="0 0 1584 396"`, LinkedIn's recommended upload, 4:1), square corners (LinkedIn rounds its own card), with cover frame conventions: `background` (required), `rings` or `traces`, `pieces`, `custom` and `customAt`; pieces and labels are not clipped, as on a cover. The rings go on to the farthest corner, as on a banner (42 rings for a centre at 1188, 198 with radius 60). `height` and `signature` are refused. `test/fixtures/covers/linkedin-banner.json` is the fixture, a banner with no words, with the Part of brunosouzas on traces, above the photo's place.
 
 **The profile photo covers part of it.** LinkedIn publishes the upload size, not the layout around it. The zones were measured by the owner on 2026-11-11 from screenshots of his own profile, converted to banner units, the photo's white ring included, about ±2 units. Each safe radius adds `LINKEDIN_PHOTO_MARGIN` (16) for the measuring error and small drift:
 
@@ -294,7 +295,7 @@ npx --yes --package @brunosouzas/signwright@<version> signwright-cover design/<t
 ```
 
 - `"format": "diagram"` takes a `height` in layout units (1 to 10000) and no `background`: the spec is laid out 560 wide and written 800 wide, on the `color.panel` panel with rounded corners (`bodyDiagram.radius`, 14 at 800) and rings in `color.ring` that show at step 28 and width 2, out to the farthest corner. Pieces get the map outline (3) and label size (13), which show at 4.3 and 18.6. `test/fixtures/covers/circuit-breaker-states.json` is the circuit breaker article's state diagram.
-- `"format": "icon"` holds one `eipIcon`, `uiIcon`, `linkIcon` or `categoryIcon` at 0,0 and writes it in a box of its own size (64x40 for an EIP icon, 42 × `scale` for a category badge). An EIP icon takes its title and description, with the CC BY 4.0 credit, from the icon's data, so its spec has neither; a UI, link or category icon spec needs both. No `background`, `rings`, `custom` or `signature`.
+- `"format": "icon"` holds one `eipIcon`, `uiIcon`, `linkIcon` or `categoryIcon` at 0,0 and writes it in a box of its own size (64x40 for an EIP icon, 42 × `scale` for a category badge). An EIP icon takes its title and description, with the CC BY 4.0 credit, from the icon's data, so its spec has neither; a UI, link or category icon spec needs both. No `background`, `rings`, `traces`, `custom` or `signature`.
 - **Text tables.** `"text": { "pt": { "open": ["taxa de falha", "> limite"] }, "en": { ... } }` holds one table per language with the same keys; any string `"@open"` elsewhere in the spec (pieces, `title`, `description`, even `id`) is replaced by that key's value for the language passed with `--lang <code>`. Every language must define every key, and the ids in the output gain the language (`<id>-pt`). Without `text`, strings are drawn as written, so `"@home"` stays a label.
 - `"format": "flow"` draws a flow diagram from lanes, columns and links, with no coordinate: see [Flow diagrams](#flow-diagrams).
 - Like a cover, a diagram or icon is a standalone image: `uiIcon` `colour: "currentColor"` is refused in every format.
@@ -398,6 +399,7 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 | `symbol` `form`, `MARK_FORMS`, `MarkForm` | `signature` (the default) or `part`; the letters are drawn again and the parent has no orange. A `sign` draws the Part; a Part below `scale` 0.75 is refused |
 | `brand.<theme>.stackledgerAccent` | `#0019A8`, `#5B7BFF` (was `#3B5BDB`, `#7D8CFF`) |
 | `favicon`, `avatar` | a favicon is the Signature; an avatar is the Part on a cream square with a wider margin (it was the symbol on the old orange). Icons of 180 px and up come from the avatar now, and a page that shows a mark below 24 px takes the Signature |
+| `traces` | new: the lines of a board behind a Part, in place of `rings`. In TypeScript `CoverSpec` has `rings` or `traces`, so code that reads `spec.rings` of a frame must allow for its absence |
 | `"signature": true` | the Signature alone, 24 units wide, with no character |
 | `linkIcon` `brunosouzas`, `stackledger`, `tenavu` | the new Signatures |
 | `ledgerMark` without `line` | its line is stackledger's accent |

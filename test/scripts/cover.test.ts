@@ -405,9 +405,9 @@ describe("Parity with the published proof covers", () => {
     const banner = await buildCover(readFileSync(join(FIXTURES, "linkedin-banner.json"), "utf8"), "linkedin-banner");
     expect(banner.ok).toBe(true);
     const bannerGolden = readFileSync(join(FIXTURES, "linkedin-banner.svg"), "utf8");
-    const ring = bannerGolden.indexOf('r="60"');
-    const bannerDrifted = `${bannerGolden.slice(0, ring)}r="61"${bannerGolden.slice(ring + 6)}`;
-    if (banner.ok) expect(goldenDrift("linkedin-banner", banner.svg, bannerDrifted)).toEqual([`linkedin-banner: differs from its golden at offset ${ring + 4}`]);
+    const ring = bannerGolden.indexOf('r="8"');
+    const bannerDrifted = `${bannerGolden.slice(0, ring)}r="9"${bannerGolden.slice(ring + 5)}`;
+    if (banner.ok) expect(goldenDrift("linkedin-banner", banner.svg, bannerDrifted)).toEqual([`linkedin-banner: differs from its golden at offset ${ring + 3}`]);
   });
 });
 
