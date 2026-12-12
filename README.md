@@ -25,7 +25,7 @@ The visual identity of [brunosouzas.com](https://brunosouzas.com): design tokens
 
 ## Status
 
-Early. The first change of the [roadmap](docs/roadmap.md) is implemented: the token source and its CSS, TypeScript and JSON exports, and the motion components. The video scenes are not here: since 2026-12-01 they live in the author's private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)). The illustration pieces (roadmap item 3), the metro and diagram pieces (item 6) stackledger's map markers, zones and icons (AB#167, 0.3.0) and the body diagram pieces (AB#141, 0.3.2) are implemented: the static drawing library that covers, banners, diagrams and videos share, with a command that builds a blog cover from a JSON spec. The published covers are not ported to it yet (item 5). The bank objects and the emotes are pieces too; the first cast of characters left in 0.24.0 ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)). New videos are language-neutral by default ([ADR 0005](docs/adr/0005-neutral-videos-and-the-cast.md), applied in the videos repository). Since 0.7.0 every piece follows one grammar ([ADR 0009](docs/adr/0009-one-piece-grammar.md)) and every written SVG carries its own faces ([ADR 0008](docs/adr/0008-type-inside-the-image.md)); see [Upgrading to 0.7.0](#upgrading-to-070). 0.8.0 maps the site palette onto the brand roles and adds the category badges; see [Upgrading to 0.8.0](#upgrading-to-080). 0.8.1 adds stackledger's accent, retunes the city backdrop to the v2 neutrals and redraws `ledgerMark` as a white page; see [Upgrading to 0.8.1](#upgrading-to-081). 0.24.0 gives orange one meaning, blocked, draws every mark again in two forms and sets every image in IBM Plex, the type of the site; see [Upgrading to 0.24.0](#upgrading-to-0240).
+Early. The first change of the [roadmap](docs/roadmap.md) is implemented: the token source and its CSS, TypeScript and JSON exports, and the motion components. The video scenes are not here: since 2026-12-01 they live in the author's private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)). The illustration pieces (roadmap item 3), the metro and diagram pieces (item 6) stackledger's map markers, zones and icons (AB#167, 0.3.0) and the body diagram pieces (AB#141, 0.3.2) are implemented: the static drawing library that covers, banners, diagrams and videos share, with a command that builds a blog cover from a JSON spec. The published covers are not ported to it yet (item 5). The bank objects and the emotes are pieces too; the first cast of characters left in 0.24.0 ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)). New videos are language-neutral by default ([ADR 0005](docs/adr/0005-neutral-videos-and-the-cast.md), applied in the videos repository). Since 0.7.0 every piece follows one grammar ([ADR 0009](docs/adr/0009-one-piece-grammar.md)) and every written SVG carries its own faces ([ADR 0008](docs/adr/0008-type-inside-the-image.md)); see [Upgrading to 0.7.0](#upgrading-to-070). 0.8.0 maps the site palette onto the brand roles and adds the category badges; see [Upgrading to 0.8.0](#upgrading-to-080). 0.8.1 adds stackledger's accent, retunes the city backdrop to the v2 neutrals and redraws `ledgerMark` as a white page; see [Upgrading to 0.8.1](#upgrading-to-081). 0.24.0 gives orange one meaning, blocked, draws every mark again in two forms, sets every image in IBM Plex, the type of the site, and draws the circuit board with parts of a motherboard; see [Upgrading to 0.24.0](#upgrading-to-0240).
 
 ## What it is
 
@@ -66,7 +66,7 @@ npm install @brunosouzas/signwright
 | `@brunosouzas/signwright` | the pieces, `toSvg`, `pose`, the cover spec helpers and `tokens` |
 | `@brunosouzas/signwright/react` | `toReact`, for React and Remotion (needs `react` 19) |
 | `@brunosouzas/signwright/fonts` | `embedFonts`, for Node: embeds the IBM Plex faces a tree's text uses (reads `fonts/`, loads WebAssembly) |
-| `@brunosouzas/signwright/motion` | the circuit board of the EIP videos: `COLORS`, `STROKE`, layout, camera, `Trace`, the board chrome and the `Builder` timeline engine (needs `react` 19, not Remotion; [grammar](docs/circuit-board.md)) |
+| `@brunosouzas/signwright/motion` | the circuit board of the EIP videos: its parts (`Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory`, `Wait`), its mechanisms (`Switch`, `Door`), `BoardShell`, `StatusLine`, `Trace`, the camera and the `Builder` timeline engine (needs `react` 19, not Remotion; [grammar](docs/circuit-board.md)) |
 | `@brunosouzas/signwright/tokens` | the typed `tokens` object |
 | `@brunosouzas/signwright/tokens.css` | the `--ds-*` custom properties |
 | `@brunosouzas/signwright/tokens.json` | the plain values |
@@ -113,7 +113,7 @@ npm run advances                                  # rewrite the flow diagrams' l
 
 ## Motion components
 
-`src/brand/` holds React components for [Remotion](https://www.remotion.dev) and their frame logic. The circuit board (`src/brand/circuit/`) is published as `./motion`; its grammar (trace weights, colour roles, behaviour rules) is [docs/circuit-board.md](docs/circuit-board.md). The rest of the folder is not in the npm package yet, so the videos repository keeps a copy of it, and a change there is copied ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md), [ADR 0016](docs/adr/0016-motion-subpath-starts-with-the-board.md)).
+`src/brand/` holds React components for [Remotion](https://www.remotion.dev) and their frame logic. The circuit board (`src/brand/circuit/`) is published as `./motion`; its grammar (parts, trace weights, colour roles, behaviour rules) is [docs/circuit-board.md](docs/circuit-board.md). The rest of the folder is not in the npm package yet, so the videos repository keeps a copy of it, and a change there is copied ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md), [ADR 0016](docs/adr/0016-motion-subpath-starts-with-the-board.md)).
 
 The components take every colour and size from the tokens, and what is visible at a frame (arrow progress, travelling tokens, focus and dimming, captions, countdown, call results) comes from pure functions in `src/brand/motion.ts`, which the tests check without rendering.
 
@@ -371,7 +371,7 @@ Two patterns have no published icon, so theirs is drawn from the pattern's sketc
 
 ## Upgrading to 0.24.0
 
-0.24.0 is a breaking release. The colour roles change (SW-409, change `colour-roles`, [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)): orange means blocked and nothing else, and only a state has a colour. The marks change (SW-416, change `marks-in-two-forms`, [ADR 0021](docs/adr/0021-marks-in-two-forms.md)) and the first cast leaves ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)): every mark, avatar, favicon and signed image is drawn again. The type changes (SW-406, change `one-type-family`, [ADR 0022](docs/adr/0022-one-type-family-ibm-plex.md)): every image with words is set in IBM Plex, at the same sizes.
+0.24.0 is a breaking release. The colour roles change (SW-409, change `colour-roles`, [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)): orange means blocked and nothing else, and only a state has a colour. The marks change (SW-416, change `marks-in-two-forms`, [ADR 0021](docs/adr/0021-marks-in-two-forms.md)) and the first cast leaves ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)): every mark, avatar, favicon and signed image is drawn again. The type changes (SW-406, change `one-type-family`, [ADR 0022](docs/adr/0022-one-type-family-ibm-plex.md)): every image with words is set in IBM Plex, at the same sizes. The circuit board changes (SW-411, change `motherboard-parts`, [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)): `./motion` draws parts of a motherboard instead of boxes, so a scene of the board is written again; see [The circuit board in 0.24.0](#the-circuit-board-in-0240).
 
 **Mandatory for a site that draws text with the files of `fonts/`** (a share image made with a renderer that takes font files): the Source files are gone, so a cover still set in Source is written without its words. In one change, move the list of font files, the default family and every cover to IBM Plex; or keep your own copy of the Source files, listed next to the new ones, until every cover is drawn again.
 
@@ -386,9 +386,6 @@ An SVG already written carries its own letters and does not change.
 | `mira`, `visor`, `drone`, `kiu`, `sinal`, `balao`, `chaves` | nothing yet: a spec that names one is refused; the next characters are parts of the motherboard, drawn when a video needs one |
 | `CAST_EXPRESSIONS`, `CAST_VIEWS`, `CAST_FACINGS`, `VISOR_FACINGS`, and the types `CastExpression`, `CastView`, `CastFacing`, `HeldSheet`, `VisorHeldSheet`, `VisorFacing`, `MiraParams`, `VisorParams`, `DroneParams`, `KiuParams`, `SinalParams`, `BalaoParams`, `ChavesParams` | nothing: they left with the characters |
 | `LinkIcon.face` | nothing: every face is white since 0.7.0 |
-| `COLORS.caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging` (`./motion`) | `COLORS.lit`; a layer has no colour |
-| `Pad` tones `caller`, `brand` (`./motion`) | `lit` |
-| the layer items of `baseLegend()` | nothing: the zone carries its name |
 | `font.weightHeavy` | `font.weightBold`: IBM Plex stops at 700 |
 | `fonts/SourceSans3-Regular.ttf`, `SourceSans3-Bold.ttf`, `SourceSans3-Black.ttf`, `SourceCodePro-Regular.ttf`, `SourceCodePro-Bold.ttf`, `SourceSerif4-Bold.ttf` | `fonts/IBMPlexSans-Regular.ttf`, `IBMPlexSans-Bold.ttf`, `IBMPlexMono-Regular.ttf`, `IBMPlexMono-Bold.ttf`, `IBMPlexSerif-Bold.ttf` |
 
@@ -402,7 +399,6 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 | `brand.<theme>.blocked` | `#A34A00`, `#FFA366`: text or a line in the blocked state; a check of the exact list of brand roles must add it |
 | `brand.<theme>.failure` | `#B3261E`, `#FF8080` (was `#A1124B`, `#FF6696`) |
 | `site.<theme>.link` | the text colour: the page must underline its links |
-| the board (`./motion`) | an `ingress` `Trace` is lit in `COLORS.lit`, `COLORS.screw` is the border gray, and `StatusAndLegend` is signed with the Signature of brunosouzas, with no square |
 | `stateSign`, `STATE_SIGN_KINDS` | the five signs |
 | `PIECE_NAMES` | 61 names, ending with `questionToken`, `keyboard`, `stateSign`: a check of the exact list or an exhaustive `switch` over `PieceName` must change |
 | `symbol` `form`, `MARK_FORMS`, `MarkForm` | `signature` (the default) or `part`; the letters are drawn again and the parent has no orange. A `sign` draws the Part; a Part below `scale` 0.75 is refused |
@@ -417,6 +413,38 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 | `magnifier` | white between its ink outlines |
 | `blockArrow`, `robot`, `codePanel`, `categoryIcon`, `brandNotationIcon`, `bankObject` | their orange parts are ink (on dark, the surface's light text or outline); `deadLetterChannel` of the notation takes `brand.<theme>.blocked` |
 | `eipIcon` | the adapter, the last square of the history and the transaction are white, the bars of the canonical data model are gray, and the dead letter's stop sign is `color.state.blocked`; a spec's description that names their colour needs the same change |
+
+### The circuit board in 0.24.0
+
+`./motion` draws a motherboard of 960 x 540 units ([grammar](docs/circuit-board.md)). Read it before you move a scene: the places change, so a scene is laid out again.
+
+| Gone from `./motion` | Use instead |
+|---|---|
+| `boardLayers`, `appFrame`, `appRow`, `edgeCard`, `messagingCards`, and the types `BoardLayers`, `AppRow`, `PatternSize` | `PLACE` for the caller, the system, the path and the status line; the scene places the application, the queues and the pattern |
+| `PIECE` | `PART`, the size of each part |
+| `Zone`, `LayerZones` | nothing: a part's shape and name tell what it is |
+| `Pad`, and the type `PadTone` | nothing: a trace ends at the part |
+| `StatusAndLegend`, `baseLegend`, and the type `LegendItem` | `StatusLine` for the main text (its `color` was `centerColor`); the text on the left and the legend have no place; `BoardShell` draws the Signature |
+| `gridId`, `padding` of `BoardShell` | nothing: the board fills its parent, and `ground` sets its background |
+| the cards a scene drew for a caller, an application, a system, a queue, a store, a wait, a lever | `Caller`, `Application`, `ExternalSystem`, `Queue` and `DeadLetterQueue`, `Memory`, `Wait`, `Switch` |
+| the packet a scene drew | `Message` |
+| `TraceRole` `"ingress"`, `STROKE.ingress`, the token `circuit.trace.ingress` (`--ds-circuit-trace-ingress`) | `flow`: the caller's trace is part of the path |
+| `CameraLevel` `"l2"` | `l1` |
+| `cameraFor(level, app, pattern)` | `cameraFor(level, pattern)`; a pattern that does not fit in `l3` throws a `RangeError` |
+| `new Builder(beat, traces, live, app, pattern)` | `new Builder(beat, traces, live, pattern)`. In JavaScript an old call still runs, with `app` taken as the pattern: remove the argument |
+| `COLORS.caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging` | `COLORS.lit`; a part has no colour of its own |
+| `COLORS.cardIdle`, `cardActive`, `chipBg` | `COLORS.body` |
+| `COLORS.border`, `zoneBorder`, `chipBorder` | `COLORS.line` |
+| `COLORS.screw`, `grid`, `pageBoard` | `COLORS.fitting`, `COLORS.copper`, `COLORS.board` |
+
+| New or changed in `./motion` | What it does |
+|---|---|
+| `BOARD` | 960 x 540 (was 960 x 500), so `viewBoxOf()` is `0 0 960 540` |
+| `circuit.trace.idle`, `flow`, `branch` | 4, 7 and 4 (were 1.75, 4.5 and 2.5) |
+| `circuit.board.copper`, `circuit.board.fitting` | new tokens: the two tones of the background |
+| `l3` of `cameraFor` | 608 x 342 units, from x 164 to 772 |
+| `Builder.clear(...ids)` | new: puts a trace back to idle, beyond an open switch or a closed door |
+| `StateSign` | new: the signs of `stateSign` on the board |
 
 ## Upgrading to 0.20.0
 
@@ -544,6 +572,7 @@ Project-wide decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md)
 - **One type family.** IBM Plex in the site, the images and the videos, at the same sizes; a text that does not fit gets room or a line break, never a smaller letter. [ADR 0022](docs/adr/0022-one-type-family-ibm-plex.md)
 - **One piece grammar.** No hard shadow, white bodies, colour only where it means a state, ink muted on dark; a test checks every piece. [ADR 0009](docs/adr/0009-one-piece-grammar.md)
 - **Orange is a state.** Four states, each with a fill, a text colour and a sign; the part that holds the state takes the colour; a role is told by shape. [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)
+- **A board of parts.** On the circuit board what exists is a part (a plug, a chip, a memory stick, a port) and what happens is on the trace. [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)
 - **Videos in their own repository.** This library keeps the pieces, the tokens, the fonts, the cover command and the motion components; the scenes live in the private repository `brunosouzas/brunosouzas-videos`, where the scene rules of ADRs 0001, 0004 and 0005 apply. [ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)
 
 ## How this project is built

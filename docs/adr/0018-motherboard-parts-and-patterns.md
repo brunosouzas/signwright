@@ -1,9 +1,10 @@
 # ADR 0018: On the circuit board, what exists is a part and what happens is on the trace
 
-- Status: accepted by the owner's approval of pull request #82; the board changes in its own change (SW-411, roadmap 13o)
+- Status: accepted by the owner's approval of pull request #82; implemented by SW-411 (roadmap 13o, change `motherboard-parts`)
 - Date: 2026-12-11
 - Amends: [ADR 0015](0015-circuit-board-module.md) and its grammar ([circuit-board.md](../circuit-board.md)): how a component, a pattern and the background are drawn, and behaviour rules 1 to 4
 - Amended by [ADR 0019](0019-scroll-behaviours.md): on a phone page the camera may follow the message across the board
+- Amended by [ADR 0024](0024-how-a-part-enters-the-board.md): a part enters the module with a second video or with a sheet the owner approved
 
 ## Context
 
@@ -39,6 +40,15 @@ Four behaviour rules of [circuit-board.md](../circuit-board.md) change. Rule 5 d
 ### Who decided what
 
 The owner chose, from the studio's boards: the components of A with the patterns of C, the pattern on the surface of the chip, and the door. The rest is the agent's proposal, and approving this record is what confirms it: the full background, the place of a broker's pattern (rule 3), the changes to the behaviour rules, the drawing of each part and its "must never" in the piece sheet, and the Message Filter, redrawn after round 3 so it is not taken for the door.
+
+## Settled by SW-411
+
+The owner chose these on 2026-12-12, from the [board trial](../spikes/2026-12-12-motherboard-board/); the list under "Not decided here" is kept as it was written.
+
+- **Zones, titles, band and legend:** none. One status line stays under the parts.
+- **Layout:** the board is 960 x 540 and fills the frame; the parts keep their size.
+- **Trace weights:** two, 7 for the message's path and 4 for a side trip and an idle track.
+- **Theme:** dark only.
 
 ## Not decided here
 
