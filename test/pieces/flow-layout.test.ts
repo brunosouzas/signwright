@@ -85,6 +85,20 @@ describe("Width of the wide drawing", () => {
     expect(layout.width).toBeLessThanOrEqual(tokens.bodyDiagram.flow.wideMax);
   });
 
+  test("Short names in one row", () => {
+    const names8 = ["DEV", "CI", "QA", "TEST", "UAT", "OK", "PRE", "PROD"];
+    const spec = flowSpec(names8.map((name, i) => [name.toLowerCase(), i, 0, { name }] as const), names8.slice(1).map((name, i) => `${names8[i].toLowerCase()}>${name.toLowerCase()}`));
+    const layout = layoutWide(spec);
+    expect(layout.problems).toEqual([]);
+    expect(boxOf(layout, "ci").width).toBeLessThan(80);
+    // Linked to the row under it, the same box has room for a link off its centre.
+    const below = changed(spec, (copy) => {
+      copy.nodes.push({ id: "log", lane: "l", col: 1, row: 1, name: "log" });
+      copy.links.push({ from: "ci", to: "log" });
+    });
+    expect(boxOf(layoutWide(below), "ci").width).toBe(80);
+  });
+
   test("Too many columns", () => {
     const ids = Array.from({ length: 8 }, (_, i) => `n${i}`);
     const spec = flowSpec(ids.map((id, i) => [id, i, 0, { name: "abcdefghijklm" }] as const), ids.slice(1).map((id, i) => `${ids[i]}>${id}`));

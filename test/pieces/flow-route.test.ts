@@ -65,6 +65,15 @@ describe("Way of a link in the wide drawing", () => {
     expect(second(62)).toBe(62);
   });
 
+  test("At least 6 from a badge", () => {
+    const box = (x: number, y: number) => ({ x, y, width: 100, height: 60 });
+    // a>b goes down at 250; a badge of another box, its box apart, is beside it.
+    const spec = flowSpec([["a", 0], ["b", 1, 1]], ["a>b"]);
+    const past = (x: number) => routeWide(spec, new Map([["a", box(0, 0)], ["b", box(200, 200)]]), 400, new Map([["c", { x, y: 100, width: 28, height: 28 }]])).get(0)![1][0];
+    expect(past(255)).not.toBe(250);
+    expect(past(256)).toBe(250);
+  });
+
   test("On a side of a narrow box", () => {
     const spec = flowSpec([["ui", 0], ["db", 0, 1], ["x", 2], ["ok", 3], ["end", 3, 1, { state: "healthy" }]], ["ui>db", "db>ui", "x>db", "ok>end", "end>ok"]);
     spec.links[1].back = true;

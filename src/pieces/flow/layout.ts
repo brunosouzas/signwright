@@ -85,8 +85,6 @@ export type FlowLayout = {
 /** The part of a box's width its words cannot use. */
 const taken = (node: FlowNode): number => (node.icon ? WORDS_AFTER_ICON : WORDS_WITHOUT_ICON) + BOX_PADDING + (hasBadge(node) && node.note !== undefined ? BADGE_ROOM : 0);
 const boxHeight = (least: number, names: number, notes: number): number => Math.max(least, names * NAME_ROW + notes * SMALL_ROW + (notes > 0 ? BOX_AIR_WITH_NOTE : BOX_AIR));
-/** Wide enough for a link that enters 28 off the centre of a side to touch its straight part, with its head clear of a badge. */
-const leastWidth = (node: FlowNode): number => (hasBadge(node) ? WIDE.widthWithBadge : WIDE.width);
 const laneNameBox = (x: number, base: number, width: number): Box => ({ x: x - 2, y: base - LANE_NAME_ABOVE, width: width + 4, height: LANE_NAME_HEIGHT });
 const linkName = ({ from, to }: FlowLink): string => `${from}-${to}`;
 const byId = (spec: FlowSpec): Map<string, FlowNode> => new Map(spec.nodes.map((node) => [node.id, node]));
@@ -113,7 +111,7 @@ const settleWords = (
     const path = `links[${index}].words`;
     const places = placesOf(index);
     if (places.length === 0) return void problems.push({ path, message: `does not fit the ${layout} drawing` });
-    const scene: Scene = { ...ground, words, ways: [...ways.values()] };
+    const scene: Scene = { ...ground, words, own: ways.get(index), ways: [...ways].filter(([other]) => other !== index).map(([, way]) => way) };
     const clear = places.find((rows) => touched(rows, scene) === undefined);
     if (clear === undefined) problems.push({ path, message: `touch ${touched(places[0], scene)} in the ${layout} drawing` });
     words.push({ link: linkName(link), rows: clear ?? places[0] });
@@ -134,7 +132,7 @@ const widePlaces = (words: readonly string[], way: readonly Point[], gap: readon
     const anchor = straight ? "middle" : right > 0 ? "start" : "end";
     const over = placeWords(words.slice(0, 1), x, y1 - WORDS.over, anchor);
     const under = placeWords(words, x, y1 + WORDS.under, anchor, straight ? Math.abs(x2 - x1) - WORDS.air : Infinity, 1);
-    places.push(over && under && [...over, ...under], placeWords(words, x, y1 + WORDS.underBoth, anchor));
+    places.push(over && under && [...over, ...under], placeWords(words, x, y1 + WORDS.underBoth, anchor), placeWords(words, x, y1 - WORDS.over - SMALL_ROW * (words.length - 1), anchor));
   } else {
     const centre = (gap[0] + gap[1]) / 2;
     for (const room of WORDS.rooms) {
@@ -154,19 +152,37 @@ const widePlaces = (words: readonly string[], way: readonly Point[], gap: readon
   return places.filter((rows): rows is PlacedRow[] => rows !== undefined);
 };
 
+/**
+ * The least width of each box a link may meet at its top or bottom: wide enough for one that enters 28 off the centre
+ * to touch the straight part, with its head clear of a badge. A link to the next box of a row uses the sides only.
+ */
+const leastWidths = (spec: FlowSpec): Map<string, number> => {
+  const nodes = byId(spec);
+  const columns = [...new Set(spec.nodes.map(({ col }) => col))].sort((a, b) => a - b);
+  const steps = new Set(spec.links.map(stepOf));
+  const least = new Map<string, number>();
+  for (const link of spec.links) {
+    const [a, b] = [nodes.get(link.from)!, nodes.get(link.to)!];
+    const sideBySide = a.lane === b.lane && rowOf(a) === rowOf(b) && Math.abs(columns.indexOf(a.col) - columns.indexOf(b.col)) === 1;
+    if (sideBySide && !steps.has(`${link.to}>${link.from}`)) continue;
+    for (const node of [a, b]) least.set(node.id, hasBadge(node) ? WIDE.widthWithBadge : WIDE.width);
+  }
+  return least;
+};
+
 /** The width a box needs for its name in these rows and its note in one. */
-const widthOfBox = (node: FlowNode, names: readonly Row[]): number => {
+const widthOfBox = (node: FlowNode, names: readonly Row[], least: ReadonlyMap<string, number>): number => {
   const words = [...names.map((row) => widthOf(row, NAME)), node.note === undefined ? 0 : widthOf(lettersOf(node.note), NOTE)];
-  return Math.max(leastWidth(node), taken(node) + Math.max(...words));
+  return Math.max(least.get(node.id) ?? 0, taken(node) + Math.max(...words));
 };
 
 /** The wide drawing with `rowsOf` rows in each name. */
-const wideWith = (spec: FlowSpec, rowsOf: ReadonlyMap<string, number>) => {
+const wideWith = (spec: FlowSpec, rowsOf: ReadonlyMap<string, number>, least: ReadonlyMap<string, number>) => {
   const nodes = byId(spec);
   const steps = mainSteps(spec);
   const onMain = new Set(spec.main);
   const names = new Map(spec.nodes.map((node) => [node.id, breakRows(node.name, Infinity, { ...NAME, after: NAME_BREAKS, rows: rowsOf.get(node.id) ?? 1 })!]));
-  const need = (node: FlowNode): number => widthOfBox(node, names.get(node.id)!);
+  const need = (node: FlowNode): number => widthOfBox(node, names.get(node.id)!, least);
 
   // Columns: only those a node uses, as wide as their widest node; a link's words widen the space between two boxes side by side.
   const columns = [...new Set(spec.nodes.map(({ col }) => col))].sort((a, b) => a - b);
@@ -287,8 +303,9 @@ const wideWith = (spec: FlowSpec, rowsOf: ReadonlyMap<string, number>) => {
 /** The wide drawing: columns left to right, lanes top to bottom, names broken only as far as the width asks. */
 export const layoutWide = (spec: FlowSpec): FlowLayout => {
   const rowsOf = new Map(spec.nodes.map(({ id }) => [id, 1]));
+  const least = leastWidths(spec);
   for (;;) {
-    const drawing = wideWith(spec, rowsOf);
+    const drawing = wideWith(spec, rowsOf, least);
     if (drawing.width <= F.wideMax) return drawing.finish();
     // The widest column that gets narrower when the names that set its width take one more row.
     const narrower = [...drawing.widths.keys()]
@@ -302,7 +319,7 @@ export const layoutWide = (spec: FlowSpec): FlowLayout => {
           if (rows > MOST_ROWS || breakRows(name, Infinity, { ...NAME, after: NAME_BREAKS, rows }) === undefined) return undefined;
           next.set(id, rows);
         }
-        const width = (node: FlowNode): number => widthOfBox(node, breakRows(node.name, Infinity, { ...NAME, after: NAME_BREAKS, rows: next.get(node.id)! })!);
+        const width = (node: FlowNode): number => widthOfBox(node, breakRows(node.name, Infinity, { ...NAME, after: NAME_BREAKS, rows: next.get(node.id)! })!, least);
         return setting.every((node) => width(node) < drawing.widths[c]) ? next : undefined;
       })
       .find((next) => next !== undefined);

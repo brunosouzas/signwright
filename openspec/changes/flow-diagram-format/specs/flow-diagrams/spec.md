@@ -164,7 +164,7 @@ A link SHALL be horizontal and vertical lines with rounded bends and one filled 
 - **THEN** it is drawn with no text node
 
 ### Requirement: Way of a link in the wide drawing
-A link of the wide drawing SHALL cross no box but the two it joins, pass at least 8 from any other and never run on, or within 12 of, a parallel stretch of another link. Two links may cross. It takes the first free way of the list in design.md D5. When none is free the problem is at `links[<i>]`: "no free way from <from> to <to> in the wide drawing: move a node to another column or row".
+A link of the wide drawing SHALL cross no state badge and no box but the two it joins, pass at least 8 from any other and never run on, or within 12 of, a parallel stretch of another link. Two links may cross. It takes the first free way of the list in design.md D5. When none is free the problem is at `links[<i>]`: "no free way from <from> to <to> in the wide drawing: move a node to another column or row".
 
 #### Scenario: Around a box
 - **WHEN** three nodes A, B and C are in one lane, in columns 0, 1 and 2, with links A to B, B to C and A to C
@@ -209,7 +209,7 @@ The name of a lane SHALL be in one row at the top left of its panel, and no link
 - **THEN** `lanes[<i>].name` is reported as not fitting the standing drawing, the command exits 1 and writes nothing
 
 ### Requirement: Words on a drawing
-Words of a link SHALL take the first place of the list in design.md D6 where they stay inside the frame and touch no box or its badge, no lane name, no other words and no link, their own included. With no such place the problem is at `links[<i>].words`: "touch <what> in the <layout> drawing", where <what> is `the frame`, `the box <id>`, `the lane <id>`, `the words of <from>-<to>` or `a link`, the first found in that order at the first place.
+Words of a link SHALL take the first place of the list in design.md D6 where they stay inside the frame and touch no box or its badge, no lane name, no other words and no link, their own included. With no such place the problem is at `links[<i>].words`: "touch <what> in the <layout> drawing", where <what> is `the frame`, `the box <id>`, `the lane <id>`, `the words of <from>-<to>`, `a link` or `their own link`, the first found in that order at the first place.
 
 #### Scenario: The fixtures are clean
 - **WHEN** the four fixtures are drawn in both layouts and both languages

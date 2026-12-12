@@ -93,6 +93,9 @@ describe("Words on a drawing", () => {
     expect(touched(first, without("frame", "boxes", "badges"))).toBe("the lane m");
     expect(touched(first, without("frame", "boxes", "badges", "names"))).toBe("the words of a-b");
     expect(touched(first, without("frame", "boxes", "badges", "names", "words"))).toBe("a link");
+    const own = [[0, 55], [300, 55]] as const;
+    expect(touched(first, { ...empty, own })).toBe("their own link");
+    expect(touched(first, { ...empty, own, ways: all.ways })).toBe("a link");
     expect(touched(first, empty)).toBeUndefined();
   });
 
@@ -102,7 +105,10 @@ describe("Words on a drawing", () => {
     Object.assign(back.links[2], { back: true, words: "try again" });
     const copies = flowSpec([["api", 0, 1], ["mq", 1, 0]], ["api>mq"]);
     copies.links[0].words = ["one copy per subscription", "publish"];
-    for (const spec of [back, copies]) {
+    // Two strings on a link that turns down: both over it.
+    const down = flowSpec([["order-created", 1, 0], ["api", 0, 1]], ["order-created>api"]);
+    down.links[0].words = ["no", "one copy per subscription"];
+    for (const spec of [back, copies, down]) {
       const layout = layoutWide(spec);
       expect(layout.problems).toEqual([]);
       const [{ link, rows }] = layout.words;
@@ -123,12 +129,26 @@ describe("Words on a drawing", () => {
     expect(long.length).toBeGreaterThan(1);
     expect(Math.max(...long)).toBeLessThanOrEqual(220);
     expect(rowsIn("pedido")).toHaveLength(1);
+    // A link between two others, some 170 from each: a row of 195 fits on neither side, two rows under 150 do.
+    const name = "m".repeat(8);
+    const spec = flowSpec(["a", "b", "c", "d", "e", "f"].map((id, i) => [id, Math.floor(i / 2), i % 2, { name }] as const), ["a>b", "e>f", "c>d"]);
+    spec.links[2].words = "pedido pedido pedido pedido";
+    const between = layoutWide(spec);
+    expect(between.problems).toEqual([]);
+    expect(between.words[0].rows).toHaveLength(2);
   });
 
   test("Words of a straight link over a badge", () => {
     const spec = flowSpec([["API", 0, 0, { name: "API" }], ["o", 0, 1, { name: "Orders", state: "healthy" }]].map((node) => [String(node[0]).toLowerCase(), ...node.slice(1)]) as never, ["api>o"]);
     spec.links[0].words = "one message for each order of the day";
     expect(problems(spec)).toEqual([]);
+    // Over a named panel the words are far from the badge: the gap does not grow.
+    const gap = (state?: "healthy") => {
+      const named = flowSpec([["api", 0], ["o", 0, 0, { lane: "m", state }]], ["api>o"], { lanes: [{ id: "l" }, { id: "m", name: "Pedidos" }] });
+      named.links[0].words = spec.links[0].words;
+      return layoutStanding(named).lanes[0].panel.y;
+    };
+    expect(gap("healthy")).toBe(gap());
   });
 
   test("Words at the right beside a straight link", () => {

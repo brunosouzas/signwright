@@ -53,7 +53,9 @@ export type Scene = {
   readonly names: ReadonlyMap<string, Box>;
   /** The words placed before, with the link they belong to. */
   readonly words: readonly { readonly link: string; readonly rows: readonly PlacedRow[] }[];
-  /** The ways of every link, the words' own included: a bent one can run through them. */
+  /** The way of the words' own link, when it can run through them: a bent one can. */
+  readonly own?: readonly Point[];
+  /** The ways of the other links. */
   readonly ways: readonly (readonly Point[])[];
 };
 
@@ -66,6 +68,8 @@ export const touched = (rows: readonly PlacedRow[], scene: Scene): string | unde
   for (const [id, box] of [...scene.boxes, ...scene.badges]) if (any((own) => overlap(own, box))) return `the box ${id}`;
   for (const [id, box] of scene.names) if (any((own) => overlap(own, box))) return `the lane ${id}`;
   for (const { link, rows: others } of scene.words) if (others.some((other) => any((own) => overlap(own, other.box)))) return `the words of ${link}`;
-  if (scene.ways.some((way) => stretches(way).some((stretch) => any((own) => enters(stretch, own))))) return "a link";
+  const crossed = (way: readonly Point[]) => stretches(way).some((stretch) => any((box) => enters(stretch, box)));
+  if (scene.ways.some(crossed)) return "a link";
+  if (scene.own !== undefined && crossed(scene.own)) return "their own link";
   return undefined;
 };

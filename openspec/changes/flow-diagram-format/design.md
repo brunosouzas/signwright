@@ -38,7 +38,7 @@ top, centre and bottom each break one fixture); a row (chosen: like `col`, it is
 | | Wide | Standing |
 |---|---|---|
 | Margin of the frame | 4, and 22 over a first lane or under a last one without a name; 38 at the top and the right when a link goes back to another column and another row; then at least 20 beyond every link, at the right and the bottom, which counts for the 933 | 4, and 22 as in the wide one |
-| Box | least width 80, or 108 with a badge, so that a link off the centre of a side still meets its straight part; least height 60; rows of a name 20, of a note 18 | least height 56; the same |
+| Box | least width 80, or 108 with a badge, when a link may meet its top or bottom, so that one off the centre still meets the straight part; least height 60; rows of a name 20, of a note 18 | least height 56; the same |
 | Room of a name | the box less 59 with an icon, 28 without | the same |
 | Between columns | 44, or the words of a link between two boxes side by side plus 34 | none |
 | Between rows of a lane | 52 | 30, or the words in it, 18 a row, plus 14 |
@@ -72,7 +72,8 @@ Wide, in this order (c is the centre of the side, and c-24, c+24 are tried after
 8. Same row: out by the bottom, along 34 or 44 under the boxes, in by the bottom.
 9. Any: out by the right side, down or up at 18 or 32 outside the panels, in by the right side.
 
-Where both ends of a way can move, the end it enters moves first.
+Where both ends of a way can move, the end it enters moves first. A way is free when it also passes 6 or more from every
+state badge, so that no badge hides an arrow head.
 
 Standing: the rule is the requirement. Links take their rails from the shortest to the longest, each the innermost rail
 it may use; the length is the number of boxes between its two. A rail meets the middle of a box's side; where one rail leaves and another enters
@@ -83,7 +84,7 @@ the same side of a box, the one that leaves is 10 lower and the one that enters 
 Placed after every link has its way, in writing order. Wide, in this order:
 
 1. First stretch horizontal: the first string 10 over the line and the second under it, centred when the link is
-   straight, else from 14 after the box; then both under the line.
+   straight, else from 14 after the box; then both under the line; then both over it.
 2. First stretch vertical: at its right, then at its left, 12 from the line, in one row a string; then the same with
    rows of at most 220; then 150. Centred in the gap between the two panels, or in the stretch when there is none.
 3. A link with a bend: over, then under, the middle of its longest horizontal stretch.
@@ -97,7 +98,8 @@ of the boxes, in the gap over the node it enters, or over its panel when the rai
 a right rail end at the right edge, in the gap under the node it leaves, or over the node it enters when more than one
 right rail with words leaves that node. Words at the right go under those at the left when the two would touch. With
 a straight link in the gap, every word has the box less 45 of room. Words of a left rail in a gap with a straight link
-would sit on its arrow and read as its own, so they are refused; writing the nodes in another order solves it.
+would sit on its arrow and read as its own, so they are refused; another order of the nodes, or of the lanes when
+they are in different lanes, solves it (the order of the lanes changes the wide drawing too).
 
 ## D7. The decision (G1 question 1)
 
