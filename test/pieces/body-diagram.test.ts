@@ -8,7 +8,7 @@ import { toSvg } from "../../src/pieces/render";
 import { messageArrow } from "../../src/pieces/metro";
 import type { SvgNode } from "../../src/pieces/node";
 
-const MONO = "'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+const MONO = "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
 const at = (node: SvgNode) => [node.attrs.x, node.attrs.y];
 const word = (node: SvgNode) => node.children[0];
 
@@ -314,7 +314,7 @@ describe("Alt frame", () => {
       [48.6, 127.5, 76.2, 14, "#F6F3EC"],
     ]);
     expect(text.map((n) => [word(n), ...at(n)])).toEqual([["alt", 23.6, 18.5], ["[found]", 46.2, 18.5], ["else", 26.8, 138.5], ["[not found]", 52.6, 138.5]]);
-    expect(text[0].attrs).toMatchObject({ fill: "#FFFFFF", "font-size": 10, "font-weight": 900 });
+    expect(text[0].attrs).toMatchObject({ fill: "#FFFFFF", "font-size": 10, "font-weight": 700 });
   });
 
   test("Measured widths in a section", () => {

@@ -253,7 +253,7 @@ export const milestonePin = definePiece<MilestonePinParams>(
     const at = r === undefined ? (v: number) => v : r2;
     return drawn(
       [el("line", { x1: x, y1: y, x2: x, y2: y - stem }), el("circle", { cx: x, cy: at(y - stem - 14 * k), r: r ?? PIN_SIZE, fill: colour(fill, "fill"), "stroke-width": at(tokens.outline.small * k) })],
-      [el("text", { x, y: at(y - stem - 7 * k), "font-size": r ?? PIN_SIZE, "font-weight": tokens.font.weightHeavy }, text)],
+      [el("text", { x, y: at(y - stem - 7 * k), "font-size": r ?? PIN_SIZE, "font-weight": tokens.font.weightBold }, text)],
     );
   },
 );

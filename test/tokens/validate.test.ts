@@ -142,12 +142,12 @@ describe("Supported token types and their values", () => {
         set("outline.arrow", token(1.555, "dimension")),
         set("outline.small", token(10001, "dimension")),
         set("font.weightBold", token(450, "fontWeight")),
-        set("font.weightHeavy", token(950, "fontWeight")),
+        set("cover.labelWeight", token(950, "fontWeight")),
       ),
     );
     expect(problems.map((line) => line.split(":")[0])).toEqual([
+      "cover.labelWeight",
       "font.weightBold",
-      "font.weightHeavy",
       "motion.fps",
       "outline.arrow",
       "outline.block",
@@ -170,7 +170,7 @@ describe("Supported token types and their values", () => {
   test("Boundary values accepted", () => {
     const source = sourceWith(
       set("motion.dimOpacity", token(1, "opacity")),
-      set("font.weightHeavy", token(900, "fontWeight")),
+      set("cover.labelWeight", token(900, "fontWeight")),
       set("outline.small", token(0, "dimension")),
       set("outline.block", token(3.5, "dimension")),
       set("outline.arrow", token(12.8, "dimension")),

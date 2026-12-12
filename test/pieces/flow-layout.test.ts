@@ -73,15 +73,22 @@ describe("Width of the wide drawing", () => {
 
   test("A column its note makes wide stays as it is", () => {
     const long = "abcdefghij abcdefghij abcdefghij";
-    const spec = flowSpec([["a", 0, 0, { name: "tres dois", note: `${long} ${long}` }], ["b", 1, 0, { name: long }], ["c", 2, 0, { name: "abcdefghij-abcdefghij" }]], ["a>b", "b>c"]);
+    const spec = flowSpec([["a", 0, 0, { name: "tres dois", note: `${long} abcdefghij abcdefghij` }], ["b", 1, 0, { name: long }], ["c", 2, 0, { name: "abcdefghij-abcdefghij" }]], ["a>b", "b>c"]);
     const layout = layoutWide(spec);
     expect(names(layout)).toEqual({ a: ["tres dois"], b: ["abcdefghij", "abcdefghij abcdefghij"], c: ["abcdefghij-abcdefghij"] });
     expect(layout.width).toBeLessThanOrEqual(933);
   });
 
-  test.each(["pt", "en"] as const)("A drawing that already fits (%s)", (lang) => {
-    const layout = layoutWide(flowFixture("orders-api-delivery", lang));
+  test("A drawing that already fits", () => {
+    const layout = layoutWide(flowFixture("orders-api-delivery", "en"));
     expect(Object.values(names(layout)).filter((rows) => rows.length > 1)).toEqual([]);
+    expect(layout.width).toBeLessThanOrEqual(tokens.bodyDiagram.flow.wideMax);
+  });
+
+  // The same drawing in pt, whose words are wider: one row for every name would pass the limit by 5 (change one-type-family, design D4).
+  test("One name over the limit", () => {
+    const layout = layoutWide(flowFixture("orders-api-delivery", "pt"));
+    expect(Object.values(names(layout)).filter((rows) => rows.length > 1)).toEqual([["release/", "X.Y.Z"]]);
     expect(layout.width).toBeLessThanOrEqual(tokens.bodyDiagram.flow.wideMax);
   });
 

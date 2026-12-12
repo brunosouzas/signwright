@@ -80,7 +80,7 @@ export const sheet = definePiece<SheetParams>(
         barX = x + 56;
       } else if (row.lead === "question") {
         marks.push(el("circle", { cx: x + 30, cy, r: 13, fill: tokens.color.white }));
-        glyphs.push(el("text", { x: x + 30, y: cy + 7, "font-size": 19, "font-weight": tokens.font.weightHeavy }, "?"));
+        glyphs.push(el("text", { x: x + 30, y: cy + 7, "font-size": 19, "font-weight": tokens.font.weightBold }, "?"));
         barX = x + 52;
       }
       bars.push(el("rect", { x: barX, y: cy - 5, width: row.bar, height: 10, rx: 5 }));

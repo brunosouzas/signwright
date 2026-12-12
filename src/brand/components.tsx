@@ -136,7 +136,7 @@ export const Pill: React.FC<{
       }}
     >
       {lines.map((line) => (
-        <div key={line} style={{ fontSize: size, fontWeight: font.weightHeavy }}>
+        <div key={line} style={{ fontSize: size, fontWeight: font.weightBold }}>
           {line}
         </div>
       ))}
@@ -238,7 +238,7 @@ export const CallSquare: React.FC<{ kind: SlotKind; size: number; appearAt: numb
         alignItems: "center",
         justifyContent: "center",
         fontSize: size * 0.62,
-        fontWeight: font.weightHeavy,
+        fontWeight: font.weightBold,
         color: look.glyphColor,
         boxSizing: "border-box",
         opacity: look.opacity,

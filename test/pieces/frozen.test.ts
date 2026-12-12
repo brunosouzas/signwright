@@ -14,6 +14,9 @@
 // renders; test/fixtures/pieces-0.8.0.json keeps the 0.8.0 fixture to prove it.
 // Both were re-run once for ADR 0017 (change colour-roles, task 2.4): only the 16 focus nodes and the five failFast
 // arrows changed.
+// Seven fixtures took the type of ADR 0022 (change one-type-family, design D5) by one command, not by a freeze
+// script, because the code that drew them is gone: the two stacks and the weight 900, now 700 (spec "Type of the
+// pinned calls"). Nothing else in them changed.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
@@ -21,6 +24,7 @@ import { PIECES, type PieceName } from "../../src/pieces/library";
 import type { SvgNode } from "../../src/pieces/node";
 import { toSvg } from "../../src/pieces/render";
 import { stamp, type StampParams } from "../../src/pieces/stamp";
+import { tokens } from "../../tokens/generated/tokens";
 import { queueNode, storeNode, type QueueNodeParams, type StoreNodeParams } from "../../src/pieces/diagram";
 
 type Frozen = { piece: PieceName; params: Record<string, unknown>; tree: unknown };
@@ -130,7 +134,7 @@ describe("Piece calls of 0.5.0 unchanged", () => {
     expect(frozen050).toHaveLength(44);
     expect(changedCalls(frozen050)).toEqual([]);
     const pill = call("pill", { x: 0, y: 0, text: "a `b` c" });
-    expect(pill.text?.[0].children).toEqual(["a ", { tag: "tspan", attrs: { "font-family": "'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" }, children: ["b"] }, " c"]);
+    expect(pill.text?.[0].children).toEqual(["a ", { tag: "tspan", attrs: { "font-family": "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" }, children: ["b"] }, " c"]);
   });
 
   test("A changed pin is caught", () => {
@@ -207,5 +211,17 @@ describe("Queue node calls of 0.14.1 unchanged", () => {
     const defaultHeight = frozenQueue.filter(({ params }) => params.height === undefined).map(({ piece, params }) => `${piece} ${JSON.stringify(params)}`);
     expect(defaultHeight).toHaveLength(4);
     expect(changedCalls(frozenQueue, altered)).toEqual(defaultHeight);
+  });
+});
+
+// Spec illustration-pieces, "Type of the pinned calls" (change one-type-family, task 2.3).
+describe("Type of the pinned calls", () => {
+  const typed = ["pieces-0.2.0", "pieces-0.5.0", "pieces-0.8.0", "message-arrow-0.3.1", "stamp-0.12.0", "store-node-0.14.1", "queue-node-0.14.1"];
+
+  test.each(typed)("No old type in a pinned fixture (%s)", (name) => {
+    const fixture = readFileSync(new URL(`../fixtures/${name}.json`, import.meta.url), "utf8");
+    expect(fixture).not.toMatch(/Source (Sans 3|Code Pro)|font-weight(": ?|=\\")900/);
+    // The stamp's word names no family: it takes the one of the image that holds it.
+    if (name !== "stamp-0.12.0") expect(fixture).toContain(tokens.font.sans);
   });
 });

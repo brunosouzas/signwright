@@ -59,7 +59,6 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "font.mono": "fontFamily",
   "font.serif": "fontFamily",
   "font.weightBold": "fontWeight",
-  "font.weightHeavy": "fontWeight",
   "motion.fps": "frames",
   "motion.drawArrow": "frames",
   "motion.travel": "frames",

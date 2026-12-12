@@ -25,7 +25,7 @@ describe("Question token", () => {
       {
         tag: "g",
         attrs: { "data-piece": "questionToken" },
-        children: [{ tag: "text", attrs: { x: 100, y: 57, "font-family": tokens.font.sans, "font-size": 19, "font-weight": 900, fill: "#121212", "text-anchor": "middle" }, children: ["?"] }],
+        children: [{ tag: "text", attrs: { x: 100, y: 57, "font-family": tokens.font.sans, "font-size": 19, "font-weight": 700, fill: "#121212", "text-anchor": "middle" }, children: ["?"] }],
       },
     ]);
   });
@@ -41,7 +41,7 @@ describe("Question token", () => {
     const rowGlyph = page.text[0];
     const tokenGlyph = kids(token.text[0])[0];
     for (const glyph of [rowGlyph, tokenGlyph]) {
-      expect(glyph.attrs).toMatchObject({ x: 30, y: 64, "font-size": 19, "font-weight": 900 });
+      expect(glyph.attrs).toMatchObject({ x: 30, y: 64, "font-size": 19, "font-weight": 700 });
       expect(glyph.children).toEqual(["?"]);
     }
   });

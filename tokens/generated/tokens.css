@@ -102,11 +102,10 @@
   --ds-cover-background-track-integration-ring: #E3AB84;
   --ds-cover-background-track-personal-fill: #F4DD8E;
   --ds-cover-background-track-personal-ring: #DDC46C;
-  --ds-font-mono: 'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --ds-font-sans: 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --ds-font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --ds-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ds-font-sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ds-font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
   --ds-font-weight-bold: 700;
-  --ds-font-weight-heavy: 900;
   --ds-illustration-code-panel: #1D1C1A;
   --ds-illustration-icon-line: #D7D1C5;
   --ds-illustration-road: #5C5852;

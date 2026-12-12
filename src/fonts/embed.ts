@@ -1,11 +1,11 @@
-// Source faces embedded in an SVG tree (spec illustration-pieces, "Fonts
-// embedded in an SVG tree"; design.md Decision 1, ADR 0008), exported from the
+// The shipped faces embedded in an SVG tree (spec illustration-pieces, "Fonts
+// embedded in an SVG tree"; design.md Decision 1, ADR 0008; the faces, ADR 0022), exported from the
 // subpath `@brunosouzas/signwright/fonts`.
 //
 // Why: the site shows covers and diagrams through `<img>`, which never loads a
-// page's web fonts, and Source is not installed on most readers' machines. So
+// page's web fonts, and IBM Plex is not installed on most readers' machines. So
 // every written image carries, as a TrueType subset in a `<style>`, only the
-// characters it draws in each Source face; the reader sees Source, at 2-10 KB
+// characters it draws in each face; the reader sees IBM Plex, at 2-10 KB
 // gzip per image.
 //
 // How: `await embedFonts(tree)` returns a new tree with one `style` after the
@@ -27,20 +27,19 @@ import type { SvgNode } from "../pieces/node.ts";
 
 const PACKAGE_NAME = "@brunosouzas/signwright";
 
-// The shipped faces: the six unmodified Adobe files in fonts/. `upTo` is the
+// The shipped faces: the five unmodified IBM files in fonts/. `upTo` is the
 // upper bound of the range its @font-face declares (`range`). A weight up to it
-// takes this face; a fraction between two ranges (549.5, 799.5) takes the next,
+// takes this face; a fraction between two ranges (549.5) takes the next,
 // heavier face, which is what the browser's font matching picks for a weight
 // above 500 that no range holds, so the subset and the drawn face agree.
 type Face = { readonly family: string; readonly weight: number; readonly upTo: number; readonly range: string; readonly file: string };
 const FACES: readonly Face[] = [
-  { family: "Source Code Pro", weight: 400, upTo: 549, range: "100 549", file: "SourceCodePro-Regular.ttf" },
-  { family: "Source Code Pro", weight: 700, upTo: Infinity, range: "550 900", file: "SourceCodePro-Bold.ttf" },
-  { family: "Source Sans 3", weight: 400, upTo: 549, range: "100 549", file: "SourceSans3-Regular.ttf" },
-  { family: "Source Sans 3", weight: 700, upTo: 799, range: "550 799", file: "SourceSans3-Bold.ttf" },
-  { family: "Source Sans 3", weight: 900, upTo: Infinity, range: "800 900", file: "SourceSans3-Black.ttf" },
+  { family: "IBM Plex Mono", weight: 400, upTo: 549, range: "100 549", file: "IBMPlexMono-Regular.ttf" },
+  { family: "IBM Plex Mono", weight: 700, upTo: Infinity, range: "550 900", file: "IBMPlexMono-Bold.ttf" },
+  { family: "IBM Plex Sans", weight: 400, upTo: 549, range: "100 549", file: "IBMPlexSans-Regular.ttf" },
+  { family: "IBM Plex Sans", weight: 700, upTo: Infinity, range: "550 900", file: "IBMPlexSans-Bold.ttf" },
   // One serif face, the bold the `headline` piece draws (change headline-piece): every weight takes it.
-  { family: "Source Serif 4", weight: 700, upTo: Infinity, range: "100 900", file: "SourceSerif4-Bold.ttf" },
+  { family: "IBM Plex Serif", weight: 700, upTo: Infinity, range: "100 900", file: "IBMPlexSerif-Bold.ttf" },
 ];
 // FACES is already in the order of the rules: family name by code point, then weight.
 
@@ -68,7 +67,7 @@ const faceOf = (inherited: Inherited): Face | undefined => {
   const weight = weightOf(inherited.weight);
   const ofFamily = FACES.filter((face) => face.family === family);
   // Snapped to the first face whose declared range reaches the weight (549.5
-  // goes to 700 and 799.5 to 900, as in the browser); above 900, the heaviest.
+  // goes to 700, as in the browser); above 900, the heaviest.
   return ofFamily.find((face) => weight <= face.upTo);
 };
 
@@ -231,7 +230,7 @@ const fontFace = (face: Face, font: Uint8Array): string =>
   `@font-face{font-family:'${face.family}';font-weight:${face.range};font-style:normal;src:url(data:font/ttf;base64,${Buffer.from(font).toString("base64")}) format('truetype')}`;
 
 /**
- * The tree with the Source faces its drawn text uses embedded as subsets, in
+ * The tree with the shipped faces its drawn text uses embedded as subsets, in
  * one `style` right after the root's `desc` (or as its first child). A tree
  * with no face to embed resolves to the input; the input is never modified.
  */

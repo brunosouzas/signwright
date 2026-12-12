@@ -707,12 +707,12 @@ describe("Fonts embedded in every written image", () => {
     const svg = await fixture("spec-driven-development");
     expect(svg.match(/<style>/g)).toHaveLength(1);
     expect(svg).toMatch(/<\/desc>\n  <style>@font-face/);
-    expect(fontFaces(svg)).toEqual(["Source Sans 3 550 799 normal", "Source Sans 3 800 900 normal"]);
+    expect(fontFaces(svg)).toEqual(["IBM Plex Sans 550 900 normal"]);
     expect(svg).toBe(readFileSync(join(FIXTURES, "spec-driven-development.svg"), "utf8"));
   });
 
   test("Diagram carries its code face", async () => {
-    expect(fontFaces(await fixture("circuit-breaker-states", "en"))).toEqual(["Source Code Pro 550 900 normal", "Source Sans 3 550 799 normal"]);
+    expect(fontFaces(await fixture("circuit-breaker-states", "en"))).toEqual(["IBM Plex Mono 550 900 normal", "IBM Plex Sans 550 900 normal"]);
   });
 
   test("Text-free output gets no font style", async () => {
@@ -748,7 +748,7 @@ describe("Fonts embedded in every written image", () => {
     expect(await ws.run("d.json", "--out", "a.svg", "--lang", "pt")).toBe(0);
     expect(await ws.run("d.json", "--out", "b.svg", "--lang", "pt")).toBe(0);
     const first = readFileSync(join(ws.root, "a.svg"), "utf8");
-    expect(fontFaces(first)).toEqual(["Source Code Pro 550 900 normal", "Source Sans 3 550 799 normal"]);
+    expect(fontFaces(first)).toEqual(["IBM Plex Mono 550 900 normal", "IBM Plex Sans 550 900 normal"]);
     expect(readFileSync(join(ws.root, "b.svg"), "utf8")).toBe(first);
   });
 });
@@ -760,12 +760,12 @@ describe("Font embedding failure in the command", () => {
   });
 
   test("Unreadable font file", async () => {
-    fontIo.failing.add("SourceSans3-Bold.ttf");
+    fontIo.failing.add("IBMPlexSans-Bold.ttf");
     const ws = workspace(await freshCommand());
     cpSync(join(FIXTURES, "home-banner.json"), join(ws.root, "banner.json"));
     writeFileSync(join(ws.root, "banner.svg"), "old");
     expect(await ws.run("banner.json", "--out", "banner.svg")).toBe(1);
-    expect(ws.err).toEqual([expect.stringContaining(join(FONTS, "SourceSans3-Bold.ttf"))]);
+    expect(ws.err).toEqual([expect.stringContaining(join(FONTS, "IBMPlexSans-Bold.ttf"))]);
     expect(ws.out).toEqual([]);
     expect(readFileSync(join(ws.root, "banner.svg"), "utf8")).toBe("old");
   });

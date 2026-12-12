@@ -7,8 +7,8 @@
 // makes every cover reproducible, and only the pieces live in this public
 // repository.
 //
-// Every written image embeds, as subsets, the Source faces its text uses
-// (`embedFonts`, ADR 0008), so a reader sees Source inside an `<img>`.
+// Every written image embeds, as subsets, the IBM Plex faces its text uses
+// (`embedFonts`, ADR 0008), so a reader sees IBM Plex inside an `<img>`.
 //
 // What can go wrong: a bad invocation reports its first problem with the
 // usage; an invalid spec reports every problem by JSON path; a font file that

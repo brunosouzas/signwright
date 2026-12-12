@@ -32,7 +32,7 @@ export const Queue: React.FC<ShapeProps> = props => <Shape {...props} kind="queu
 export const TaggedContainer: React.FC<ShapeProps & { label?: string }> = ({label, children, ...props}) => <Shape {...props} kind="container">{children}{label ? <ContainerTab label={label}/> : null}</Shape>;
 export const ContainerTab: React.FC<{label:string}> = ({label}) => {
   const {color, outline, shadow, radius, font} = tokens;
-  return <div style={{position:"absolute", left:20, top:-28, background:color.white, border:`${outline.small}px solid ${color.ink}`, boxShadow:`${shadow.pill}px ${shadow.pill}px 0 ${color.ink}`, borderRadius:radius.pill, padding:"6px 24px", fontFamily:sans, fontSize:30, fontWeight:font.weightHeavy, whiteSpace:"nowrap"}}>{label}</div>;
+  return <div style={{position:"absolute", left:20, top:-28, background:color.white, border:`${outline.small}px solid ${color.ink}`, boxShadow:`${shadow.pill}px ${shadow.pill}px 0 ${color.ink}`, borderRadius:radius.pill, padding:"6px 24px", fontFamily:sans, fontSize:30, fontWeight:font.weightBold, whiteSpace:"nowrap"}}>{label}</div>;
 };
 /** `radius` is optional (default 17, flow-shapes.ts); the topology scene draws its tokens at 10. */
 export const PositionedToken: React.FC<{point:Point | null; stroke?:string; fill?:string; radius?:number; width:number; height:number}> = ({point, stroke, fill, radius, width,height}) => {

@@ -46,7 +46,7 @@ const drawQuestionToken = ({ cx, cy, scale = 1, surface = "light" }: QuestionTok
       y: cy + GLYPH_BASELINE,
       "font-family": tokens.font.sans,
       "font-size": GLYPH_SIZE,
-      "font-weight": tokens.font.weightHeavy,
+      "font-weight": tokens.font.weightBold,
       fill: tokens.color.ink,
       "text-anchor": "middle",
     }, "?"))],
