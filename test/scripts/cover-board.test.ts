@@ -1,9 +1,10 @@
 // Scenario tests of the covers drawn with the board's parts (change board-covers, task 3.2; ADR 0025): cover-cli
 // "Covers on the board". Each test title is the scenario it proves.
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { buildCover } from "../../scripts/cover.ts";
+import { buildCover, runCover } from "../../scripts/cover.ts";
 import { CHIP_PIN, chipPins } from "../../src/pieces/board.ts";
 
 const FIXTURES = join(import.meta.dirname, "../fixtures/covers");
@@ -33,8 +34,9 @@ describe("Covers on the board", () => {
   });
 
   test("A board part with a wrong parameter", async () => {
-    const result = await buildCover(
-      JSON.stringify({
+    const root = mkdtempSync(join(tmpdir(), "cover-board-"));
+    try {
+      const spec = {
         id: "t",
         title: "Title",
         description: "Description",
@@ -44,12 +46,18 @@ describe("Covers on the board", () => {
           { piece: "boardChip", cx: 400, cy: 210, width: 250, height: 234, word: "AI", symbol: "flask" },
           { piece: "boardTrace", points: [[0, 0], [100, 0], [150, 20]] },
         ],
-      }),
-      "spec.json",
-    );
-    expect(result.ok ? [] : result.lines).toEqual([
-      "pieces[0].symbol: a chip takes a word or a symbol, not both",
-      "pieces[1].points[2]: a trace runs straight or at 45 degrees from the point before",
-    ]);
+      };
+      writeFileSync(join(root, "spec.json"), JSON.stringify(spec));
+      const err: string[] = [];
+      expect(await runCover(["spec.json", "--out", "cover.svg"], { cwd: root, log: () => {}, error: (line) => err.push(line) })).toBe(1);
+      expect(err).toEqual([
+        "pieces[0].symbol: a chip takes a word or a symbol, not both",
+        "pieces[1].points[2]: a trace runs straight or at 45 degrees from the point before",
+        "cover: 2 problem(s) in spec.json; no file written",
+      ]);
+      expect(readdirSync(root)).toEqual(["spec.json"]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

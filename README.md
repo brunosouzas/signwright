@@ -413,6 +413,16 @@ const github = toSvg(el("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "
 
 Two patterns have no published icon, so theirs is drawn from the pattern's sketch: `canonical-data-model` and `message-history`.
 
+## Upgrading to 0.25.0
+
+0.25.0 (SW-417, change `board-covers`, [ADR 0025](docs/adr/0025-covers-on-the-board.md)) adds the parts of the circuit board for a cover (see Covers on the board, above). Nothing is removed or renamed, and every 0.24.0 call and spec draws the same.
+
+| New or changed | What it does |
+|---|---|
+| `PIECE_NAMES` | 72 names, ending with the eleven `board…` pieces: a check of the exact list or an exhaustive `switch` over `PieceName` must add them |
+| `cover.boardOutline`, `cover.boardTrace` (`--ds-cover-board-outline`, `--ds-cover-board-trace`) | 10 and 22; a check of the exact list of `cover` tokens must add them |
+| `"traces": []` in a spec | a plain ground, with no rings; it was refused |
+
 ## Upgrading to 0.24.0
 
 0.24.0 is a breaking release. The colour roles change (SW-409, change `colour-roles`, [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)): orange means blocked and nothing else, and only a state has a colour. The marks change (SW-416, change `marks-in-two-forms`, [ADR 0021](docs/adr/0021-marks-in-two-forms.md)) and the first cast leaves ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)): every mark, avatar, favicon and signed image is drawn again. The type changes (SW-406, change `one-type-family`, [ADR 0022](docs/adr/0022-one-type-family-ibm-plex.md)): every image with words is set in IBM Plex, at the same sizes. The circuit board changes (SW-411, change `motherboard-parts`, [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)): `./motion` draws parts of a motherboard instead of boxes, so a scene of the board is written again; see [The circuit board in 0.24.0](#the-circuit-board-in-0240). New, and nothing to change for it: `./scroll`, `./scroll.css` and the token `scroll.step` (SW-414, change `scroll-behaviours`, [ADR 0019](docs/adr/0019-scroll-behaviours.md)).

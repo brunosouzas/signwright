@@ -1,6 +1,6 @@
 // The symbols engraved on a chip of a cover (spec illustration-pieces, "Board
-// symbols"; ADR 0025): one closed set, drawn around 0, 0 in a box of 160 units,
-// as lines with round ends. `boardChip` sets the line's width, so a symbol keeps
+// symbols"; ADR 0025): one closed set, drawn around 0, 0 for a size of 160 (the
+// widest reaches 92 from the centre), as lines with round ends. `boardChip` sets the line's width, so a symbol keeps
 // the cover's one outline at any size.
 //
 // Colour: only `breaker`, `calls` and `pipeline` hold a state, and each shows its
@@ -10,7 +10,7 @@ import { el, type SvgNode } from "./node.ts";
 
 const { ink, white, state } = tokens.color;
 
-/** The side of the box a symbol is drawn for. */
+/** The nominal size a symbol is drawn for; the widest is 184 across. */
 export const BOARD_SYMBOL_SIZE = 160;
 
 /** What draws a symbol: `line` is the width that shows as the cover's outline at the symbol's scale. */

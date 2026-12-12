@@ -14,7 +14,8 @@ Inside a part a line may be thinner: 8 for a cell of a memory, 7 for the contact
 
 ## D2. The symbols
 
-They are drawn around 0, 0 in a box of 160 units, and the chip scales the group by `symbolSize / 160`. The line of the group is
+They are drawn around 0, 0 for a size of 160, and the chip scales the group by `symbolSize / 160`. The size is nominal: most fit
+a box of 160, and the widest (`pipeline`) reaches 92 from the centre. The line of the group is
 `cover.boardOutline / scale`, so it shows at 10 at any size. A symbol is a function of that line, because three of them
 (`breaker`, `calls`, `pipeline`) also have inner lines that follow it.
 

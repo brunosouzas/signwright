@@ -33,7 +33,7 @@ The library SHALL draw eleven parts of the circuit board for a cover (ADR 0025):
 - **THEN** each is refused, as "needs word" and "needs symbol"
 
 ### Requirement: Board symbols
-`BOARD_SYMBOL_NAMES` SHALL list the closed set of 26 symbols, each drawn inside a box of 160 units around the chip's centre, scaled by `symbolSize / 160`, with a line that shows at `cover.boardOutline` at any size. Only `breaker`, `calls` and `pipeline` use a state's colour, each with its sign.
+`BOARD_SYMBOL_NAMES` SHALL list the closed set of 26 symbols, each drawn around the chip's centre for a size of 160 (the widest reaches 92 from it), scaled by `symbolSize / 160`, with a line that shows at `cover.boardOutline` at any size. Only `breaker`, `calls` and `pipeline` use a state's colour, each with its sign.
 
 #### Scenario: Every symbol
 - **WHEN** a chip is drawn with each of the 26 names

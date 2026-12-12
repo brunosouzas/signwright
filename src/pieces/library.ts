@@ -37,7 +37,11 @@ export * from "./metro.ts";
 export * from "./diagram.ts";
 export * from "./ui-icons.ts";
 export * from "./link-icons.ts";
-export * from "./board.ts";
+export { BOARD_STATES, CHIP_SIDES, CHIP_PIN, chipPins, boardChip, boardTrace, boardPad, DOOR_WIDTH, boardDoor, SWITCH_LENGTH, boardSwitch, boardCard,
+  PLUG_DIRECTIONS, boardPlug, boardPort, boardSocket, STICK_WIDTH, STICK_HEIGHT, STICK_CELLS, STICK_CELL_KINDS, boardStick, MEMORY_WIDTH,
+  MEMORY_HEIGHT, boardMemory } from "./board.ts";
+export type { BoardState, ChipSide, BoardChipParams, BoardTraceParams, BoardPadParams, BoardDoorParams, BoardSwitchParams, BoardCardParams,
+  BoardPlugParams, BoardPortParams, BoardSocketParams, StickCell, BoardStickParams, BoardMemoryParams } from "./board.ts";
 
 const ink = tokens.color.ink;
 const mono = tokens.font.mono;
