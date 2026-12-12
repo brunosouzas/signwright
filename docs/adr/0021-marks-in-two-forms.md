@@ -26,7 +26,7 @@ For stackledger's colour the owner asked for the colour of a famous metro. Three
 | London, the Metropolitan line | `#9B0056` | 6.5, blocked | `#F07DB8` | 3.9, failure |
 | New York, line 7 | `#9A38A1` | 9.9, tenavu | `#D98AE0` | 6.2, tenavu |
 
-The London blue also keeps its distance from the state fills (`color.state.*`): 20.0 in light and 17.9 in dark. Its weak point is ink: `#0019A8` on `#121212` is 1.52:1, so at 16 px the moon of stackledger may read as black. The hue still separates them (22.3 at worst), and the letter tells the product; SW-416 renders `s` beside `b` at 16 px so the owner sees it. The line 7 value comes from the MTA's open data; the Metropolitan one is the value most often published and was not confirmed in TfL's current standard. Both were set aside.
+The London blue also keeps its distance from the state fills (`color.state.*`): 47.5 in light and 22.7 in dark. Its weak point is ink: `#0019A8` on `#121212` is 1.52:1, so at 16 px the moon of stackledger may read as black. The hue still separates them (22.3 at worst), and the letter tells the product; SW-416 renders `s` beside `b` at 16 px so the owner sees it. The line 7 value comes from the MTA's open data; the Metropolitan one is the value most often published and was not confirmed in TfL's current standard. Both were set aside.
 
 ## Decision
 

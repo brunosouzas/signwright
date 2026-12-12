@@ -28,3 +28,6 @@ assert abs(e2k((50,2.6772,-79.7751),(50,0,-82.7485))-2.0425)<1e-3
 P=({'bem':'#2B7A4B','esperando':'#8F5F00','bloqueado':'#A34A00','falhou':'#B3261E','tenavu':'#0B6E75'},{'bem':'#5BBF86','esperando':'#EBB34B','bloqueado':'#FFA366','falhou':'#FF8080','tenavu':'#55C2C9'})
 for n,c in (('atual',('#3B5BDB','#7D8CFF')),('piccadilly',('#0019A8','#5B7BFF')),('metropolitan',('#9B0056','#F07DB8')),('linha7',('#9A38A1','#D98AE0')),('boston',('#003DA5',)),('victoria',('#039BE5',))):
     for t,h,p in zip(('claro','escuro'),c,P): print(n,t,[(round(d,1),k,m) for d,k,m in sorted((e2k(lab(h,m),lab(v,m)),k,m) for k,v in p.items() for m in M)[:2]])
+F={'bem':'#3DDC84','esperando':'#FFD25A','bloqueado':'#FF8A3D','falhou':'#E04848'}
+for t,h in (('claro','#0019A8'),('escuro','#5B7BFF')): print('piccadilly, preenchimentos,',t,sorted((round(e2k(lab(h,m),lab(v,m)),1),k,m) for k,v in F.items() for m in M)[:2])
+print('lua do s contra a tinta',min((round(e2k(lab('#0019A8',m),lab('#121212',m)),1),m) for m in M))
