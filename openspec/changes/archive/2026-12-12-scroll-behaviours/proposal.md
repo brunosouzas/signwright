@@ -2,7 +2,7 @@
 
 ## Why
 
-[ADR 0019](../../../docs/adr/0019-scroll-behaviours.md) chose three behaviours for the pages that explain with a drawing: a
+[ADR 0019](../../../../docs/adr/0019-scroll-behaviours.md) chose three behaviours for the pages that explain with a drawing: a
 pinned scene, text that walks past a drawing, and a question index. Two pages are candidates, in two repositories (the
 tenavu site and the wiki of brunosouzas.com), so the code has to be in one place. It is the last part of 0.24.0.
 
@@ -21,7 +21,7 @@ tenavu site and the wiki of brunosouzas.com), so the code has to be in one place
   scrolls by the difference. A phone turned in the middle of a story stays at that story.
 - A development dependency, `jsdom`, so the tests can read a page. Nothing of it reaches the package.
 
-A trial of the three, with the board's parts: [calm scroll](../../../docs/spikes/2026-12-12-calm-scroll/).
+A trial of the three, with the board's parts: [calm scroll](../../../../docs/spikes/2026-12-12-calm-scroll/).
 
 ## Capabilities
 
@@ -60,6 +60,6 @@ A trial of the three, with the board's parts: [calm scroll](../../../docs/spikes
 ## Documentation
 
 - New `docs/scroll-stories.md`: the markup, when to use each behaviour, what the page still has to do.
-- [ADR 0019](../../../docs/adr/0019-scroll-behaviours.md): the pace and what this change settles of "Not decided here"; [ADR 0020](../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md): its steps wait for a page.
+- [ADR 0019](../../../../docs/adr/0019-scroll-behaviours.md): the pace and what this change settles of "Not decided here"; [ADR 0020](../../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md): its steps wait for a page.
 - `README.md` (the two subpaths, 0.24.0), `docs/architecture.md`, `docs/roadmap.md` (13o, 13p, 13q), `AGENTS.md` (layout), `docs/circuit-board.md` (a link).
 - After the merge: the vault notes of the project.
