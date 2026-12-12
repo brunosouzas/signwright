@@ -35,6 +35,9 @@ const specOf = (seed: number): FlowSpec => {
   return flowSpec(nodes, ["n0>n1"], { links: [...links.values()], lanes: [{ id: "l0" }, { id: "l1", name: "Anypoint MQ" }, { id: "l2", name: pick(["app", "a lane of another team"]) }] });
 };
 
+/** On the straight part of a side, whose corners have a radius of 12; the margin is for the last bits of a sum. */
+const within = (value: number, start: number, length: number) => value >= start + 12 - 1e-6 && value <= start + length - 12 + 1e-6;
+
 const faults = (layout: FlowLayout): string[] => {
   const found: string[] = [];
   const badges = layout.nodes.filter(({ node }) => node.state !== undefined && node.icon !== "queue").map(({ node, box }) => ({ id: node.id, box: { x: box.x + box.width - 20, y: box.y - 10, width: 28, height: 28 } }));
@@ -50,7 +53,7 @@ const faults = (layout: FlowLayout): string[] => {
     for (const [id, [x, y], other] of [[link.from, way[0], way[1]], [link.to, way[way.length - 1], way[way.length - 2]]] as const) {
       const { box } = layout.nodes.find(({ node }) => node.id === id)!;
       const upright = x === other[0];
-      const onSide = upright ? x >= box.x + 12 && x <= box.x + box.width - 12 && (y === box.y || y === box.y + box.height) : y >= box.y + 12 && y <= box.y + box.height - 12 && (x === box.x || x === box.x + box.width);
+      const onSide = upright ? within(x, box.x, box.width) && (y === box.y || y === box.y + box.height) : within(y, box.y, box.height) && (x === box.x || x === box.x + box.width);
       if (!onSide) found.push(`${link.from}-${link.to} off the side of ${id}`);
     }
     for (const { id, box } of badges) if (stretches(way).some((stretch) => enters(stretch, box))) found.push(`${link.from}-${link.to} over the badge of ${id}`);

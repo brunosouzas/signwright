@@ -4,7 +4,7 @@
 
 A body diagram is written with every coordinate by hand (the two specs of the test carry 120 and 72 numbers) and is
 laid out once, so on a phone its text is 6 to 8 px. The owner adopted another model on 2026-12-12
-([ADR 0020](../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md)): the author writes lanes, columns and links,
+([ADR 0020](../../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md)): the author writes lanes, columns and links,
 and the program draws. This change builds that format in the image command.
 
 ## What Changes

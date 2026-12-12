@@ -97,6 +97,8 @@ describe("Width of the wide drawing", () => {
       copy.links.push({ from: "ci", to: "log" });
     });
     expect(boxOf(layoutWide(below), "ci").width).toBe(80);
+    // So has one linked both ways to its neighbour, or to a box further along its row: those links go under the boxes.
+    for (const extra of [{ from: "ci", to: "dev" }, { from: "ci", to: "test" }]) expect(boxOf(layoutWide(changed(spec, (copy) => void copy.links.push(extra))), "ci").width, extra.to).toBe(80);
   });
 
   test("Too many columns", () => {

@@ -1,7 +1,7 @@
 # Design: flow-diagram-format
 
-The test ([spike](../../../docs/spikes/2026-12-12-flow-diagrams/)) proved the two layouts on two diagrams. D4 to D6 were
-then proved on the four specs of `fixtures/` in this change, in both languages and both layouts, by
+The test ([spike](../../../../docs/spikes/2026-12-12-flow-diagrams/)) proved the two layouts on two diagrams. D4 to D6 were
+then proved on the four specs now in `test/fixtures/covers/`, in both languages and both layouts, by
 `docs/spikes/2026-12-12-flow-diagrams/rules.py`: no problem in any of the sixteen drawings. Where this text leaves
 a number or a rule out, the one in that file holds; where the two differ, the requirements win, then this text.
 

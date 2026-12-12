@@ -45,7 +45,7 @@ The command SHALL exit 1 with the problem and the usage line, writing nothing, w
 - **THEN** it prints `--lang needs a value: <code>`, then `--lang given more than once`, then `--lang expects a language code such as pt or en, found PT`, each with the usage, exits 1 and writes nothing
 
 ### Requirement: Cover spec format
-A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (non-empty strings), optional `format` (`cover`, `banner`, `diagram`, `icon`, `favicon`, `linkedin-card`, `og`, `avatar`, `linkedin-banner`, `social`, `flow`; default `cover`) and the keys its format allows: `background`, `rings` (`cx`, `cy`, optional `radius`), `pieces`, `custom`, `customAt`, `height`, `text`, `signature`, `brand`, `sign`. Each format says which it refuses or needs; `flow` has its own keys ("Flow spec keys"). Another top-level key is an error.
+A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (non-empty strings), optional `format` (`cover`, `banner`, `diagram`, `icon`, `favicon`, `linkedin-card`, `og`, `avatar`, `linkedin-banner`, `social`, `flow`; default `cover`) and the keys its format allows: `background`, `rings` (`cx`, `cy`, optional `radius`), `pieces`, `custom`, `customAt`, `height`, `text`, `signature`, `brand`, `sign`. `flow` has its own ("Flow spec keys"). Any other key is an error.
 
 #### Scenario: Unknown background and piece
 - **WHEN** a spec has `background: "pink"` and a piece `{ "piece": "rocket" }`
@@ -72,7 +72,7 @@ A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (
 - **THEN** `lanes` is reported as an unknown key
 
 ### Requirement: Every spec problem at once
-When a readable spec breaks several rules, the command SHALL print every problem as `<json path>: <message>`, sorted by path (indexes as numbers, names by code point), then by message, exit 1 and write nothing. Exceptions: a wrong container (`pieces` not an array, an entry not an object, an unknown `piece`) is one problem, children unchecked; a colour literal is reported once and replaces any other problem at its path, format refusals included; text problems stop the check ("Language choice"); a flow spec has steps ("Flow checks in order").
+When a readable spec has problems, the command SHALL print them all as `<json path>: <message>`, sorted by path (indexes as numbers, names by code point), then message, exit 1 and write nothing. Exceptions: a wrong container (`pieces` not an array, an entry not an object, an unknown `piece`) is one problem, children unchecked; a colour literal replaces any other problem at its path, refusals included; text problems stop the check ("Language choice"); `flow` has steps ("Flow checks in order").
 
 #### Scenario: Problems sorted
 - **WHEN** a spec has a bad `title`, a bad `pieces[10]` and a bad `pieces[2]`

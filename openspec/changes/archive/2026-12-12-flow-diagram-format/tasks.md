@@ -24,9 +24,9 @@ command exits 1 and writes nothing" has its drawing part in the module's test an
 
 ## 4. The owner's approval of the look
 
-- [ ] 4.1 A page with the four fixtures, wide and standing, as PNGs of the real command, for the owner's approval before the pull request is ready. Check: the approval is quoted in the pull request.
+- [x] 4.1 A page with the four fixtures, wide and standing, as PNGs of the real command, for the owner's approval before the pull request is ready. Check: the approval is quoted in the pull request.
 
 ## 5. Documentation
 
 - [x] 5.1 What the proposal's `## Documentation` lists for the repository. Check: the reviewer compares it with the diff (DCS-6).
-- [ ] 5.2 `npm run typecheck && npm run tokens:check && npm run build && npm test` and `openspec validate --all --strict` pass.
+- [x] 5.2 `npm run typecheck && npm run tokens:check && npm run build && npm test` and `openspec validate --all --strict` pass.
