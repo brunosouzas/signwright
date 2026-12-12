@@ -66,7 +66,7 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 
 #### Scenario: Icon colours
 - **WHEN** the test collects every colour in the icon data
-- **THEN** each is the value of `color.ink`, `color.white`, `color.state.healthy`, `color.state.transitional` or `illustration.iconLine`
+- **THEN** each is the value of `color.ink`, `color.white`, `color.state.healthy`, `color.state.transitional`, `color.state.blocked` or `illustration.iconLine`
 
 #### Scenario: Roles are white
 - **WHEN** `channel-adapter`, `message-history`, `transactional-client` and `canonical-data-model` are drawn
@@ -367,6 +367,29 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 - **GIVEN** `balao` with and without `holdsStamp: { word: "GO" }`, and `chaves` holding a sheet whose only row has `tail: "check"`, with and without the tail
 - **WHEN** they are drawn
 - **THEN** the stamp's face is `#3DDC84` and the call without the stamp holds no `color.state.*` value; the sheet's tail box is `#3DDC84` and the sheet without the tail holds no `color.state.*` value
+
+### Requirement: Ink on the dark surface
+On the dark surface, every ink stroke on the background or a dark face SHALL take `surface.dark.muted` instead of `color.ink`: sticker outlines, the `storeNode` lid, the `queueNode` rails, a flat `lineBadge`'s outline, the `renewalRing` ink band, emote outlines, rays and Z casings, the `linkIcon` outline. Marks over a light or state fill (`?`, `!`, ticks, crosses, the bulb filament, link glyphs) or on a white face (`ledgerMark`'s stations), and a `stateSign`'s disc outline, stay `color.ink`.
+
+#### Scenario: Stickers and diagram strokes on dark
+- **WHEN** `stationMarker`, `storeNode`, `queueNode` and a flat `lineBadge` are drawn with `surface: "dark"`
+- **THEN** the marker's face, the store's face and lid, the queue's face and rails, and the badge's outline are stroked `#ADA79D`, and none of them holds a stroke `#121212`
+
+#### Scenario: Emote on dark
+- **WHEN** `problem` and `waiting` are drawn with `surface: "dark"`
+- **THEN** every outline, ray and Z casing is stroked `#ADA79D`, the `!` mark stays `#121212`, the group holds no `rim` group and no shadow copy, and it has as many children as the light call
+
+#### Scenario: Link icon on dark
+- **WHEN** `linkIcon({ icon: "github", x: 0, y: 0, surface: "dark" })` is called
+- **THEN** its face rect is filled `#FFFFFF` and stroked `#ADA79D`, and the glyph inside it keeps `#121212`
+
+#### Scenario: Stations inside the ink square
+- **WHEN** `ledgerMark({ x: 0, y: 0, surface: "dark" })` is called
+- **THEN** its page `rect` is filled `#FFFFFF` and stroked `#ADA79D`, and its two station circles are filled `#FFFFFF` and stroked `#121212`
+
+#### Scenario: Light surface unchanged
+- **WHEN** `stationMarker`, `storeNode`, `queueNode`, a flat `lineBadge`, `renewalRing`, `ledgerMark`, `linkIcon` and the emotes `problem` and `waiting` are each drawn with `surface: "light"` and without `surface`
+- **THEN** both trees of each piece are deep-equal, their ink strokes are `#121212`, and `#ADA79D` appears in neither
 
 ### Requirement: Link icons as data
 The library SHALL hold `LINK_ICONS`, seven stickers: the four of `stackledger-map-and-link-pieces` design §6 (`github`, `linkedin`, `email`, `website`), `stackledger`, `brunosouzas` and `tenavu` (the family marks). `linkIcon({ icon, x, y, size, surface })` SHALL draw one in a group `translate(x y) scale(size / 46)`: the face rect, white with its outline and no frame behind it, then the glyph. `size` defaults to 46. The `github` description credits Font Awesome and CC BY 4.0.

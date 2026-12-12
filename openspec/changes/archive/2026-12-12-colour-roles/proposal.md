@@ -42,6 +42,7 @@ none
 - `illustration-pieces`: the state sign (new), the rule on the parent accent (new), and every requirement that names a
   colour that changes.
 - `circuit-motion`: the palette, the lit colour, the pads and the legend.
+- `cover-cli`: the error that lists the piece names has 68, the last `stateSign`.
 
 ## Out of scope
 

@@ -106,10 +106,10 @@ A scene SHALL be able to recompute a piece and its pose for every frame from fra
 - **THEN** the normal forms match at every frame, each transform carries `translate(400 300−hop)`, and at frame 6 it is `translate(400 272)`
 
 ### Requirement: Piece catalogue
-The library SHALL export 67 pieces with the parameters and defaults of their designs, in order: the 26 cover pieces of `illustration-pieces` §4, the nine of `metro-and-diagram-pieces` §3, the six of `stackledger-map-and-link-pieces` §3, the ten of `body-diagram-pieces` §3, `stateStart`, `emote`, `mira`, `visor`, `drone`, `kiu`, `sinal`, `bankObject`, `symbol`, `brandNotationIcon`, `categoryIcon`, `headline`, `questionToken`, `balao`, `chaves` and `keyboard`.
+The library SHALL export 68 pieces with the parameters and defaults of their designs, in order: the 26 cover pieces of `illustration-pieces` §4, the nine of `metro-and-diagram-pieces` §3, the six of `stackledger-map-and-link-pieces` §3, the ten of `body-diagram-pieces` §3, `stateStart`, `emote`, `mira`, `visor`, `drone`, `kiu`, `sinal`, `bankObject`, `symbol`, `brandNotationIcon`, `categoryIcon`, `headline`, `questionToken`, `balao`, `chaves`, `keyboard` and `stateSign`.
 
 #### Scenario: Every piece draws with its defaults
-- **WHEN** the catalogue test calls each of the 67 pieces with only its required parameters
+- **WHEN** the catalogue test calls each of the 68 pieces with only its required parameters
 - **THEN** each returns valid tags only and colours that are token values; every piece except `edgeLabel` and `headline` returns a non-empty `body`, and those two return an empty `body` and a non-empty `text`
 
 #### Scenario: Catalogue sheet
@@ -123,12 +123,12 @@ The library SHALL export 67 pieces with the parameters and defaults of their des
 #### Scenario: Question token in the catalogue
 - **GIVEN** the package root's exports
 - **WHEN** the test reads `PIECE_NAMES` and `PIECES`
-- **THEN** `questionToken` is the 64th of the 67 names, after `headline`, and `PIECES.questionToken` is the exported `questionToken`
+- **THEN** `questionToken` is the 64th of the 68 names, after `headline`, and `PIECES.questionToken` is the exported `questionToken`
 
 #### Scenario: Supporting cast in the catalogue
 - **GIVEN** the package root's exports
 - **WHEN** the test reads `PIECE_NAMES` and `PIECES`
-- **THEN** `PIECE_NAMES` has 67 names ending with `headline`, `questionToken`, `balao`, `chaves`, `keyboard`, each of the first 64 at its 0.12.0 index, and `PIECES.balao`, `PIECES.chaves` and `PIECES.keyboard` are the exported pieces of those names
+- **THEN** `PIECE_NAMES` has 68 names ending with `headline`, `questionToken`, `balao`, `chaves`, `keyboard`, `stateSign`, each of the first 64 at its 0.12.0 index, and `PIECES.balao`, `PIECES.chaves` and `PIECES.keyboard` are the exported pieces of those names
 
 ### Requirement: Piece parameters checked
 Each piece SHALL check its parameters before drawing and throw a `RangeError` naming the first problem: a missing or unknown parameter, a wrong JSON type, a non-finite or out-of-range number, an unknown enum value, or a colour that is not a token path (except "Line colours from data" and "Current colour on UI icons"). Sizes lie within 10000, counts and lists within the designs' limits, sizes leave room for insets; `road.d` and `pipe.d` take only path characters.
@@ -196,7 +196,15 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 
 #### Scenario: Icon colours
 - **WHEN** the test collects every colour in the icon data
-- **THEN** each is the value of `color.ink`, `color.white`, `color.state.healthy`, `color.state.transitional`, `color.state.caller`, `color.state.backend` or `illustration.iconLine`
+- **THEN** each is the value of `color.ink`, `color.white`, `color.state.healthy`, `color.state.transitional`, `color.state.blocked` or `illustration.iconLine`
+
+#### Scenario: Roles are white
+- **WHEN** `channel-adapter`, `message-history`, `transactional-client` and `canonical-data-model` are drawn
+- **THEN** the adapter plate, the last small square and the transaction's ellipse are `#FFFFFF` with their outlines unchanged, and the three bars of the canonical model are `#D7D1C5`
+
+#### Scenario: The stop sign is blocked
+- **WHEN** `dead-letter-channel` is drawn
+- **THEN** its octagon is `#FF8A3D` with its outline unchanged, its description says "an orange stop sign", and no other EIP icon holds `#FF8A3D`
 
 #### Scenario: Unknown icon
 - **WHEN** `eipIcon` is called with `name: "message-bus"`
@@ -208,7 +216,7 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 
 #### Scenario: Geometry of the seven new icons
 - **WHEN** each of the seven new names is drawn with `eipIcon`
-- **THEN** its nodes are those of its row of `seven-eip-icons` design, in order, equal in tag, geometry (points, path data, position and size) and in the `fill`, `stroke`, `stroke-width` and line join and cap the design gives, and every shape, widened by half its stroke width, lies within x 0 to 64 and y 0 to 40
+- **THEN** its nodes are those of its row of `seven-eip-icons` design, in order, equal in tag, geometry (points, path data, position and size) and in the `fill`, `stroke`, `stroke-width` and line join and cap the design gives, except the fill "Roles are white" names, and every shape, widened by half its stroke width, lies within x 0 to 64 and y 0 to 40
 
 #### Scenario: A new icon on a name tag
 - **WHEN** `nameTag` takes `icon: "wire-tap"`
@@ -287,7 +295,7 @@ The smallest dimension of an outlined shape (`height` of a `lineBadge`, flat or 
 - **THEN** the first face is a circle of radius 8, the second a rect wider than 16 with radius 8, the third a rect 40 wide
 
 ### Requirement: Diagram nodes
-`nodeBlock`, `pillNode` and `hexNode` SHALL draw a box, a pill or a hexagon with `title` and an optional `subtitle` in the states `normal`, `focus` (face `color.state.caller`, ink text) and `placeholder` (dashed `5 4` in `surface.muted`, no fill, no shadow). A placeholder's title is centred when it has no subtitle; with one, both follow `stackledger-map-and-link-pieces` design §4. Width is at least twice the height; `nodeBlock.radius` is at most height / 2.
+`nodeBlock`, `pillNode` and `hexNode` SHALL draw a box, a pill or a hexagon with `title` and an optional `subtitle` in the states `normal`, `focus` (face `color.white`, ink text, outline 1.5 × `map.outline` × `inkScale`) and `placeholder` (dashed `5 4` in `surface.muted`, no fill, no shadow). A placeholder's title is centred when it has no subtitle; with one, both follow `stackledger-map-and-link-pieces` design §4. Width is at least twice the height; `nodeBlock.radius` is at most height / 2.
 
 #### Scenario: Default state
 - **WHEN** `nodeBlock` is called without `state`
@@ -299,7 +307,11 @@ The smallest dimension of an outlined shape (`height` of a `lineBadge`, flat or 
 
 #### Scenario: Focus node on dark
 - **WHEN** `nodeBlock` is drawn with `state: "focus"` and `surface: "dark"`
-- **THEN** its face has fill `#8FB2FF` (`color.state.caller`) and its title fill `#121212`
+- **THEN** its face has fill `#FFFFFF`, its outline is `#ADA79D` at 4.5 and its title fill is `#121212`
+
+#### Scenario: Focus node on light
+- **WHEN** `nodeBlock` is drawn with `state: "focus"`, and with `state: "normal"`
+- **THEN** both faces are `#FFFFFF` with an outline `#121212`, 4.5 wide on the first and 3 on the second
 
 #### Scenario: Placeholder
 - **WHEN** `hexNode` is drawn with `state: "placeholder"` and `title: "Nothing"`
@@ -496,6 +508,10 @@ The library SHALL hold `LINK_ICONS`, seven stickers: the four of `stackledger-ma
 - **WHEN** `linkIcon({ icon: "github", x: 0, y: 0 })` is called
 - **THEN** its group has transform `translate(0 0) scale(1)` and holds first the face rect (2, 2) 38 × 38 radius 9 fill `#FFFFFF` stroke `#121212` at 2.5, then a group `translate(9.5 9) scale(0.0455)` with the path of brunosouzas.com `social-github.svg` (`e29b3dd`)
 
+#### Scenario: Faces
+- **WHEN** each link icon is drawn
+- **THEN** every face is `#FFFFFF`, and no entry of `LINK_ICONS` has a `face`
+
 #### Scenario: Dark frame
 - **WHEN** `linkIcon({ icon: "email", x: 0, y: 0, surface: "dark" })` is called
 - **THEN** its group starts with the face rect (2, 2) 38 × 38 radius 9 filled `#FFFFFF` and stroked `#ADA79D`, with no frame rect before it
@@ -516,10 +532,10 @@ Every `uiIcon` and `linkIcon` tree, on both surfaces, SHALL use only the node co
 - **THEN** in the trees no tag is outside `SVG_TAGS`, no attribute is `href`, `xlink:href`, `style` or `on…`, and no attribute value or text holds `url(` or `://`; and each written string holds `://` exactly once, in the root's `xmlns`
 
 ### Requirement: New pieces carry their own stroke
-Every shape a new piece draws (`renewalRing`, `suggestedHalo`, `licenceMark`, `zone`, `uiIcon`, `linkIcon`, the `ledgerMark` page, and the ten body diagram pieces) SHALL carry its own `stroke`, or sit in a group of the piece that sets one, so it draws the same inside the cover command's outlined group (`stroke` ink, width 4) as on its own.
+Every shape a new piece draws (`renewalRing`, `suggestedHalo`, `licenceMark`, `zone`, `uiIcon`, `linkIcon`, the `ledgerMark` page, `stateSign`, and the ten body diagram pieces) SHALL carry its own `stroke`, or sit in a group of the piece that sets one, so it draws the same inside the cover command's outlined group (`stroke` ink, width 4) as on its own.
 
 #### Scenario: Inside the outlined group
-- **WHEN** the test walks each new piece's body, drawn with its required parameters on light and dark, plus `zone` with one, two and three points, `altFrame` with a condition and one section, and `edgeLabel` with `backdrop: true`
+- **WHEN** the test walks each new piece's body, drawn with its required parameters on light and dark, plus `zone` with one, two and three points, `altFrame` with a condition and one section, `edgeLabel` with `backdrop: true`, and `stateSign` once per kind
 - **THEN** every `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon` and `path` has a `stroke` attribute or an ancestor `g` inside the piece's body that has one
 
 ### Requirement: Badge without a letter
@@ -538,7 +554,7 @@ Every shape a new piece draws (`renewalRing`, `suggestedHalo`, `licenceMark`, `z
 - **THEN** the first throws a `RangeError` naming `text`; the second names `width`
 
 ### Requirement: Existing calls unchanged
-Every call valid in 0.2.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree pinned in `test/fixtures/pieces-0.2.0.json` (`stackledger-map-and-link-pieces` design §6b). 0.7.0 regenerated the fixture from the v2 drawing with the same calls except that rewrite, and the proof cover and banner goldens with it; 0.8.1 replaces only the trees of its three `ledgerMark` calls with the "Folha" mark the owner approved (card 303).
+Every call valid in 0.2.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree pinned in `test/fixtures/pieces-0.2.0.json` (`stackledger-map-and-link-pieces` design §6b). 0.7.0 regenerated the fixture from the v2 drawing with the same calls except that rewrite, and the proof cover and banner goldens with it; 0.8.1 replaced the trees of its three `ledgerMark` calls (card 303), and ADR 0017 those of its 16 `focus` nodes ("Diagram nodes").
 
 #### Scenario: Goldens unchanged
 - **WHEN** the four golden fixtures are built
@@ -554,7 +570,11 @@ Every call valid in 0.2.0, with each top-level `color.<state>` value written `co
 
 #### Scenario: Only the mark trees change in 0.8.1
 - **WHEN** the 0.8.1 fixture is compared with the 0.8.0 one
-- **THEN** both list the same calls with the same parameters in the same order, the trees of the three `ledgerMark` calls differ, and every other tree is deep-equal
+- **THEN** both list the same calls with the same parameters in the same order, the trees of the three `ledgerMark` calls differ, and every other tree but those of the 16 `focus` nodes is deep-equal
+
+#### Scenario: Only the focus nodes change with ADR 0017
+- **WHEN** each `focus` tree of the fixture is compared with its 0.8.0 one
+- **THEN** the two differ only in the face's `fill`, `#8FB2FF` then `#FFFFFF`, and its `stroke-width`, 3 then 4.5
 
 ### Requirement: Current colour on UI icons
 `uiIcon` SHALL accept the exact keyword `currentColor` as `colour` and write it as is as the group's `fill` and `stroke`, with the same children as a token colour, so an icon inline in a page follows its element's text colour. No other spelling is accepted.
@@ -753,7 +773,7 @@ In every text parameter of the ten body diagram pieces and in `pill.text`, a str
 - **THEN** the first two throw a `RangeError` naming `textSize`; the third draws its line at size 48
 
 ### Requirement: Message arrow kinds
-`messageArrow` SHALL take `kind`: `message` (default) and `reply` paint `surface.text`, `failure` paints `color.state.failure`, `failFast` paints `color.state.failFast`; the path's stroke and each head's fill and stroke take that paint. Unless `dashed` says otherwise ("Message arrow dash"), `reply`, `failure` and `failFast` add `stroke-dasharray` `2.4 × width` `3.2 × width` as the path's last attribute. The label keeps `surface.text`.
+`messageArrow` SHALL take `kind`: `message` (default) and `reply` paint `surface.text`, `failure` paints `color.state.failure`, `failFast` paints `brand.<surface>.blocked`; the path's stroke and each head's fill and stroke take that paint. Unless `dashed` says otherwise ("Message arrow dash"), `reply`, `failure` and `failFast` add `stroke-dasharray` `2.4 × width` `3.2 × width` as the path's last attribute. The label keeps `surface.text`.
 
 #### Scenario: Reply
 - **WHEN** `messageArrow({ from: [0, 0], to: [100, 0], curve: "straight", kind: "reply" })` is called
@@ -761,7 +781,11 @@ In every text parameter of the ten body diagram pieces and in `pill.text`, a str
 
 #### Scenario: Failure and fail-fast
 - **WHEN** the same call is made with `kind: "failure"`, and with `kind: "failFast"` and `surface: "dark"`
-- **THEN** the first's path and head are `#E04848`, the second's `#E0661F`, both with dash `6 8`
+- **THEN** the first's path and head are `#E04848`, the second's `#FFA366`, both with dash `6 8`
+
+#### Scenario: Fail-fast on light
+- **WHEN** the same call is made with `kind: "failFast"` and no `surface`
+- **THEN** its path and head are `#A34A00`
 
 #### Scenario: Message kind is the 0.3.1 drawing
 - **WHEN** each call of `test/fixtures/message-arrow-0.3.1.json` is made again with `kind: "message"` added
@@ -895,7 +919,7 @@ Every `messageArrow` call valid in 0.3.1 SHALL stay valid and draw the tree and 
 - **THEN** the first path has stroke `#E04848` and no `stroke-dasharray`, its head is `#E04848`; the second path has stroke `#121212` and `stroke-dasharray` `6 8` as its last attribute; the third throws a `RangeError` naming `dashed`
 
 ### Requirement: Piece calls of 0.5.0 unchanged
-Every `milestonePin`, `countBadge`, `pill` and `messageArrow` call valid in 0.5.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree and the `toSvg` bytes pinned in `test/fixtures/pieces-0.5.0.json`, which this change regenerates once with 0.7.0 output and the same 44 calls except that rewrite.
+Every `milestonePin`, `countBadge`, `pill` and `messageArrow` call valid in 0.5.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree and the `toSvg` bytes pinned in `test/fixtures/pieces-0.5.0.json`, regenerated with 0.7.0 output and that rewrite. The `failFast` arrows alone differ from 0.7.0: their paint is that of "Message arrow kinds".
 
 #### Scenario: Frozen 0.5.0 calls
 - **WHEN** the test re-calls the 44 calls of `test/fixtures/pieces-0.5.0.json`
@@ -971,6 +995,10 @@ The package SHALL export the brand notation, a family separate from the 34 diagr
 - **WHEN** `BRAND_NOTATION_ICON_NAMES` is read
 - **THEN** it has exactly 19 entries
 
+#### Scenario: Colours of the notation
+- **WHEN** the 19 icons are drawn on both surfaces
+- **THEN** `deadLetterChannel` is painted `brand.<surface>.blocked` (`#A34A00` on light, `#FFA366` on dark), and every other icon only `brand.<surface>.text`, `textMuted`, `bg` or `none`
+
 #### Scenario: Drawing a notation icon
 - **WHEN** `brandNotationIcon({ name: "contentBasedRouter", x: 100, y: 100 })` is called
 - **THEN** it returns a valid `{ body, text }` tree, and calling it with a name outside `BRAND_NOTATION_ICON_NAMES` throws a `RangeError` naming `name`
@@ -988,7 +1016,7 @@ The package SHALL export `CATEGORY_ICON_NAMES` and `categoryIcon({ category, x, 
 
 #### Scenario: Personal tools category icon
 - **WHEN** `categoryIcon({ category: "personalTools", x: 0, y: 0 })` is called
-- **THEN** its disc is filled `#F4DD8E` and ringed `#DDC46C`, and the group's second child is a group `translate(9 9) scale(0.5)` holding its own glyph (the wrench-and-screwdriver path in `brand.light.text` and the bolt ring in `brand.light.accent`)
+- **THEN** its disc is filled `#F4DD8E` and ringed `#DDC46C`, and the group's second child is a group `translate(9 9) scale(0.5)` holding its own glyph (the wrench-and-screwdriver path in `brand.light.text` and the bolt ring in `brand.light.text`)
 
 #### Scenario: One track tone per category
 - **WHEN** each name of `CATEGORY_ICON_NAMES` is drawn
@@ -996,11 +1024,11 @@ The package SHALL export `CATEGORY_ICON_NAMES` and `categoryIcon({ category, x, 
 
 #### Scenario: MuleSoft category icon
 - **WHEN** `categoryIcon({ category: "mulesoft", x: 0, y: 0 })` is called
-- **THEN** its group's `data-piece` is `category-icon-mulesoft` and its second child is a group `translate(9 9) scale(0.5)` holding the joined path `M8 12 L24 24 L8 36 M24 24 H40` in `brand.light.text`, two ink dots at (8, 12) and (8, 36), an accent dot of radius 7 at (24, 24) and a ring at (41, 24)
+- **THEN** its group's `data-piece` is `category-icon-mulesoft` and its second child is a group `translate(9 9) scale(0.5)` holding the joined path `M8 12 L24 24 L8 36 M24 24 H40` in `brand.light.text`, two ink dots at (8, 12) and (8, 36), an ink dot of radius 7 at (24, 24) and a ring at (41, 24)
 
 #### Scenario: Contributions category icon
 - **WHEN** `categoryIcon({ category: "contributions", x: 0, y: 0 })` is called
-- **THEN** its group's `data-piece` is `category-icon-contributions` and its second child is a group `translate(9 9) scale(0.5)` holding the trunk `M14 14 V34` and the branch `M34 18 C34 30 14 24 14 34` in `brand.light.text`, two rings at (14, 10) and (14, 38) and an accent dot of radius 6 at (34, 13)
+- **THEN** its group's `data-piece` is `category-icon-contributions` and its second child is a group `translate(9 9) scale(0.5)` holding the trunk `M14 14 V34` and the branch `M34 18 C34 30 14 24 14 34` in `brand.light.text`, two rings at (14, 10) and (14, 38) and an ink dot of radius 6 at (34, 13)
 
 #### Scenario: Placed and scaled
 - **WHEN** `categoryIcon({ category: "delivery", x: 10, y: 20, scale: 4 })` is called
@@ -1173,7 +1201,7 @@ No piece SHALL draw a hard offset shadow (ADR 0009): each of the 26 cover pieces
 - **THEN** the first result is the ink copy with transform `translate(8 8) rotate(30)` then the shape; the second is the shape alone
 
 ### Requirement: Ink on the dark surface
-On the dark surface, every ink stroke on the dark background or on a dark face SHALL take `surface.dark.muted` instead of `color.ink`: sticker outlines, the `storeNode` lid, the `queueNode` rails, a flat `lineBadge`'s outline, the `renewalRing` ink band, emote outlines, rays and Z casings, the `linkIcon` face outline. Marks over a light or state fill (`?`, `!`, ticks, crosses, the bulb filament, link glyphs) or on a white face (`ledgerMark`'s stations, on its white page) stay `color.ink`.
+On the dark surface, every ink stroke on the background or a dark face SHALL take `surface.dark.muted` instead of `color.ink`: sticker outlines, the `storeNode` lid, the `queueNode` rails, a flat `lineBadge`'s outline, the `renewalRing` ink band, emote outlines, rays and Z casings, the `linkIcon` outline. Marks over a light or state fill (`?`, `!`, ticks, crosses, the bulb filament, link glyphs) or on a white face (`ledgerMark`'s stations), and a `stateSign`'s disc outline, stay `color.ink`.
 
 #### Scenario: Stickers and diagram strokes on dark
 - **WHEN** `stationMarker`, `storeNode`, `queueNode` and a flat `lineBadge` are drawn with `surface: "dark"`
@@ -1196,11 +1224,11 @@ On the dark surface, every ink stroke on the dark background or on a dark face S
 - **THEN** both trees of each piece are deep-equal, their ink strokes are `#121212`, and `#ADA79D` appears in neither
 
 ### Requirement: Robot in the v2 grammar
-`robot({ cx, top })` SHALL draw a white body and white ears, a `brand.light.text` visor showing the cast's idle eyes in `cast.eyes`, one grille bar in `brand.light.border`, and an antenna tip in `brand.light.accent`. No shape takes a state colour: the 0.6.1 green body, green ears and eyes, three mouth bars and orange `color.blocked` tip are gone.
+`robot({ cx, top })` SHALL draw a white body and white ears, a `brand.light.text` visor showing the cast's idle eyes in `cast.eyes`, one grille bar in `brand.light.border`, and an antenna tip in `color.ink`. No shape takes a state colour: the 0.6.1 green body, green ears and eyes, three mouth bars and orange `color.blocked` tip are gone.
 
 #### Scenario: V2 robot
 - **WHEN** `robot({ cx: 400, top: 140 })` is called
-- **THEN** its body fills are only `#FFFFFF`, `#121212`, `#FFC98A`, `#E04E17` and `#D7D1C5`, with `#FFC98A` inside the visor and exactly one grille bar filled `#D7D1C5`, and no fill is `#3DDC84`, `#2BB673` or `#FF8A3D`
+- **THEN** its body fills are only `#FFFFFF`, `#121212`, `#FFC98A` and `#D7D1C5`, with `#FFC98A` inside the visor and exactly one grille bar filled `#D7D1C5`, and no fill is `#3DDC84`, `#2BB673`, `#FF8A3D` or `#E04E17`
 
 #### Scenario: Robot takes no colour
 - **WHEN** `robot` gets `fill: "color.state.healthy"`
@@ -1214,19 +1242,23 @@ Without a colour from the caller, `serverStack`, `gear`, `parcel`, `steps`, `spe
 - **THEN** the main fill of the first eight is `#FFFFFF`, `serverStack`'s bars are `#D7D1C5`, `gear`'s hub is `#F6F3EC`, `rail`'s centre line is `#D7D1C5`, and `muleFlow`'s bar is `#F6F3EC`
 
 #### Scenario: Explicit colour still drawn
-- **WHEN** `serverStack` gets `fill: "color.state.backend"` and `gear` gets `fill: "color.state.transitional"`
-- **THEN** the units are filled `#FF6B6B` and the gear `#FFD25A`
+- **WHEN** `serverStack` gets `fill: "color.state.failure"` and `gear` gets `fill: "color.state.transitional"`
+- **THEN** the units are filled `#E04848` and the gear `#FFD25A`
 
 #### Scenario: Failing light keeps its meaning
 - **WHEN** `serverStack` gets `units: 3` and `failing: 1`
 - **THEN** that unit's light is `#E04848` and every other unit is white
 
 ### Requirement: Ink defaults on pale backgrounds
-`arcArrow` SHALL default its `color` to `color.ink`, because white vanishes on the pale backgrounds, and `priceTag` SHALL draw its string in `color.ink`. A `color` the caller passes to `arcArrow` is drawn as given.
+`arcArrow` SHALL default its `color`, and `blockArrow` its `fill`, to `color.ink`, because a white line vanishes on the pale backgrounds, and `priceTag` SHALL draw its string in `color.ink`. `magnifier` SHALL default its `color` to `color.white`: its ink outlines hold it on a pale background, and it stays visible over a `codePanel`. A colour the caller passes is drawn as given.
 
 #### Scenario: Default arc arrow and price tag string
 - **WHEN** `arcArrow` is drawn with only its points, and `priceTag` with a `stringFrom`
 - **THEN** the arrow's path and head are `#121212`, and the tag's string is stroked `#121212`
+
+#### Scenario: Default block arrow and magnifier
+- **WHEN** `blockArrow` and `magnifier` are drawn with only their required parameters
+- **THEN** the arrow is filled `#121212`, and the magnifier's ring and handle are `#FFFFFF` between ink outlines
 
 #### Scenario: White arc arrow on request
 - **WHEN** `arcArrow` gets `color: "color.white"`
@@ -1244,11 +1276,11 @@ Without a colour from the caller, `serverStack`, `gear`, `parcel`, `steps`, `spe
 - **THEN** it throws a `RangeError` naming `fill` as an unknown parameter
 
 ### Requirement: Code panel lines in the v2 grammar
-`codePanel` SHALL draw each line in `brand.dark.textMuted`, a line whose `color` is `white` in `brand.dark.text`, and a `tall` line (the one under review) in `brand.dark.accent` whatever its `color`. The `color` enum keeps its values (`healthy`, `caller`, `white`, `backend`), so existing specs stay valid.
+`codePanel` SHALL draw each line in `brand.dark.textMuted`, a line whose `color` is `white` in `brand.dark.text`, and a `tall` line (the one under review) in `brand.dark.text` whatever its `color`, told by its height. The `color` enum keeps its values (`healthy`, `caller`, `white`, `backend`), so existing specs stay valid.
 
 #### Scenario: Lines by kind
 - **WHEN** `codePanel` gets lines with `color` `healthy`, `caller`, `white`, `backend`, and a `healthy` line with `tall: true`
-- **THEN** the lines are filled `#ADA79D`, `#ADA79D`, `#F1EEE8`, `#ADA79D` and `#FF7A45`, on a panel `#1D1C1A`
+- **THEN** the lines are filled `#ADA79D`, `#ADA79D`, `#F1EEE8`, `#ADA79D` and `#F1EEE8`, on a panel `#1D1C1A`, the last 16 high and the others 10
 
 #### Scenario: Unknown line colour
 - **WHEN** a line has `color: "red"`
@@ -1262,8 +1294,8 @@ By default `sheet` SHALL draw a checked box in `color.ink` with a `color.white` 
 - **THEN** the checked box is `#121212` with a tick stroked `#FFFFFF`, the question disc is `#FFFFFF` with its `?`, and the tail box is `#3DDC84`
 
 #### Scenario: Given lead colour
-- **WHEN** the same sheet gets `leadFill: "color.state.caller"`
-- **THEN** the checked box is `#8FB2FF`
+- **WHEN** the same sheet gets `leadFill: "color.state.transitional"`
+- **THEN** the checked box is `#FFD25A`
 
 ### Requirement: Emote colours
 An emote SHALL draw no shadow, its idea bulb in `cast.eyes` and its base in `brand.light.border`, no disc behind a burst (rays only), its drops and Zs in `color.white`, and its heart in `brand.light.accent`; `problem` and `refused` keep `color.state.failure` and `worked` `color.state.healthy`. It reads no `cast` colour other than `cast.eyes`.
@@ -1317,19 +1349,19 @@ Every shape `emote` draws, on either surface, SHALL carry its own `stroke` or si
 - **THEN** it prints a line naming `--surface` and `blue`, then `usage: npm run pieces:sheet -- --out <file.svg> [--surface light|dark]`, exits 1, and `dark.svg` does not exist
 
 ### Requirement: V2 palette of every piece
-Each of the 67 pieces drawn with its defaults, on `light` and on `dark` when it takes `surface` and once otherwise, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the product accents (`stackledgerAccent`, `tenavuAccent`), a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token or `cast.eyes`; a `color.state.*` value only where "State colours that keep a meaning" names it.
+Each piece drawn with its defaults, on both surfaces when it takes one, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the accents and state roles, a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token but `accent`, or `cast.eyes`; the parent accent only where "No parent accent outside the marks" allows it, and a state's colour only where "State colours that keep a meaning" names it.
 
 #### Scenario: Every piece in the v2 palette
-- **WHEN** the test walks every node of each piece's required-only call of the catalogue test (`REQUIRED_ONLY`), with every required colour parameter (`rail.nodes`, `lineBadge.fill`, `pipe.fill`, `zone.fill`, `phaseBand.fill`) set to `illustration.accent`, `emote` drawn once per kind, `categoryIcon` drawn once per category, plus a `sheet` with a `tail` check, a `serverStack` with `failing: 1`, a `visor` holding a sheet with a `question` row and a `tail` check, facing right and facing left, and, on both surfaces and facing both ways, a `balao` speaking, a `balao` holding a stamp, a `chaves` typing, pointing, and holding a sheet with a `question` row and a `tail` check
-- **THEN** each `fill` and `stroke` is `none` or one of those values, a `color.state.*` value appears only on a piece's part listed in "State colours that keep a meaning" (the node of that part, not another node of the same piece), and each listed part the call draws holds its state value
+- **WHEN** the test walks every node of each piece's required-only call of the catalogue test (`REQUIRED_ONLY`), with every required colour parameter (`rail.nodes`, `lineBadge.fill`, `pipe.fill`, `zone.fill`, `phaseBand.fill`) set to `color.ink`, `emote` drawn once per kind, `stateSign` once per kind, `categoryIcon` drawn once per category, `brandNotationIcon` once per name, `messageArrow` once per kind, plus a `sheet` with a `tail` check, a `serverStack` with `failing: 1`, a `visor` holding a sheet with a `question` row and a `tail` check, facing right and facing left, and, on both surfaces and facing both ways, a `balao` speaking, a `balao` holding a stamp, a `chaves` typing, pointing, and holding a sheet with a `question` row and a `tail` check
+- **THEN** each `fill` and `stroke` is `none` or one of those values, a state's colour appears only on a piece's part listed in "State colours that keep a meaning" (the node of that part, not another node of the same piece), and each listed part the call draws holds its state value
 
 #### Scenario: Dark card on a piece without a surface
 - **WHEN** the check walks `codePanel`, which takes no `surface`, with one line of each `color` and a `tall` line
-- **THEN** it passes: the panel `#1D1C1A` and the lines `#ADA79D`, `#F1EEE8` and `#FF7A45` are values of `brand.dark.*`
+- **THEN** it passes: the panel `#1D1C1A` and the lines `#ADA79D` and `#F1EEE8` are values of `brand.dark.*`
 
 #### Scenario: A decorative state colour is caught
-- **WHEN** the palette check is given a `gear` tree whose body is filled `#FFD25A` (its 0.6.1 default, `color.transitional`), then a `checkBadge` tree whose tick is also stroked `#3DDC84`
-- **THEN** it reports `gear` and `#FFD25A`, then `checkBadge`, `#3DDC84` and the tick's node, though the badge's disc may be `#3DDC84`
+- **WHEN** the palette check is given a `gear` tree whose body is filled `#FFD25A` (its 0.6.1 default, `color.transitional`), then a `checkBadge` tree whose tick is also stroked `#3DDC84`, then a `robot` whose antenna tip takes each of `brand.<theme>.success`, `warning`, `blocked` and `failure`
+- **THEN** it reports `gear` and `#FFD25A`, then `checkBadge`, `#3DDC84` and the tick's node, though the badge's disc may be `#3DDC84`, then each of the robot's eight
 
 #### Scenario: Only the default track rings
 - **WHEN** the palette check is given a `pill` tree filled `#E0ABC0` (`coverBackground.personalRose.ring`)
@@ -1340,7 +1372,7 @@ Each of the 67 pieces drawn with its defaults, on `light` and on `dark` when it 
 - **THEN** it reports each: a product's accent is drawn only where a call or a spec names its product
 
 ### Requirement: State colours that keep a meaning
-A `color.state.*` value SHALL appear in the output of "V2 palette of every piece" only where it means a state: `checkBadge`'s disc and a `tail` check on a `sheet` or on the sheet Visor or Chaves holds (done), `stamp`'s face, also the stamp Balão holds (approved), `serverStack`'s failing light, the emotes `problem`, `refused` (failure) and `worked` (done), `renewalRing`'s inner band (renewal due), an owned `licenceMark`, and `eipIcon` and `nameTag`'s icon ("Icon colours").
+A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `blocked`, `failure`) SHALL appear in "V2 palette of every piece" only where it means a state: `checkBadge`'s disc, a `tail` check on a `sheet`, `stamp`'s face (each also when held), `serverStack`'s failing light, the emotes `problem`, `refused` and `worked`, `renewalRing`'s inner band, an owned `licenceMark`, `eipIcon` and `nameTag`'s icon, the `deadLetterChannel` icon, and a `failure` or `failFast` `messageArrow`.
 
 #### Scenario: State colours where they mean a state
 - **WHEN** `checkBadge`, `stamp`, `licenceMark` and `renewalRing` are drawn with their required parameters
@@ -1850,7 +1882,7 @@ Every `storeNode` call valid in 0.14.1 SHALL draw the same tree and the same `to
 - **THEN** exactly the 7 calls without `ry` differ from their pinned tree, and the call with `ry: 15` does not
 
 ### Requirement: EIP icons without offset shadows
-No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node or group with a `translate(…)` transform, or an ink-filled node without a stroke that repeats the shape of a later node of the same icon moved right and down by the same amount, more than 0 and at most 3, compared at 2 decimals. Every other node of each 0.14.1 icon stays, in its order and unchanged, with the icon's name, title and description.
+No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node or group with a `translate(…)` transform, or an ink-filled node without a stroke that repeats the shape of a later node of the same icon moved right and down by the same amount, more than 0 and at most 3, compared at 2 decimals. Every other node of each 0.14.1 icon stays, in its order, unchanged but for the two repaints of "EIP icons as data", with the icon's name, title and description.
 
 #### Scenario: No offset shadow
 - **WHEN** the shadow rule of `flat-eip-icons-and-empty-queue` design §1 is applied to each of the 34 icons
@@ -1859,7 +1891,7 @@ No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node o
 #### Scenario: Every face kept
 - **GIVEN** `test/fixtures/eip-icons-0.14.1.json`, written by `scripts/freeze-eip-book-pieces.ts` from `d26f254` before any code
 - **WHEN** each icon that has a frozen entry (the 26 of 0.14.1) is compared with it
-- **THEN** the frozen names appear in the frozen order, each icon's name, title and description equal the frozen ones, and its nodes deep-equal the frozen nodes without the 46 nodes listed in `flat-eip-icons-and-empty-queue` design §1
+- **THEN** the frozen names appear in the frozen order, each icon's name, title and description equal the frozen ones, except that `dead-letter-channel` says "an orange stop sign" for "a red stop sign", and its nodes deep-equal the frozen nodes without the 46 nodes listed in `flat-eip-icons-and-empty-queue` design §1, except the fills that were `#8FB2FF` or `#FF6B6B`, now those of "Roles are white" and "The stop sign is blocked"
 
 #### Scenario: A shadow is caught
 - **WHEN** the shadow rule is applied to the frozen 0.14.1 icons, and then to the frozen `splitter` without its node 0 and with a copy of its face rect, filled `#121212`, without a stroke and moved by (2.5, 2.5), put before the face
@@ -1938,3 +1970,33 @@ Every `queueNode` call valid in 0.14.1 SHALL draw the same tree and the same `to
 #### Scenario: A sign without tenavu
 - **WHEN** `symbol` is called with `sign: "log"` and no `brand`, or with `brand: "stackledger"`
 - **THEN** it throws a `RangeError` naming `sign`
+
+### Requirement: State sign
+`stateSign({ kind, cx, cy, r })` SHALL draw a sign of ADR 0017 as paths, never as text: `healthy` ✓, `transitional` ◐, `blocked` ❚❚, `failure` ✕ and `nack` ↩. It is a `color.white` disc of radius `r` (default 18, from 8 to 200) with a `color.ink` outline, then the sign in `color.ink`, scaled with `r`. It takes no colour and no surface, and its group sets `stroke="none"`; on dark too, the white disc tells it from the page. The flow format's badges draw the first four from the same paths.
+
+#### Scenario: Five signs
+- **WHEN** each `kind` is drawn at (100, 100)
+- **THEN** each body is one group with `stroke` `none` holding a circle filled `#FFFFFF` and stroked `#121212`, then one or two nodes painted only `#121212` or `none`, all inside the disc; `text` is empty; and no two kinds have the same nodes
+
+#### Scenario: Scaled with its radius
+- **WHEN** `stateSign({ kind: "blocked", cx: 0, cy: 0, r: 36 })` is compared with the same call at `r: 18`
+- **THEN** the groups differ only in their `transform`, whose scale doubles
+
+#### Scenario: Flow badges unchanged
+- **WHEN** the flow goldens of `test/fixtures/covers/` are written again
+- **THEN** each is byte-identical
+
+#### Scenario: Unknown kind or a colour
+- **WHEN** `stateSign` gets `kind: "caller"`, then `r: 4`, then `fill: "color.state.blocked"`
+- **THEN** each call throws a `RangeError`, naming `kind` with the five names, then `r`, then `fill` as an unknown parameter
+
+### Requirement: No parent accent outside the marks
+No piece SHALL draw `brand.light.accent`, `brand.light.accentText`, `brand.dark.accent` or `illustration.accent` by default, except the marks (`symbol`, `ledgerMark` and the `brunosouzas`, `tenavu` and `stackledger` link icons), the seven characters and the emote `liked`, which the change `marks-in-two-forms` redraws or removes (ADR 0017, ADR 0021, ADR 0023). A colour a call or a spec passes is drawn as given.
+
+#### Scenario: The accent is caught
+- **WHEN** the palette check is given a `robot` tree whose antenna tip is filled `#E04E17`, then a `codePanel` tree with a line filled `#FF7A45`
+- **THEN** it reports each, though a `symbol` tree holding either value passes
+
+#### Scenario: Bank objects in ink
+- **WHEN** each bank object is drawn in both themes
+- **THEN** no fill or stroke is `#E04E17` or `#FF7A45`, and the parts that held it take the object's outline colour, `#121212` on light and `#ADA79D` on dark
