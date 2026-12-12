@@ -434,7 +434,8 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 | `new Builder(beat, traces, live, app, pattern)` | `new Builder(beat, traces, live, pattern)`, the pattern only for a scene that uses `l3`. In JavaScript an old call still runs, with `app` taken as the pattern: remove the argument |
 | `COLORS.caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging` | `COLORS.lit`; a part has no colour of its own |
 | `COLORS.cardIdle`, `cardActive`, `chipBg` | `COLORS.body` |
-| `COLORS.border`, `zoneBorder`, `chipBorder` | `COLORS.line`, the outline of a part, which is brighter; `COLORS.soft` keeps the old `#3B3834` |
+| `COLORS.border`, `zoneBorder` | `COLORS.line`, the outline of a part, which is brighter; `COLORS.soft` keeps the old `#3B3834` |
+| `COLORS.chipBorder` | `COLORS.line`, the same value |
 | `COLORS.screw`, `grid`, `pageBoard` | `COLORS.fitting` and `COLORS.copper`, which are darker, and `COLORS.board` |
 
 | New or changed in `./motion` | What it does |

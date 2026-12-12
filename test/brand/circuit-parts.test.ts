@@ -163,8 +163,14 @@ describe("How a part is drawn", () => {
     "application, large": html<ApplicationProps>(Application, { x: 462, y: 250, w: 440, h: 372, name: "Order Service", namePlace: "top" }),
     "application, healthy event": html<ApplicationProps>(Application, { ...origin, name: "Orders", state: "healthy", event: true }),
     "application, after a failure": html<ApplicationProps>(Application, { ...origin, name: "Orders", state: "failure" }),
+    "application, failure event": html<ApplicationProps>(Application, { ...origin, name: "Orders", state: "failure", event: true }),
+    "application, after a success": html<ApplicationProps>(Application, { ...origin, name: "Orders", state: "healthy" }),
     system: html(ExternalSystem, { x: 836, y: 236, name: "ERP" }),
     "system, failure event": html(ExternalSystem, { x: 836, y: 236, name: "ERP", state: "failure", event: true }),
+    "system, healthy event": html(ExternalSystem, { x: 836, y: 236, state: "healthy", event: true }),
+    "system, transitional event": html(ExternalSystem, { x: 836, y: 236, state: "transitional", event: true }),
+    "system, blocked event": html(ExternalSystem, { x: 836, y: 236, state: "blocked", event: true }),
+    "system, after a failure": html(ExternalSystem, { x: 836, y: 236, state: "failure" }),
     queue: html(Queue, { ...origin, messages: 2, name: "invoice queue" }),
     "queue, narrow": html(Queue, { ...origin, w: 204, messages: 1 }),
     "dead letter queue": html(DeadLetterQueue, { ...origin, name: "DLQ" }),
@@ -177,6 +183,7 @@ describe("How a part is drawn", () => {
     "switch, test": html(Switch, { ...origin, state: "test" }),
     "door, closed": html(Door, { ...origin, open: 0 }),
     "door, open": html(Door, { ...origin, open: 1 }),
+    "door, vertical and wide": html(Door, { ...origin, open: 1, trace: "vertical", wide: true }),
   };
 
   // A change here is a change the owner approves from renders (AGENTS.md); then `vitest -u`.

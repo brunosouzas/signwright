@@ -31,6 +31,42 @@ exports[`How a part is drawn > The approved drawing: application, after a failur
 <text x="0" y="9" text-anchor="middle" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Orders</text>"
 `;
 
+exports[`How a part is drawn > The approved drawing: application, after a success 1`] = `
+"<g data-part="application" transform="translate(0 0)" fill="none">
+<path data-role="pins" d="M -66 -86 v -15 M -66 86 v 15 M -22 -86 v -15 M -22 86 v 15 M 22 -86 v -15 M 22 86 v 15 M 66 -86 v -15 M 66 86 v 15 M -86 -66 h -15 M 86 -66 h 15 M -86 -22 h -15 M 86 -22 h 15 M -86 22 h -15 M 86 22 h 15 M -86 66 h -15 M 86 66 h 15" stroke="#ADA79D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<rect data-role="body" x="-86" y="-86" width="172" height="172" rx="14" fill="#1D1C1A" stroke="#ADA79D" stroke-width="4">
+</rect>
+<circle cx="-64" cy="-64" r="6" fill="#ADA79D">
+</circle>
+<g transform="translate(86 -86) scale(1.3846153846153846)" stroke="none">
+<circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2">
+</circle>
+<path d="M-5 0l4 4l7 -8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>
+<text x="0" y="9" text-anchor="middle" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Orders</text>"
+`;
+
+exports[`How a part is drawn > The approved drawing: application, failure event 1`] = `
+"<g data-part="application" transform="translate(0 0)" fill="none">
+<path data-role="pins" d="M -66 -86 v -15 M -66 86 v 15 M -22 -86 v -15 M -22 86 v 15 M 22 -86 v -15 M 22 86 v 15 M 66 -86 v -15 M 66 86 v 15 M -86 -66 h -15 M 86 -66 h 15 M -86 -22 h -15 M 86 -22 h 15 M -86 22 h -15 M 86 22 h 15 M -86 66 h -15 M 86 66 h 15" stroke="#ADA79D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<rect data-role="body" x="-86" y="-86" width="172" height="172" rx="14" fill="#E04848" stroke="#ADA79D" stroke-width="4">
+</rect>
+<circle cx="-64" cy="-64" r="6" fill="#121212">
+</circle>
+<g transform="translate(86 -86) scale(1.3846153846153846)" stroke="none">
+<circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2">
+</circle>
+<path d="M-4 -4l8 8M4 -4l-8 8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>
+<text x="0" y="9" text-anchor="middle" fill="#121212" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Orders</text>"
+`;
+
 exports[`How a part is drawn > The approved drawing: application, healthy event 1`] = `
 "<g data-part="application" transform="translate(0 0)" fill="none">
 <path data-role="pins" d="M -66 -86 v -15 M -66 86 v 15 M -22 -86 v -15 M -22 86 v 15 M 22 -86 v -15 M 22 86 v 15 M 66 -86 v -15 M 66 86 v 15 M -86 -66 h -15 M 86 -66 h 15 M -86 -22 h -15 M 86 -22 h 15 M -86 22 h -15 M 86 22 h 15 M -86 66 h -15 M 86 66 h 15" stroke="#ADA79D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -251,6 +287,15 @@ exports[`How a part is drawn > The approved drawing: door, open 1`] = `
 <path data-role="plate" d="M 0 -33 V -70" stroke="#ADA79D" stroke-width="17" stroke-linecap="round">
 </path>
 <path data-role="plate" d="M 0 33 V 70" stroke="#ADA79D" stroke-width="17" stroke-linecap="round">
+</path>
+</g>"
+`;
+
+exports[`How a part is drawn > The approved drawing: door, vertical and wide 1`] = `
+"<g data-part="door" transform="translate(0 0) rotate(90)" fill="none">
+<path data-role="plate" d="M 0 -41 V -78" stroke="#ADA79D" stroke-width="17" stroke-linecap="round">
+</path>
+<path data-role="plate" d="M 0 41 V 78" stroke="#ADA79D" stroke-width="17" stroke-linecap="round">
 </path>
 </g>"
 `;
@@ -485,6 +530,48 @@ exports[`How a part is drawn > The approved drawing: system 1`] = `
 <text x="836" y="316" text-anchor="middle" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">ERP</text>"
 `;
 
+exports[`How a part is drawn > The approved drawing: system, after a failure 1`] = `
+"<path d="M 890 236 H 960" stroke="#ADA79D" stroke-width="12">
+</path>
+<path d="M 890 236 H 960" stroke="#1D1C1A" stroke-width="5">
+</path>
+<g data-part="external" transform="translate(836 236)" fill="none">
+<rect data-role="body" x="-54" y="-48" width="108" height="96" rx="10" fill="#1D1C1A" stroke="#ADA79D" stroke-width="4">
+</rect>
+<path data-role="socket" d="M -34 -28 H 34 V 16 H 18 V 30 H -18 V 16 H -34 Z" fill="#3B3834" stroke="#ADA79D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M -21 -22 v 13 M -12.6 -22 v 13 M -4.199999999999999 -22 v 13 M 4.200000000000003 -22 v 13 M 12.600000000000001 -22 v 13 M 21 -22 v 13" stroke="#ADA79D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<g transform="translate(54 -48) scale(1.3846153846153846)" stroke="none">
+<circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2">
+</circle>
+<path d="M-4 -4l8 8M4 -4l-8 8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>"
+`;
+
+exports[`How a part is drawn > The approved drawing: system, blocked event 1`] = `
+"<path d="M 890 236 H 960" stroke="#ADA79D" stroke-width="12">
+</path>
+<path d="M 890 236 H 960" stroke="#1D1C1A" stroke-width="5">
+</path>
+<g data-part="external" transform="translate(836 236)" fill="none">
+<rect data-role="body" x="-54" y="-48" width="108" height="96" rx="10" fill="#FF8A3D" stroke="#ADA79D" stroke-width="4">
+</rect>
+<path data-role="socket" d="M -34 -28 H 34 V 16 H 18 V 30 H -18 V 16 H -34 Z" fill="#FFFFFF" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M -21 -22 v 13 M -12.6 -22 v 13 M -4.199999999999999 -22 v 13 M 4.200000000000003 -22 v 13 M 12.600000000000001 -22 v 13 M 21 -22 v 13" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<g transform="translate(54 -48) scale(1.3846153846153846)" stroke="none">
+<circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2">
+</circle>
+<path d="M-3 -5v10M3 -5v10" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>"
+`;
+
 exports[`How a part is drawn > The approved drawing: system, failure event 1`] = `
 "<path d="M 890 236 H 960" stroke="#ADA79D" stroke-width="12">
 </path>
@@ -505,6 +592,50 @@ exports[`How a part is drawn > The approved drawing: system, failure event 1`] =
 </g>
 </g>
 <text x="836" y="316" text-anchor="middle" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">ERP</text>"
+`;
+
+exports[`How a part is drawn > The approved drawing: system, healthy event 1`] = `
+"<path d="M 890 236 H 960" stroke="#ADA79D" stroke-width="12">
+</path>
+<path d="M 890 236 H 960" stroke="#1D1C1A" stroke-width="5">
+</path>
+<g data-part="external" transform="translate(836 236)" fill="none">
+<rect data-role="body" x="-54" y="-48" width="108" height="96" rx="10" fill="#3DDC84" stroke="#ADA79D" stroke-width="4">
+</rect>
+<path data-role="socket" d="M -34 -28 H 34 V 16 H 18 V 30 H -18 V 16 H -34 Z" fill="#FFFFFF" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M -21 -22 v 13 M -12.6 -22 v 13 M -4.199999999999999 -22 v 13 M 4.200000000000003 -22 v 13 M 12.600000000000001 -22 v 13 M 21 -22 v 13" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<g transform="translate(54 -48) scale(1.3846153846153846)" stroke="none">
+<circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2">
+</circle>
+<path d="M-5 0l4 4l7 -8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>"
+`;
+
+exports[`How a part is drawn > The approved drawing: system, transitional event 1`] = `
+"<path d="M 890 236 H 960" stroke="#ADA79D" stroke-width="12">
+</path>
+<path d="M 890 236 H 960" stroke="#1D1C1A" stroke-width="5">
+</path>
+<g data-part="external" transform="translate(836 236)" fill="none">
+<rect data-role="body" x="-54" y="-48" width="108" height="96" rx="10" fill="#FFD25A" stroke="#ADA79D" stroke-width="4">
+</rect>
+<path data-role="socket" d="M -34 -28 H 34 V 16 H 18 V 30 H -18 V 16 H -34 Z" fill="#FFFFFF" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<path d="M -21 -22 v 13 M -12.6 -22 v 13 M -4.199999999999999 -22 v 13 M 4.200000000000003 -22 v 13 M 12.600000000000001 -22 v 13 M 21 -22 v 13" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<g transform="translate(54 -48) scale(1.3846153846153846)" stroke="none">
+<circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2">
+</circle>
+<path d="M0 -5.5A5.5 5.5 0 0 1 0 5.5Z" fill="#121212">
+</path>
+<circle r="5.5" fill="none" stroke="#121212" stroke-width="2">
+</circle>
+</g>
+</g>"
 `;
 
 exports[`How a part is drawn > The approved drawing: wait 1`] = `

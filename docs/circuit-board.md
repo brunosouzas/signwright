@@ -37,7 +37,7 @@ Draw in that order: the application, the traces over it, the mechanisms, the oth
 
 ## The parts
 
-`x`, `y` is the centre of a part's body, and of a `Door`, the point where its plates meet on the trace; of a `Switch`, the contact it turns on. Each size is in `PART`. A value outside a part's range throws a `RangeError` that names it. A scene that never uses L3 gives `Builder` no pattern box.
+`x`, `y` is the centre of a part's body, and of a `Door`, the point where its plates meet on the trace; of a `Switch`, the contact it turns on. Each size is in `PART`. A value outside a part's range throws a `RangeError` that names it.
 
 | Part | What it is | States | Limits |
 |---|---|---|---|
@@ -112,7 +112,7 @@ A group never touches a part, a trace, a name or the Signature (x 52 to 80, y 49
 4. **The camera zooms only on a pattern on the chip.** L3 is the space between the caller and the system, 608 x 342; when the packet goes to the system or back to the caller, the camera returns to the whole board. The zoom runs while the packet keeps moving (`aim`).
 5. **A still ending.** The video ends on a still frame held for more than 90 frames (more than 3 seconds).
 
-A scene stays on the whole board when its pattern is on the board, when a queue feeds the application (its stick reaches x 230, inside L3), when the system's name is wider than 128 units, or when the caller's is wider than 108 ("Client" is 72, "Checkout" 116). The status line is outside L3, so its words are read on the whole board. The chip's own name is inside L3 when the pattern's centre is at y 252 or higher on the board.
+A scene stays on the whole board when its pattern is on the board, when a queue feeds the application (its stick reaches x 230, inside L3), when the system's name is wider than 128 units, or when the caller's is wider than 108 ("Client" is 72, "Checkout" 116). The status line is outside L3, so its words are read on the whole board. A scene that never uses L3 gives `Builder` no pattern box. The chip's own name is inside L3 when the pattern's centre is at y 252 or higher on the board.
 
 Each scene sets its own pace and reading pauses; the first route is usually slower than its repeats.
 

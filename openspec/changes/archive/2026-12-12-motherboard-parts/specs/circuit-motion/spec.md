@@ -27,7 +27,7 @@ The module SHALL export `STROKE` with `idle`, `flow` and `branch`, equal to the 
 - **THEN** every `strokeWidth` it sets is a `STROKE` value
 
 ### Requirement: Camera framing
-`cameraFor(level, pattern?)` SHALL return `L1_CAMERA` (the whole board) for `l1`, and for `l3` the 608 x 342 rectangle from x 164 to 772, between a caller and an external system at their standard places, with y centred on the pattern and clamped to the board. For `l3`, no pattern, one this frame does not hold whole, or one with a value not finite throws a `RangeError`. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
+`cameraFor(level, pattern?)` SHALL return `L1_CAMERA` (the whole board) for `l1`, and for `l3` the 608 x 342 rectangle from x 164 to 772, with y centred on the pattern and clamped to the board. For `l3`, no pattern, one this frame does not hold whole, or one with a value not finite throws a `RangeError`. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
 
 #### Scenario: Levels keep aspect and stay on the board
 - **WHEN** `cameraFor` is called with `l1` and `l3` for a pattern of 340 x 260 centred at (462, 252)

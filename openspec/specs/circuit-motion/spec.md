@@ -1,16 +1,16 @@
 # circuit-motion Specification
 
 ## Purpose
-The Integration Circuit board as a motion module: palette, trace weights, layout, camera, traces, chrome and the timeline engine every circuit scene shares, so each video writes only its story and its own pieces.
+The Integration Circuit board as a motion module: the parts of a motherboard, the mechanisms on the trace, the background, the trace weights, the camera and the timeline engine every circuit scene shares, so each video writes only its story.
 
 ## Requirements
 
 ### Requirement: Board palette and frame rate
-The module SHALL export `COLORS` with exactly these keys, every value a token: `board`, `cardIdle`, `cardActive`, `border`, `zoneBorder`, `chipBorder`, `chipBg`, `text`, `muted`, `traceIdle`, `lit`, `ok`, `warn`, `blocked`, `err`, `screw`, `pageBoard`, `ink`, `grid`; and `FPS`, equal to `tokens.motion.fps` (30).
+The module SHALL export `COLORS` with exactly these keys, every value a token: `board`, `body`, `line`, `soft`, `text`, `muted`, `traceIdle`, `lit`, `copper`, `fitting`, `white`, `ink`, `ok`, `warn`, `blocked`, `err`; and `FPS`, equal to `tokens.motion.fps` (30).
 
 #### Scenario: Colours come from the tokens
 - **WHEN** `COLORS` is read
-- **THEN** it has exactly those keys; `traceIdle` is `surface.dark.grid`, `lit` is `surface.dark.text`, `screw` is `brand.dark.border`, `ok` is `color.state.healthy`, `warn` is `color.state.transitional`, `blocked` is `color.state.blocked`, `err` is `color.state.failure`; and no file of `src/brand/circuit/` holds a colour literal
+- **THEN** it has exactly those keys; `board`, `body`, `line`, `soft` and `text` are `surface.dark` `background`, `panel`, `muted`, `grid` and `text`; `muted` is `surface.dark.muted`, `traceIdle` is `surface.dark.grid`, `lit` is `surface.dark.text`; `copper` and `fitting` are `circuit.board.*`; `white` and `ink` are `color.white` and `color.ink`; `ok`, `warn`, `blocked` and `err` are `color.state` `healthy`, `transitional`, `blocked` and `failure`; and no file of `src/brand/circuit/` holds a colour literal
 
 #### Scenario: Colour only for a state
 - **WHEN** the values of `COLORS` are compared with the tokens
@@ -21,11 +21,11 @@ The module SHALL export `COLORS` with exactly these keys, every value a token: `
 - **THEN** it is 30, the value of `tokens.motion.fps`
 
 ### Requirement: Trace weights
-The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, equal to the tokens `circuit.trace.*` (1.75, 2.5, 4.5 and 2.5 board units). No file of the module writes a trace width as a number; `Trace` and the legend read `STROKE`.
+The module SHALL export `STROKE` with `idle`, `flow` and `branch`, equal to the tokens `circuit.trace.*` (4, 7 and 4 board units). No file of the module writes a trace width as a number; `Trace` reads `STROKE`.
 
 #### Scenario: Weights from the tokens
 - **WHEN** `STROKE` is read
-- **THEN** it equals `tokens.circuit.trace`: idle 1.75, ingress 2.5, flow 4.5, branch 2.5
+- **THEN** it equals `tokens.circuit.trace`: idle 4, flow 7, branch 4
 
 #### Scenario: No hand-written trace width
 - **WHEN** the source of `Trace.tsx` is read
@@ -57,76 +57,20 @@ The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, eq
 - **WHEN** t is -1, NaN or 2 on that path, or the polyline is a single point (3,4)
 - **THEN** the point is (0,0), (0,0), (10,10), and (3,4)
 
-### Requirement: Trace by role
-The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`), round caps and joins, `fill="none"`. The lit colour is `lit` for every role, unless `color` is given; `idle={false}` leaves out the track.
-
-#### Scenario: A flow trace half lit
-- **WHEN** a `flow` trace is drawn with progress 0.5
-- **THEN** it has an idle path at width 1.75 and a lit path at width 4.5 in `lit` ending half way, both with `fill="none"`
-
-#### Scenario: Ingress is lit in ink
-- **WHEN** an `ingress` trace is drawn with progress 1
-- **THEN** its lit path is at `STROKE.ingress` in `lit`, the colour of a `flow` trace
-
-#### Scenario: Not lit yet
-- **WHEN** an `ingress` trace is drawn with progress 0
-- **THEN** only the idle path is drawn
-
-#### Scenario: Colour and track overridden
-- **WHEN** a `flow` trace is drawn with a colour and `idle={false}`
-- **THEN** only the lit path is drawn, at width 4.5 in that colour
-
-### Requirement: Board layers
-The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, which places Ingress, Application and Systems side by side, with the status band at y 418. Without messaging the three layers are 358 units tall and `messaging` is null; with it they are 250 and Messaging spans 888 units under them.
-
-#### Scenario: Without messaging
-- **WHEN** `boardLayers(false)` is called
-- **THEN** the three layers are 358 tall, `messaging` is null and `statusY` is 418
-
-#### Scenario: With messaging
-- **WHEN** `boardLayers(true)` is called
-- **THEN** the three layers are 250 tall and Messaging starts 14 units below them, 888 wide and 96 tall
-
-### Requirement: Application frame and messaging cards
-`appFrame(layer)` SHALL return the inner frame of the one application in the Application layer: 12 units in from each side, 28 from the top and 10 from the bottom. `messagingCards(msg, count)` places `count` cards of `PIECE.msg` (200 x 36) inside a 16-unit inset of the layer, with equal gaps at both ends and between cards, and throws a `RangeError` when `count` is below 1 or the cards do not fit.
-
-#### Scenario: One application
-- **WHEN** `appFrame` is called with the Application layer of `boardLayers(false)`
-- **THEN** the frame is x 180, y 72, 600 wide and 320 tall
-
-#### Scenario: Messaging cards
-- **WHEN** `messagingCards` places 3 cards in the Messaging layer of `boardLayers(true)`
-- **THEN** each card is 200 x 36 and, inside the 16-unit inset, the gaps before, between and after the cards are each 64
-
-#### Scenario: Out of range
-- **WHEN** `messagingCards` is called with 0 cards, or with 5 cards in that layer
-- **THEN** each throws a `RangeError` naming the input
-
-### Requirement: Application row and piece sizes
-`appRow(app, before, after, size)` SHALL place `before` and `after` small cards (`PIECE.appSmall`, or `appSmallCompact`) and one pattern between them, with equal gaps at both ends and between pieces, while the pattern is at least 120 wide; the pattern is never narrower than 120. Its height is `PIECE.patternH`, `patternHTall` or `patternHCompact`. `edgeCard` centres a `PIECE.edge` card in its column on the flow line.
-
-#### Scenario: Equal gaps
-- **WHEN** one card before and one after are placed in the application frame of `boardLayers(false)`
-- **THEN** the gap before the first card, between the pieces and after the last card is the same, and both cards have the flow line at their vertical centre
-
-#### Scenario: Too many cards
-- **WHEN** four cards before and three after are placed in that frame
-- **THEN** the pattern is 120 wide (the row is wider than the frame; the board must not ask for it)
-
-#### Scenario: Pattern sizes
-- **WHEN** the row is placed with `standard`, `tall` and `compact`
-- **THEN** the pattern heights are 160, 220 and 64
-
-#### Scenario: Edge card
-- **WHEN** `edgeCard` places a card in the Ingress layer on a flow line
-- **THEN** the card is 96 x 44, centred in the layer and on the line
-
 ### Requirement: Camera framing
-`cameraFor(level, app, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`; for `l2` x 150 and width 660, for `l3` x 156 and width 640, with the board's aspect and y centred on the application (`l2`) or pattern (`l3`), clamped to the board. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
+`cameraFor(level, pattern?)` SHALL return `L1_CAMERA` (the whole board) for `l1`, and for `l3` the 608 x 342 rectangle from x 164 to 772, with y centred on the pattern and clamped to the board. For `l3`, no pattern, one this frame does not hold whole, or one with a value not finite throws a `RangeError`. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
 
 #### Scenario: Levels keep aspect and stay on the board
-- **WHEN** `cameraFor` is called with `l1`, `l2` and `l3` for the application and pattern of an `appRow`
-- **THEN** `viewBoxOf` of `l1` is `0 0 960 500`, and each rectangle's ratio is 1.92 within 0.001 and lies inside the board
+- **WHEN** `cameraFor` is called with `l1` and `l3` for a pattern of 340 x 260 centred at (462, 252)
+- **THEN** `viewBoxOf` of `l1` is `0 0 960 540`, each rectangle's ratio is 16:9 within 0.001 and lies inside the board, and `l3` holds the whole pattern
+
+#### Scenario: No edge part is cut
+- **WHEN** the `l3` rectangle is compared with the bodies, outlines included, of a caller at `PLACE.callerX` and an external system at `PLACE.externalX`
+- **THEN** neither body overlaps it
+
+#### Scenario: A pattern that does not fit
+- **WHEN** `cameraFor("l3")` is called with a pattern 343 high, one that starts at x 163, one whose height is `NaN`, and no pattern
+- **THEN** each throws a `RangeError` naming the pattern
 
 #### Scenario: Mixing
 - **WHEN** `mixCamera(a, b, t)` is called with t 0, 0.5 and 1
@@ -134,30 +78,7 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 
 #### Scenario: Mixing out of range
 - **WHEN** `mixCamera(a, b, t)` is called with t -1, NaN and 2, or `viewBoxOf()` with no rectangle
-- **THEN** it returns `a`, `a` and `b`, and `0 0 960 500`
-
-### Requirement: Board chrome and legend
-The module SHALL export `BoardShell` (props `gridId`, `camera`, `padding`, default `3.5%`: the board with grid and screws in a `div` filling its parent), `Zone` (title, optional subtitle), `LayerZones`, `Pad` and `StatusAndLegend`. `Pad` takes `tone`: `idle`, `lit`, `ok`, `warn` or `err`. `baseLegend(omit)` lists the `ingress` line, the `flow` bar, the `message` dot and `success`, without the labels in `omit`. A layer has no colour, so it has no legend item.
-
-#### Scenario: Legend starts with the trace weights
-- **WHEN** `baseLegend()` is read and `StatusAndLegend` is rendered with it
-- **THEN** its first two items are the `ingress` line and the `flow` bar, drawn at `STROKE.ingress` and `STROKE.flow`
-
-#### Scenario: Colours of the legend and the mark
-- **WHEN** `StatusAndLegend` is rendered with `baseLegend()`
-- **THEN** the `ingress` line, the `flow` bar and the `message` dot are in `lit`, only the `success` square holds a `color.state` value, and the corner's mark is in `text`
-
-#### Scenario: A lit pad
-- **WHEN** `Pad` is rendered with `tone="lit"`
-- **THEN** its stroke is `lit`
-
-#### Scenario: Omitted items
-- **WHEN** `baseLegend(["message"])` is read
-- **THEN** it lists `ingress`, `flow` and `success`, in that order
-
-#### Scenario: Shell framed by a camera
-- **WHEN** `BoardShell` is rendered with the `l3` camera and no padding
-- **THEN** its `svg` has that camera's `viewBox` and its `div` has padding `3.5%`
+- **THEN** it returns `a`, `a` and `b`, and `0 0 960 540`
 
 ### Requirement: Timeline moves and lit traces
 `Builder` SHALL build a frame list: `move(points, speed, id?, reveal?)` moves the packet one frame per step of about `speed` units (at least 4 per segment) and lights `id` with the fraction of the current segment crossed (`segment`, default) or of the whole path's length (`path`; a zero-length path counts as 1). `light` never lowers a value. `speed` not finite or not above 0 throws a `RangeError`.
@@ -213,7 +134,7 @@ Each frame SHALL hold `beat` as given and copies of `camera`, `packet`, `extras`
 - **THEN** the first adds no frame and leaves `packet` unchanged; the second moves one packet and no extras
 
 ### Requirement: Camera moves in the timeline
-`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, app, pattern)` (with `l1`, `l2` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; n not finite or below 0 throws a `RangeError`. The constructor takes the beat, traces, live state (both copied), application frame and pattern box.
+`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, pattern)` (with `l1` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; n not finite or below 0 throws a `RangeError`. The constructor takes the beat, traces, live state (both copied) and, for a scene that uses `l3`, the pattern box.
 
 #### Scenario: Zoom while moving
 - **WHEN** `aim("l3", 10)` is followed by a move of 20 frames
@@ -222,6 +143,10 @@ Each frame SHALL hold `beat` as given and copies of `camera`, `packet`, `extras`
 #### Scenario: Aim with a bad frame count
 - **WHEN** `aim("l3", NaN)` or `aim("l3", -1)` is called
 - **THEN** it throws a `RangeError` naming `frames`
+
+#### Scenario: A scene with no pattern
+- **WHEN** a builder made without a pattern box is given `aim("l1", 0)` and then `aim("l3", 10)`
+- **THEN** the first keeps the whole board and the second throws a `RangeError` naming the pattern
 
 #### Scenario: Built twice from the same objects
 - **WHEN** two builders start from the same traces and live objects and run the same moves
@@ -244,12 +169,259 @@ No file of `src/brand/circuit/` SHALL import anything but `react`, `react/jsx-ru
 - **THEN** it reports that file
 
 ### Requirement: Signature on the board
-`StatusAndLegend` SHALL sign its bottom right corner with the Signature of brunosouzas, the same shapes as `symbol`, all in `COLORS.text`, 28 units wide at (892, 458), with no square behind it. A Part is never drawn on the board, where a chip, a stick and a plug are neutral components.
+`BoardShell` SHALL sign its bottom left corner with the Signature of brunosouzas, the same shapes as `symbol`, all in `COLORS.text`, 28 units wide at (52, 498), with no square behind it. A Part of a mark is never drawn on the board, where a chip, a stick and a plug are neutral components.
 
 #### Scenario: The corner holds the Signature
-- **WHEN** `StatusAndLegend` is rendered
-- **THEN** its last group is at `translate(892, 458)` and holds the shapes of `symbol({ x: 0, y: 0, surface: "dark", scale: 0.875 })`, all in `text`, with no square and no text node
+- **WHEN** `BoardShell` is rendered
+- **THEN** one group at `translate(52, 498)` holds the shapes of `symbol({ x: 0, y: 0, surface: "dark", scale: 0.875 })`, all in `text`, with no square and no text node
 
 #### Scenario: No other mark on the board
 - **WHEN** the files of `src/brand/circuit/` are read
 - **THEN** none imports or draws a Part or a product's mark
+
+### Requirement: Board and standard places
+The module SHALL export `BOARD` (960 x 540) and `PLACE`, the places every scene shares unless its story needs another: the path `flowY` 236, `callerX` 110, `externalX` 836, and the status line `statusX` 480, `statusY` 504. `BoardShell` (props `camera`, `ground`, `children`) draws the board in a `div` that fills its parent, with no margin, border or grid, and sets the mono face.
+
+#### Scenario: Board and places
+- **WHEN** `BOARD` and `PLACE` are read
+- **THEN** they hold those values, and a caller at `callerX` and an external system at `externalX` lie whole on the board
+
+#### Scenario: Shell framed by a camera
+- **WHEN** `BoardShell` is rendered with an `l3` camera, and without one
+- **THEN** its `svg` has that camera's `viewBox`, then `0 0 960 540`; its `div` has no padding, and no `pattern` element is drawn
+
+### Requirement: Sizes of the parts
+The module SHALL export `PART`, the sizes of the parts in board units, measured on the centre line of the outline. A part is drawn at its size, or inside its range where a scene chooses. The latches of a dead letter queue stand 2 from the stick and start 6 below its top. A switch is measured between the centres of its contacts, and a door when closed.
+
+#### Scenario: Sizes of the sheet
+- **WHEN** `PART` is read
+- **THEN** it equals `{ message: { w: 38, h: 30 }, numbered: { w: 54, h: 38 }, caller: { w: 90, h: 68 }, application: { minW: 172, minH: 172, pin: 15 }, external: { w: 108, h: 96 }, queue: { minW: 204, maxW: 250, h: 76 }, latch: { w: 18, h: 84 }, memory: { minW: 112, maxW: 260, h: 68 }, wait: { w: 112, h: 84 }, switch: { length: 128, bar: 15, contact: 17, angle: 36 }, door: { length: 105, plate: 17, slide: 26, wideSlide: 34 } }`
+
+#### Scenario: Each part at its size
+- **WHEN** each part is rendered, those with a range at both ends of it
+- **THEN** the shapes of its body span its `PART` size, centred on x, y: the plug with its contacts for a caller, the battery with its clips for a wait, the stick without its latches for a dead letter queue
+
+#### Scenario: Each mechanism at its size
+- **WHEN** a switch and a closed door are rendered
+- **THEN** the contacts' centres are 128 apart with radius 17 and the bar is 15 thick; the two plates are 17 thick and 105 long together, round ends included
+
+### Requirement: Board background
+`BoardShell` SHALL draw a mounting hole in each corner and, under everything else, the `ground`: two bundles of five etched lines in `copper`, `top` and `bottom` (its half-turn), both unless `ground.copper` names fewer, and the `capacitors` and `resistors` the scene places, in `fitting`. No state colour, text or movement is in it.
+
+#### Scenario: Background by default
+- **WHEN** `BoardShell` is rendered with no `ground`
+- **THEN** it draws ten copper lines and four holes, no capacitor and no resistor, all in `copper` or `fitting`, before its children
+
+#### Scenario: One bundle turned off
+- **WHEN** it is rendered with `ground={{ copper: ["top"] }}`, then with `ground={{ copper: [] }}`
+- **THEN** it draws the five lines that enter the top edge, then none
+
+### Requirement: Groups of the background
+A group SHALL be `{ x, y, count }`, with x, y the centre of its first item. Capacitors stand in one row to the right, 44 apart, two to six of them. Resistors stand in pairs, one 20 under the other, each pair 48 to the right of the last: two, four or six. Any other count throws a `RangeError` that names the group and the count.
+
+#### Scenario: A scene's groups
+- **WHEN** the ground has `capacitors: [{ x: 700, y: 60, count: 4 }]` and `resistors: [{ x: 700, y: 420, count: 4 }]`
+- **THEN** it draws capacitors at x 700, 744, 788 and 832, and resistors at (700, 420), (700, 440), (748, 420) and (748, 440)
+
+#### Scenario: A group out of range
+- **WHEN** a capacitor group has a count of 1, 7 or 2.5, or a resistor group a count of 3
+- **THEN** it throws a `RangeError` naming the group and the count
+
+### Requirement: How a part is drawn
+`Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory` and `Wait` SHALL have an outline of 4 units in `line`, a `body` fill, details in `line` and inner fills in `soft`. `Message`, `Switch` and `Door` have only the colours their own requirement gives. Every one is flat, with no shadow, gradient or filter, the same inside and outside `BoardShell`, and x, y is the centre of its body (the switch: the contact it turns on).
+
+#### Scenario: A part at rest
+- **WHEN** every part and mechanism is rendered with no state
+- **THEN** no colour it draws is a state's, and no `filter` or gradient appears
+
+#### Scenario: The approved drawing
+- **WHEN** the board and every part and mechanism, in each state, are rendered
+- **THEN** each equals its stored drawing
+
+### Requirement: Name of a part
+A part's `name`, one line or a list of lines, SHALL be drawn at 26 units, bold, in the sans face and `text`, lines 28 apart: centred under a caller and an external system (first baseline 80 below the centre) and under a memory (70 below), centred above a queue (last baseline 58 above). A message, a wait, a switch and a door have no name.
+
+#### Scenario: A name in two lines
+- **WHEN** an external system at (836, 236) is rendered with `name={["Payment", "provider"]}`
+- **THEN** it draws two lines at 26 units, centred on x 836, with baselines 316 and 344
+
+#### Scenario: No name
+- **WHEN** a part is rendered without `name`
+- **THEN** it draws no name
+
+### Requirement: Name beside or inside a part
+A name to the right of a dead letter queue (23 past its latch) or in the middle of an application SHALL be centred on the part's height: one line has its baseline 9 below the centre, and each further line moves the first one 14 up.
+
+#### Scenario: Names of the sticks
+- **WHEN** a queue at (180, 176) and a dead letter queue at (194, 420), both 250 wide, are rendered with a name
+- **THEN** the first is centred on x 180 with its baseline at 118; the second starts at x 362 with its baseline at 429
+
+#### Scenario: Two lines inside an application
+- **WHEN** an application centred at y 176 is rendered with a name of two lines
+- **THEN** their baselines are 171 and 199
+
+### Requirement: State of an application and a system
+`Application` and `ExternalSystem` SHALL show the sign of their `state`, a white disc of radius 18 with an ink outline, centred on the body's top right corner. While `event` is true the body also takes the state's colour, with ink details, white inner fills, the same outline and, when the name is inside the body, the name in ink. `event` without a `state` changes nothing.
+
+#### Scenario: The current event
+- **WHEN** an external system is rendered with `state="failure"` and `event`
+- **THEN** its body is `err`, its details are `ink`, its outline is `line`, its name under it is `text` and the ✕ sign is at its top right corner
+
+#### Scenario: The event on an application
+- **WHEN** an application is rendered with `event` and `state` `healthy`, then `failure`
+- **THEN** its body is `ok`, then `err`, with its name in `ink` both times
+
+#### Scenario: After the event
+- **WHEN** an external system is rendered with `state="failure"` alone
+- **THEN** its body is `body` and the ✕ sign is still there
+
+#### Scenario: An event with no state
+- **WHEN** it is rendered with `event` alone
+- **THEN** it is drawn as a part at rest
+
+### Requirement: Signs of the board
+The module SHALL export `StateSign` (`kind`, `x`, `y`), which draws the five signs of `stateSign` (`healthy`, `transitional`, `blocked`, `failure`, `nack`) at radius 18, with the same shapes.
+
+#### Scenario: Same signs as the pieces
+- **WHEN** each `StateSign` is compared with `stateSign` of the same kind at radius 18
+- **THEN** the shapes, widths and colours are equal
+
+### Requirement: Message
+`Message` SHALL draw a white card with ink lines, or, with its `number` (one to three characters, in ink, 24 units, the mono face), a numbered card. With `state="blocked"` the card is `blocked` for as long as it holds the state, with the ❚❚ sign; with `state="returning"` it stays white with the ↩ sign. Either sign is centred 6 right of and 7 above its top right corner, clear of the number. It takes no other state or colour.
+
+#### Scenario: A message and a numbered one
+- **WHEN** `Message` is rendered with no number, then with `number="42"`
+- **THEN** it is a white card of 38 x 30 with two lines, then one of 54 x 38 with the text `42`
+
+#### Scenario: Blocked and returning
+- **WHEN** it is rendered with `state="blocked"`, then with `state="returning"`
+- **THEN** the card is `blocked` with the ❚❚ sign, then white with the ↩ sign
+
+#### Scenario: A number that does not fit
+- **WHEN** its `number` is empty or `1234`
+- **THEN** it throws a `RangeError` naming `number` and the value
+
+### Requirement: Caller and external system
+`Caller` SHALL draw a plug whose cable comes from the board's left edge, and never takes a state. `ExternalSystem` SHALL draw a network port whose cable runs to the board's right edge; it takes the states `healthy`, `transitional`, `blocked` and `failure`.
+
+#### Scenario: Cables reach the edges
+- **WHEN** a caller is at x 110 and an external system at x 836
+- **THEN** the caller's cable starts at x 0 and the system's ends at x 960, both on the part's centre line
+
+#### Scenario: Each state of a system
+- **WHEN** an external system is rendered with each of its four states and `event`
+- **THEN** its body is `ok`, `warn`, `blocked` and `err`, each with its own sign
+
+### Requirement: Application
+`Application` SHALL draw a chip of its `w` and `h`, 172 each by default, with pins on its four sides and a dot in its top left corner. Its name is in the middle, or at the top with `namePlace="top"` (first baseline 38 below its top edge), which leaves the surface free for a pattern. It takes the states `healthy` and `failure` with its name in the middle only: a chip with a pattern on it stays neutral.
+
+#### Scenario: Pins on four sides
+- **WHEN** an application of 172 x 172 and one of 440 x 372 are rendered
+- **THEN** each has pins on its four sides, evenly spaced between its corners, the larger one with more of them
+
+#### Scenario: Name at the top
+- **WHEN** the larger one is rendered with `namePlace="top"`
+- **THEN** its name is centred on the chip with its baseline 38 below the top edge
+
+#### Scenario: A chip with a pattern has no state
+- **WHEN** an application with `namePlace="top"` is given a `state`
+- **THEN** the types refuse it, and it is drawn as a part at rest
+
+### Requirement: Queue and dead letter queue
+`Queue` SHALL draw a memory stick, 250 wide by default, with five cells: `messages` of them (0 by default), counted from the exit on its right, hold a white message; past five it stays full. `DeadLetterQueue` is the same stick between two latches, and each message it holds is `blocked` for as long as it is there, with one ❚❚ sign on the stick's top right corner. Neither body changes colour.
+
+#### Scenario: Cells fill from the exit
+- **WHEN** a queue is rendered with 2 messages, then with 7
+- **THEN** its two rightmost cells are full and white, then all five
+
+#### Scenario: A message held
+- **WHEN** a dead letter queue is rendered with 0 messages, with 1 and with 7
+- **THEN** it has two latches and no sign; then its rightmost cell is `blocked` and the stick has the ❚❚ sign; then all five cells are `blocked`, with one sign
+
+### Requirement: Memory
+`Memory` SHALL draw a small chip with the two or three `cells` given: `false` an empty cell, `true` a counted one in `line`, a text a white cell that keeps it, in ink, 22 units, the mono face. Its `w` is 112 by default with two cells and 260 with three; a cell is `(w - 36) / n - 8` wide and 38 high. A text that is empty, or wider than its cell (13.2 a character plus 3), throws a `RangeError`. Its body never changes colour.
+
+#### Scenario: Counting and keeping
+- **WHEN** a memory is rendered with `cells={[true, false]}`, then with `cells={["42", false, false]}`
+- **THEN** it has one filled and one empty cell, then one white cell with the text `42` and two empty ones
+
+#### Scenario: A text that does not fit
+- **WHEN** it is rendered with `cells={["42", false, false]}` and `w={112}`, with `["12345", false, false]` at 260, and with an empty text
+- **THEN** each throws a `RangeError` naming `cells` and the text, while `"42"` in two cells at 112 and `"1234"` in three at 260 are drawn
+
+### Requirement: Wait
+`Wait` SHALL draw the board's clock battery with two hands; the minute hand turns by `turn`, in whole turns from 0. It never takes a state and shows no digit.
+
+#### Scenario: The hand turns
+- **WHEN** a wait is rendered with `turn` 0, 0.25 and 1
+- **THEN** its minute hand is rotated by 0, 90 and 360 degrees and nothing else changes
+
+### Requirement: Switch
+`Switch` SHALL draw two contacts on the trace and the bar between them, turning on the first. `closed`: the bar is `lit`, with no sign. `open`: the bar and the first contact are `blocked`, with ❚❚ at the bar's end. `test`: the bar is `warn`, with ◐ centred 36 above its middle. A bar with a state keeps an edge in `lit`, 24 wide. `lift`, 0 to 1, is how far it is up, 1 being 36 degrees; by default `open` is at 1 and the others at 0.
+
+#### Scenario: The three states
+- **WHEN** a switch is rendered `closed`, `open` and `test`
+- **THEN** its bar is `lit` at 0 degrees with no sign, `blocked` at -36 degrees with ❚❚, and `warn` at 0 degrees with ◐; the last two have the `lit` edge
+
+#### Scenario: Half way up
+- **WHEN** an `open` switch is rendered with `lift` 0.5
+- **THEN** its bar is at -18 degrees and its sign follows the bar's end
+
+### Requirement: Door
+`Door` SHALL draw two plates across the trace in `line` that meet on it when closed and slide apart along themselves: `open`, 0 to 1, moves each by 26 units at 1, or 34 with `wide`, for a numbered message on a vertical trace. `trace` (`horizontal`, the default, or `vertical`) turns it. It is always neutral: the colour is on the message it stops.
+
+#### Scenario: Closed and open
+- **WHEN** a door is rendered with `open` 0, then 1
+- **THEN** its plates meet on the trace, then leave a gap of 49 units, at least 10 more than a message 38 across
+
+#### Scenario: A numbered message on a vertical trace
+- **WHEN** it is rendered with `trace="vertical"`, `wide` and `open` 1
+- **THEN** its plates lie across a vertical trace and leave a gap of 65 units, at least 10 more than 54
+
+### Requirement: Values a part refuses
+A part SHALL throw a `RangeError` naming the prop and the value for an application `w` or `h` below 172, a queue `w` outside 204 to 250, a memory `w` outside 112 to 260, `cells` that are not two or three, `messages` that are not a whole number from 0, a `turn` below 0, and an `open` or `lift` outside 0 to 1. A value that is not a finite number is refused too.
+
+#### Scenario: Out of range
+- **WHEN** an application `w` is 171, a queue `w` 203 or 251, a memory `w` 111 or 261, `cells` has one or four items, `messages` is -1 or 1.5, `turn` is -0.1, `open` or `lift` is -0.1 or 1.1, or any of the numbers is `NaN` or `Infinity`
+- **THEN** the part throws a `RangeError` that names the prop and the value
+
+#### Scenario: At the limits
+- **WHEN** an application is 172 x 172, a queue `w` is 204 or 250, a memory `w` is 112 or 260, `messages` and `turn` are 0, and `open` and `lift` are 0 or 1
+- **THEN** the part is drawn
+
+### Requirement: Status line
+`StatusLine` (`text`; `color`, `COLORS.text` by default) SHALL draw one line centred on `PLACE.statusX`, with its baseline at `PLACE.statusY`, at 30 units, bold, in the mono face. An empty text draws nothing.
+
+#### Scenario: A status
+- **WHEN** it is rendered with `text="FAIL FAST"` and `color={COLORS.blocked}`, then with an empty text
+- **THEN** it draws that text once at (480, 504) in `blocked`, then nothing
+
+### Requirement: Trace with two roles
+The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`flow`, the message's path, or `branch`, a side trip), round caps and joins, `fill="none"`. The lit colour is `lit` for every role, unless `color` is given; `idle={false}` leaves out the track.
+
+#### Scenario: A flow trace half lit
+- **WHEN** a `flow` trace is drawn with progress 0.5
+- **THEN** it has an idle path at width 4 and a lit path at width 7 in `lit` ending half way, both with `fill="none"`
+
+#### Scenario: A side trip
+- **WHEN** a `branch` trace is drawn with progress 1
+- **THEN** its lit path is at `STROKE.branch` in `lit`, thinner than a `flow` trace
+
+#### Scenario: Not lit yet
+- **WHEN** a `branch` trace is drawn with progress 0
+- **THEN** only the idle path is drawn
+
+#### Scenario: Colour and track overridden
+- **WHEN** a `flow` trace is drawn with a colour and `idle={false}`
+- **THEN** only the lit path is drawn, at width 7 in that colour
+
+### Requirement: Trace back to idle
+`Builder.clear(...ids)` SHALL put each of those traces back to 0 from the next frame on, for the trace beyond an open switch or a closed door. The other traces and the frames already added keep their values, and a later move lights the trace again.
+
+#### Scenario: The trace beyond an open switch
+- **WHEN** two traces are lit by moves, one is cleared and a frame is held
+- **THEN** that frame has the cleared trace at 0 and the other at 1, and the earlier frames are unchanged
+
+#### Scenario: Lit again
+- **WHEN** the packet moves along the cleared trace again
+- **THEN** its value rises from 0 to 1
