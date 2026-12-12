@@ -132,6 +132,13 @@ describe("Bank objects", () => {
       }
       const label = nodes(bankObject({ name: "courier", x: 0, y: 0, surface }).body[0]).find((node) => node.attrs.x === -40 && node.attrs.y === -82)!;
       expect(label.attrs.fill).toBe(line);
+      // The parts that were orange, by what tells each apart: carga's load, anel's ring, modulo's base and hub's feet.
+      const parts = (name: (typeof BANK_OBJECT_NAMES)[number], match: (attrs: SvgNode["attrs"]) => boolean, attr: "fill" | "stroke") =>
+        nodes(bankObject({ name, x: 0, y: 0, surface }).body[0]).filter((node) => match(node.attrs)).map((node) => node.attrs[attr]);
+      expect(parts("carga", (a) => a.x === -44 && a.y === -152, "fill"), surface).toEqual([line]);
+      expect(parts("anel", (a) => a["stroke-width"] === 9, "stroke"), surface).toEqual([line, line]);
+      expect(parts("modulo", (a) => a.x === -46 && a.y === -62, "fill"), surface).toEqual([line]);
+      expect(parts("hub", (a) => a.width === 16 && a.height === 12, "fill"), surface).toEqual([line, line, line, line]);
       const rays = nodes(bankObject({ name: "lume", x: 0, y: 0, surface }).body[0]).filter((node) => node.attrs["stroke-width"] === 7);
       expect(rays.map((ray) => ray.attrs.stroke)).toEqual([line, line, line]);
     }

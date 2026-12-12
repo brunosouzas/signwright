@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: State sign
-`stateSign({ kind, cx, cy, r })` SHALL draw one of the five signs of ADR 0017 as paths, never as text: `healthy` ✓, `transitional` ◐, `blocked` ❚❚, `failure` ✕ and `nack` ↩. It is a `color.white` disc of radius `r` (default 18, from 8 to 200) with a `color.ink` outline, then the sign in `color.ink`, scaled with `r`. It takes no colour and no surface, and its group sets `stroke="none"`. The flow format's badges draw the first four from the same paths.
+`stateSign({ kind, cx, cy, r })` SHALL draw a sign of ADR 0017 as paths, never as text: `healthy` ✓, `transitional` ◐, `blocked` ❚❚, `failure` ✕ and `nack` ↩. It is a `color.white` disc of radius `r` (default 18, from 8 to 200) with a `color.ink` outline, then the sign in `color.ink`, scaled with `r`. It takes no colour and no surface, and its group sets `stroke="none"`; on dark too, the white disc tells it from the page. The flow format's badges draw the first four from the same paths.
 
 #### Scenario: Five signs
 - **WHEN** each `kind` is drawn at (100, 100)
@@ -93,7 +93,7 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 - **THEN** it draws that icon, as with any EIP icon name
 
 ### Requirement: EIP icons without offset shadows
-No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node or group with a `translate(…)` transform, or an ink-filled node without a stroke that repeats the shape of a later node of the same icon moved right and down by the same amount, more than 0 and at most 3, compared at 2 decimals. Every other node of each 0.14.1 icon stays, in its order, unchanged but for the fills of "Roles are white" and "The stop sign is blocked", with the icon's name, title and description (the `dead-letter-channel` one says "an orange stop sign", no longer "a red stop sign").
+No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node or group with a `translate(…)` transform, or an ink-filled node without a stroke that repeats the shape of a later node of the same icon moved right and down by the same amount, more than 0 and at most 3, compared at 2 decimals. Every other node of each 0.14.1 icon stays, in its order, unchanged but for the two repaints of "EIP icons as data", with the icon's name, title and description.
 
 #### Scenario: No offset shadow
 - **WHEN** the shadow rule of `flat-eip-icons-and-empty-queue` design §1 is applied to each of the 34 icons
@@ -102,7 +102,7 @@ No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node o
 #### Scenario: Every face kept
 - **GIVEN** `test/fixtures/eip-icons-0.14.1.json`, written by `scripts/freeze-eip-book-pieces.ts` from `d26f254` before any code
 - **WHEN** each icon that has a frozen entry (the 26 of 0.14.1) is compared with it
-- **THEN** the frozen names appear in the frozen order, each icon's name, title and description equal the frozen ones but for the stop sign's word above, and its nodes deep-equal the frozen nodes without the 46 nodes listed in `flat-eip-icons-and-empty-queue` design §1, except the fills that were `#8FB2FF` or `#FF6B6B`, now those of "Roles are white" and "The stop sign is blocked"
+- **THEN** the frozen names appear in the frozen order, each icon's name, title and description equal the frozen ones, except that `dead-letter-channel` says "an orange stop sign" for "a red stop sign", and its nodes deep-equal the frozen nodes without the 46 nodes listed in `flat-eip-icons-and-empty-queue` design §1, except the fills that were `#8FB2FF` or `#FF6B6B`, now those of "Roles are white" and "The stop sign is blocked"
 
 #### Scenario: A shadow is caught
 - **WHEN** the shadow rule is applied to the frozen 0.14.1 icons, and then to the frozen `splitter` without its node 0 and with a copy of its face rect, filled `#121212`, without a stroke and moved by (2.5, 2.5), put before the face
@@ -325,19 +325,19 @@ By default `sheet` SHALL draw a checked box in `color.ink` with a `color.white` 
 - **THEN** the checked box is `#FFD25A`
 
 ### Requirement: V2 palette of every piece
-Each of the 68 pieces drawn with its defaults, on both surfaces when it takes one, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the accents, a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token but `accent`, or `cast.eyes`; the parent accent only where "No parent accent outside the marks" allows it, and a `color.state.*` value only where "State colours that keep a meaning" names it.
+Each piece drawn with its defaults, on both surfaces when it takes one, SHALL use as `fill` and `stroke` only `none` or the value of a `brand.*` token but the accents and state roles, a `surface.*` token, a default track ring, `color.white`, `color.ink`, `color.ring`, `color.panel`, an `illustration.*` token but `accent`, or `cast.eyes`; the parent accent only where "No parent accent outside the marks" allows it, and a state's colour only where "State colours that keep a meaning" names it.
 
 #### Scenario: Every piece in the v2 palette
-- **WHEN** the test walks every node of each piece's required-only call of the catalogue test (`REQUIRED_ONLY`), with every required colour parameter (`rail.nodes`, `lineBadge.fill`, `pipe.fill`, `zone.fill`, `phaseBand.fill`) set to `color.ink`, `emote` drawn once per kind, `stateSign` once per kind, `categoryIcon` drawn once per category, plus a `sheet` with a `tail` check, a `serverStack` with `failing: 1`, a `visor` holding a sheet with a `question` row and a `tail` check, facing right and facing left, and, on both surfaces and facing both ways, a `balao` speaking, a `balao` holding a stamp, a `chaves` typing, pointing, and holding a sheet with a `question` row and a `tail` check
-- **THEN** each `fill` and `stroke` is `none` or one of those values, a `color.state.*` value appears only on a piece's part listed in "State colours that keep a meaning" (the node of that part, not another node of the same piece), and each listed part the call draws holds its state value
+- **WHEN** the test walks every node of each piece's required-only call of the catalogue test (`REQUIRED_ONLY`), with every required colour parameter (`rail.nodes`, `lineBadge.fill`, `pipe.fill`, `zone.fill`, `phaseBand.fill`) set to `color.ink`, `emote` drawn once per kind, `stateSign` once per kind, `categoryIcon` drawn once per category, `brandNotationIcon` once per name, `messageArrow` once per kind, plus a `sheet` with a `tail` check, a `serverStack` with `failing: 1`, a `visor` holding a sheet with a `question` row and a `tail` check, facing right and facing left, and, on both surfaces and facing both ways, a `balao` speaking, a `balao` holding a stamp, a `chaves` typing, pointing, and holding a sheet with a `question` row and a `tail` check
+- **THEN** each `fill` and `stroke` is `none` or one of those values, a state's colour appears only on a piece's part listed in "State colours that keep a meaning" (the node of that part, not another node of the same piece), and each listed part the call draws holds its state value
 
 #### Scenario: Dark card on a piece without a surface
 - **WHEN** the check walks `codePanel`, which takes no `surface`, with one line of each `color` and a `tall` line
 - **THEN** it passes: the panel `#1D1C1A` and the lines `#ADA79D` and `#F1EEE8` are values of `brand.dark.*`
 
 #### Scenario: A decorative state colour is caught
-- **WHEN** the palette check is given a `gear` tree whose body is filled `#FFD25A` (its 0.6.1 default, `color.transitional`), then a `checkBadge` tree whose tick is also stroked `#3DDC84`
-- **THEN** it reports `gear` and `#FFD25A`, then `checkBadge`, `#3DDC84` and the tick's node, though the badge's disc may be `#3DDC84`
+- **WHEN** the palette check is given a `gear` tree whose body is filled `#FFD25A` (its 0.6.1 default, `color.transitional`), then a `checkBadge` tree whose tick is also stroked `#3DDC84`, then a `robot` whose antenna tip takes each of `brand.<theme>.success`, `warning`, `blocked` and `failure`
+- **THEN** it reports `gear` and `#FFD25A`, then `checkBadge`, `#3DDC84` and the tick's node, though the badge's disc may be `#3DDC84`, then each of the robot's eight
 
 #### Scenario: Only the default track rings
 - **WHEN** the palette check is given a `pill` tree filled `#E0ABC0` (`coverBackground.personalRose.ring`)
@@ -346,6 +346,27 @@ Each of the 68 pieces drawn with its defaults, on both surfaces when it takes on
 #### Scenario: The product accent is caught
 - **WHEN** the palette check is given a `pill` tree filled `#3B5BDB` (`brand.light.stackledgerAccent`), then one filled `#0B6E75` (`brand.light.tenavuAccent`)
 - **THEN** it reports each: a product's accent is drawn only where a call or a spec names its product
+
+### Requirement: State colours that keep a meaning
+A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `blocked`, `failure`) SHALL appear in "V2 palette of every piece" only where it means a state: `checkBadge`'s disc, a `tail` check on a `sheet`, `stamp`'s face (each also when held), `serverStack`'s failing light, the emotes `problem`, `refused` and `worked`, `renewalRing`'s inner band, an owned `licenceMark`, `eipIcon` and `nameTag`'s icon, the `deadLetterChannel` icon, and a `failure` or `failFast` `messageArrow`.
+
+#### Scenario: State colours where they mean a state
+- **WHEN** `checkBadge`, `stamp`, `licenceMark` and `renewalRing` are drawn with their required parameters
+- **THEN** the badge's disc, the stamp's face and the licence's face are `#3DDC84`, and the ring's inner band is `#FF8A3D`
+
+#### Scenario: Failing light only when failing
+- **WHEN** `serverStack` is drawn with `units: 3`, once without `failing` and once with `failing: 1`
+- **THEN** the first holds no `color.state.*` value, and the second holds `#E04848` only on that unit's light
+
+#### Scenario: A held sheet's check
+- **GIVEN** Visor holding a sheet whose only row has `tail: "check"`, and the same Visor without the tail
+- **WHEN** both are drawn
+- **THEN** the first holds `#3DDC84` only on the tail box, and the second holds no `color.state.*` value
+
+#### Scenario: The supporting cast's state colours
+- **GIVEN** `balao` with and without `holdsStamp: { word: "GO" }`, and `chaves` holding a sheet whose only row has `tail: "check"`, with and without the tail
+- **WHEN** they are drawn
+- **THEN** the stamp's face is `#3DDC84` and the call without the stamp holds no `color.state.*` value; the sheet's tail box is `#3DDC84` and the sheet without the tail holds no `color.state.*` value
 
 ### Requirement: Link icons as data
 The library SHALL hold `LINK_ICONS`, seven stickers: the four of `stackledger-map-and-link-pieces` design §6 (`github`, `linkedin`, `email`, `website`), `stackledger`, `brunosouzas` and `tenavu` (the family marks). `linkIcon({ icon, x, y, size, surface })` SHALL draw one in a group `translate(x y) scale(size / 46)`: the face rect, white with its outline and no frame behind it, then the glyph. `size` defaults to 46. The `github` description credits Font Awesome and CC BY 4.0.

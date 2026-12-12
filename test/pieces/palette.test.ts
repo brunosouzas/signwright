@@ -7,7 +7,7 @@
 // decorative colour through another path with the same value would still pass,
 // which is what the reader sees.
 import { describe, expect, test } from "vitest";
-import { CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, STATE_SIGN_KINDS } from "../../src/pieces/index";
+import { BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, STATE_SIGN_KINDS } from "../../src/pieces/index";
 import * as P from "../../src/pieces/library";
 import type { Drawn, SvgNode } from "../../src/pieces/node";
 import { tokens } from "../../tokens/generated/tokens";
@@ -18,9 +18,11 @@ const valuesOf = (tree: object): string[] =>
 
 /** The accents: the products' where a spec names one (card 303), the parent's only in the marks (change colour-roles, ADR 0017). */
 const ACCENT_ROLES = new Set(["stackledgerAccent", "tenavuAccent", "accent", "accentText"]);
-const brandRoles = Object.values(tokens.brand).flatMap((theme) => Object.entries(theme).flatMap(([role, value]) => (ACCENT_ROLES.has(role) ? [] : [value])));
+/** A state's text and line colours: allowed where the state's fill is, part by part, never as decoration. */
+const STATE_ROLES = ["success", "warning", "blocked", "failure"] as const;
+const brandRoles = Object.values(tokens.brand).flatMap((theme) => Object.entries(theme).flatMap(([role, value]) => (ACCENT_ROLES.has(role) || (STATE_ROLES as readonly string[]).includes(role) ? [] : [value])));
 
-/** The v2 palette: brand.* (but the accents) and surface.* of both themes, the four neutrals, illustration.*, the cast's eyes. */
+/** The v2 palette: brand.* (but the accents and the state roles) and surface.* of both themes, the four neutrals, illustration.*, the cast's eyes. */
 const ALLOWED = new Set<string>([
   ...brandRoles,
   ...valuesOf(tokens.surface),
@@ -42,7 +44,8 @@ const PARENT_ACCENT = new Set<string>([tokens.brand.light.accent, tokens.brand.d
 const DRAWS_PARENT_ACCENT = new Set(["symbol", "ledgerMark", "linkIcon:brunosouzas", "linkIcon:tenavu", "linkIcon:stackledger", "mira", "visor", "drone", "kiu", "sinal", "balao", "chaves", "emote:liked"]);
 /** A product's link icon names its product, so it may draw its accent. */
 const PRODUCT_ICON = new Map<string, string>([["linkIcon:tenavu", tokens.brand.light.tenavuAccent], ["linkIcon:stackledger", tokens.brand.light.stackledgerAccent]]);
-const STATE = new Set<string>(valuesOf(tokens.color.state));
+const STATE = new Set<string>([...valuesOf(tokens.color.state), ...STATE_ROLES.flatMap((role) => [tokens.brand.light[role], tokens.brand.dark[role]])]);
+const BLOCKED_LINE = [tokens.brand.light.blocked, tokens.brand.dark.blocked];
 const S = tokens.color.state;
 
 /**
@@ -74,6 +77,10 @@ const STATE_PARTS: Record<string, readonly StatePart[]> = {
   "emote:worked": [{ part: "disc (done)", at: "0/5", attr: "fill", values: [S.healthy] }],
   renewalRing: [{ part: "inner band (renewal due)", at: "1", attr: "stroke", values: [S.blocked] }],
   licenceMark: [{ part: "face (owned)", at: "0", attr: "fill", values: [S.healthy] }],
+  // A dead letter is blocked, and an arrow of a failure or fail-fast path is painted whole: its line, then its head.
+  "brandNotationIcon:deadLetterChannel": [{ part: "dead letter (blocked)", within: "0", attr: "fill", values: BLOCKED_LINE }, { part: "dead letter (blocked)", within: "0", attr: "stroke", values: BLOCKED_LINE }],
+  "messageArrow:failFast": [{ part: "line (blocked)", at: "0", attr: "stroke", values: BLOCKED_LINE }, { part: "head (blocked)", at: "1", attr: "fill", values: BLOCKED_LINE }, { part: "head's outline (blocked)", at: "1", attr: "stroke", values: BLOCKED_LINE }],
+  "messageArrow:failure": [{ part: "line (failure)", at: "0", attr: "stroke", values: [S.failure] }, { part: "head (failure)", at: "1", attr: "fill", values: [S.failure] }, { part: "head's outline (failure)", at: "1", attr: "stroke", values: [S.failure] }],
   // The published EIP notation ("Icon colours"), alone or on a name tag: anywhere in the icon.
   eipIcon: [{ part: "icon", within: "0", attr: "fill", values: EIP_STATES }, { part: "icon's signal line", within: "0", attr: "stroke", values: [S.healthy] }],
   nameTag: [{ part: "icon", within: "1/2", attr: "fill", values: EIP_STATES }, { part: "icon's signal line", within: "1/2", attr: "stroke", values: [S.healthy] }],
@@ -148,6 +155,8 @@ const STATE_CALLS: Partial<Record<P.PieceName, { label: string; params: Record<s
     { label: "visor:sheet", params: { holdsSheet: HELD_WITH_CHECK } },
     { label: "visor:sheet:left", params: { holdsSheet: HELD_WITH_CHECK, facing: "left" } },
   ],
+  messageArrow: ["reply", "failure", "failFast"].map((kind) => ({ label: `messageArrow:${kind}`, params: { kind } })),
+  brandNotationIcon: BRAND_NOTATION_ICON_NAMES.map((name) => ({ label: `brandNotationIcon:${name}`, params: { name } })),
   // Every action of the supporting cast, facing right and left (change supporting-characters, task 3.7).
   balao: [
     { label: "balao:speaks", params: { speaks: true } },
@@ -208,6 +217,13 @@ describe("V2 palette of every piece", () => {
     const tick = badge.body.findIndex((node, index) => index > 0 && typeof node !== "string");
     const moved: Drawn = { ...badge, body: badge.body.map((node, index) => (index === tick && typeof node !== "string" ? { ...node, attrs: { ...node.attrs, stroke: S.healthy } } : node)) };
     expect(paletteProblems("checkBadge", moved)).toEqual([`checkBadge: #3DDC84 at ${tick} stroke`]);
+    // A state's text colour is no decoration either (code review round 1 of colour-roles).
+    const robot = P.robot({ cx: 0, top: 0 });
+    const tip = robot.body.findIndex((node) => node.tag === "circle");
+    for (const value of STATE_ROLES.flatMap((role) => [tokens.brand.light[role], tokens.brand.dark[role]])) {
+      const lit: Drawn = { ...robot, body: robot.body.map((node, index) => (index === tip ? { ...node, attrs: { ...node.attrs, fill: value } } : node)) };
+      expect(paletteProblems("robot", lit)).toEqual([`robot: ${value} at ${tip} fill`]);
+    }
   });
   // Change site-palette-and-category-badges, task 2.2.
   test("Only the default track rings", () => {

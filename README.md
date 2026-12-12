@@ -155,7 +155,7 @@ Thirteen pieces draw a metro map and its page diagrams, for [stackledger](https:
 - `countBadge` takes `textSize` (6 to 48, default 11): without `height`, the height, width and baseline grow with it.
 - A line's colour comes from the map's data, so `pipe.fill`, `lineBadge.fill` and `zone.fill` also accept `#RRGGBB`. Every other colour is a token path, and a cover spec rejects any hex.
 - `map.bendRadius` (32) is the radius of a bundle's centre line at a 45° or 90° bend; no piece reads it, the map engine draws the arcs (`pipe.d` takes `A`).
-- The `map.*` tokens hold the measures (outline 3, shadow 0, line 12, casing 6, badge 20, node 46, ring 3, halo 1.5, licence 10, zone padding 32, bend radius 32…), `surface.*.zoneOpacity` the zone's opacity (0.12, dark 0.22), `surface.*.backdropWater`, `backdropWaterEdge`, `backdropPark` and `backdropCredit` the colours of a city backdrop behind a map and its OpenStreetMap credit (no piece draws it; stackledger does): since 0.8.1 the v2 neutrals, water `#C7DAEA` / `#1C2733`, its edge `#A9C4DA` / `#2A3846`, parks `#D6E4CF` / `#1A241D`, and the credit the muted text role, `brand.<theme>.textMuted` (`#5C5852` / `#ADA79D`), checked equal by a test. `site.*` holds the page palette, fonts and type scale of brunosouzas.com in light and dark. Since 0.8.0 each `site` colour is the brand role it stands for (ADR 0006, amended): `primary`, `dark`, `text` and `textDark` are `brand.<theme>.text`, `body` is `bg`, `light` is `cardBg`, `border` is `border`, `textLight` is `textMuted` and `link` is `text` (ADR 0017); `site.font` names IBM Plex Sans (`primary`, chrome UI and body), IBM Plex Serif (`secondary`, headings / long-form) and IBM Plex Mono (`mono`) since [ADR 0014](docs/adr/0014-site-chrome-ibm-plex.md); illustration `font.*` stays Source. Against body text a link is 3.25:1 in light and 2.23:1 in dark, so a page keeps its link underline: colour alone does not mark a link (WCAG 1.4.1). `brand.<theme>.stackledgerAccent` (`#3B5BDB` / `#7D8CFF`, `--ds-brand-<theme>-stackledger-accent`) is stackledger's product accent, at least 4.5:1 on `site.<theme>.body` and `site.<theme>.light` (ADR 0006, amended 2026-11-07); no piece draws it by default, a spec names it where the product's line is meant (`pipe` `fill: "brand.light.stackledgerAccent"`).
+- The `map.*` tokens hold the measures (outline 3, shadow 0, line 12, casing 6, badge 20, node 46, ring 3, halo 1.5, licence 10, zone padding 32, bend radius 32…), `surface.*.zoneOpacity` the zone's opacity (0.12, dark 0.22), `surface.*.backdropWater`, `backdropWaterEdge`, `backdropPark` and `backdropCredit` the colours of a city backdrop behind a map and its OpenStreetMap credit (no piece draws it; stackledger does): since 0.8.1 the v2 neutrals, water `#C7DAEA` / `#1C2733`, its edge `#A9C4DA` / `#2A3846`, parks `#D6E4CF` / `#1A241D`, and the credit the muted text role, `brand.<theme>.textMuted` (`#5C5852` / `#ADA79D`), checked equal by a test. `site.*` holds the page palette, fonts and type scale of brunosouzas.com in light and dark. Since 0.8.0 each `site` colour is the brand role it stands for (ADR 0006, amended): `primary`, `dark`, `text` and `textDark` are `brand.<theme>.text`, `body` is `bg`, `light` is `cardBg`, `border` is `border`, `textLight` is `textMuted` and `link` is `text` (ADR 0017); `site.font` names IBM Plex Sans (`primary`, chrome UI and body), IBM Plex Serif (`secondary`, headings / long-form) and IBM Plex Mono (`mono`) since [ADR 0014](docs/adr/0014-site-chrome-ibm-plex.md); illustration `font.*` stays Source. A link has the colour of the text, so its underline is the only thing that marks it, and a page must keep it (WCAG 1.4.1). `brand.<theme>.stackledgerAccent` (`#3B5BDB` / `#7D8CFF`, `--ds-brand-<theme>-stackledger-accent`) is stackledger's product accent, at least 4.5:1 on `site.<theme>.body` and `site.<theme>.light` (ADR 0006, amended 2026-11-07); no piece draws it by default, a spec names it where the product's line is meant (`pipe` `fill: "brand.light.stackledgerAccent"`).
 
 ```ts
 import { lineBadge, pipe, stationMarker, toSvg } from "@brunosouzas/signwright";
@@ -410,19 +410,22 @@ Two patterns have no published icon, so theirs is drawn from the pattern's sketc
 | `illustration.accent` in an arrow, a pipe or an object | `color.ink` for an arrow, `color.white` for a pipe or an object with its own outline, or a state's colour where the object holds that state; the token stays for the marks |
 | `LinkIcon.face` | nothing: every face is white since 0.7.0 |
 | `COLORS.caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging` (`./motion`) | `COLORS.lit`; a layer has no colour |
-| `Pad` tones `caller`, `brand` | `lit` |
+| `Pad` tones `caller`, `brand` (`./motion`) | `lit` |
 | the layer items of `baseLegend()` | nothing: the zone carries its name |
+
+In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-color-state-fail-fast`, `--ds-brand-light-on-accent` and `--ds-brand-dark-on-accent` are gone with their tokens.
 
 | New or changed | What it does |
 |---|---|
 | `brand.<theme>.blocked` | `#A34A00`, `#FFA366`: text or a line in the blocked state; a check of the exact list of brand roles must add it |
 | `brand.<theme>.failure` | `#B3261E`, `#FF8080` (was `#A1124B`, `#FF6696`) |
 | `site.<theme>.link` | the text colour: the page must underline its links |
+| the board (`./motion`) | an `ingress` `Trace` is lit in `COLORS.lit`, `COLORS.screw` is the border gray, and the `b` of `StatusAndLegend` sits on a cream square |
 | `stateSign`, `STATE_SIGN_KINDS` | the five signs; `PIECE_NAMES` has 68 names, ending with `stateSign` |
 | `nodeBlock`, `pillNode`, `hexNode` with `state: "focus"` | a white face and an outline 1.5 times as thick, no longer light blue |
 | `magnifier` | white between its ink outlines |
 | `blockArrow`, `robot`, `codePanel`, `categoryIcon`, `brandNotationIcon`, `bankObject` | their orange parts are ink (on dark, the surface's light text or outline); `deadLetterChannel` of the notation takes `brand.<theme>.blocked` |
-| `eipIcon` | the adapter, the last square of the history and the transaction are white, and the dead letter's stop sign is `color.state.blocked`; a spec's description that names their colour needs the same change |
+| `eipIcon` | the adapter, the last square of the history and the transaction are white, the bars of the canonical data model are gray, and the dead letter's stop sign is `color.state.blocked`; a spec's description that names their colour needs the same change |
 
 ## Upgrading to 0.20.0
 

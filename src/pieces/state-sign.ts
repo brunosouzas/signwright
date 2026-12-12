@@ -27,7 +27,7 @@ const SIGN_STROKE = 2.6;
 const ink = tokens.color.ink;
 const line = (d: string): SvgNode => el("path", { d, fill: "none", stroke: ink, "stroke-width": SIGN_STROKE, "stroke-linecap": "round", "stroke-linejoin": "round" });
 
-/** Each sign as shapes around 0, 0, inside `SIGN_DISC`: ✓ ◐ ॥ ✕ ↩, paths and never letters. */
+/** Each sign as shapes around 0, 0, inside `SIGN_DISC`: ✓ ◐ ❚❚ ✕ ↩, paths and never letters. */
 export const SIGNS: Readonly<Record<StateSignKind, readonly SvgNode[]>> = {
   healthy: [line("M-5 0l4 4l7 -8")],
   transitional: [el("path", { d: "M0 -5.5A5.5 5.5 0 0 1 0 5.5Z", fill: ink }), el("circle", { r: 5.5, fill: "none", stroke: ink, "stroke-width": SIGN_DISC.outline })],
