@@ -2,7 +2,7 @@
 
 The forms, their colours and where each goes are ADR 0021's, with its amendment of the same day (the moon is the end of
 the letter's line) and ADR 0023 for the cast. This page holds what they leave
-to this change, and the geometry, copied from the [piece sheet](../../../docs/spikes/2026-12-12-symbol-studio/piece-sheet.md)
+to this change, and the geometry, copied from the [piece sheet](../../../../docs/spikes/2026-12-12-symbol-studio/piece-sheet.md)
 so that the specs have one place to point to.
 
 ## Decisions

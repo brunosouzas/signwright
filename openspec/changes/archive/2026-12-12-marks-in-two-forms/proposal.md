@@ -2,8 +2,8 @@
 
 ## Why
 
-[ADR 0021](../../../docs/adr/0021-marks-in-two-forms.md) gave every mark two forms, the Signature and the Part, and took
-the last orange out of them. [ADR 0023](../../../docs/adr/0023-the-first-cast-retires.md) retired the seven characters.
+[ADR 0021](../../../../docs/adr/0021-marks-in-two-forms.md) gave every mark two forms, the Signature and the Part, and took
+the last orange out of them. [ADR 0023](../../../../docs/adr/0023-the-first-cast-retires.md) retired the seven characters.
 The package still draws one form, an orange moon, orange tenavu signs, stackledger in indigo, and Mira in the corner of
 every signed image. Orange now means blocked (ADR 0017), so the ✓ of `audit` is drawn in the colour of a blocked state.
 
