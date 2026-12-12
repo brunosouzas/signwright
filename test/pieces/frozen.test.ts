@@ -18,7 +18,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { PIECES, type PieceName } from "../../src/pieces/library";
-import { g, type SvgNode } from "../../src/pieces/node";
+import type { SvgNode } from "../../src/pieces/node";
 import { toSvg } from "../../src/pieces/render";
 import { stamp, type StampParams } from "../../src/pieces/stamp";
 import { queueNode, storeNode, type QueueNodeParams, type StoreNodeParams } from "../../src/pieces/diagram";

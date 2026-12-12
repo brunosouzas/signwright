@@ -4,7 +4,6 @@
 // pieces shipped in 0.6.0 with only smoke entries in the catalogue test; the
 // review of the archive (card 268) asked for one test per scenario. Each test
 // title is the scenario it proves.
-import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import {
   BANK_OBJECT_NAMES,
@@ -15,16 +14,8 @@ import {
   brandNotationIcon,
   categoryIcon,
   eipIcon,
-  PIECES,
-  pill,
-  sheet,
 } from "../../src/pieces/index.ts";
-import { renderToStaticMarkup } from "react-dom/server";
-import { g } from "../../src/pieces/node.ts";
-import { toReact } from "../../src/pieces/react.ts";
-import { toSvg } from "../../src/pieces/render.ts";
 import { skin } from "../../src/pieces/skin.ts";
-import { normalForm } from "./normal-form.ts";
 import type { SvgNode } from "../../src/pieces/node.ts";
 import { tokens } from "../../tokens/generated/tokens.ts";
 

@@ -258,7 +258,7 @@ Six more formats hold a mark or a cover frame, fixed size, no `height`:
 - `"format": "linkedin-card"` — 1080x1080, cover frame conventions (`background`, `rings`, `pieces`, `custom`, `signature`). The "new piece" announcement card.
 - `"format": "og"` — 1200x630, cover frame conventions. The site's generic social-preview image (not an article's own cover, which already serves as its og:image).
 - `"format": "social"` — 1280x640, the og frame at the size GitHub recommends for a repository's social preview.
-- `"format": "favicon"` — 32x32, no `pieces`: the Signature drawn twice, a light-theme group and a dark-theme group switched by a `prefers-color-scheme` media query. This command writes the SVG only; a favicon PNG set (16/32/48/180/192/512) is the consuming site's own build step. With `"brand": "tenavu"` or `"stackledger"` it is the product's Signature on a cream tile, the same in both themes (see [The brand family](#the-brand-family)).
+- `"format": "favicon"` — 32x32, no `pieces`: the Signature drawn twice, a light-theme group and a dark-theme group switched by a `prefers-color-scheme` media query. This command writes the SVG only; the PNGs of 16, 32 and 48 px are the consuming site's own build step, and icons of 180 px and up (`apple-touch-icon`, a web app's icon) come from `avatar`. With `"brand": "tenavu"` or `"stackledger"` it is the product's Signature on a cream tile, the same in both themes (see [The brand family](#the-brand-family)).
 - `"format": "avatar"` — 500x500, no `pieces` or `rings`: the brand's Part on a cream square (`brand.light.bg`), with a margin that clears a round crop. With no product `"brand"`, an optional `"background"` naming a cover background puts it on that pair's fill. One static image (GitHub profile, a GitHub App's logo), not theme-switching; `npm run png` makes its PNG. With `"brand": "tenavu"` it also takes `"sign"`, the connector drawn inside the plug.
 - `"format": "linkedin-banner"` — 1584x396, a LinkedIn profile background; see the next section.
 
@@ -338,6 +338,8 @@ The marks under brunosouzas are one family ([ADR 0013](docs/adr/0013-one-brand-f
 | `signature` (the default) | the lowercase initial and its moon, the end of the letter's own line. The letter takes the text colour; the moon is ink for the parent and the accent for a product | a name beside it, a page header, a favicon, an image's corner, anything under 24 units |
 | `part` | a part of the motherboard in one colour with the letter cut out: brunosouzas is a chip, stackledger a memory stick, tenavu a plug | an avatar, a large mark, 24 units or more (`scale` 0.75) |
 
+The package checks the size in the image only. The size on the screen is the page's choice: below 24 px a page shows the Signature, also for an avatar's file, and for a product of tenavu that is tenavu's own, with no sign.
+
 `brand: "tenavu"` takes a `sign` (`log`, `errors`, `audit`, `contract`) for a product of tenavu: it is cut out of the plug in the letter's place, so it always draws the Part. A mark has no outline and takes none from a cover. A Part is an identity, never a component: on the circuit board a chip, a stick and a plug are neutral, and the board is signed with the Signature. A tenavu avatar for GitHub is `{ "id": "tenavu", "title": "tenavu", "description": "tenavu's mark: a plug with a t cut out.", "format": "avatar", "brand": "tenavu" }`.
 
 ### Titles
@@ -395,7 +397,7 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 | `PIECE_NAMES` | 61 names, ending with `questionToken`, `keyboard`, `stateSign`: a check of the exact list or an exhaustive `switch` over `PieceName` must change |
 | `symbol` `form`, `MARK_FORMS`, `MarkForm` | `signature` (the default) or `part`; the letters are drawn again and the parent has no orange. A `sign` draws the Part; a Part below `scale` 0.75 is refused |
 | `brand.<theme>.stackledgerAccent` | `#0019A8`, `#5B7BFF` (was `#3B5BDB`, `#7D8CFF`) |
-| `favicon`, `avatar` | a favicon is the Signature; an avatar is the Part on a cream square with a wider margin (it was the symbol on the old orange) |
+| `favicon`, `avatar` | a favicon is the Signature; an avatar is the Part on a cream square with a wider margin (it was the symbol on the old orange). Icons of 180 px and up come from the avatar now, and a page that shows a mark below 24 px takes the Signature |
 | `"signature": true` | the Signature alone, 24 units wide, with no character |
 | `linkIcon` `brunosouzas`, `stackledger`, `tenavu` | the new Signatures |
 | `ledgerMark` without `line` | its line is stackledger's accent |

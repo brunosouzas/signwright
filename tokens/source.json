@@ -953,7 +953,7 @@
       "stackledgerAccent": {
         "$value": "#0019A8",
         "$type": "color",
-        "$description": "stackledger's product accent, drawn only where a spec names it; 4.5:1 or more on site.light.body and site.light.light (ADR 0006, amended for card 303)."
+        "$description": "stackledger's product accent, drawn by its marks and the line of ledgerMark, or where a spec names it; 4.5:1 or more on site.light.body and site.light.light (ADR 0006, amended for card 303)."
       },
       "tenavuAccent": {
         "$value": "#0B6E75",
