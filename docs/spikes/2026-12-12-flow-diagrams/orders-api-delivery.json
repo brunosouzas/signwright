@@ -1,0 +1,39 @@
+{
+  "title": "Fluxo de entrega do mulesoft-orders-api",
+  "lanes": [
+    {"id": "main", "label": "main"},
+    {"id": "release", "label": "branch de release"},
+    {"id": "tag", "label": "tag"}
+  ],
+  "nodes": [
+    {"id": "feature", "lane": "main", "col": 0, "icon": "branch", "label": "feature/*", "code": true},
+    {"id": "main", "lane": "main", "col": 1, "icon": "branch", "label": "main", "code": true},
+    {"id": "test", "lane": "main", "col": 2, "icon": "server", "label": "TEST"},
+    {"id": "fix", "lane": "release", "col": 0, "icon": "branch", "label": "fix/*", "code": true},
+    {"id": "release", "lane": "release", "col": 1, "icon": "branch", "label": "release/X.Y.Z", "code": true},
+    {"id": "uat", "lane": "release", "col": 2, "icon": "server", "label": "UAT"},
+    {"id": "tag", "lane": "tag", "col": 1, "icon": "tag", "label": "vX.Y.Z", "code": true},
+    {"id": "uat2", "lane": "tag", "col": 2, "icon": "server", "label": "UAT"},
+    {"id": "gate", "lane": "tag", "col": 3, "icon": "person", "label": "aprovação", "state": "test"},
+    {"id": "prod", "lane": "tag", "col": 4, "icon": "server", "label": "PROD"}
+  ],
+  "mainPath": ["feature", "main", "release", "tag", "uat2", "gate", "prod"],
+  "edges": [
+    {"from": "feature", "to": "main", "label": ["PR"]},
+    {"from": "main", "to": "test"},
+    {"from": "main", "to": "release", "label": ["Criar release", "pull requests escolhidos, sobre a última tag"]},
+    {"from": "fix", "to": "release", "label": ["PR"]},
+    {"from": "release", "to": "uat"},
+    {"from": "release", "to": "tag", "label": ["Release", "Maven release, cria a tag"]},
+    {"from": "tag", "to": "uat2"},
+    {"from": "uat2", "to": "gate"},
+    {"from": "gate", "to": "prod"},
+    {"from": "prod", "to": "main", "label": ["back-merge"], "back": true}
+  ],
+  "story": [
+    {"nodes": ["feature", "main", "test"], "title": "main vai para TEST", "text": "Cada feature/* entra na main por pull request e vai para TEST."},
+    {"nodes": ["main", "fix", "release", "uat"], "title": "A branch de release vai para UAT", "text": "Criar release gera release/X.Y.Z. Um fix/* entra nela por pull request."},
+    {"nodes": ["release", "tag", "uat2", "gate", "prod"], "title": "A tag vai para PROD, com aprovação", "text": "O Release cria a tag vX.Y.Z, que vai para UAT e espera a aprovação."},
+    {"nodes": ["prod", "main"], "title": "E volta para a main", "text": "O back-merge leva para a main o que foi entregue."}
+  ]
+}
