@@ -38,8 +38,8 @@ A trial of the three, with the board's parts: [calm scroll](../../../docs/spikes
 
 - **The steps of a flow diagram.** ADR 0020 (rule 7) and roadmap row 13q said they come with this card. They light a box
   instead of showing a part, in two drawings (wide and standing), and no page asks for them yet. They can come later and break
-  nothing, but the owner wanted everything in one release, and later means another one after 0.24.0. *Question for the owner at G1;
-  recommended: later, with the first page that wants one.* If the owner agrees, ADR 0020 and row 13q will say so.
+  nothing, but the owner wanted everything in one release, and later means another one after 0.24.0. The owner agreed at G1: later,
+  with the first page that wants one. ADR 0020 and row 13q say so.
 - Any page: the sites adopt it after the release (SW-405 for brunosouzas.com).
 - A story here: no scene enters this repository (ADR 0012). The trial is exploration.
 - A helper that writes the markup from a list of steps, and a video that reads the same list (ADR 0019, "Not decided here"): no second story has asked for it.
@@ -60,6 +60,6 @@ A trial of the three, with the board's parts: [calm scroll](../../../docs/spikes
 ## Documentation
 
 - New `docs/scroll-stories.md`: the markup, when to use each behaviour, what the page still has to do.
-- [ADR 0019](../../../docs/adr/0019-scroll-behaviours.md): the pace and what this change settles of "Not decided here"; [ADR 0020](../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md): its steps wait for a page, if the owner agrees.
+- [ADR 0019](../../../docs/adr/0019-scroll-behaviours.md): the pace and what this change settles of "Not decided here"; [ADR 0020](../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md): its steps wait for a page.
 - `README.md` (the two subpaths, 0.24.0), `docs/architecture.md`, `docs/roadmap.md` (13o, 13p, 13q), `AGENTS.md` (layout), `docs/circuit-board.md` (a link).
 - After the merge: the vault notes of the project.

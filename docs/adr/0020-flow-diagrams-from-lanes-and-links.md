@@ -62,5 +62,5 @@ The owner accepted the proposal of `flow-diagram-format` and the first point bel
 - **A name breaks into at most three rows**, not two (rule 2): a long queue name on a phone needs the third.
 - **A lane may have more than one line of boxes**: a node can say its `row`, like its `col`.
 - **The sign of a queue's message** is over the last cell of the icon, not beside it (rule 4): beside it, it met the name.
-- **Steps (rule 7) are not in the format yet.** They come with the page that reads them (SW-414).
+- **Steps (rule 7) are not in the format yet.** They come with the first page that wants them, in a change of their own: SW-414 built the scroll behaviours without them, agreed with the owner.
 - **How a page serves the two drawings**: two files, one per layout, chosen by the page's `<picture>`. The site's own change does it.

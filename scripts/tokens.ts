@@ -36,6 +36,7 @@ export const GROUPS = [
   "cast",
   "scene",
   "circuit",
+  "scroll",
 ] as const;
 export const TYPES = ["color", "dimension", "frames", "number", "opacity", "fontFamily", "fontWeight"] as const;
 export type TokenType = (typeof TYPES)[number];
@@ -257,6 +258,7 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "circuit.trace.branch": "dimension",
   "circuit.board.copper": "color",
   "circuit.board.fitting": "color",
+  "scroll.step": "dimension",
 };
 
 // `surface`, `brand`, `map` and `site` are closed: they hold exactly their

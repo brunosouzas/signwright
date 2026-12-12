@@ -57,7 +57,7 @@ describe("Package contents", () => {
     expect(manifest.publishConfig.access).toBe("public");
     expect(manifest.repository.url).toBe("git+https://github.com/brunosouzas/signwright.git");
     expect(manifest.homepage).toBe("https://github.com/brunosouzas/signwright#readme");
-    expect(Object.keys(manifest.exports).sort()).toEqual([".", "./fonts", "./motion", "./package.json", "./react", "./tokens", "./tokens.css", "./tokens.json"]);
+    expect(Object.keys(manifest.exports).sort()).toEqual([".", "./fonts", "./motion", "./package.json", "./react", "./scroll", "./scroll.css", "./tokens", "./tokens.css", "./tokens.json"]);
   });
 
   test("Only the built code and the generated tokens ship", () => {
@@ -66,6 +66,7 @@ describe("Package contents", () => {
     expect(files).toContain("fonts/OFL.txt");
     expect(files).toContain("dist/src/pieces/index.d.ts");
     expect(files).toContain("dist/scripts/cover.js");
+    expect(files.filter((file) => file.startsWith("dist/src/scroll/")).sort()).toEqual(["drawing.d.ts", "drawing.js", "index.d.ts", "index.js", "media.d.ts", "media.js", "scroll.css"].map((name) => `dist/src/scroll/${name}`));
     expect(files).toContain("tokens/generated/tokens.css");
     expect(files).toContain("tokens/generated/tokens.json");
     expect(files.filter((file) => /^(src|test|scripts|openspec|docs)\//.test(file) || file.endsWith(".tsx"))).toEqual([]);
@@ -112,17 +113,35 @@ describe("Installed package", () => {
   const node = (code: string) => run("node", ["--input-type=module", "-e", code], consumer());
 
   test("Subpaths of the installed package", () => {
-    const names = [NAME, ...["react", "fonts", "motion", "tokens", "tokens.css", "tokens.json", "package.json"].map((subpath) => `${NAME}/${subpath}`)];
+    const names = [NAME, ...["react", "fonts", "motion", "scroll", "scroll.css", "tokens", "tokens.css", "tokens.json", "package.json"].map((subpath) => `${NAME}/${subpath}`)];
     const out = node(`
       import { fileURLToPath } from "node:url";
       console.log(JSON.stringify(${JSON.stringify(names)}.map((name) => fileURLToPath(import.meta.resolve(name)))));
     `);
     const resolved = JSON.parse(out) as string[];
     const installed = realpathSync(join(consumer(), INSTALLED)) + sep;
-    expect(resolved).toHaveLength(8);
+    expect(resolved).toHaveLength(10);
     for (const [i, path] of resolved.entries()) {
       expect(realpathSync(path).startsWith(installed), `${names[i]} resolves to ${path}`).toBe(true);
     }
+  });
+
+  // Change scroll-behaviours (SW-414): npm-package "Scroll subpaths".
+  test("Loaded on a server", () => {
+    expect(existsSync(join(consumer(), "node_modules/react")), "the project has no React").toBe(false);
+    const out = node(`
+      const scroll = await import("${NAME}/scroll");
+      console.log(JSON.stringify(Object.entries(scroll).map(([name, value]) => [name, typeof value])));
+    `);
+    expect(JSON.parse(out)).toEqual([["scrollStories", "function"]]);
+  });
+
+  test("Variables of the stylesheet", () => {
+    const read = (file: string) => readFileSync(join(consumer(), INSTALLED, file), "utf8");
+    const used = new Set([...read("dist/src/scroll/scroll.css").matchAll(/var\((--ds-[\w-]+)/g)].map(([, name]) => name!));
+    const declared = new Set([...read("tokens/generated/tokens.css").matchAll(/^\s*(--ds-[\w-]+):/gm)].map(([, name]) => name!));
+    expect(used.has("--ds-scroll-step")).toBe(true);
+    expect([...used].filter((name) => !declared.has(name))).toEqual(["--ds-scroll-ratio"]);
   });
 
   test("Old name does not resolve", () => {

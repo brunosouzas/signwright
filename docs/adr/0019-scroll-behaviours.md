@@ -1,6 +1,6 @@
 # ADR 0019: Three scroll behaviours, for the pages that earn them
 
-- Status: accepted (2026-12-12, by the owner's approval of its pull request, #83); to be built by SW-414
+- Status: accepted (2026-12-12, by the owner's approval of its pull request, #83); built by SW-414 (0.24.0), which settled the open points (see [Settled when it was built](#settled-when-it-was-built))
 - Date: 2026-12-12
 - Builds on: [ADR 0018](0018-motherboard-parts-and-patterns.md) (the board's parts and stories)
 - Amends: ADR 0018 and behaviour rule 4 of [circuit-board.md](../circuit-board.md), for a page on a phone only: there the camera may follow the message across the board. A video keeps the rule
@@ -40,6 +40,17 @@ The owner chose the three behaviours, as a standard for some pages. The rest is 
 - How the board reaches a page: the published module is React and dark only (ADR 0016, ADR 0018), while a page gets static SVG and the wiki sketch uses a light board.
 - How many steps and how much scroll per step: the sketches use nine steps and 240 px each; the owner was asked about the pace and has not answered yet.
 - Which pages get one. The tenavu site and the wiki's pattern pages are the candidates.
+
+## Settled when it was built
+
+SW-414, change `scroll-behaviours`, 2026-12-12. [Scroll stories](../scroll-stories.md) is the guide.
+
+- **The pace.** 360 px of scroll per step: the owner chose the calm one. It is the token `scroll.step`, tried with nine steps.
+- **Where the script lives.** In this package, as `./scroll` and `./scroll.css`: one function, no React and no other library.
+- **Where a scene's list lives.** In the page's HTML: each part of the drawing names the steps it is in, and the words are the page's own text. What says no last step is the final drawing, so the still image needs no second list. A video still has its own timeline.
+- **How the board reaches a page.** Rendered on the server from `./motion`, so the page has no React in the browser. It stays dark.
+- **A window with no room** (rule 4) has limits, in the guide. A phone turned in the middle of a story stays at that story, which starts again when it is turned back.
+- **The steps of a flow diagram** ([ADR 0020](0020-flow-diagrams-from-lanes-and-links.md), rule 7) wait for the first page that wants them, agreed with the owner.
 
 ## Consequences
 

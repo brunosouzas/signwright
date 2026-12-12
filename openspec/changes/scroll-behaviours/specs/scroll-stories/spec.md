@@ -148,11 +148,15 @@ A story SHALL be still, and play again when there is room, in these windows: 520
 - **THEN** the pinned story is still, then live
 
 ### Requirement: Reader's place
-When a story wholly above the window changes between still and live, the page SHALL scroll at once by the difference of its height, so what is being read does not move. When a live story in the window goes still, the page scrolls at once to the story's top. Any other change moves nothing.
+When a story that ends above the middle of the window changes between still and live, the page SHALL scroll at once by the difference of its height, so what is being read does not move. When any other live story whose top has left the window goes still, the page scrolls at once to that top. Any other change moves nothing.
 
 #### Scenario: The script arrives late
 - **WHEN** the reader is below a pinned story 970 px high, at scroll 2000, and it becomes live and 4040 px high
 - **THEN** the page is at scroll 5070
+
+#### Scenario: The end of the story still in the window
+- **WHEN** that story's end is 90 px below the window's top, and it becomes live
+- **THEN** its end is still 90 px below the window's top
 
 #### Scenario: Turned in the middle of a story
 - **WHEN** the reader is at step 5 of a pinned story in a 390 x 844 window, which becomes 844 x 390, then 390 x 844 again

@@ -1,4 +1,7 @@
-/* Exploration only (DIV-2). The still layout comes first: it is what a reader without JavaScript, or with a low window, gets. */
+/* The layout of the scroll stories (docs/scroll-stories.md), published as `@brunosouzas/signwright/scroll.css`. It reads
+   tokens.css. The still layout comes first: it is what a reader gets without JavaScript, in a low window, or from a story
+   with a mistake. `data-live`, set by the script, turns a box into the one that plays. The widths 1000 and 760 are those of
+   media.ts. */
 .ds-scroll-scene{position:relative;aspect-ratio:var(--ds-scroll-ratio,16/9);overflow:hidden;border-radius:16px}
 .ds-scroll-scene [data-to]{display:none}
 .ds-scroll-steps{margin:0;padding-left:1.6em}
@@ -23,7 +26,7 @@
 [data-scroll=walk][data-live]{grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:56px}
 [data-scroll=walk][data-live] .ds-scroll-scene{grid-column:2;grid-row:1;position:sticky;top:max(24px,calc(50vh - 260px));align-self:start}
 [data-scroll=walk][data-live] .ds-scroll-text{grid-column:1;grid-row:1}
-[data-live] [data-steps]{min-height:78vh;padding-left:22px;border-left:4px solid var(--ds-scroll-line,currentColor);display:flex;flex-direction:column;justify-content:center;transition:opacity .3s}
+[data-live] [data-steps]{min-height:78vh;padding-left:22px;border-left:4px solid currentColor;display:flex;flex-direction:column;justify-content:center;transition:opacity .3s}
 [data-live] [data-steps]:not([data-current]){opacity:.6;border-color:transparent}
 
 /* 3. The question index. */

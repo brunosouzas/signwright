@@ -26,6 +26,11 @@
       "types": "./dist/src/brand/circuit/index.d.ts",
       "import": "./dist/src/brand/circuit/index.js"
     },
+    "./scroll": {
+      "types": "./dist/src/scroll/index.d.ts",
+      "import": "./dist/src/scroll/index.js"
+    },
+    "./scroll.css": "./dist/src/scroll/scroll.css",
     "./tokens": {
       "types": "./dist/tokens/generated/tokens.d.ts",
       "import": "./dist/tokens/generated/tokens.js"
@@ -70,7 +75,7 @@
     "png": "tsx scripts/png.ts",
     "test": "vitest run",
     "typecheck": "tsc -p .",
-    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/scroll/scroll.css dist/src/scroll/",
     "prepack": "npm run build"
   },
   "devDependencies": {
@@ -79,6 +84,7 @@
     "@remotion/paths": "4.0.538",
     "@types/node": "22.20.5",
     "@types/react": "19.3.0",
+    "jsdom": "31.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.538",

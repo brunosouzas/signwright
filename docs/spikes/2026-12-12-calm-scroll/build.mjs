@@ -8,6 +8,8 @@ import { tokens } from "../../../dist/tokens/generated/tokens.js";
 
 const here = new URL(".", import.meta.url), root = new URL("../../../", here), C = m.COLORS, K = tokens.color;
 const read = (path) => readFileSync(path, "utf8");
+// The page is one file, so the three modules go in it as one.
+const module = ["media", "drawing", "index"].map((name) => read(new URL(`dist/src/scroll/${name}.js`, root)).replace(/^import .*;$/gm, "").replace(/^export /gm, "")).join("\n");
 const faces = readdirSync(new URL("fonts/", root)).filter((f) => f.endsWith(".ttf")).map((f) => `@font-face{font-family:"IBM Plex ${f.match(/Plex(\w+)-/)[1]}";font-weight:${/Bold/.test(f) ? 700 : 400};src:url(data:font/ttf;base64,${readFileSync(new URL(`fonts/${f}`, root)).toString("base64")})}`).join("\n");
 
 /** `from` to `to`, or to the end: the final drawing is what has no `to`. */
@@ -67,8 +69,7 @@ const CARDS = [
 const li = ([text, look]) => `<li${look ? ` data-look="${look}"` : ""}>${text}</li>`;
 const page = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rolagem calma</title><style>${faces}
 ${read(new URL("tokens/generated/tokens.css", root))}
-:root{--ds-scroll-step:360px}
-${read(new URL("scroll.css", here))}
+${read(new URL("dist/src/scroll/scroll.css", root))}
 body{margin:0;background:var(--ds-brand-light-bg);color:var(--ds-brand-light-text);font:400 19px/1.6 var(--ds-site-font-primary)}
 .col{max-width:720px;margin:0 auto;padding:72px 24px 40px}.wide{max-width:1200px;margin:0 auto;padding:0 24px}h1,h2{font-family:var(--ds-site-font-secondary);line-height:1.12;text-wrap:balance;margin:0 0 16px}h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:27px;line-height:1.2;margin:0 0 8px}p{margin:0 0 12px}.k{font:700 15px var(--ds-site-font-mono);color:var(--ds-brand-light-text-muted)}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -80,6 +81,7 @@ body{margin:0;background:var(--ds-brand-light-bg);color:var(--ds-brand-light-tex
 <div class="col"><p class="k">3 de 3: índice de perguntas</p><h2>Um conector para cada pergunta</h2><p>A lista passa e a imagem troca.</p></div>
 <div class="wide"><ul data-scroll="index">${CARDS.map(([q, n, p, pic]) => `<li><div><h3>${q}</h3><p class="k">${n}</p><p>${p}</p></div><figure>${pic}</figure></li>`).join("")}</ul></div>
 <div class="col" style="padding-bottom:40vh"><h2>Fim do exemplo</h2><p>Depois das cenas, a página segue como texto comum.</p></div></main>
-<script type="module">${read(new URL("scroll.js", here)).replace("export function", "function")}
-window.stopStories = scrollStories();</script></html>`;
+<script type="module">${module}
+const start = () => { window.stopStories = scrollStories(); };
+if (location.hash === "#late") window.start = start; else start();</script></html>`;
 writeFileSync(process.argv[2], page);

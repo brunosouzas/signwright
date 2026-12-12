@@ -1,6 +1,6 @@
 # Architecture
 
-One token source and a library of pure drawing functions, published as an npm package, with the circuit board motion module (`./motion`) and other motion components that stay in this repository. The video scenes live in the private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](adr/0012-videos-in-their-own-repository.md)). The [README](../README.md) owns usage, commands, the pieces and the motion components; [release.md](release.md) owns releases.
+One token source and a library of pure drawing functions, published as an npm package, with the circuit board motion module (`./motion`), the scroll stories of a page (`./scroll`) and other motion components that stay in this repository. The video scenes live in the private repository `brunosouzas/brunosouzas-videos` ([ADR 0012](adr/0012-videos-in-their-own-repository.md)). The [README](../README.md) owns usage, commands, the pieces and the motion components; [release.md](release.md) owns releases.
 
 ## Context
 
@@ -31,6 +31,8 @@ flowchart LR
   gen --> pieces["src/pieces"]
   gen --> brand["src/brand"]
   gen --> circuit["src/brand/circuit<br/>./motion"]
+  gen -->|variables| scroll["src/scroll<br/>./scroll, ./scroll.css"]
+  circuit -.->|a page renders it into| scroll
   pieces --> cover["scripts/cover.ts"]
   fonts["src/fonts and fonts/"] --> cover
 ```
@@ -69,12 +71,13 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `src/pieces/flow/` | The `flow` format (ADR 0020): `spec.ts` the keys and references, `measure.ts` the width of words and their rows, `layout.ts` the wide and standing places, `route.ts` the ways of the links, `check.ts` the words of the links and what they touch, `draw.ts` the drawing. `advances.ts` is a generated table |
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
 | `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, camera, traces, the board (`chrome.tsx`), the parts (`parts.tsx`), the mechanisms on the trace (`mechanisms.tsx`), the signs (`signs.tsx`) and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016, ADR 0018) |
+| `src/scroll/` | The scroll stories of a page (ADR 0019): `index.ts` the three behaviours, when a box plays and the reader's place, `drawing.ts` the steps of a drawing and the phone's camera, `media.ts` the window sizes, `scroll.css` the layout; published as `./scroll` and `./scroll.css`, browser only, no React ([guide](scroll-stories.md)) |
 | `src/brand/` (the rest) | Remotion components and their frame logic; not in the package yet |
 | `scripts/cover.ts`, `pieces-sheet.ts`, `png.ts` | Image commands |
 | `scripts/advances.ts` | Writes the flow format's table of letter widths from `fonts/`; a test fails when the two differ |
 | `scripts/freeze-*.ts` | Write the frozen fixtures that tests compare against |
 | `scripts/release-detect.mjs`, `check-release-tag.mjs`, `release-publish.sh` | Release steps |
-| `test/` | vitest suites: pieces, tokens, scripts, brand, package |
+| `test/` | vitest suites: pieces, tokens, scripts, brand, scroll (in `jsdom`), package |
 | `openspec/` | Specs and changes |
 
 ## Decisions
@@ -93,6 +96,7 @@ Status and amendments are in the [ADR index](adr/README.md).
 - [ADR 0012](adr/0012-videos-in-their-own-repository.md): the video scenes live in their own repository; the motion components stay here.
 - [ADR 0015](adr/0015-circuit-board-module.md): the circuit board is a motion module; its scenes are videos.
 - [ADR 0016](adr/0016-motion-subpath-starts-with-the-board.md): `./motion` starts with the circuit board, without Remotion.
+- [ADR 0019](adr/0019-scroll-behaviours.md): three scroll behaviours for the pages that earn them, in `./scroll` (SW-414).
 - [ADR 0022](adr/0022-one-type-family-ibm-plex.md): one type family, IBM Plex, in the site, the images and the videos (SW-406).
 - [ADR 0023](adr/0023-the-first-cast-retires.md): the first cast leaves the package; the next characters are the board's parts (SW-416).
 - [ADR 0024](adr/0024-how-a-part-enters-the-board.md): a part enters the board with a second video or an approved sheet (SW-411).
