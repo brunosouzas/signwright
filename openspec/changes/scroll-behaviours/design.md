@@ -27,7 +27,7 @@ away when it has not (a phone turned on its side). So no JavaScript, a low windo
 same layout, and one box with a mistake does not stop the others.
 
 The limits are those of the approved sketches: 520 px high or lower is still for the pinned scene and the walking text; the
-walking text is also still at 1000 px wide or narrower when the window is wider than high; the index is still at 1000 px or
+walking text is also still at 1000 px wide or narrower when the window is at least as wide as high; the index is still at 1000 px or
 narrower; the camera follows the message at 760 px or narrower. A media query cannot read a token, so the script and the
 stylesheet hold 1000 and 760 both, and a test compares them.
 
@@ -39,6 +39,18 @@ read (the sketch's value), a constant of the module.
 
 ## D5. Tests without a browser
 
-`jsdom` reads the markup but has no layout and no path geometry, so each test gives the boxes their places and a path its
-length. What only a browser shows (sticky, the phone camera, the still layout) is checked by hand on the trial page, rewired to the
-built module, and the owner approves it there.
+`jsdom` reads the markup but has no layout, no path geometry and no `matchMedia`. So the tests give each box its place, a
+path its length, and a `matchMedia` that evaluates the module's own query against the window's size: 520 and 521 px are two
+different answers of the real query. A rule of the stylesheet is tested by reading it. What only a browser shows is measured on
+the trial page, rewired to the built module (task 3.3), and the owner approves it there.
+
+## D6. The stylesheet is copied to `dist/`
+
+`npm run build` copies `src/scroll/scroll.css` to `dist/src/scroll/`, next to the script, because `tsc` copies no CSS. The
+package keeps shipping `dist/`, `tokens/generated/` and `fonts/` only.
+
+## D7. The reader's place is the script's job
+
+Going live changes a pinned box from about 970 to 4040 px. Browsers may keep the place of what is being read (scroll
+anchoring), but in the review's run Chrome did not when the script arrived late. The module scrolls to the exact position it
+wants instead of by an amount, so a browser that already corrected is not corrected twice.
