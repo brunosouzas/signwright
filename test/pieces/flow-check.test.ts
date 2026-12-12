@@ -144,8 +144,8 @@ describe("Words on a drawing", () => {
     expect(problems(spec)).toEqual([]);
     // Over a named panel the words are far from the badge: the gap does not grow.
     const gap = (state?: "healthy") => {
-      const named = flowSpec([["api", 0], ["o", 0, 0, { lane: "m", state }]], ["api>o"], { lanes: [{ id: "l" }, { id: "m", name: "Pedidos" }] });
-      named.links[0].words = spec.links[0].words;
+      const named = flowSpec([["api", 0], ["o", 0, 0, { lane: "m", state }], ["z", 1, 0, { lane: "m" }]], ["api>o", "api>z"], { lanes: [{ id: "l" }, { id: "m", name: "Pedidos" }] });
+      named.links[1].words = "entrega";
       return layoutStanding(named).lanes[0].panel.y;
     };
     expect(gap("healthy")).toBe(gap());
