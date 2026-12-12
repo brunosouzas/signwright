@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="awc-title awc-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
   <title id="awc-title">The AI writes the code; the developer owns both ends</title>
-  <desc id="awc-desc">Illustration on a periwinkle background with soft rings. On the left, a developer's white spec sheet with a checklist, three rows ticked and one open, labelled You. In the middle, a white robot with amber eyes and an orange antenna that writes code, labelled AI on a yellow tag. On the right, the dark code panel it produced under an orange magnifying glass that finds the problem line, drawn in orange, labelled You. Orange arrows run from the spec to the robot and from the robot to the review.</desc>
+  <desc id="awc-desc">Illustration on a periwinkle background with soft rings. On the left, a developer's white spec sheet with a checklist, three rows ticked and one open, labelled You. In the middle, a white robot with amber eyes that writes code, labelled AI on a yellow tag. On the right, the dark code panel it produced under a white magnifying glass that finds the problem line, drawn taller, labelled You. Dark arrows run from the spec to the robot and from the robot to the review.</desc>
   <style>@font-face{font-family:'Source Sans 3';font-weight:550 799;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
   <defs>
     <clipPath id="awc-frame">
@@ -45,10 +45,10 @@
       <rect x="112" y="246" width="80" height="10" rx="5"/>
       <rect x="112" y="282" width="56" height="10" rx="5"/>
     </g>
-    <path d="M238,203 H274 V189 L304,215 L274,241 V227 H238 Z" fill="#E04E17"/>
-    <path d="M502,203 H538 V189 L568,215 L538,241 V227 H502 Z" fill="#E04E17"/>
+    <path d="M238,203 H274 V189 L304,215 L274,241 V227 H238 Z" fill="#121212"/>
+    <path d="M502,203 H538 V189 L568,215 L538,241 V227 H502 Z" fill="#121212"/>
     <line x1="400" y1="140" x2="400" y2="112"/>
-    <circle cx="400" cy="106" r="10" fill="#E04E17"/>
+    <circle cx="400" cy="106" r="10" fill="#121212"/>
     <rect x="304" y="184" width="20" height="52" rx="6" fill="#FFFFFF"/>
     <rect x="476" y="184" width="20" height="52" rx="6" fill="#FFFFFF"/>
     <rect x="320" y="140" width="160" height="152" rx="22" fill="#FFFFFF"/>
@@ -63,13 +63,13 @@
       <rect x="600" y="164" width="70" height="10" rx="5" fill="#ADA79D"/>
       <rect x="616" y="186" width="96" height="10" rx="5" fill="#ADA79D"/>
       <rect x="616" y="208" width="60" height="10" rx="5" fill="#F1EEE8"/>
-      <rect x="630" y="227" width="92" height="16" rx="8" fill="#FF7A45"/>
+      <rect x="630" y="227" width="92" height="16" rx="8" fill="#F1EEE8"/>
       <rect x="616" y="252" width="74" height="10" rx="5" fill="#ADA79D"/>
       <rect x="600" y="274" width="50" height="10" rx="5" fill="#ADA79D"/>
     </g>
     <line x1="720" y1="272" x2="758" y2="314" stroke-width="24" stroke-linecap="round"/>
-    <line x1="720" y1="272" x2="758" y2="314" stroke="#E04E17" stroke-width="15" stroke-linecap="round"/>
-    <circle cx="676" cy="235" r="50" fill="#FFFFFF" fill-opacity="0.18" stroke="#E04E17" stroke-width="12"/>
+    <line x1="720" y1="272" x2="758" y2="314" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="676" cy="235" r="50" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="12"/>
     <circle cx="676" cy="235" r="56" fill="none"/>
     <circle cx="676" cy="235" r="44" fill="none"/>
     <rect x="92" y="104" width="92" height="36" rx="18" fill="#FFFFFF"/>

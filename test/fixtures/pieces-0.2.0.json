@@ -821,9 +821,9 @@
             "width": 200,
             "height": 46,
             "rx": 10,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -869,9 +869,9 @@
             "width": 200,
             "height": 46,
             "rx": 6,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -917,9 +917,9 @@
             "width": 200,
             "height": 46,
             "rx": 10,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -981,9 +981,9 @@
             "width": 200,
             "height": 46,
             "rx": 6,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -1362,9 +1362,9 @@
             "width": 200,
             "height": 46,
             "rx": 10,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -1410,9 +1410,9 @@
             "width": 200,
             "height": 46,
             "rx": 6,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -1458,9 +1458,9 @@
             "width": 200,
             "height": 46,
             "rx": 10,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -1522,9 +1522,9 @@
             "width": 200,
             "height": 46,
             "rx": 6,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -1791,9 +1791,9 @@
             "width": 200,
             "height": 46,
             "rx": 23,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -1839,9 +1839,9 @@
             "width": 200,
             "height": 46,
             "rx": 23,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -2059,9 +2059,9 @@
             "width": 200,
             "height": 46,
             "rx": 23,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -2107,9 +2107,9 @@
             "width": 200,
             "height": 46,
             "rx": 23,
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -2315,9 +2315,9 @@
           "tag": "polygon",
           "attrs": {
             "points": "33,10 187,10 210,33 187,56 33,56 10,33",
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -2359,9 +2359,9 @@
           "tag": "polygon",
           "attrs": {
             "points": "33,10 187,10 210,33 187,56 33,56 10,33",
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#121212",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -2563,9 +2563,9 @@
           "tag": "polygon",
           "attrs": {
             "points": "33,10 187,10 210,33 187,56 33,56 10,33",
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []
@@ -2607,9 +2607,9 @@
           "tag": "polygon",
           "attrs": {
             "points": "33,10 187,10 210,33 187,56 33,56 10,33",
-            "fill": "#8FB2FF",
+            "fill": "#FFFFFF",
             "stroke": "#ADA79D",
-            "stroke-width": 3,
+            "stroke-width": 4.5,
             "stroke-linejoin": "round"
           },
           "children": []

@@ -55,7 +55,7 @@ A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (
 
 #### Scenario: Unknown background and piece
 - **WHEN** a spec has `background: "pink"` and a piece `{ "piece": "rocket" }`
-- **THEN** both are reported, `background` before `pieces[0].piece`, the second listing the 67 piece names, the last `keyboard`
+- **THEN** both are reported, `background` before `pieces[0].piece`, the second listing the 68 piece names, the last `stateSign`
 
 #### Scenario: Unsafe id
 - **WHEN** `id` is `../sdd` or `SDD`
@@ -502,7 +502,7 @@ A cover, banner or diagram spec SHALL accept `emote` in `pieces` like any other 
 
 #### Scenario: Mascot refused
 - **WHEN** a cover spec has `{ "piece": "mascot", "who": "dev", "x": 0, "y": 0 }` and `{ "piece": "emote", "kind": "zzz", "x": 0, "y": 0 }`
-- **THEN** both are reported, `pieces[0].piece` ("unknown piece \"mascot\"", listing the 67 piece names, the last `keyboard`) before `pieces[1].kind`, the command exits 1 and writes nothing
+- **THEN** both are reported, `pieces[0].piece` ("unknown piece \"mascot\"", listing the 68 piece names, the last `stateSign`) before `pieces[1].kind`, the command exits 1 and writes nothing
 
 ### Requirement: Only track and neutral cover backgrounds
 `coverBackground` SHALL hold the pairs of design-tokens "Measured cover backgrounds": the four track defaults, their seven tones, `neutral` and `neutralDark`. All but `neutralDark` are usable by a cover, banner, LinkedIn card, LinkedIn banner, og or social spec (and an avatar); `neutralDark` only by a banner without `signature`. The 21 entries measured before 0.6.0 stay removed.

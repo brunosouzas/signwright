@@ -16,6 +16,7 @@ import { pathToFileURL } from "node:url";
 import { tokens } from "../tokens/generated/tokens.ts";
 import { embedFonts } from "../src/fonts/embed.ts";
 import * as Library from "../src/pieces/library.ts";
+import { STATE_SIGN_KINDS } from "../src/pieces/state-sign.ts";
 import { el, g, type Drawn, type SvgNode } from "../src/pieces/node.ts";
 import type { Piece } from "../src/pieces/piece.ts";
 import { toSvg } from "../src/pieces/render.ts";
@@ -46,11 +47,11 @@ const onSurface = (surface: SheetSurface): Library => {
 /** Each piece drawn inside a 240x240 cell whose top-left corner is (x, y). */
 const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number) => Drawn> => ({
   pill: (x, y) => P.pill({ x: x + 120, y: y + 100, text: "label" }),
-  rings: (x, y) => P.rings({ cx: x + 120, cy: y + 100, radius: 20, color: "color.state.caller" }),
+  rings: (x, y) => P.rings({ cx: x + 120, cy: y + 100, radius: 20, color: "brand.light.border" }),
   sheet: (x, y) => P.sheet({ x: x + 34, y: y + 14, width: 170, height: 180, top: 34, step: 36, rows: [{ lead: "checked", bar: 80 }, { lead: "question", bar: 60, tail: "check" }, { bar: 120 }, { lead: "checkbox", bar: 70 }] }),
   blockArrow: (x, y) => P.blockArrow({ x: x + 70, y: y + 100, length: 100 }),
   arcArrow: (x, y) => P.arcArrow({ from: [x + 40, y + 150], c1: [x + 60, y + 40], c2: [x + 180, y + 40], to: [x + 200, y + 140], color: "color.ink" }),
-  rail: (x, y) => P.rail({ x: x + 18, y: y + 78, width: 204, nodes: ["color.state.healthy", "color.state.caller", "color.state.blocked"] }),
+  rail: (x, y) => P.rail({ x: x + 18, y: y + 78, width: 204, nodes: ["color.state.healthy", "color.white", "color.state.blocked"] }),
   checkBadge: (x, y) => P.checkBadge({ cx: x + 120, cy: y + 100, r: 26 }),
   priceTag: (x, y) => P.priceTag({ x: x + 50, y: y + 100, text: "v1.0.0" }),
   nameTag: (x, y) => P.nameTag({ hangX: x + 120, hangY: y + 18, cx: x + 120, top: y + 60, rotate: -6, icon: "scatter-gather" }),
@@ -83,9 +84,9 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
     ),
     text: [],
   }),
-  lineBadge: (x, y) => merge(P.lineBadge({ x: x + 70, y: y + 70, text: "SH", fill: "illustration.accent" }), P.lineBadge({ x: x + 160, y: y + 70, text: "INV", fill: "color.state.blocked", flat: true }), P.lineBadge({ x: x + 115, y: y + 130, text: "OPS", fill: "color.state.healthy", surface: "dark", inkScale: 1.6, height: 28, width: 70 })),
+  lineBadge: (x, y) => merge(P.lineBadge({ x: x + 70, y: y + 70, text: "SH", fill: "color.state.transitional" }), P.lineBadge({ x: x + 160, y: y + 70, text: "INV", fill: "color.state.blocked", flat: true }), P.lineBadge({ x: x + 115, y: y + 130, text: "OPS", fill: "color.state.healthy", surface: "dark", inkScale: 1.6, height: 28, width: 70 })),
   stationMarker: (x, y) => merge(P.stationMarker({ cx: x + 60, cy: y + 70 }), P.stationMarker({ cx: x + 120, cy: y + 70, state: "deprecated" }), P.stationMarker({ cx: x + 70, cy: y + 140, to: [x + 170, y + 140] })),
-  pipe: (x, y) => merge(P.pipe({ d: `M${x + 24},${y + 60} L${x + 120},${y + 60} L${x + 200},${y + 140}`, fill: "illustration.accent" }), P.pipe({ d: `M${x + 24},${y + 140} L${x + 140},${y + 140}`, fill: "color.state.blocked" })),
+  pipe: (x, y) => merge(P.pipe({ d: `M${x + 24},${y + 60} L${x + 120},${y + 60} L${x + 200},${y + 140}`, fill: "color.white" }), P.pipe({ d: `M${x + 24},${y + 140} L${x + 140},${y + 140}`, fill: "color.state.blocked" })),
   countBadge: (x, y) => merge(P.countBadge({ cx: x + 80, cy: y + 90, text: "3" }), P.countBadge({ cx: x + 150, cy: y + 90, text: "12", inkScale: 1.6, height: 26 })),
   nodeBlock: (x, y) => merge(P.nodeBlock({ x: x + 20, y: y + 30, width: 190, title: "designer", subtitle: "skill", inkScale: 1.6 }), P.nodeBlock({ x: x + 20, y: y + 110, width: 190, title: "Nothing", state: "placeholder" })),
   pillNode: (x, y) => merge(P.pillNode({ x: x + 20, y: y + 40, width: 190, title: "engineering", subtitle: "playbook", inkScale: 1.6 }), P.pillNode({ x: x + 20, y: y + 120, width: 190, title: "This item", subtitle: "focus", state: "focus", inkScale: 1.6 })),
@@ -95,8 +96,8 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
   renewalRing: (x, y) => merge(P.renewalRing({ cx: x + 70, cy: y + 100, r: 30 }), P.stationMarker({ cx: x + 70, cy: y + 100 }), P.renewalRing({ cx: x + 170, cy: y + 100, r: 30, surface: "dark" })),
   suggestedHalo: (x, y) => merge(P.suggestedHalo({ cx: x + 120, cy: y + 100, r: 33 }), P.stationMarker({ cx: x + 120, cy: y + 100 })),
   licenceMark: (x, y) => merge(P.stationMarker({ cx: x + 100, cy: y + 100 }), P.licenceMark({ cx: x + 115, cy: y + 85 }), P.licenceMark({ cx: x + 170, cy: y + 100, state: "toBuy" })),
-  zone: (x, y) => P.zone({ points: [[x + 50, y + 80], [x + 190, y + 70], [x + 160, y + 160], [x + 70, y + 150]], fill: "color.state.caller", title: "zone", titleAt: [x + 30, y + 10] }),
-  diagramBox: (x, y) => merge(P.diagramBox({ x: x + 20, y: y + 30, width: 200, text: ["Orders API"], subtitle: "Mule application", fill: "color.state.healthy" }), P.diagramBox({ x: x + 20, y: y + 120, width: 200, text: ["Sender"], shape: "pill", fill: "color.state.caller" })),
+  zone: (x, y) => P.zone({ points: [[x + 50, y + 80], [x + 190, y + 70], [x + 160, y + 160], [x + 70, y + 150]], fill: "color.state.healthy", title: "zone", titleAt: [x + 30, y + 10] }),
+  diagramBox: (x, y) => merge(P.diagramBox({ x: x + 20, y: y + 30, width: 200, text: ["Orders API"], subtitle: "Mule application", fill: "color.state.healthy" }), P.diagramBox({ x: x + 20, y: y + 120, width: 200, text: ["Sender"], shape: "pill", fill: "color.white" })),
   decisionNode: (x, y) => P.decisionNode({ x: x + 20, y: y + 50, width: 200, height: 110, text: ["Has ID 42", "been processed?"] }),
   storeNode: (x, y) => P.storeNode({ x: x + 50, y: y + 50, width: 140, height: 100, text: ["Processed IDs"] }),
   queueNode: (x, y) => merge(P.queueNode({ x: x + 20, y: y + 50, width: 200, text: ["`order-created`"] }), P.queueNode({ x: x + 20, y: y + 130, width: 200, text: ["DLQ"], fill: "color.state.blocked" })),
@@ -140,6 +141,8 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
   balao: (x, y) => merge(P.balao({ x: x + 62, y: y + 200, scale: 0.5 }), P.balao({ x: x + 175, y: y + 200, scale: 0.5, surface: "dark", speaks: true })),
   chaves: (x, y) => merge(P.chaves({ x: x + 66, y: y + 190, scale: 0.45 }), P.chaves({ x: x + 176, y: y + 190, scale: 0.45, surface: "dark", points: true })),
   keyboard: (x, y) => P.keyboard({ x: x + 45, y: y + 100 }),
+  // The five signs at the default radius, and one larger (change colour-roles, task 2.1).
+  stateSign: (x, y) => merge(...STATE_SIGN_KINDS.map((kind, i) => P.stateSign({ kind, cx: x + 36 + i * 42, cy: y + 70 })), P.stateSign({ kind: "blocked", cx: x + 120, cy: y + 150, r: 36 })),
 });
 
 /** The light sheet's samples. */

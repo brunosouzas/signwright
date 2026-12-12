@@ -1,15 +1,15 @@
 // The board's palette, trace weights and frame rate, read from the tokens
-// (ADR 0015, docs/circuit-board.md). The board reuses the dark brand surface
-// and the state colours of ADR 0009: it adds no colour of its own.
+// (ADR 0015, docs/circuit-board.md). The board reuses the dark surface and, for
+// a state, the state colours of ADR 0017: it adds no colour of its own.
 import { tokens } from "../../../tokens/generated/tokens.ts";
 
 const dark = tokens.brand.dark;
 const state = tokens.color.state;
 
 /**
- * Colour roles of the board. A component starts on `border` and takes its layer colour
- * (`ingress`, `application`, `pattern`, `system`, `messaging`) when the packet reaches it;
- * `ok`, `warn`, `err` and `blocked` show a status.
+ * Colour roles of the board. A component starts on `border` and is `lit` when the packet
+ * reaches it; `ok`, `warn`, `blocked` and `err` show a state, and nothing else has a colour:
+ * what a component is, its shape and its name tell (ADR 0017).
  */
 export const COLORS = {
   board: dark.bg,
@@ -22,19 +22,12 @@ export const COLORS = {
   text: dark.text,
   muted: dark.textMuted,
   traceIdle: tokens.surface.dark.grid,
-  caller: state.caller,
-  ice: dark.text,
-  brand: tokens.illustration.accent,
-  ingress: state.caller,
-  application: dark.tenavuAccent,
-  pattern: tokens.illustration.accent,
-  system: dark.stackledgerAccent,
-  messaging: dark.warning,
+  lit: tokens.surface.dark.text,
   ok: state.healthy,
   warn: state.transitional,
   blocked: state.blocked,
   err: state.failure,
-  screw: dark.warning,
+  screw: dark.border,
   pageBoard: dark.bg,
   ink: tokens.color.ink,
   grid: tokens.surface.dark.grid,

@@ -6,11 +6,15 @@ The Integration Circuit board as a motion module: palette, trace weights, layout
 ## Requirements
 
 ### Requirement: Board palette and frame rate
-The module SHALL export `COLORS` with the spike's keys, every value a token: `board`, `cardIdle`, `cardActive`, `border`, `zoneBorder`, `chipBorder`, `chipBg`, `text`, `muted`, `traceIdle`, `caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging`, `ok`, `warn`, `blocked`, `err`, `screw`, `pageBoard`, `ink`, `grid`; and `FPS`, equal to `tokens.motion.fps` (30).
+The module SHALL export `COLORS` with exactly these keys, every value a token: `board`, `cardIdle`, `cardActive`, `border`, `zoneBorder`, `chipBorder`, `chipBg`, `text`, `muted`, `traceIdle`, `lit`, `ok`, `warn`, `blocked`, `err`, `screw`, `pageBoard`, `ink`, `grid`; and `FPS`, equal to `tokens.motion.fps` (30).
 
 #### Scenario: Colours come from the tokens
 - **WHEN** `COLORS` is read
-- **THEN** it has exactly those keys; `traceIdle` is `surface.dark.grid`, `caller` and `ingress` are `color.state.caller`, `application` is `brand.dark.tenavuAccent`, `pattern` and `brand` are `illustration.accent`, `system` is `brand.dark.stackledgerAccent`, `messaging` is `brand.dark.warning`, `ok` is `color.state.healthy`, `warn` is `color.state.transitional`, `blocked` is `color.state.blocked`, `err` is `color.state.failure`, `ice` is `brand.dark.text`; and no file of `src/brand/circuit/` holds a colour literal
+- **THEN** it has exactly those keys; `traceIdle` is `surface.dark.grid`, `lit` is `surface.dark.text`, `screw` is `brand.dark.border`, `ok` is `color.state.healthy`, `warn` is `color.state.transitional`, `blocked` is `color.state.blocked`, `err` is `color.state.failure`; and no file of `src/brand/circuit/` holds a colour literal
+
+#### Scenario: Colour only for a state
+- **WHEN** the values of `COLORS` are compared with the tokens
+- **THEN** only `ok`, `warn`, `blocked` and `err` hold a `color.state` value, and no key holds a product accent, `brand.dark.accent`, `illustration.accent` or a `brand.dark` state role
 
 #### Scenario: Frame rate
 - **WHEN** `FPS` is read
@@ -54,11 +58,15 @@ The module SHALL export `STROKE` with `idle`, `ingress`, `flow` and `branch`, eq
 - **THEN** the point is (0,0), (0,0), (10,10), and (3,4)
 
 ### Requirement: Trace by role
-The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`), round caps and joins, `fill="none"`. The lit colour is `caller` for `ingress` and `ice` otherwise, unless `color` is given; `idle={false}` leaves out the track.
+The `Trace` component SHALL draw the idle track of its points at `STROKE.idle` in `traceIdle`, then the revealed prefix at the width of its role (`ingress`, `flow` or `branch`), round caps and joins, `fill="none"`. The lit colour is `lit` for every role, unless `color` is given; `idle={false}` leaves out the track.
 
 #### Scenario: A flow trace half lit
 - **WHEN** a `flow` trace is drawn with progress 0.5
-- **THEN** it has an idle path at width 1.75 and a lit path at width 4.5 in `ice` ending half way, both with `fill="none"`
+- **THEN** it has an idle path at width 1.75 and a lit path at width 4.5 in `lit` ending half way, both with `fill="none"`
+
+#### Scenario: Ingress is lit in ink
+- **WHEN** an `ingress` trace is drawn with progress 1
+- **THEN** its lit path is at `STROKE.ingress` in `lit`, the colour of a `flow` trace
 
 #### Scenario: Not lit yet
 - **WHEN** an `ingress` trace is drawn with progress 0
@@ -129,15 +137,23 @@ The module SHALL export `BOARD` (960 x 500) and `boardLayers(showMessaging)`, wh
 - **THEN** it returns `a`, `a` and `b`, and `0 0 960 500`
 
 ### Requirement: Board chrome and legend
-The module SHALL export `BoardShell` (props `gridId`, `camera`, `padding`, default `3.5%`: the board with grid and screws in a `div` filling its parent), `Zone` (title, optional subtitle), `LayerZones`, `Pad` and `StatusAndLegend`. `baseLegend(omit)` lists the `ingress` line, the `flow` bar, the layer squares, the `message` dot and `success`, without the labels in `omit`.
+The module SHALL export `BoardShell` (props `gridId`, `camera`, `padding`, default `3.5%`: the board with grid and screws in a `div` filling its parent), `Zone` (title, optional subtitle), `LayerZones`, `Pad` and `StatusAndLegend`. `Pad` takes `tone`: `idle`, `lit`, `ok`, `warn` or `err`. `baseLegend(omit)` lists the `ingress` line, the `flow` bar, the `message` dot and `success`, without the labels in `omit`. A layer has no colour, so it has no legend item.
 
 #### Scenario: Legend starts with the trace weights
 - **WHEN** `baseLegend()` is read and `StatusAndLegend` is rendered with it
 - **THEN** its first two items are the `ingress` line and the `flow` bar, drawn at `STROKE.ingress` and `STROKE.flow`
 
+#### Scenario: Colours of the legend and the mark
+- **WHEN** `StatusAndLegend` is rendered with `baseLegend()`
+- **THEN** the `ingress` line, the `flow` bar and the `message` dot are in `lit`, only the `success` square holds a `color.state` value, and the `b` is `ink` on a square filled `text`
+
+#### Scenario: A lit pad
+- **WHEN** `Pad` is rendered with `tone="lit"`
+- **THEN** its stroke is `lit`
+
 #### Scenario: Omitted items
-- **WHEN** `baseLegend(["pattern", "messaging"])` is read
-- **THEN** neither label is in the list and the others keep their order
+- **WHEN** `baseLegend(["message"])` is read
+- **THEN** it lists `ingress`, `flow` and `success`, in that order
 
 #### Scenario: Shell framed by a camera
 - **WHEN** `BoardShell` is rendered with the `l3` camera and no padding

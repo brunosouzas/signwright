@@ -20,11 +20,11 @@
   --ds-brand-dark-accent: #FF7A45;
   --ds-brand-dark-accent-text: #FF7A45;
   --ds-brand-dark-bg: #121110;
+  --ds-brand-dark-blocked: #FFA366;
   --ds-brand-dark-border: #3B3834;
   --ds-brand-dark-border-strong: #ADA79D;
   --ds-brand-dark-card-bg: #1D1C1A;
-  --ds-brand-dark-failure: #FF6696;
-  --ds-brand-dark-on-accent: #121110;
+  --ds-brand-dark-failure: #FF8080;
   --ds-brand-dark-stackledger-accent: #7D8CFF;
   --ds-brand-dark-success: #5BBF86;
   --ds-brand-dark-tenavu-accent: #55C2C9;
@@ -38,11 +38,11 @@
   --ds-brand-light-accent: #E04E17;
   --ds-brand-light-accent-text: #B83A0C;
   --ds-brand-light-bg: #F6F3EC;
+  --ds-brand-light-blocked: #A34A00;
   --ds-brand-light-border: #D7D1C5;
   --ds-brand-light-border-strong: #5C5852;
   --ds-brand-light-card-bg: #FFFFFF;
-  --ds-brand-light-failure: #A1124B;
-  --ds-brand-light-on-accent: #FFFFFF;
+  --ds-brand-light-failure: #B3261E;
   --ds-brand-light-stackledger-accent: #3B5BDB;
   --ds-brand-light-success: #2B7A4B;
   --ds-brand-light-tenavu-accent: #0B6E75;
@@ -64,10 +64,7 @@
   --ds-color-ink: #121212;
   --ds-color-panel: #F6F3EC;
   --ds-color-ring: #EDE8DE;
-  --ds-color-state-backend: #FF6B6B;
   --ds-color-state-blocked: #FF8A3D;
-  --ds-color-state-caller: #8FB2FF;
-  --ds-color-state-fail-fast: #E0661F;
   --ds-color-state-failure: #E04848;
   --ds-color-state-healthy: #3DDC84;
   --ds-color-state-transitional: #FFD25A;
@@ -172,7 +169,7 @@
   --ds-site-dark-border: #3B3834;
   --ds-site-dark-dark: #F1EEE8;
   --ds-site-dark-light: #1D1C1A;
-  --ds-site-dark-link: #FF7A45;
+  --ds-site-dark-link: #F1EEE8;
   --ds-site-dark-primary: #F1EEE8;
   --ds-site-dark-text: #F1EEE8;
   --ds-site-dark-text-dark: #F1EEE8;
@@ -198,7 +195,7 @@
   --ds-site-light-border: #D7D1C5;
   --ds-site-light-dark: #121212;
   --ds-site-light-light: #FFFFFF;
-  --ds-site-light-link: #B83A0C;
+  --ds-site-light-link: #121212;
   --ds-site-light-primary: #121212;
   --ds-site-light-text: #121212;
   --ds-site-light-text-dark: #121212;

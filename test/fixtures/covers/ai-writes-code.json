@@ -1,7 +1,7 @@
 {
   "id": "awc",
   "title": "The AI writes the code; the developer owns both ends",
-  "description": "Illustration on a periwinkle background with soft rings. On the left, a developer's white spec sheet with a checklist, three rows ticked and one open, labelled You. In the middle, a white robot with amber eyes and an orange antenna that writes code, labelled AI on a yellow tag. On the right, the dark code panel it produced under an orange magnifying glass that finds the problem line, drawn in orange, labelled You. Orange arrows run from the spec to the robot and from the robot to the review.",
+  "description": "Illustration on a periwinkle background with soft rings. On the left, a developer's white spec sheet with a checklist, three rows ticked and one open, labelled You. In the middle, a white robot with amber eyes that writes code, labelled AI on a yellow tag. On the right, the dark code panel it produced under a white magnifying glass that finds the problem line, drawn taller, labelled You. Dark arrows run from the spec to the robot and from the robot to the review.",
   "background": "trackAi",
   "rings": {
     "cx": 400,

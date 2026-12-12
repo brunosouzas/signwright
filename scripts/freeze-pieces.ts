@@ -16,8 +16,11 @@
 // Re-run once for 0.8.1 (card 303): only the ledgerMark trees change, to the
 // "Folha" mark the owner approved from renders (change
 // stackledger-product-layer, task 2.4); test/pieces/frozen.test.ts proves it
-// against the 0.8.0 fixture, test/fixtures/pieces-0.8.0.json. Do not run it
-// again on a later tree.
+// against the 0.8.0 fixture, test/fixtures/pieces-0.8.0.json.
+//
+// Re-run once for change colour-roles (SW-409, ADR 0017): only the 16 focus nodes
+// change, to a white face and a thicker outline. Do not run it again on a later
+// tree.
 import { writeFileSync } from "node:fs";
 import { hexNode, ledgerMark, lineBadge, nodeBlock, pillNode } from "../src/pieces/metro.ts";
 

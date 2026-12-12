@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396" role="img" aria-labelledby="linkedin-banner-title linkedin-banner-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
   <title id="linkedin-banner-title">Integration, delivery and AI between systems</title>
-  <desc id="linkedin-banner-desc">Illustration on a peach background with soft rings. Mira stands on the left above the profile photo's place; a white browser window sends an orange pipe into a Mule flow with a Choice and a For Each component, and the pipe runs on through two green checks into a white cloud on the right.</desc>
+  <desc id="linkedin-banner-desc">Illustration on a peach background with soft rings. Mira stands on the left above the profile photo's place; a white browser window sends a white pipe into a Mule flow with a Choice and a For Each component, and the pipe runs on through two green checks into a white cloud on the right.</desc>
   <defs>
     <clipPath id="linkedin-banner-frame">
       <rect width="1584" height="396"/>
@@ -74,9 +74,9 @@
       </g>
     </g>
     <path d="M800,120 C900,120 920,200 1000,200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#121212" stroke-width="30"/>
-    <path d="M800,120 C900,120 920,200 1000,200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#E04E17" stroke-width="22"/>
+    <path d="M800,120 C900,120 920,200 1000,200" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF" stroke-width="22"/>
     <path d="M1262,200 H1440" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#121212" stroke-width="30"/>
-    <path d="M1262,200 H1440" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#E04E17" stroke-width="22"/>
+    <path d="M1262,200 H1440" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#FFFFFF" stroke-width="22"/>
     <rect x="620" y="55" width="180" height="130" rx="12" fill="#FFFFFF"/>
     <path d="M620,85 H800" fill="none"/>
     <circle cx="638" cy="70" r="5" fill="#FFFFFF" stroke-width="2.5"/>

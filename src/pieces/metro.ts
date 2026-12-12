@@ -158,6 +158,9 @@ const nodeLimits = (kind: NodeKind) => (params: NodeBlockParams): Problem[] => {
   );
 };
 
+/** The outline of a `focus` node, as times a normal node's (change colour-roles, design D3). */
+const FOCUS_OUTLINE = 1.5;
+
 const drawNode = (kind: NodeKind, params: NodeBlockParams) => {
   const { x, y, width, height = M.nodeHeight, title, subtitle, state = "normal" } = params;
   const inset = kind === "box" ? 12 : height / 2;
@@ -193,7 +196,8 @@ const drawNode = (kind: NodeKind, params: NodeBlockParams) => {
         words(x + inset, middle - 3, title, { fill: titleFill, "font-size": M.labelSize, "font-weight": bold, "text-anchor": "start" }),
         words(x + inset, middle + 14, subtitle, { fill: focus ? ink : s.muted, "font-size": 11, "font-weight": 400, "text-anchor": "start" }),
       ];
-  return drawn(sticker(shape, focus ? tokens.color.state.caller : s.panel, params), text);
+  // A focus node is told by its outline, not by a colour: focus is not a state (ADR 0017).
+  return drawn(focus ? sticker(shape, tokens.color.white, { ...params, inkScale: FOCUS_OUTLINE * (params.inkScale ?? 1) }) : sticker(shape, s.panel, params), text);
 };
 
 /** A diagram box (a skill, a software item): rounded rect with a title and an optional subtitle. */
@@ -239,7 +243,7 @@ export const messageArrow = definePiece<MessageArrowParams>(
   },
   ({ from, to, curve = "bezier", controls, head = true, heads = "end", dashed, label: text, width = M.edgeWidth, kind = "message", surface = "light" }) => {
     const s = tokens.surface[surface];
-    const paint_ = kind === "failure" ? tokens.color.state.failure : kind === "failFast" ? tokens.color.state.failFast : s.text;
+    const paint_ = kind === "failure" ? tokens.color.state.failure : kind === "failFast" ? tokens.brand[surface].blocked : s.text;
     const length = 5 * width;
     const distance = Math.hypot(to[0] - from[0], to[1] - from[1]);
     const dx = to[0] - from[0];

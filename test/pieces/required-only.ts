@@ -33,7 +33,7 @@ export const REQUIRED_ONLY: Record<P.PieceName, Record<string, unknown>> = {
   eipIcon: { name: "splitter", x: 0, y: 0 },
   lineBadge: { x: 0, y: 0, fill: "color.state.healthy" },
   stationMarker: { cx: 0, cy: 0 },
-  pipe: { d: "M0,0 L100,0", fill: "color.state.caller" },
+  pipe: { d: "M0,0 L100,0", fill: "color.state.healthy" },
   countBadge: { cx: 0, cy: 0, text: "3" },
   nodeBlock: { x: 0, y: 0, width: 160, title: "a" },
   pillNode: { x: 0, y: 0, width: 160, title: "a" },
@@ -43,7 +43,7 @@ export const REQUIRED_ONLY: Record<P.PieceName, Record<string, unknown>> = {
   renewalRing: { cx: 0, cy: 0, r: 18 },
   suggestedHalo: { cx: 0, cy: 0, r: 21 },
   licenceMark: { cx: 0, cy: 0 },
-  zone: { points: [[0, 0], [100, 0], [50, 80]], fill: "color.state.caller" },
+  zone: { points: [[0, 0], [100, 0], [50, 80]], fill: "color.state.healthy" },
   uiIcon: { name: "sun", x: 0, y: 0 },
   linkIcon: { icon: "github", x: 0, y: 0 },
   diagramBox: { x: 0, y: 0, width: 120, text: ["a"] },
@@ -72,4 +72,5 @@ export const REQUIRED_ONLY: Record<P.PieceName, Record<string, unknown>> = {
   balao: { x: 0, y: 0 },
   chaves: { x: 0, y: 0 },
   keyboard: { x: 0, y: 0 },
+  stateSign: { kind: "healthy", cx: 0, cy: 0 },
 };

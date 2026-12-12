@@ -41,7 +41,7 @@ describe("Ink sticker on a surface", () => {
 
   test("Unknown surface or a parameter a piece does not take", () => {
     expect(() => countBadge({ cx: 0, cy: 0, text: "3", surface: "sepia" as "dark" })).toThrow(/^countBadge: surface: expected one of light, dark/);
-    expect(() => pipe({ d: "M0,0 L1,0", fill: "color.state.caller", surface: "dark" } as never)).toThrow(/^pipe: surface: unknown parameter/);
+    expect(() => pipe({ d: "M0,0 L1,0", fill: "color.state.healthy", surface: "dark" } as never)).toThrow(/^pipe: surface: unknown parameter/);
     expect(() => ledgerMark({ x: 0, y: 0, inkScale: 2 } as never)).toThrow(/^ledgerMark: inkScale: unknown parameter/);
   });
 });
@@ -81,7 +81,7 @@ describe("Line colours from data", () => {
 describe("Piece parameters checked", () => {
   test("Pipe path with something else", () => {
     for (const d of ["", "L10,10", 'M0,0 L10,10" onload="x']) {
-      expect(() => pipe({ d, fill: "color.state.caller" }), d).toThrow(/^pipe: d:/);
+      expect(() => pipe({ d, fill: "color.state.healthy" }), d).toThrow(/^pipe: d:/);
     }
   });
 });
@@ -132,12 +132,12 @@ describe("Metro pieces", () => {
 
   test("Pipe widths out of range", () => {
     for (const extra of [{ width: 0 }, { width: 101 }, { casing: -1 }, { casing: 51 }]) {
-      expect(() => pipe({ d: "M0,0 L1,0", fill: "color.state.caller", ...extra }), JSON.stringify(extra)).toThrow(/^pipe: (width|casing):/);
+      expect(() => pipe({ d: "M0,0 L1,0", fill: "color.state.healthy", ...extra }), JSON.stringify(extra)).toThrow(/^pipe: (width|casing):/);
     }
-    expect(pipe({ d: "M0,0 L1,0", fill: "color.state.caller", width: 0.001, casing: 0 }).body[0].attrs["stroke-width"]).toBe(0.001);
-    const { body } = pipe({ d: "M0,0 L1,0", fill: "color.state.caller", casing: 0 });
+    expect(pipe({ d: "M0,0 L1,0", fill: "color.state.healthy", width: 0.001, casing: 0 }).body[0].attrs["stroke-width"]).toBe(0.001);
+    const { body } = pipe({ d: "M0,0 L1,0", fill: "color.state.healthy", casing: 0 });
     expect(body).toHaveLength(1);
-    expect(body[0].attrs.stroke).toBe("#8FB2FF");
+    expect(body[0].attrs.stroke).toBe("#3DDC84");
   });
 
   test("Count shape follows its size", () => {
