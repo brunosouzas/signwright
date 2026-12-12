@@ -20,15 +20,13 @@ export const lettersOf = (text: string): Row => {
   return parts.flatMap((part, i) => Array.from(part, (character) => ({ character, code: i % 2 === 1 })));
 };
 
-/** The width of a row, in the units of `size`. */
-export const widthOf = (row: Row, { size, bold }: TextStyle): number => {
-  let thousandths = 0;
-  for (const { character, code } of row) {
-    const face: readonly number[] = ADVANCES[code ? (bold ? "monoBold" : "mono") : bold ? "sansBold" : "sans"];
-    thousandths += face[character.codePointAt(0)! - FIRST_CHARACTER] || 1000;
-  }
-  return (thousandths * size) / 1000;
+const advanceOf = ({ character, code }: Letter, bold: boolean): number => {
+  const face: readonly number[] = ADVANCES[code ? (bold ? "monoBold" : "mono") : bold ? "sansBold" : "sans"];
+  return face[character.codePointAt(0)! - FIRST_CHARACTER] || 1000;
 };
+
+/** The width of a row, in the units of `size`. */
+export const widthOf = (row: Row, { size, bold }: TextStyle): number => (row.reduce((sum, letter) => sum + advanceOf(letter, bold), 0) * size) / 1000;
 
 /** A text never takes more rows than this. */
 export const MOST_ROWS = 3;
@@ -37,12 +35,6 @@ const LEAST_CHARACTERS = 3;
 /** Where a name breaks: after one of these. Notes and the words of a link break after a space only. */
 export const NAME_BREAKS = " -/";
 export const WORD_BREAKS = " ";
-
-const withoutLastSpace = (row: Row): Row => {
-  let end = row.length;
-  while (end > 0 && row[end - 1].character === " ") end--;
-  return row.slice(0, end);
-};
 
 /** Every way to choose `count` of the cuts, in order. */
 const choices = (cuts: readonly number[], count: number, from = 0): number[][] => {
@@ -58,20 +50,28 @@ const choices = (cuts: readonly number[], count: number, from = 0): number[][] =
  */
 export const breakRows = (text: string, room: number, style: TextStyle & { readonly after: string; readonly rows?: number }): Row[] | undefined => {
   const letters = lettersOf(text);
+  // The width up to each letter, so that a row is measured by one subtraction however long the text is.
+  const upTo = [0];
+  for (const letter of letters) upTo.push(upTo[upTo.length - 1] + advanceOf(letter, style.bold));
+  // The end of a row without the spaces at its break.
+  const trimmed = letters.map(() => 0).concat(0);
+  for (let i = 1; i <= letters.length; i++) trimmed[i] = letters[i - 1].character === " " ? trimmed[i - 1] : i;
   const cuts = letters.slice(0, -1).flatMap(({ character }, i) => (style.after.includes(character) ? [i + 1] : []));
   for (let count = style.rows ?? 1; count <= (style.rows ?? MOST_ROWS); count++) {
-    let best: { rows: Row[]; unspaced: number; widest: number } | undefined;
+    let best: { edges: number[]; unspaced: number; widest: number } | undefined;
     for (const chosen of choices(cuts, count - 1)) {
       const edges = [0, ...chosen, letters.length];
-      const rows = edges.slice(1).map((end, i) => withoutLastSpace(letters.slice(edges[i], end)));
-      if (count > 1 && rows.some((row) => row.length < LEAST_CHARACTERS)) continue;
-      const widest = Math.max(...rows.map((row) => widthOf(row, style)));
+      if (count > 1 && edges.slice(1).some((end, i) => trimmed[end] - edges[i] < LEAST_CHARACTERS)) continue;
+      const widest = (Math.max(...edges.slice(1).map((end, i) => upTo[trimmed[end]] - upTo[edges[i]])) * style.size) / 1000;
       if (widest > room) continue;
       const unspaced = chosen.filter((cut) => letters[cut - 1].character !== " ").length;
       // Cuts come in order, so an equal later way never replaces an earlier one.
-      if (best === undefined || unspaced < best.unspaced || (unspaced === best.unspaced && widest < best.widest)) best = { rows, unspaced, widest };
+      if (best === undefined || unspaced < best.unspaced || (unspaced === best.unspaced && widest < best.widest)) best = { edges, unspaced, widest };
     }
-    if (best !== undefined) return best.rows;
+    if (best !== undefined) {
+      const { edges } = best;
+      return edges.slice(1).map((end, i) => letters.slice(edges[i], trimmed[end]));
+    }
   }
   return undefined;
 };

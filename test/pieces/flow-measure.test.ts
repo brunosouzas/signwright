@@ -69,6 +69,15 @@ describe("Names in rows", () => {
     expect(rows("aaa bbb ccc", 30)).toEqual(["aaa", "bbb", "ccc"]);
   });
 
+  test("A long text is measured once", () => {
+    // Of 4,000 characters: the cost used to grow with the cube of the length, to minutes.
+    const long = "um ".repeat(1334);
+    const start = performance.now();
+    expect(rows(long, 242)).toBeUndefined();
+    expect(rows(long.slice(0, 1500), Infinity, { ...NAME, rows: 3 })).toHaveLength(3);
+    expect(performance.now() - start).toBeLessThan(2000);
+  });
+
   test("Words break after a space only", () => {
     const words = { size: 14, bold: false, after: WORD_BREAKS };
     expect(rows("order-created-invoice", 100, words)).toBeUndefined();

@@ -359,7 +359,7 @@ Who does what, in which order: the author writes the lanes, the column of each n
 - **Nodes** (2 to 40) have `lane`, `col` (0 to 11), a `name` and, when they need it, `row` (the line of boxes inside the lane, default 0), `note` (a second line), `icon` (`application`, `branch`, `decision`, `done`, `exchange`, `person`, `queue`, `server`, `store`, `tag`) and `state` (`healthy`, `transitional`, `blocked`, `failure`: the only colour of the drawing, for whoever holds the state; on a queue, its message). A decision is a box with the `decision` icon and a question as its name.
 - **Links** (1 to 80) have `from`, `to` and, when they need it, `words` (one or two strings, the first in bold) and `back: true` (dashed: the flow goes back). `main` is the path drawn heavier.
 - Text between backticks is code, and text tables work as in the other formats. A name breaks into at most three rows; text never shrinks.
-- **Both drawings are checked on every run**, whichever is written: words that do not fit or touch something, a link with no free way, a drawing over 933 wide. Nothing is written until the spec is fixed, usually with another column or row, or shorter words.
+- **Both drawings are checked on every run**, whichever is written: words that do not fit or touch something, a link with no free way, a drawing over 933 wide. Nothing is written until the spec is fixed, usually with another column or row, or shorter words. The standing drawing ignores columns and rows: there, write the nodes in another order.
 - `test/fixtures/covers/` has four real ones: `orders-api-delivery`, `dead-letter-path`, `invalid-message-channel` and `publish-subscribe`.
 
 Sequences, states and anything that is not a flow stay in `"format": "diagram"`.

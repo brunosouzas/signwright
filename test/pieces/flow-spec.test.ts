@@ -26,6 +26,15 @@ describe("Flow spec keys", () => {
     ]);
   });
 
+  test("Backticks around nothing are an empty name", () => {
+    expect(problems(with_((s) => { s.nodes[0].name = "``"; s.nodes[1].note = "` `"; s.lanes[0].name = "````"; s.links[0].words = ["``"]; }))).toEqual([
+      "lanes[0].name: expected a non-empty string",
+      "links[0].words: expected one or two non-empty strings",
+      "nodes[0].name: expected a non-empty string",
+      "nodes[1].note: expected a non-empty string",
+    ]);
+  });
+
   test("Words of one or two strings", () => {
     expect(problems(with_((s) => { s.links[0].words = "PR"; s.links[3].words = ["PR", "fix"]; }))).toEqual([]);
     expect(problems(with_((s) => { s.links[0].words = ["a", "b", "c"]; s.links[3].words = ["a", 1]; }))).toEqual([

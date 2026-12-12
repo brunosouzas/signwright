@@ -52,7 +52,7 @@ describe("Words on a drawing", () => {
           expect(layout.nodes.filter((node) => overlap(box, node.box)).map(({ node }) => node.id), link).toEqual([]);
           expect(layout.lanes.filter(({ nameBox }) => overlap(box, nameBox)), link).toEqual([]);
           expect(layout.words.filter((other) => other.link !== link && other.rows.some((row) => overlap(box, row.box))), link).toEqual([]);
-          expect(layout.links.filter((other) => `${other.link.from}-${other.link.to}` !== link && stretches(other.way).some((stretch) => enters(stretch, box))), link).toEqual([]);
+          expect(layout.links.filter((other) => stretches(other.way).some((stretch) => enters(stretch, box))), link).toEqual([]);
         }
       }
     }
@@ -79,7 +79,7 @@ describe("Words on a drawing", () => {
     // In a drawing: one problem, at the later link, naming the other. The words of the outer links take the outer sides;
     // those of the link between them have no side left.
     const spec = flowSpec([["a", 0], ["b", 0, 1], ["c", 1], ["d", 1, 1], ["e", 2], ["f", 2, 1]], ["a>b", "e>f", "c>d"]);
-    const worded = changed(spec, (copy) => copy.links.forEach((link) => void (link.words = ["m".repeat(10)])));
+    const worded = changed(spec, (copy) => copy.links.forEach((link) => void (link.words = ["m".repeat(14)])));
     expect(layoutWide(worded).problems).toEqual([{ path: "links[2].words", message: "touch the words of e-f in the wide drawing" }]);
   });
 
@@ -94,6 +94,52 @@ describe("Words on a drawing", () => {
     expect(touched(first, without("frame", "boxes", "badges", "names"))).toBe("the words of a-b");
     expect(touched(first, without("frame", "boxes", "badges", "names", "words"))).toBe("a link");
     expect(touched(first, empty)).toBeUndefined();
+  });
+
+  test("Words off their own link", () => {
+    // The place after the box would put them over the bend of their own way.
+    const back = flowSpec([["api", 0], ["v", 1], ["db", 1, 0, { lane: "m" }]], ["api>v", "v>db", "db>api"], { lanes: [{ id: "l" }, { id: "m" }] });
+    Object.assign(back.links[2], { back: true, words: "try again" });
+    const copies = flowSpec([["api", 0, 1], ["mq", 1, 0]], ["api>mq"]);
+    copies.links[0].words = ["one copy per subscription", "publish"];
+    for (const spec of [back, copies]) {
+      const layout = layoutWide(spec);
+      expect(layout.problems).toEqual([]);
+      const [{ link, rows }] = layout.words;
+      const { way } = layout.links.find((placed) => `${placed.link.from}-${placed.link.to}` === link)!;
+      expect(stretches(way).filter((stretch) => rows.some(({ box }) => enters(stretch, box)))).toEqual([]);
+    }
+  });
+
+  test("Words in rows of 220, then of 150", () => {
+    const rowsIn = (words: string) => {
+      const spec = flowSpec([["a", 0], ["b", 0, 1], ["c", 1], ["d", 1, 1]], ["c>d", "a>b"]);
+      spec.links[1].words = words;
+      const layout = layoutWide(spec);
+      expect(layout.problems).toEqual([]);
+      return layout.words[0].rows.map(({ row }) => widthOf(row, { size: 14, bold: true }));
+    };
+    const long = rowsIn(Array(12).fill("pedido").join(" "));
+    expect(long.length).toBeGreaterThan(1);
+    expect(Math.max(...long)).toBeLessThanOrEqual(220);
+    expect(rowsIn("pedido")).toHaveLength(1);
+  });
+
+  test("Words of a straight link over a badge", () => {
+    const spec = flowSpec([["API", 0, 0, { name: "API" }], ["o", 0, 1, { name: "Orders", state: "healthy" }]].map((node) => [String(node[0]).toLowerCase(), ...node.slice(1)]) as never, ["api>o"]);
+    spec.links[0].words = "one message for each order of the day";
+    expect(problems(spec)).toEqual([]);
+  });
+
+  test("Words at the right beside a straight link", () => {
+    const spec = flowSpec([["a", 0], ["b", 0, 1], ["c", 1, 1]], ["a>b", "a>c"]);
+    for (const words of ["no, send it to the invalid message channel", "no, send it to the invalid message channel and stop there"]) {
+      spec.links[1].words = words;
+      for (const first of [undefined, "yes"]) {
+        spec.links[0].words = first;
+        expect(layoutStanding(spec).problems, `${words} / ${first}`).toEqual([]);
+      }
+    }
   });
 
   test("Words off the badges", () => {

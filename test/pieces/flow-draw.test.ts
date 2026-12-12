@@ -109,6 +109,16 @@ describe("Look of a link", () => {
     expect(Object.keys(links).filter((link) => links[link].line[DASH] !== undefined)).toEqual(["prod>main"]);
   });
 
+  test("The head touches the box it enters", () => {
+    const spec = flowSpec([["a", 0], ["b", 1]], ["a>b"]);
+    const { x, y, height } = layoutWide(spec).nodes[1].box;
+    const [tipX, tipY] = /^M([\d.]+) ([\d.]+)/.exec(String(linksOf(spec)["a>b"].head.d))!.slice(1).map(Number);
+    // The outline is centred on the box's edge: its outer half is at least 0.9 wide.
+    expect(tipX).toBeLessThanOrEqual(x);
+    expect(tipX).toBeGreaterThan(x - 1.3);
+    expect(tipY).toBeCloseTo(y + height / 2, 1);
+  });
+
   test("No words", () => {
     const spec = flowSpec([["a", 0], ["b", 1]], ["a>b"]);
     const words = (value: FlowSpec) => nodesOf(drawFlow(layoutWide(value))).filter(({ tag }) => tag === "text").map(textOf);

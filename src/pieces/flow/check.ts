@@ -53,7 +53,7 @@ export type Scene = {
   readonly names: ReadonlyMap<string, Box>;
   /** The words placed before, with the link they belong to. */
   readonly words: readonly { readonly link: string; readonly rows: readonly PlacedRow[] }[];
-  /** The ways of the other links. */
+  /** The ways of every link, the words' own included: a bent one can run through them. */
   readonly ways: readonly (readonly Point[])[];
 };
 

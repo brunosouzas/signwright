@@ -38,7 +38,7 @@ top, centre and bottom each break one fixture); a row (chosen: like `col`, it is
 | | Wide | Standing |
 |---|---|---|
 | Margin of the frame | 4, and 22 over a first lane or under a last one without a name; 38 at the top and the right when a link goes back to another column and another row; then at least 20 beyond every link, at the right and the bottom, which counts for the 933 | 4, and 22 as in the wide one |
-| Box | least height 60; rows of a name 20, of a note 18 | least height 56; the same |
+| Box | least width 80, or 108 with a badge, so that a link off the centre of a side still meets its straight part; least height 60; rows of a name 20, of a note 18 | least height 56; the same |
 | Room of a name | the box less 59 with an icon, 28 without | the same |
 | Between columns | 44, or the words of a link between two boxes side by side plus 34 | none |
 | Between rows of a lane | 52 | 30, or the words in it, 18 a row, plus 14 |
@@ -88,10 +88,16 @@ Placed after every link has its way, in writing order. Wide, in this order:
    rows of at most 220; then 150. Centred in the gap between the two panels, or in the stretch when there is none.
 3. A link with a bend: over, then under, the middle of its longest horizontal stretch.
 
+The words stay off their own link too: a bent one can run through the first place. They stay inside the frame of the
+image, 800 wide or more, not only inside a narrower drawing. Beside a vertical line they are centred 2 higher than in
+`rules.py`, so that they sit in the middle of the gap.
+
 Standing: the words of a straight link start beside the arrow, in its gap; those of a left rail start at the left edge
 of the boxes, in the gap over the node it enters, or over its panel when the rail comes from before that lane; those of
 a right rail end at the right edge, in the gap under the node it leaves, or over the node it enters when more than one
-right rail with words leaves that node. Words at the right go under those at the left when the two would touch.
+right rail with words leaves that node. Words at the right go under those at the left when the two would touch. With
+a straight link in the gap, every word has the box less 45 of room. Words of a left rail in a gap with a straight link
+would sit on its arrow and read as its own, so they are refused; writing the nodes in another order solves it.
 
 ## D7. The decision (G1 question 1)
 

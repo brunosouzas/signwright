@@ -209,7 +209,7 @@ The name of a lane SHALL be in one row at the top left of its panel, and no link
 - **THEN** `lanes[<i>].name` is reported as not fitting the standing drawing, the command exits 1 and writes nothing
 
 ### Requirement: Words on a drawing
-Words of a link SHALL take the first place of the list in design.md D6 where they stay inside the frame and touch no box or its badge, no lane name, no other words and no other link. With no such place the problem is at `links[<i>].words`: "touch <what> in the <layout> drawing", where <what> is `the frame`, `the box <id>`, `the lane <id>`, `the words of <from>-<to>` or `a link`, the first found in that order at the first place. Two links whose words touch give one problem, at the later one.
+Words of a link SHALL take the first place of the list in design.md D6 where they stay inside the frame and touch no box or its badge, no lane name, no other words and no link, their own included. With no such place the problem is at `links[<i>].words`: "touch <what> in the <layout> drawing", where <what> is `the frame`, `the box <id>`, `the lane <id>`, `the words of <from>-<to>` or `a link`, the first found in that order at the first place.
 
 #### Scenario: The fixtures are clean
 - **WHEN** the four fixtures are drawn in both layouts and both languages
@@ -218,6 +218,10 @@ Words of a link SHALL take the first place of the list in design.md D6 where the
 #### Scenario: Words move to the other side
 - **WHEN** the `dead-letter-path` fixture is drawn wide
 - **THEN** the words of the delivery are at the left of its link and those of the NACK at the right of theirs
+
+#### Scenario: Words off their own link
+- **WHEN** a link with a bend has words longer than its first stretch
+- **THEN** in the wide drawing the words take a later place, and no stretch of their own link runs through them
 
 #### Scenario: Words over words
 - **WHEN** a test gives the check two link labels whose places overlap

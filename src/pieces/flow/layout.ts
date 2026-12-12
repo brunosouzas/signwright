@@ -11,7 +11,7 @@
 import { tokens } from "../../../tokens/generated/tokens.ts";
 import type { Problem } from "../params.ts";
 import { moved, placeWords, SMALL_ROW, touched, type PlacedRow, type Scene } from "./check.ts";
-import { enters, stretches, type Box, type Point } from "./geometry.ts";
+import { enters, overlap, stretches, type Box, type Point } from "./geometry.ts";
 import { breakRows, lettersOf, MOST_ROWS, NAME_BREAKS, widthOf, WORD_BREAKS, type Row, type TextStyle } from "./measure.ts";
 import { goesOverTheTop, railsOf, routeWide, OVER_THE_TOP } from "./route.ts";
 import { mainSteps, rowOf, stepOf, wordsOf, type FlowLane, type FlowLink, type FlowNode, type FlowSpec } from "./spec.ts";
@@ -55,7 +55,7 @@ const LINK_MARGIN = 20;
 /** The room a link over the top takes over the panels, and at their right. */
 const OVER_THE_TOP_ROOM = 34;
 
-const WIDE = { box: 60, padding: 22, head: 46, column: 44, beside: 34, row: 52, lane: 60, nameBase: 30, radius: 18 } as const;
+const WIDE = { box: 60, width: 80, widthWithBadge: 108, padding: 22, head: 46, column: 44, beside: 34, row: 52, lane: 60, nameBase: 30, radius: 18 } as const;
 const STANDING = { box: 56, side: 14, rail: 16, around: 10, panelOut: 12, head: 42, foot: 16, nameBase: 27, gap: 30, words: 20, underWords: 6, arrow: 25, rails: 6, radius: 16, railOff: 10 } as const;
 /** The room of a lane's name: from 13 over its base line. */
 const LANE_NAME_ABOVE = 13;
@@ -85,6 +85,8 @@ export type FlowLayout = {
 /** The part of a box's width its words cannot use. */
 const taken = (node: FlowNode): number => (node.icon ? WORDS_AFTER_ICON : WORDS_WITHOUT_ICON) + BOX_PADDING + (hasBadge(node) && node.note !== undefined ? BADGE_ROOM : 0);
 const boxHeight = (least: number, names: number, notes: number): number => Math.max(least, names * NAME_ROW + notes * SMALL_ROW + (notes > 0 ? BOX_AIR_WITH_NOTE : BOX_AIR));
+/** Wide enough for a link that enters 28 off the centre of a side to touch its straight part, with its head clear of a badge. */
+const leastWidth = (node: FlowNode): number => (hasBadge(node) ? WIDE.widthWithBadge : WIDE.width);
 const laneNameBox = (x: number, base: number, width: number): Box => ({ x: x - 2, y: base - LANE_NAME_ABOVE, width: width + 4, height: LANE_NAME_HEIGHT });
 const linkName = ({ from, to }: FlowLink): string => `${from}-${to}`;
 const byId = (spec: FlowSpec): Map<string, FlowNode> => new Map(spec.nodes.map((node) => [node.id, node]));
@@ -111,7 +113,7 @@ const settleWords = (
     const path = `links[${index}].words`;
     const places = placesOf(index);
     if (places.length === 0) return void problems.push({ path, message: `does not fit the ${layout} drawing` });
-    const scene: Scene = { ...ground, words, ways: [...ways].filter(([other]) => other !== index).map(([, way]) => way) };
+    const scene: Scene = { ...ground, words, ways: [...ways.values()] };
     const clear = places.find((rows) => touched(rows, scene) === undefined);
     if (clear === undefined) problems.push({ path, message: `touch ${touched(places[0], scene)} in the ${layout} drawing` });
     words.push({ link: linkName(link), rows: clear ?? places[0] });
@@ -152,13 +154,19 @@ const widePlaces = (words: readonly string[], way: readonly Point[], gap: readon
   return places.filter((rows): rows is PlacedRow[] => rows !== undefined);
 };
 
+/** The width a box needs for its name in these rows and its note in one. */
+const widthOfBox = (node: FlowNode, names: readonly Row[]): number => {
+  const words = [...names.map((row) => widthOf(row, NAME)), node.note === undefined ? 0 : widthOf(lettersOf(node.note), NOTE)];
+  return Math.max(leastWidth(node), taken(node) + Math.max(...words));
+};
+
 /** The wide drawing with `rowsOf` rows in each name. */
 const wideWith = (spec: FlowSpec, rowsOf: ReadonlyMap<string, number>) => {
   const nodes = byId(spec);
   const steps = mainSteps(spec);
   const onMain = new Set(spec.main);
   const names = new Map(spec.nodes.map((node) => [node.id, breakRows(node.name, Infinity, { ...NAME, after: NAME_BREAKS, rows: rowsOf.get(node.id) ?? 1 })!]));
-  const need = (node: FlowNode): number => taken(node) + Math.max(...names.get(node.id)!.map((row) => widthOf(row, NAME)), node.note === undefined ? 0 : widthOf(lettersOf(node.note), NOTE));
+  const need = (node: FlowNode): number => widthOfBox(node, names.get(node.id)!);
 
   // Columns: only those a node uses, as wide as their widest node; a link's words widen the space between two boxes side by side.
   const columns = [...new Set(spec.nodes.map(({ col }) => col))].sort((a, b) => a - b);
@@ -210,7 +218,7 @@ const wideWith = (spec: FlowSpec, rowsOf: ReadonlyMap<string, number>) => {
   let ways: Map<number, Point[]>;
   let starts: number[];
   for (;;) {
-    ways = routeWide(spec, boxes, edge);
+    ways = routeWide(spec, boxes, edge, badgesOf(spec, boxes));
     const lines = [...ways.values()].flatMap(stretches).filter(([a, b]) => Math.max(a[0], b[0]) < edge);
     starts = named.map(({ lane, top }) => {
       const width = widthOf(lettersOf(lane.name), LANE);
@@ -294,9 +302,7 @@ export const layoutWide = (spec: FlowSpec): FlowLayout => {
           if (rows > MOST_ROWS || breakRows(name, Infinity, { ...NAME, after: NAME_BREAKS, rows }) === undefined) return undefined;
           next.set(id, rows);
         }
-        const width = (node: FlowNode): number =>
-          taken(node) +
-          Math.max(...breakRows(node.name, Infinity, { ...NAME, after: NAME_BREAKS, rows: next.get(node.id)! })!.map((row) => widthOf(row, NAME)), node.note === undefined ? 0 : widthOf(lettersOf(node.note), NOTE));
+        const width = (node: FlowNode): number => widthOfBox(node, breakRows(node.name, Infinity, { ...NAME, after: NAME_BREAKS, rows: next.get(node.id)! })!);
         return setting.every((node) => width(node) < drawing.widths[c]) ? next : undefined;
       })
       .find((next) => next !== undefined);
@@ -377,7 +383,9 @@ export const layoutStanding = (spec: FlowSpec): FlowLayout => {
     return end(rows);
   };
   /** Places the words of one gap from `y` down and returns where the next box may start. */
-  const fillGap = (left: readonly number[], right: readonly number[], next?: FlowNode): number => {
+  const fillGap = (left: readonly number[], right: readonly number[], next?: FlowNode, straight = false): number => {
+    // Beside a straight link the words at the right keep off it, as those at the left do.
+    const rightRoom = boxWidth - (straight ? WORDS_AFTER_ICON : 0);
     const top = y + STANDING.words;
     let leftY = top;
     const leftRows: PlacedRow[] = [];
@@ -389,13 +397,17 @@ export const layoutStanding = (spec: FlowSpec): FlowLayout => {
     let rightY = top;
     for (const index of right) {
       const words = wordsOf(spec.links[index]);
-      let rows = placeWords(words, x + boxWidth, rightY, "end", boxWidth);
+      let rows = placeWords(words, x + boxWidth, rightY, "end", rightRoom);
       // Beside the words at the left when both fit, else under them.
-      const meets = (candidate: readonly PlacedRow[]) => candidate.some(({ box }) => leftRows.some((other) => box.x < other.box.x + other.box.width && box.y < other.box.y + other.box.height && other.box.y < box.y + box.height));
-      if (rows !== undefined && meets(rows)) rows = placeWords(words, x + boxWidth, Math.max(leftY, rightY), "end", boxWidth);
+      const meets = (candidate: readonly PlacedRow[]) => candidate.some(({ box }) => leftRows.some((other) => overlap(box, other.box)));
+      if (rows !== undefined && meets(rows)) rows = placeWords(words, x + boxWidth, Math.max(leftY, rightY), "end", rightRoom);
       rightY = place(index, rows, rightY);
     }
-    return Math.max(y + STANDING.gap, left.length > 0 ? leftY - STANDING.underWords : 0, right.length > 0 ? rightY - STANDING.underWords + (next !== undefined && hasBadge(next) ? BADGE_GAP : 0) : 0);
+    const bottom = Math.max(y + STANDING.gap, left.length > 0 ? leftY - STANDING.underWords : 0, right.length > 0 ? rightY - STANDING.underWords : 0);
+    if (next === undefined || !hasBadge(next)) return bottom;
+    const badge = badgeBox({ x, y: bottom, width: boxWidth, height: STANDING.box });
+    const overBadge = [...left, ...right].some((index) => rowsAt.get(index)?.some(({ box }) => overlap(box, badge)));
+    return bottom + (overBadge ? BADGE_GAP : 0);
   };
 
   order.forEach((node, i) => {
@@ -406,7 +418,8 @@ export const layoutStanding = (spec: FlowSpec): FlowLayout => {
       y = fillGap(
         here.filter((index) => !atRight(index)),
         [...under.get(order[i - 1].id)!, ...here.filter(atRight)],
-        node,
+        newLane && laneName.get(node.lane) !== undefined ? undefined : node,
+        spec.links.some((link, index) => rails[index] === undefined && link.from === order[i - 1].id && link.to === node.id),
       );
     }
     if (newLane && laneName.get(node.lane) !== undefined) {

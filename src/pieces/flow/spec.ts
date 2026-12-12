@@ -11,6 +11,7 @@
 // so they run only on a spec checkKeys found nothing in.
 import { isPlainObject, describe, SAFE_ID } from "../spec-values.ts";
 import type { Problem } from "../params.ts";
+import { lettersOf } from "./measure.ts";
 
 export const FLOW_ICON_NAMES = ["application", "branch", "decision", "done", "exchange", "person", "queue", "server", "store", "tag"] as const;
 export type FlowIconName = (typeof FLOW_ICON_NAMES)[number];
@@ -49,7 +50,10 @@ const LAST_PLACE = 11;
 type Check = (value: unknown) => string | undefined;
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 const slug: Check = (value) => (typeof value === "string" && SAFE_ID.test(value) ? undefined : `expected a safe slug (lowercase letters, digits, single hyphens), found ${describe(value)}`);
+/** Whether a text draws anything: paired backticks alone do not. */
+const drawn = (value: unknown): value is string => filled(value) && lettersOf(value).some(({ character }) => character.trim() !== "");
 const text: Check = (value) => (filled(value) ? undefined : "expected a non-empty string");
+const label: Check = (value) => (drawn(value) ? undefined : "expected a non-empty string");
 const reference: Check = (value) => (filled(value) ? undefined : `expected an id, found ${describe(value)}`);
 const place: Check = (value) => (typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= LAST_PLACE ? undefined : `expected an integer from 0 to ${LAST_PLACE}, found ${describe(value)}`);
 const oneOf =
@@ -58,21 +62,21 @@ const oneOf =
     (values as readonly unknown[]).includes(value) ? undefined : `expected one of ${values.join(", ")}`;
 const words: Check = (value) => {
   const list = Array.isArray(value) ? Array.from(value) : [value];
-  return list.length >= 1 && list.length <= 2 && list.every(filled) ? undefined : "expected one or two non-empty strings";
+  return list.length >= 1 && list.length <= 2 && list.every(drawn) ? undefined : "expected one or two non-empty strings";
 };
 const yesOrNo: Check = (value) => (typeof value === "boolean" ? undefined : `expected true or false, found ${describe(value)}`);
 
 type Keys = Readonly<Record<string, { readonly check: Check; readonly required?: boolean }>>;
 const KEYS: Readonly<Record<"lanes" | "nodes" | "links", Keys>> = {
-  lanes: { id: { check: slug, required: true }, name: { check: text } },
+  lanes: { id: { check: slug, required: true }, name: { check: label } },
   nodes: {
     id: { check: slug, required: true },
     lane: { check: reference, required: true },
     col: { check: place, required: true },
     row: { check: place },
-    name: { check: text, required: true },
+    name: { check: label, required: true },
     icon: { check: oneOf(FLOW_ICON_NAMES) },
-    note: { check: text },
+    note: { check: label },
     state: { check: oneOf(FLOW_STATES) },
   },
   links: { from: { check: reference, required: true }, to: { check: reference, required: true }, words: { check: words }, back: { check: yesOrNo } },

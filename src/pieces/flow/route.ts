@@ -12,6 +12,8 @@ import { rowOf, stepOf, type FlowLink, type FlowNode, type FlowSpec } from "./sp
 
 /** Least distance from a link to a box it does not join. */
 const BOX_CLEARANCE = 8;
+/** Least distance from a link to a state's badge: half an arrow head. */
+const BADGE_CLEARANCE = 6;
 /** Least distance between parallel stretches of two links. */
 const LINK_CLEARANCE = 12;
 /** Parallel stretches that share no more than this run one after the other. */
@@ -96,7 +98,7 @@ const sideBySide = (one: Stretch, other: Stretch): boolean => {
 };
 
 /** The way of every link of a wide drawing, by its index; a link with no free way is missing. */
-export const routeWide = (spec: FlowSpec, boxes: ReadonlyMap<string, Box>, edge: number): Map<number, Point[]> => {
+export const routeWide = (spec: FlowSpec, boxes: ReadonlyMap<string, Box>, edge: number, badges: ReadonlyMap<string, Box> = new Map()): Map<number, Point[]> => {
   const steps = new Set(spec.links.map(stepOf));
   const aligned = ({ from, to }: FlowLink): boolean => boxes.get(from)!.x === boxes.get(to)!.x || boxes.get(from)!.y === boxes.get(to)!.y;
   const order = [...spec.links.keys()].sort((a, b) => Number(!aligned(spec.links[a])) - Number(!aligned(spec.links[b])) || a - b);
@@ -107,7 +109,7 @@ export const routeWide = (spec: FlowSpec, boxes: ReadonlyMap<string, Box>, edge:
     const free = (way: Point[]): boolean =>
       stretches(way).every(
         (stretch) =>
-          [...boxes].every(([id, box]) => !enters(stretch, grown(box, id === link.from || id === link.to ? -OWN_EDGE : BOX_CLEARANCE))) && placed.every((other) => !sideBySide(stretch, other)),
+          [...boxes].every(([id, box]) => !enters(stretch, grown(box, id === link.from || id === link.to ? -OWN_EDGE : BOX_CLEARANCE))) && [...badges.values()].every((badge) => !enters(stretch, grown(badge, BADGE_CLEARANCE))) && placed.every((other) => !sideBySide(stretch, other)),
       );
     const way = waysOf(link, boxes.get(link.from)!, boxes.get(link.to)!, edge, steps.has(`${link.to}>${link.from}`)).find(free);
     if (way === undefined) continue;

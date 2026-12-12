@@ -55,6 +55,37 @@ describe("Way of a link in the wide drawing", () => {
     expect(wayPast(234)[1][0]).toBe(226);
   });
 
+  test("At least 12 from a parallel stretch", () => {
+    // a>b runs down at 50; c and d, small, are beside it, so c>d runs down near it.
+    const wide = (y: number) => ({ x: 0, y, width: 100, height: 60 });
+    const small = (middle: number, y: number) => ({ x: middle - 3, y, width: 6, height: 20 });
+    const spec = flowSpec([["a", 0], ["b", 0, 3], ["c", 1, 1], ["d", 1, 2]], ["a>b", "c>d"]);
+    const second = (middle: number) => routeWide(spec, new Map([["a", wide(0)], ["b", wide(300)], ["c", small(middle, 100)], ["d", small(middle, 200)]]), 600).get(1)![0][0];
+    expect(second(61)).not.toBe(61);
+    expect(second(62)).toBe(62);
+  });
+
+  test("On a side of a narrow box", () => {
+    const spec = flowSpec([["ui", 0], ["db", 0, 1], ["x", 2], ["ok", 3], ["end", 3, 1, { state: "healthy" }]], ["ui>db", "db>ui", "x>db", "ok>end", "end>ok"]);
+    spec.links[1].back = true;
+    const layout = layoutWide(spec);
+    expect(layout.problems).toEqual([]);
+    for (const { link, way } of layout.links) {
+      for (const [id, [x, y]] of [[link.from, way[0]], [link.to, last(way)]] as const) {
+        const { x: left, y: top, width, height } = boxOf(layout, id);
+        // On the straight part of a side: the corners have a radius of 12.
+        const onSide = (x === left || x === left + width) && y >= top + 12 && y <= top + height - 12;
+        const onEnd = (y === top || y === top + height) && x >= left + 12 && x <= left + width - 12;
+        expect(onSide || onEnd, `${link.from}>${link.to} at ${id}`).toBe(true);
+      }
+    }
+    // Both links between `ok` and `end` have room on their facing sides.
+    for (const ends of [["ok", "end"], ["end", "ok"], ["ui", "db"], ["db", "ui"]]) expect(linkOf(layout, ends[0], ends[1]).way).toHaveLength(2);
+    // The head into `end` is clear of its badge, which starts 20 left of the right edge.
+    const end = boxOf(layout, "end");
+    expect(last(linkOf(layout, "ok", "end").way)[0] + 6).toBeLessThanOrEqual(end.x + end.width - 20);
+  });
+
   test("Three links into one box", () => {
     const layout = layoutWide(flowFixture("invalid-message-channel"));
     const box = boxOf(layout, "inv");
@@ -134,6 +165,16 @@ describe("Way of a link in the standing drawing", () => {
     const { nameBox } = layout.lanes[0];
     expect(nameBox.y).toBeGreaterThan(boxOf(layout, "api").y + boxOf(layout, "api").height);
     expect(nameBox.y + nameBox.height).toBeLessThan(boxOf(layout, "ex").y);
+  });
+
+  test("Rails from the shortest link out, parted at a side they share", () => {
+    const spec = flowSpec(["a", "b", "c", "d", "e"].map((id, i) => [id, i] as const), ["a>b", "a>e", "b>d", "d>b"]);
+    const layout = layoutStanding(spec);
+    const right = boxOf(layout, "a").x + boxOf(layout, "a").width;
+    expect(linkOf(layout, "b", "d").way[1][0]).toBeLessThan(linkOf(layout, "a", "e").way[1][0]);
+    expect(linkOf(layout, "b", "d").way[1][0]).toBeGreaterThan(right);
+    const middle = boxOf(layout, "b").y + boxOf(layout, "b").height / 2;
+    expect([linkOf(layout, "b", "d").way[0][1], last(linkOf(layout, "d", "b").way)[1]]).toEqual([middle + 10, middle - 10]);
   });
 
   test("Too many rails", () => {

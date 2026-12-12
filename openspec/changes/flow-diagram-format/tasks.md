@@ -15,7 +15,7 @@ command exits 1 and writes nothing" has its drawing part in the module's test an
 - [x] 2.2 `layout.ts`, wide and standing. Scenarios "An empty column", "Columns line up", "Rows of a lane and a lane without a name", "A small drawing", "Only the name that sets a width breaks", "A drawing that already fits", "Too many columns", "Order of reading": `test/pieces/flow-layout.test.ts`.
 - [x] 2.3 `route.ts`. Scenarios "Around a box", "Three links into one box", "A link that goes back", "No way left", "Straight links and a shared rail", "Into a named lane", "Too many rails": `test/pieces/flow-route.test.ts`.
 - [x] 2.4 `draw.ts`: nodes, the ten icons, the four signs, links. Scenarios "Main path and the rest", "Each icon", "A parked message", "Three kinds of link", "No words": `test/pieces/flow-draw.test.ts`, with a check that every colour of the four fixtures is one the requirements name (`test/pieces/palette.test.ts` checks pieces, not formats, and does not change).
-- [x] 2.5 `check.ts` and the places of the words. Scenarios "The fixtures are clean", "A link over the name", "A name wider than a phone", "Words move to the other side", "Words over words", "References before drawings", "The phone drawing fails": `test/pieces/flow-check.test.ts`.
+- [x] 2.5 `check.ts` and the places of the words. Scenarios "The fixtures are clean", "A link over the name", "A name wider than a phone", "Words move to the other side", "Words off their own link", "Words over words", "References before drawings", "The phone drawing fails": `test/pieces/flow-check.test.ts`.
 
 ## 3. The command
 
