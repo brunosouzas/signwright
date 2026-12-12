@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.24.0](https://github.com/brunosouzas/signwright/compare/v0.23.0...v0.24.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* `./motion` loses the boxes, the zones, the legend, the `l2` camera, the `ingress` trace role and the `app` box of `Builder` and `cameraFor`; the token `circuit.trace.ingress` leaves. README, "The circuit board in 0.24.0", says what takes the place of each.
+* one type family, IBM Plex (SW-406) ([#91](https://github.com/brunosouzas/signwright/issues/91))
+* marks in two forms, the first cast leaves (SW-416) ([#90](https://github.com/brunosouzas/signwright/issues/90))
+* colour roles, orange means blocked (SW-409) ([#88](https://github.com/brunosouzas/signwright/issues/88))
+
+### Features
+
+* colour roles, orange means blocked (SW-409) ([#88](https://github.com/brunosouzas/signwright/issues/88)) ([42ea426](https://github.com/brunosouzas/signwright/commit/42ea42627316ff537db74c6017511c80d938e2d4))
+* marks in two forms, the first cast leaves (SW-416) ([#90](https://github.com/brunosouzas/signwright/issues/90)) ([6917818](https://github.com/brunosouzas/signwright/commit/69178189258489fcfb81e5d64a18ed8421cb8978))
+* motherboard parts on the circuit board (SW-411) ([#92](https://github.com/brunosouzas/signwright/issues/92)) ([d8b1e02](https://github.com/brunosouzas/signwright/commit/d8b1e024dceeca025be0e5c956b6fbd25fdaa0ac))
+* one type family, IBM Plex (SW-406) ([#91](https://github.com/brunosouzas/signwright/issues/91)) ([7cbca5f](https://github.com/brunosouzas/signwright/commit/7cbca5f306bbecec90e768efd737e34d2cd9d1bf))
+* scroll behaviours for pages (SW-414) ([#93](https://github.com/brunosouzas/signwright/issues/93)) ([c0b7766](https://github.com/brunosouzas/signwright/commit/c0b7766a10e0c36ee58904781ebbd8e17ce8b203))
+
 ## [0.23.0](https://github.com/brunosouzas/signwright/compare/v0.22.0...v0.23.0) (2026-12-12)
 
 
