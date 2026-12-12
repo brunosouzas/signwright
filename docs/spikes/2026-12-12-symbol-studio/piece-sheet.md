@@ -8,17 +8,17 @@ The Signature signs; the Part is the subject. The size is the one shown to the r
 
 | Output of the package | Form | Notes |
 |---|---|---|
-| `symbol` | Signature by default, the Part when asked | the parameter's name is the design of SW-416; a `sign` asks for tenavu's Part |
+| `symbol` | Signature by default, the Part when asked | the parameter's name is the design of SW-416; a `sign` asks for tenavu's Part. Below `scale` 0.75 (24 units) the piece refuses the Part and a `sign`, naming the parameter: the caller asks for the Signature |
 | Signature of an image (`signature: true`, 24 units, beside Mira) | Signature | |
 | `favicon`, parent and products | Signature | parent: both themes, no tile; a product: the cream tile of today (38 units, the mark at (3, 3)) |
-| `avatar`, parent and products | Part | on one tile for all: 50 units square, the mark at (9, 9), so every corner clears a round crop; on 500 px the scale is 10. With a `background`, the same margin on that ground |
-| `og`, `social`, `banner`, `linkedin-card`, `linkedin-banner`, a cover | Part, when a spec draws a mark as the image's subject, with or without the name in the same image | 24 units or more |
+| `avatar`, parent and products | Part | on one tile for all: 50 units square, the mark at (9, 9), so every corner clears a round crop; on 500 px the scale is 10. With a `background` (the parent only), the same margin on that ground |
+| `og`, `social`, `banner`, `linkedin-card`, `linkedin-banner`, a cover, a `diagram` | Part, when a spec draws a mark as the image's subject, with or without the name in the same image | 24 units or more |
 | `linkIcon` (`brunosouzas`, `tenavu`, `stackledger`) | Signature, at any size | at 0.875 in its face, as today |
 
 | On a page | Form |
 |---|---|
-| In a line with the brand's name: header, footer, list | Signature |
-| The head of a product's or a package's page | Part |
+| In a line with the brand's name, in navigation, a footer or a list | Signature |
+| The head of a product's or a package's page, beside its title too | Part |
 | A tenavu product (log, errors, audit, contract), 24 px and above, in a line with its name or not | Part with the product's sign |
 | A tenavu product below 24 px | tenavu's Signature, with no sign |
 | Any mark below 24 px | Signature |
@@ -47,12 +47,14 @@ A mark takes no outline, the parent's included: in a framed image its group sets
 
 | Piece | On the light surface | On the dark surface |
 |---|---|---|
-| Cast, on the white body (hood tips, Chaves's cursor, Balão's lit line, Kiu's dots) | `color.ink` | `color.ink`; the outline stays `surface.dark.muted` |
-| Cast, straight on the page with no outline (Mira's needle and the message she carries, Visor's card, Drone's cargo) | `color.ink` | `brand.dark.text` |
+| Cast, a part wholly on the white body (hood tips, Chaves's cursor, Balão's lit line, Kiu's dots) | `color.ink` | `color.ink`; an outline it has today stays `surface.dark.muted` |
+| Cast, a part that touches the page (Mira's needle, front and back, and the message she carries; Visor's card; Drone's cargo) | `color.ink` | `color.ink` with an outline in `surface.dark.muted`, as the bodies have: ink alone is 1.01:1 on the dark page, and a light fill is 1.16:1 on the white body |
 | Emote `liked` (the heart) | `color.ink` | `color.ink`, outline as today |
 | `ledgerMark`, the line | `brand.light.stackledgerAccent` | the same: its page is white on both surfaces |
 
-Shapes do not change. The robot's antenna and the bank objects go to ink in SW-409 (ADR 0017); the bank objects read `skin.accent` too, so they follow the same two rows. The builder checks each piece that reads `skin.accent` or `brand.*.accent`, since this table names the known ones; a part that vanishes goes to the owner with its render.
+A part drawn as a stroke takes that outline as a wider stroke underneath. A white line on an accent part (the strap of Drone's cargo) stays white, since the part is ink on both surfaces. Shapes do not change. The robot's antenna and the bank objects go to ink in SW-409 (ADR 0017), by the same two rows: `skin.accent` is one value for both.
+
+`ledgerMark` is stackledger's own mark, so it may draw the product's accent by default, as the stackledger link icon does (ADR 0006 and ADR 0013 let no other piece do it); the palette check admits it by name.
 
 ## Geometry
 
