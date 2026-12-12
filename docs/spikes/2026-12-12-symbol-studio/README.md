@@ -11,4 +11,5 @@ Characters in use on 2026-12-12: of the 170 image specs in `brunosouzas-content`
 
 - `studio-board-r2.html` (written by `build2.py`): A and C as one system, the connectors, the metro colours for stackledger and the eyes-only characters. `measure.py` gives the distance of each colour to the state colours, with colour-blind simulation. `critique-2026-12-12.md` records round 1.
 - `briefing-simbolos.md`, `simbolos-1-marcas.png` and `simbolos-2-cor.png`: the round 2 brief for outside opinions on the marks and stackledger's colour, without our verdicts or measures (pages written by `build_brief.py`).
+- `studio-board-r4.png`: the moon as the end of the letter's line, against the drawing of round 3, after the owner's session with Recraft. `critique-2026-12-12-r4.md` records round 4.
 - `studio-board-r3.html` (written by `build3.py`): the fixes the outside reviews asked for: a longer memory stick, the moon in the tenavu and stackledger parts, and a three-line log sign. `measure-ciede2000.py` repeats the reviewer's colour distances, tritanopia included. `critique-2026-12-12-r2.md` records round 2.

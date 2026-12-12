@@ -57,19 +57,19 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 - **THEN** the first holds `#3DDC84` only on the tail box, and the second holds no `color.state.*` value
 
 ### Requirement: Signature of each brand
-`symbol` SHALL take `brand` (`brunosouzas`, the default, `tenavu`, `stackledger`) and draw by default its Signature: one group with `stroke="none"` in the 32 × 32 box holding the brand's letter in `brand.<surface>.text`, then the moon, a circle (27.5, 9) r 2.8. The moon of `brunosouzas` takes the letter's colour, a product's moon `brand.<surface>.tenavuAccent` or `stackledgerAccent`. The shapes are those of 0.23.0; only the colours and the parent's `stroke` change.
+`symbol` SHALL take `brand` (`brunosouzas`, the default, `tenavu`, `stackledger`) and draw by default its Signature: one group with `stroke="none"` in the 32 × 32 box holding the letter, one `path` filled `brand.<surface>.text`, then its moon, a `circle` r 3.35 at the end of the letter's line, after a gap that shows the ground. The moon of `brunosouzas` takes the letter's colour, a product's its accent, `brand.<surface>.tenavuAccent` or `stackledgerAccent`.
 
 #### Scenario: The parent Signature in ink
 - **WHEN** `symbol({ x: 0, y: 0 })` is called on light and on dark, with and without `brand: "brunosouzas"` and `form: "signature"`
-- **THEN** its group has `stroke="none"` and holds the rect (5, 3) 5.5 × 26 radius 2.75, the circle (17.5, 20.5) r 7.3 stroked at 4.6 with no fill, then the moon, all three `#121212` on light and `#F1EEE8` on dark
+- **THEN** its group has `stroke="none"` and holds the outline of the `b` in design.md of `marks-in-two-forms` ("Geometry"), with `fill-rule` `evenodd`, then the circle (8, 4.4) r 3.35, both `#121212` on light and `#F1EEE8` on dark, and nothing else
 
 #### Scenario: The tenavu mark
 - **WHEN** `symbol({ x: 0, y: 0, brand: "tenavu" })` is called
-- **THEN** its group has `stroke="none"` and holds the stem-and-foot path at width 5.5 and the bar path at 4.6, both stroked `#121212` with round caps and no fill, then the moon filled `#0B6E75`, and nothing else
+- **THEN** its group has `stroke="none"` and holds the outline of the `t` filled `#121212`, then the circle (23, 13.4) r 3.35 filled `#0B6E75`, and nothing else
 
 #### Scenario: The stackledger mark on dark
 - **WHEN** `symbol({ x: 0, y: 0, brand: "stackledger", surface: "dark" })` is called
-- **THEN** its group holds the `s` path at width 4.6 stroked `#F1EEE8`, then the moon filled `#5B7BFF`
+- **THEN** its group holds the outline of the `s` filled `#F1EEE8`, then the circle (21.8, 13.3) r 3.35 filled `#5B7BFF`
 
 #### Scenario: Unknown brand
 - **WHEN** `symbol` is called with `brand: "acme"`
@@ -105,12 +105,12 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 - **WHEN** `symbol` is called with `form: "chip"`
 - **THEN** it throws a `RangeError` naming `form` and listing `signature, part`, the names in `MARK_FORMS` of the package root
 
-### Requirement: Part geometry
-Each Part SHALL follow the geometry of `marks-in-two-forms` design.md ("Geometry") in the 32 × 32 box: a point that lies more than 0.05 from every edge is inside the path when it is in the body or a pin, and not in a contact, the letter, the moon or the sign as that table places them.
+### Requirement: Mark geometry
+Every mark SHALL follow the geometry of `marks-in-two-forms` design.md ("Geometry") in the 32 × 32 box. A point more than 0.05 from every edge is in a letter when it is within half the width of its centre line and more than 4.85 from the moon's centre; it is in a Part when it is in the body or a pin, and not in a contact, the letter, the moon or the sign as the tables place them.
 
-#### Scenario: The path is the part
-- **GIVEN** the seven Parts: the three brands, and tenavu with each sign
-- **WHEN** a grid of points 0.1 apart over the box is tested against the path and against the table's shapes (a stroke is every point within half its width of its line), leaving out the points within 0.05 of an edge
+#### Scenario: The path is the mark
+- **GIVEN** the letters of the three Signatures, and the seven Parts: the three brands, and tenavu with each sign
+- **WHEN** a grid of points 0.1 apart over the box is tested against the path and against the tables' shapes (a stroke is every point within half its width of its line), leaving out the points within 0.05 of an edge
 - **THEN** both agree on every point, and every path lies inside the 32 × 32 box
 
 #### Scenario: A moved letter is caught
@@ -313,7 +313,7 @@ Each piece drawn with its defaults, on both surfaces when it takes one, SHALL us
 - **THEN** it reports each: a product's accent is drawn only on that product's marks
 
 ### Requirement: The stackledger link icon
-`linkIcon` with `icon: "stackledger"` SHALL draw, after the face, one group `translate(5.16 5.12) scale(0.875)` holding the stackledger Signature's `s` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. Its title is `stackledger` and its description `stackledger icon: the product's mark, an s with the family's moon.`
+`linkIcon` with `icon: "stackledger"` SHALL draw, after the face, one group `translate(7.01 3.26) scale(0.875)` holding the stackledger Signature's `s` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. Its title is `stackledger` and its description `stackledger icon: the product's mark, an s with the family's moon.`
 
 #### Scenario: stackledger on light
 - **WHEN** `linkIcon({ icon: "stackledger", x: 0, y: 0 })` is called
@@ -336,15 +336,15 @@ Each piece drawn with its defaults, on both surfaces when it takes one, SHALL us
 - **THEN** the command writes a 46 x 46 SVG holding the icon, and the palette check, admitting `brand.light.stackledgerAccent` for this icon, passes it on both surfaces
 
 ### Requirement: The brunosouzas link icon
-`linkIcon` with `icon: "brunosouzas"` SHALL draw, after the face, one group `translate(5.56 6.52) scale(0.875)` holding the brand symbol's three shapes exactly as `symbol` draws them on the light surface (haste, ring and moon in `brand.light.text`), on both surfaces, every shape inside the face. Its title is `brunosouzas.com` and its description `brunosouzas.com icon: the brand symbol, a b with a moon.`
+`linkIcon` with `icon: "brunosouzas"` SHALL draw, after the face, one group `translate(7.9 7.11) scale(0.875)` holding the brand symbol's two shapes exactly as `symbol` draws them on the light surface (letter and moon in `brand.light.text`), on both surfaces, every shape inside the face. Its title is `brunosouzas.com` and its description `brunosouzas.com icon: the brand symbol, a b with a moon.`
 
 #### Scenario: brunosouzas on light
 - **WHEN** `linkIcon({ icon: "brunosouzas", x: 0, y: 0 })` is called
-- **THEN** its group holds, in order, the face rect (2, 2) 38 × 38 radius 9 fill `#FFFFFF` stroke `#121212` at 2.5 and a group `translate(5.56 6.52) scale(0.875)` holding the rect (5, 3) 5.5 × 26 radius 2.75 filled `#121212`, the circle (17.5, 20.5) r 7.3 with no fill stroked `#121212` at 4.6, then the circle (27.5, 9) r 2.8 filled `#121212`, and nothing else
+- **THEN** its group holds, in order, the face rect (2, 2) 38 × 38 radius 9 fill `#FFFFFF` stroke `#121212` at 2.5 and a group `translate(7.9 7.11) scale(0.875)` holding the outline of the `b`, then the circle (8, 4.4) r 3.35, both filled `#121212`, and nothing else
 
 #### Scenario: brunosouzas on dark
 - **WHEN** `linkIcon({ icon: "brunosouzas", x: 0, y: 0, surface: "dark" })` is called
-- **THEN** only the face rect's stroke differs from the light call, `#ADA79D`; the haste, the ring and the moon stay `#121212`
+- **THEN** only the face rect's stroke differs from the light call, `#ADA79D`; the letter and the moon stay `#121212`
 
 #### Scenario: Same drawing as the symbol
 - **WHEN** the glyph group's children are compared with the shapes inside the group of `symbol({ x: 0, y: 0 })`
@@ -352,7 +352,7 @@ Each piece drawn with its defaults, on both surfaces when it takes one, SHALL us
 
 #### Scenario: Glyph inside the face, brunosouzas
 - **WHEN** the test computes the box of each glyph shape through the group's transform, widened by half its stroke width
-- **THEN** every box lies within 2 to 40 on both axes, and the box of all three (about x 9.9 to 32.1, y 9.1 to 32.9) has its centre within 0.01 of the face's centre (21, 21)
+- **THEN** every box lies within 2 to 40 on both axes, and the box of both (about x 12 to 30, y 8 to 34) has its centre within 0.01 of the face's centre (21, 21)
 
 #### Scenario: brunosouzas in an icon spec
 - **WHEN** an icon spec holds `{ "piece": "linkIcon", "icon": "brunosouzas" }` with a title and a description, on light and with `surface: "dark"`
@@ -382,7 +382,7 @@ The package SHALL export `keyboard({ x, y, width, surface })`, the laptop's base
 - **THEN** the slab has its own `stroke` and `stroke-width`, and every key has a `fill` and an ancestor `g` inside the piece with `stroke` `none`, so no shape takes the cover command's outline ("Token and keyboard drawn" checks it in a cover)
 
 ### Requirement: The tenavu link icon
-`linkIcon` with `icon: "tenavu"` SHALL draw, after the face, one group `translate(5.47 6.52) scale(0.875)` holding the tenavu Signature's `t` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. It takes no sign. Its title is `tenavu` and its description `tenavu icon: the product's mark, a t with the family's moon.`
+`linkIcon` with `icon: "tenavu"` SHALL draw, after the face, one group `translate(7.63 6.21) scale(0.875)` holding the tenavu Signature's `t` and moon exactly as `symbol` draws them on the light surface, on both surfaces, every shape inside the face. It takes no sign. Its title is `tenavu` and its description `tenavu icon: the product's mark, a t with the family's moon.`
 
 #### Scenario: tenavu on both surfaces
 - **WHEN** `linkIcon({ icon: "tenavu", x: 0, y: 0 })` is called, then with `surface: "dark"`

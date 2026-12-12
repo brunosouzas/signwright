@@ -12,7 +12,8 @@ every signed image. Orange now means blocked (ADR 0017), so the ✓ of `audit` i
 **BREAKING**, released together with 13n, 13o, 13p and 13s.
 
 - **Signature, the default form of `symbol`:** the letter in ink, and only a product's moon in the product's colour. The
-  parent is all ink. Favicons, link icons and the corner of a signed image use it.
+  parent is all ink. The letters are redrawn: the moon no longer floats beside the letter, it is the end of its line,
+  like a station (ADR 0021, amendment). Favicons, link icons and the corner of a signed image use it.
 - **Part, `form: "part"`:** brunosouzas is a chip, tenavu a network plug, stackledger a memory stick, with the letter and
   the moon cut out. From 24 units up; smaller is refused. Avatars use it, on one cream tile for every brand.
 - **tenavu's products:** a `sign` draws the plug with the sign inside, in place of the letter. `log` becomes three lines.
@@ -69,6 +70,7 @@ in the renders.
 
 - `README.md`: the cast section, the brand family, the signature, the icon formats, the link icons, and "Upgrading to
   0.24.0". `AGENTS.md`: the rules that say the marks and the cast wait for SW-416. `docs/architecture.md`: the module map.
-- `docs/adr/`: the status notes of ADR 0017, 0021 and 0023. `docs/roadmap.md`: rows 13n and 13r.
+- `docs/adr/`: the amendment of ADR 0021, with the studio's piece sheet and its fourth critique (done with this
+  proposal); the status notes of ADR 0017, 0021 and 0023. `docs/roadmap.md`: rows 13n and 13r.
 - `test/fixtures/covers/README.md`: the goldens that change and the baselines that leave.
 - Vault, after the merge: `10-personal/projects/signwright/` (`_index.md`, `changelog.md`, `roadmap.md`).

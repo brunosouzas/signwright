@@ -16,7 +16,7 @@ An `avatar` SHALL draw the brand's Part on one square of `brand.light.bg`, the s
 - **THEN** every point of the mark's path lies inside the circle
 
 ### Requirement: A mark takes no outline
-Wherever a format outlines its pieces, a `symbol` or the signature SHALL keep `stroke="none"` on its own group, the parent's included: with the frame's outline an ink moon would all but touch the ring of the `b`.
+Wherever a format outlines its pieces, a `symbol` or the signature SHALL keep `stroke="none"` on its own group, the parent's included: with the frame's outline the gap between the moon and the letter would close.
 
 #### Scenario: Marks in an outlined frame
 - **WHEN** a cover spec holds a `symbol` of each brand, in both forms, and `signature: true`
