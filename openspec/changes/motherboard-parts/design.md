@@ -40,13 +40,15 @@ copy of the Signature, and a test compares it with the piece; the five signs of 
 
 **D8. The camera has two levels.** L2 framed the application in 660 x 344 units; the chip with its pins is 402 high, so a frame
 that holds it is nearly the board. No scene uses L2, and it leaves. L3 is the space between the plug and the port at their
-standard places, x 158 to 782, so it cuts neither, and its 351 units hold the studio's patterns (about 340 x 260). When a queue
-feeds the application, its stick reaches x 230 and L3 would cut it: that scene stays on the whole board, and the grammar
-says so. At these sizes the whole board reads on a phone.
+standard places, 608 x 342 from x 164 to 772, so it cuts neither. It holds the studio's patterns (about 340 x 260); a pattern
+it cannot hold is refused. The chip's own name is inside it when the pattern's centre is at y 252 or above. A name wider than
+128 under the port would be cut, and when a queue feeds the application its stick reaches x 230: such a scene stays on the
+whole board. The grammar says all three. At these sizes the whole board reads on a phone.
 
 **D9. The background is described, not free.** Groups have one start, one direction and one spacing, so two scenes that give the same
 numbers draw the same thing. The status line crosses the bottom copper past 39 characters, and a latched stick as low as the
-studio's (y 440) past 15: the grammar gives both limits, and the trial's story draws the stick at y 420.
+studio's (y 440) past 15: the grammar gives both limits, and the story of
+task 3.3 draws the stick at y 420.
 
 **D10. The Signature moves to the bottom left.** The second bundle of copper enters at the bottom right, and the background is
 never behind a name.

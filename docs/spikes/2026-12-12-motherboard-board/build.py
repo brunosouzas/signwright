@@ -53,7 +53,7 @@ def cb(chrome, w, state="open"):
           tr(f"M{a},{y+17} V{low} H{cx-102}", w, f"M{a},{y+17} V{low} H{cx-102}" if op else None, "branch"), tr(f"M{b},{y+17} V{low} H{cx+92}", w, f"M{b},{y+17} V{low} H{cx+92}" if op else None, "branch")]
     o += [at(cx - 130, low, e.memory(t, 112, 2 if op else 0, cells=2)), at(cx + 132, low, e.coin(t) + path("M0,0 V-20 M0,0 L13,9", t["line"], 5))]
     if op:
-        o += [at(a, y, f'<g transform="rotate(-36)">{e.lever(t, "blocked")}</g>'), e.contact(t, a, y, "blocked"), e.contact(t, b, y), sign("blocked", b - 4, y - 84), at(a - 52, y, e.letter(back=True))]
+        o += [at(a, y, f'<g transform="rotate(-36)">{e.lever(t, "blocked")}</g>'), e.contact(t, a, y, "blocked"), e.contact(t, b, y), sign("blocked", b - 4, y - 84), at(a - 60, y, e.letter(back=True))]
     else:
         o += [at(a, y, e.lever(t)), e.contact(t, a, y), e.contact(t, b, y), at(320, y, e.letter())]
     o += [at(110, y, d.p_plug(t)), at(836, y, d.p_port(t)), sign("fail", 890, y - 50) if op else ""]
@@ -73,7 +73,7 @@ if __name__ == "__main__":
         y, cx, r, g = 236, 496, 390, 620
         o = [at(cx, 250, d.p_chip(t, 400, 372)), tr(f"M232,{y} H782", w, f"M232,{y} H{g-21}" if dup else f"M232,{y} H782"), tr(f"M{r},{y} V304", w, f"M{r},{y} V304", "branch")]
         o += [at(128, y, d.p_stick(t, n=1, w=204)), at(r, y, circle(0, 0, 12, t["body"], t["line"], 5)), at(cx - 34, 344, e.memory(t, 260, 0, ("42",), cells=3)), at(g, y, bs.door(t, not dup))]
-        o += [at(836, y, d.p_port(t)), sign("ok", 890, y - 50), at(g - 48, y, e.letter("42", "blocked")) + sign("blocked", g - 18, y - 26) if dup else at(720, y, e.letter("42"))]
+        o += [at(836, y, d.p_port(t)), sign("ok", 890, y - 50), at(g - 60, y, e.letter("42", "blocked")) + sign("blocked", g - 33, y - 19) if dup else at(720, y, e.letter("42"))]
         o += [text(cx, 102, "Payment consumer", size=28), text(128, y - 58, "payment queue"), text(834, y + 80, "Payment", size=24), text(834, y + 108, "provider", size=24), text(cx - 34, 414, "Processed IDs", size=22, mono=True), text(cx, 504, "DUPLICATE IGNORED" if dup else "FIRST DELIVERY", STATE["blocked"] if dup else t["text"], 30, mono=True)]
         return wrap(o)
     lab = lambda s, w, c: f'<figure style="width:{w}px;margin:8px;display:inline-block;vertical-align:top">{s}<figcaption style="padding:4px 2px 10px">{c}</figcaption></figure>'

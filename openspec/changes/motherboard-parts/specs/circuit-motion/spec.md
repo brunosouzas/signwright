@@ -27,19 +27,19 @@ The module SHALL export `STROKE` with `idle`, `flow` and `branch`, equal to the 
 - **THEN** every `strokeWidth` it sets is a `STROKE` value
 
 ### Requirement: Camera framing
-`cameraFor(level, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`, and for `l3` the 624 x 351 rectangle from x 158 to 782, between a caller and an external system at their standard places, with y centred on the pattern and clamped to the board. A pattern higher than 351 throws a `RangeError`. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
+`cameraFor(level, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`, and for `l3` the 608 x 342 rectangle from x 164 to 772, between a caller and an external system at their standard places, with y centred on the pattern and clamped to the board. A pattern that this frame does not hold whole, or with a value not finite, throws a `RangeError`. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
 
 #### Scenario: Levels keep aspect and stay on the board
-- **WHEN** `cameraFor` is called with `l1` and `l3` for a pattern of 340 x 260 centred at (462, 280)
+- **WHEN** `cameraFor` is called with `l1` and `l3` for a pattern of 340 x 260 centred at (462, 252)
 - **THEN** `viewBoxOf` of `l1` is `0 0 960 540`, each rectangle's ratio is 16:9 within 0.001 and lies inside the board, and `l3` holds the whole pattern
 
 #### Scenario: No edge part is cut
-- **WHEN** the `l3` rectangle is compared with the bodies of a caller at `PLACE.callerX` and an external system at `PLACE.externalX`
+- **WHEN** the `l3` rectangle is compared with the bodies, outlines included, of a caller at `PLACE.callerX` and an external system at `PLACE.externalX`
 - **THEN** neither body overlaps it
 
 #### Scenario: A pattern that does not fit
-- **WHEN** `cameraFor("l3")` is called with a pattern 352 high
-- **THEN** it throws a `RangeError` naming the height
+- **WHEN** `cameraFor("l3")` is called with a pattern 343 high, one that starts at x 163, and one whose height is `NaN`
+- **THEN** each throws a `RangeError` naming the pattern
 
 #### Scenario: Mixing
 - **WHEN** `mixCamera(a, b, t)` is called with t 0, 0.5 and 1
@@ -93,15 +93,19 @@ The module SHALL export `BOARD` (960 x 540) and `PLACE`, the places every scene 
 - **THEN** its `svg` has that camera's `viewBox`, then `0 0 960 540`; its `div` has no padding, and no `pattern` element is drawn
 
 ### Requirement: Sizes of the parts
-The module SHALL export `PART`, in board units: `message` 38 x 30, `numbered` 54 x 38, `caller` 90 x 68, `application` from 172 x 172 with pins of 15, `external` 108 x 96, `queue` 204 to 250 x 76 with latches of 20, `memory` 112 to 260 x 68, `wait` 112 x 84, `switch` 128 long with a bar of 15 that opens at 36 degrees, and `door` 105 long with plates of 17 that slide 26, or 34 when wide.
+The module SHALL export `PART`, the sizes of the parts in board units, measured on the centre line of the outline. A part is drawn at its size, or inside its range where a scene chooses. The latches of a dead letter queue stand 2 from the stick and start 6 below its top. A switch is measured between the centres of its contacts, and a door when closed.
 
 #### Scenario: Sizes of the sheet
 - **WHEN** `PART` is read
-- **THEN** it holds exactly those values
+- **THEN** it equals `{ message: { w: 38, h: 30 }, numbered: { w: 54, h: 38 }, caller: { w: 90, h: 68 }, application: { minW: 172, minH: 172, pin: 15 }, external: { w: 108, h: 96 }, queue: { minW: 204, maxW: 250, h: 76 }, latch: { w: 18, h: 84 }, memory: { minW: 112, maxW: 260, h: 68 }, wait: { w: 112, h: 84 }, switch: { length: 128, bar: 15, contact: 17, angle: 36 }, door: { length: 105, plate: 17, slide: 26, wideSlide: 34 } }`
 
 #### Scenario: Each part at its size
-- **WHEN** each part and mechanism is rendered at its smallest and largest size
-- **THEN** the box of its drawn body, without cables, pins, names or sign, is the size `PART` gives
+- **WHEN** each part is rendered, those with a range at both ends of it
+- **THEN** the shapes of its body span its `PART` size, centred on x, y: the plug with its contacts for a caller, the battery with its clips for a wait, the stick without its latches for a dead letter queue
+
+#### Scenario: Each mechanism at its size
+- **WHEN** a switch and a closed door are rendered
+- **THEN** the contacts' centres are 128 apart with radius 17 and the bar is 15 thick; the two plates are 17 thick and 105 long together, round ends included
 
 ### Requirement: Board background
 `BoardShell` SHALL draw a mounting hole in each corner and, under everything else, the `ground`: two bundles of five etched lines in `copper`, `top` and `bottom` (its half-turn), both unless `ground.copper` names fewer, and the `capacitors` and `resistors` the scene places, in `fitting`. No state colour, text or movement is in it.
@@ -133,19 +137,26 @@ A group SHALL be `{ x, y, count }`, with x, y the centre of its first item. Capa
 - **THEN** no colour it draws is a state's, and no `filter` or gradient appears
 
 ### Requirement: Name of a part
-A part's `name`, one line or a list of lines, SHALL be drawn at 26 units, bold, in the sans face and `text`, lines 28 apart: centred under a caller and an external system (first baseline 80 below the centre) and under a memory (70 below), centred above a queue (last baseline 58 above), to the right of a dead letter queue (23 past its latch), and inside an application. A message, a wait, a switch and a door have no name.
+A part's `name`, one line or a list of lines, SHALL be drawn at 26 units, bold, in the sans face and `text`, lines 28 apart: centred under a caller and an external system (first baseline 80 below the centre) and under a memory (70 below), centred above a queue (last baseline 58 above). A message, a wait, a switch and a door have no name.
 
 #### Scenario: A name in two lines
 - **WHEN** an external system at (836, 236) is rendered with `name={["Payment", "provider"]}`
 - **THEN** it draws two lines at 26 units, centred on x 836, with baselines 316 and 344
 
-#### Scenario: Names of the sticks
-- **WHEN** a queue at (180, 176) and a dead letter queue at (194, 420), both 250 wide, are rendered with a name
-- **THEN** the first is centred on x 180 with its baseline at 118; the second starts at x 362, on the stick's centre line
-
 #### Scenario: No name
 - **WHEN** a part is rendered without `name`
 - **THEN** it draws no name
+
+### Requirement: Name beside or inside a part
+A name to the right of a dead letter queue (23 past its latch) or in the middle of an application SHALL be centred on the part's height: one line has its baseline 9 below the centre, and each further line moves the first one 14 up.
+
+#### Scenario: Names of the sticks
+- **WHEN** a queue at (180, 176) and a dead letter queue at (194, 420), both 250 wide, are rendered with a name
+- **THEN** the first is centred on x 180 with its baseline at 118; the second starts at x 362 with its baseline at 429
+
+#### Scenario: Two lines inside an application
+- **WHEN** an application centred at y 176 is rendered with a name of two lines
+- **THEN** their baselines are 171 and 199
 
 ### Requirement: State of an application and a system
 `Application` and `ExternalSystem` SHALL show the sign of their `state`, a white disc of radius 18 with an ink outline, centred on the body's top right corner. While `event` is true the body also takes the state's colour, with ink details, white inner fills, the same outline and, when the name is inside the body, the name in ink. `event` without a `state` changes nothing.
@@ -174,7 +185,7 @@ The module SHALL export `StateSign` (`kind`, `x`, `y`), which draws the five sig
 - **THEN** the shapes, widths and colours are equal
 
 ### Requirement: Message
-`Message` SHALL draw a white card with ink lines, or, with its `number` (one to three characters, in ink and the mono face), a numbered card. With `state="blocked"` the card is `blocked` for as long as it holds the state, with the ❚❚ sign on its top right corner; with `state="returning"` it stays white with the ↩ sign there. It takes no other state or colour.
+`Message` SHALL draw a white card with ink lines, or, with its `number` (one to three characters, in ink, 24 units, the mono face), a numbered card. With `state="blocked"` the card is `blocked` for as long as it holds the state, with the ❚❚ sign on its top right corner; with `state="returning"` it stays white with the ↩ sign there. It takes no other state or colour.
 
 #### Scenario: A message and a numbered one
 - **WHEN** `Message` is rendered with no number, then with `number="42"`
@@ -215,7 +226,7 @@ The module SHALL export `StateSign` (`kind`, `x`, `y`), which draws the five sig
 - **THEN** the types refuse it, and it is drawn as a part at rest
 
 ### Requirement: Queue and dead letter queue
-`Queue` SHALL draw a memory stick, 250 wide by default, with five cells: `messages` of them, counted from the exit on its right, hold a white message; past five it stays full. `DeadLetterQueue` is the same stick between two latches, and each message it holds is `blocked` for as long as it is there, with one ❚❚ sign on the stick's top right corner. Neither body changes colour.
+`Queue` SHALL draw a memory stick, 250 wide by default, with five cells: `messages` of them (0 by default), counted from the exit on its right, hold a white message; past five it stays full. `DeadLetterQueue` is the same stick between two latches, and each message it holds is `blocked` for as long as it is there, with one ❚❚ sign on the stick's top right corner. Neither body changes colour.
 
 #### Scenario: Cells fill from the exit
 - **WHEN** a queue is rendered with 2 messages, then with 7
@@ -226,15 +237,15 @@ The module SHALL export `StateSign` (`kind`, `x`, `y`), which draws the five sig
 - **THEN** it has two latches and no sign; then its rightmost cell is `blocked` and the stick has the ❚❚ sign; then all five cells are `blocked`, with one sign
 
 ### Requirement: Memory
-`Memory` SHALL draw a small chip with the two or three `cells` given: `false` an empty cell, `true` a counted one in `line`, a text a white cell that keeps it, in ink, 22 units, the mono face. Its `w` is 112 by default with two cells and 260 with three. A text wider than its cell (13.2 units a character, 3 for the cell's outline) throws a `RangeError`. Its body never changes colour.
+`Memory` SHALL draw a small chip with the two or three `cells` given: `false` an empty cell, `true` a counted one in `line`, a text a white cell that keeps it, in ink, 22 units, the mono face. Its `w` is 112 by default with two cells and 260 with three; a cell is `(w - 36) / n - 8` wide and 38 high. A text that is empty, or wider than its cell (13.2 a character plus 3), throws a `RangeError`. Its body never changes colour.
 
 #### Scenario: Counting and keeping
 - **WHEN** a memory is rendered with `cells={[true, false]}`, then with `cells={["42", false, false]}`
 - **THEN** it has one filled and one empty cell, then one white cell with the text `42` and two empty ones
 
 #### Scenario: A text that does not fit
-- **WHEN** it is rendered with `cells={["42", false, false]}` and `w={112}`
-- **THEN** it throws a `RangeError` naming `cells` and the text
+- **WHEN** it is rendered with `cells={["42", false, false]}` and `w={112}`, with `["12345", false, false]` at 260, and with an empty text
+- **THEN** each throws a `RangeError` naming `cells` and the text, while `"42"` in two cells at 112 and `"1234"` in three at 260 are drawn
 
 ### Requirement: Wait
 `Wait` SHALL draw the board's clock battery with two hands; the minute hand turns by `turn`, in whole turns from 0. It never takes a state and shows no digit.
