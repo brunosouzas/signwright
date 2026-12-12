@@ -16,7 +16,7 @@ A text's family, weight and style SHALL be its own `font-family`, `font-weight` 
 - **THEN** `embedFonts` returns the tree unchanged, with no `style` node
 
 #### Scenario: Italic and oblique runs
-- **WHEN** a `g` with `font-style` `oblique` and `font-weight` 700 holds a IBM Plex Sans text `ab`, beside a IBM Plex Sans text `cd` with `font-style` `italic` at 700 and a text `ef` at 700
+- **WHEN** a `g` with `font-style` `oblique` and `font-weight` 700 holds an IBM Plex Sans text `ab`, beside an IBM Plex Sans text `cd` with `font-style` `italic` at 700 and a text `ef` at 700
 - **THEN** the `style` holds one `@font-face`, `IBM Plex Sans` at `550 900` with `font-style:normal`, whose subset holds the glyphs of `a` to `f`
 
 #### Scenario: Text the face lacks
@@ -39,7 +39,7 @@ The seven pinned fixtures that hold words (`pieces-0.2.0`, `pieces-0.5.0`, `piec
 
 #### Scenario: No old type in a pinned fixture
 - **WHEN** the test reads the seven fixtures
-- **THEN** none holds `Source Sans 3`, `Source Code Pro` or a `font-weight` of 900, and each holds the stack of `font.sans`
+- **THEN** none holds `Source Sans 3`, `Source Code Pro` or a `font-weight` of 900, and each but `stamp-0.12.0`, whose words name no family, holds the stack of `font.sans`
 
 #### Scenario: Only the type changes with ADR 0022
 - **WHEN** each fixture is compared with the one of commit `6917818`, after the old stacks are written as the new ones and the weight 900 as 700
@@ -198,11 +198,11 @@ The package SHALL export `questionToken({ cx, cy, scale, surface })`, the open q
 - **THEN** both calls resolve deep-equal to their input, with no `style` node, and no font file is read
 
 #### Scenario: Failure not cached
-- **WHEN** the read of the IBM Plex Sans Bold file fails on a first call on a tree with a IBM Plex Sans text at 700, and succeeds on a second call on the same tree
+- **WHEN** the read of the IBM Plex Sans Bold file fails on a first call on a tree with an IBM Plex Sans text at 700, and succeeds on a second call on the same tree
 - **THEN** the first call rejects naming that file, the second resolves with the `550 900` face, and the file has been read twice
 
 #### Scenario: Subsetter not resolvable, not cached
-- **WHEN** the resolution of the `harfbuzzjs` wasm file fails on a first call on a tree with a IBM Plex Sans text at 400, before any await, and succeeds on a second call on the same tree
+- **WHEN** the resolution of the `harfbuzzjs` wasm file fails on a first call on a tree with an IBM Plex Sans text at 400, before any await, and succeeds on a second call on the same tree
 - **THEN** the first call rejects naming `harfbuzzjs`, the second resolves with the `100 549` face, and the wasm file has been resolved twice
 
 ### Requirement: Drawn text
@@ -242,7 +242,7 @@ The `@font-face` rules SHALL be ordered by family name in code-point order, then
 When a font file cannot be read or the WebAssembly module fails to load, `embedFonts` SHALL reject with an `Error` naming the cause: the path of the file that could not be read, or `harfbuzzjs` for the module. It never resolves with a tree that lacks a face its text uses.
 
 #### Scenario: Unreadable font file
-- **WHEN** the test makes the read of the IBM Plex Sans Bold file in `fonts/` fail and calls `embedFonts` on a tree with a IBM Plex Sans text at 700
+- **WHEN** the test makes the read of the IBM Plex Sans Bold file in `fonts/` fail and calls `embedFonts` on a tree with an IBM Plex Sans text at 700
 - **THEN** the promise rejects with an `Error` whose message holds that file's path
 
 #### Scenario: WebAssembly fails to load
@@ -277,7 +277,7 @@ The package SHALL ship in `fonts/` the unmodified static TTF files of the faces 
 
 #### Scenario: Dark sheet
 - **WHEN** `npm run pieces:sheet -- --out dark.svg --surface dark` runs
-- **THEN** it prints `wrote dark.svg`; the page rect is filled `#121110`; the `storeNode` face is filled `#1D1C1A` and stroked `#ADA79D`; the `gear` cell (no `surface`) keeps its light cell and shapes; and the first child is a `style` holding a `IBM Plex Mono` face at `550 900`
+- **THEN** it prints `wrote dark.svg`; the page rect is filled `#121110`; the `storeNode` face is filled `#1D1C1A` and stroked `#ADA79D`; the `gear` cell (no `surface`) keeps its light cell and shapes; and the first child is a `style` holding an `IBM Plex Mono` face at `550 900`
 
 #### Scenario: Unknown sheet surface
 - **WHEN** `npm run pieces:sheet -- --out dark.svg --surface blue` runs
@@ -307,7 +307,7 @@ Every call valid in 0.2.0, with each top-level `color.<state>` value written `co
 - **THEN** the two differ only in the face's `fill`, `#8FB2FF` then `#FFFFFF`, and its `stroke-width`, 3 then 4.5
 
 #### Scenario: Only the mark lines change with ADR 0021
-- **WHEN** the fixture's three `ledgerMark` trees are compared with those of `main` before this change
+- **WHEN** the fixture's three `ledgerMark` trees are compared with those of 0.23.0
 - **THEN** the two calls without `line` differ only in the bent line's stroke, `#E04E17` then `#0019A8`, and the one with `line` is deep-equal
 
 ### Requirement: Message arrow calls of 0.3.1 unchanged

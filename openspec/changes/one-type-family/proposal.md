@@ -18,7 +18,7 @@ families that look almost the same: a Source diagram under IBM Plex text.
 - **A flow diagram measures IBM Plex.** Its boxes and line breaks follow the new widths; its rules and limits stay.
 - **The videos need no name mapping.** `@remotion/google-fonts` registers IBM Plex under the name the tokens use. The
   circuit board and the pieces draw in the loaded face as they are, which is what SW-402 asked for, so `withSansFamily` leaves.
-- **The share image example gets room.** In `og-headline` the title now reaches a trace; the trace moves, the title does not.
+- **The share image example gets room.** In `og-headline` the title now touches a trace; the trace moves at least 24 units clear, the title does not.
 
 ## Capabilities
 
@@ -50,7 +50,9 @@ none
 - **Security:** the five files come from IBM's release tags and their SHA-256 sums are pinned and tested. No new dependency.
 - **Logs and observability:** n/a: the messages are the existing ones.
 - **Compatibility:** breaking. An image already written carries its own letters and does not change. A site that draws text
-  with the font files of this package loses the Source files: "Upgrading to 0.24.0" says to change the fonts and the covers together.
+  with the font files of this package loses the Source files, so "Upgrading to 0.24.0" has a mandatory step for it: in one
+  change, its list of families, its default family and its covers move to IBM Plex, or it keeps its own copy of the Source
+  files until they do (ADR 0022). Without it, a share image is written without its words.
 
 ## Open questions
 
@@ -60,5 +62,5 @@ none. What ADR 0022 left to this change is decided in `design.md` (D1 to D5); th
 
 - `README.md` (type, fonts, titles, the upgrade table), `AGENTS.md` if it names a face, `docs/architecture.md`,
   `docs/circuit-board.md`, `docs/roadmap.md` (13r, 13s), `test/fixtures/covers/README.md`, `NOTICE`, `fonts/OFL.txt`.
-- `docs/adr/`: the status of ADR 0022, and the notes of ADR 0008 and ADR 0014 that point to it.
+- `docs/adr/`: the index (`README.md`, rows 0008 and 0022), the status of ADR 0022, and the notes of ADR 0008 and ADR 0014 that point to it.
 - Vault, after the merge: `10-personal/projects/signwright/` (`_index.md`, `changelog.md`, `roadmap.md`).

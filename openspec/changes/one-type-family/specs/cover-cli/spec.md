@@ -58,7 +58,7 @@ Every format that takes `pieces` but `icon` (cover, banner, linkedin-card, og, s
 
 #### Scenario: Title on a diagram
 - **WHEN** a `diagram` spec holds one `headline` with `lines: ["States"]`
-- **THEN** the command writes the diagram, its `headline` group has no ancestor carrying a `stroke` attribute, and its `<style>` holds a `IBM Plex Serif` face at `100 900`
+- **THEN** the command writes the diagram, its `headline` group has no ancestor carrying a `stroke` attribute, and its `<style>` holds an `IBM Plex Serif` face at `100 900`
 
 #### Scenario: Headline from text tables
 - **WHEN** an `og` spec has `text` tables `en` and `pt`, each with `slogan` as an array of three lines, and one `headline` with `lines: "@slogan"`, built with `--lang pt`

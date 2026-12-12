@@ -8,7 +8,8 @@ The family, its sizes and the five faces are ADR 0022's. This page holds what it
 no longer have. A consumer that reads it in TypeScript fails its type check, which is better than a title that gets
 lighter with nobody looking. The CSS variable goes in silence, so the README names it. Its users in `src/pieces` (`stamp`,
 `questionToken`, the `question` row of `sheet`, the number of `milestonePin`, the tags of `altFrame`) and in
-`src/brand/components.tsx` take `font.weightBold`.
+`src/brand/components.tsx` and `flow-components.tsx` take `font.weightBold`. The literal 900 that ADR 0022 names in
+`src/brand/circuit/chrome.tsx` left with SW-416.
 
 **D2. Two ranges for the Sans: `100 549` and `550 900`,** as the Mono has. A spec, or a page, that still says 800 or 900
 gets the Bold and not a false bold made by the browser.
@@ -31,12 +32,15 @@ takes two rows; in English it still fits. The other way out was a higher limit, 
 12 px when the page shows the drawing at 800 (ADR 0020).
 
 **D5. The pinned calls change their type by a script, and nothing else.** The old drawing code is gone, so the freeze
-scripts cannot write them again. The script replaces three values, and the comparison with commit `6917818` proves it.
+scripts cannot write them again. A one-off command, in task 2.3, replaces three values in the fixtures of commit
+`6917818` and proves it. The header of `test/pieces/frozen.test.ts` says so, since the freeze scripts say never to edit a
+fixture by hand.
 
 ## What was tried
 
 In a copy outside the repository, with the five faces, the new stacks and the new width table: every example and the
-catalogue sheet are written with no refusal. In the catalogue (106 texts) and the eight written covers, banners and
-diagrams measured, no word has under 4 units of room in its shape. `(resetTimeout)`, in `circuit-breaker-states`, ends
+catalogue sheet are written with no refusal. In the catalogue (106 texts) and the seven covers, banners and
+state diagrams measured, no word has under 4 units of room in its shape. Against the lines near them, one word collides:
+"problem", in `og-headline`, goes 1.8 over a trace that was 36.6 away. `(resetTimeout)`, in `circuit-breaker-states`, ends
 5.8 from the edge of the image, as it did (5.7). The mono of both families is 600 wide per letter, so nothing in the
 circuit board moves.

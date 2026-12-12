@@ -19,8 +19,12 @@ When the wide drawing is wider than `bodyDiagram.flow.wideMax` (933), the comman
 - **THEN** `order-created-` and `inventory` are two rows of one name, `order-created-payment` is one row, and the frame is at most 933 wide
 
 #### Scenario: A drawing that already fits
-- **WHEN** the `orders-api-delivery` fixture is drawn wide in en, and in pt, whose words are wider
-- **THEN** in en every name is in one row; in pt only `release/X.Y.Z` breaks, after the slash, and the frame is at most 933 wide
+- **WHEN** the `orders-api-delivery` fixture is drawn wide in en
+- **THEN** every name is in one row
+
+#### Scenario: One name over the limit
+- **WHEN** the same fixture is drawn wide in pt, whose words are wider
+- **THEN** only `release/X.Y.Z` breaks, after the slash, and the frame is at most 933 wide
 
 #### Scenario: Too many columns
 - **WHEN** a spec has eight columns, each with a name of 13 letters that cannot break
