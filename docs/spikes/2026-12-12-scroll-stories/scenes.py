@@ -66,7 +66,7 @@ def timeout(theme):
     sc.add(at(cx, 376, module(t, "tenavu-logger", on=True)), {8, 9})
     sc.add(at(110, y, d.p_plug(t)))
     e.port_states(sc, 836, y, None, {"fail": {3}}, {"fail": range(3, 10)})
-    sc.add(at(836, 300, e.coin(t) + path("M0,0 L13,9", t["line"], 5)), {3})
+    sc.add(at(836, 318, e.coin(t) + path("M0,0 L13,9", t["line"], 5)), {3})
     sc.add(text(cx, 112, "orders", t["text"], 28) + text(104, y + 84, "Cliente", t["text"], 24) + text(838, y + 84, "Pagamentos", t["text"], 24))
     sc.add(at(142, 360, doc(["504", "Upstream timeout", "id 3f6c2a1e"], 236, "fail")), {7, 8, 9})
     sc.add(at(812, 440, doc(["1 evento: error", "HTTP:TIMEOUT", "id 3f6c2a1e"], 230)), {9})
