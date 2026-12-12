@@ -16,6 +16,7 @@ import { CATEGORY_ICON_SIZE } from "./category-icon.ts";
 import { LINK_ICON_SIZE } from "./link-icons.ts";
 import { BRANDS, SIGNS, symbol, type Brand, type ProductBrand, type Sign } from "./symbol.ts";
 import { el, g, r2, type SvgNode, type SvgTag } from "./node.ts";
+import { onGrid, STEP_MESSAGE } from "./trace-steps.ts";
 import { UI_ICON_SIZE } from "./ui-icons.ts";
 import { describe, isPlainObject, SAFE_ID } from "./spec-values.ts";
 import { flowProblems, flowTree, type FlowLayoutName, type FlowSpec } from "./flow/index.ts";
@@ -388,19 +389,12 @@ const checkRings = (spec: Record<string, unknown>, out: Problem[]): void => {
 
 const MAX_TRACES = 60;
 const MAX_POINTS = 40;
-/** How far a step may be from straight or 45 degrees, a pin's place having two decimals; the rest is the rounding of a subtraction. */
-const STEP_SLACK = 0.01 + 1e-9;
 const isCoordinate = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= MAX_SIZE;
 const isPoint = (value: unknown): value is [number, number] => Array.isArray(value) && value.length === 2 && value.every(isCoordinate);
-const onGrid = ([x0, y0]: [number, number], [x1, y1]: [number, number]): boolean => {
-  const dx = Math.abs(x1 - x0);
-  const dy = Math.abs(y1 - y0);
-  return Math.max(dx, dy) > STEP_SLACK && (dx <= STEP_SLACK || dy <= STEP_SLACK || Math.abs(dx - dy) <= STEP_SLACK);
-};
 
 /** The traces of a spec (spec cover-cli, "Trace keys"). */
 const checkTraces = (traces: unknown, out: Problem[]): void => {
-  if (!Array.isArray(traces) || traces.length < 1 || traces.length > MAX_TRACES) return void out.push({ path: "traces", message: `expected 1 to ${MAX_TRACES} traces` });
+  if (!Array.isArray(traces) || traces.length > MAX_TRACES) return void out.push({ path: "traces", message: `expected 0 to ${MAX_TRACES} traces` });
   traces.forEach((trace: unknown, index) => {
     const at = `traces[${index}]`;
     if (!isPlainObject(trace)) return void out.push({ path: at, message: "expected an object with points and an optional pad" });
@@ -413,7 +407,7 @@ const checkTraces = (traces: unknown, out: Problem[]): void => {
     if (!Array.isArray(points) || points.length < 2 || points.length > MAX_POINTS) return void out.push({ path: `${at}.points`, message: `expected 2 to ${MAX_POINTS} points` });
     points.forEach((point: unknown, i) => {
       if (!isPoint(point)) out.push({ path: `${at}.points[${i}]`, message: `expected [x, y], two numbers from -${MAX_SIZE} to ${MAX_SIZE}` });
-      else if (i > 0 && isPoint(points[i - 1]) && !onGrid(points[i - 1], point)) out.push({ path: `${at}.points[${i}]`, message: "a trace runs straight or at 45 degrees from the point before" });
+      else if (i > 0 && isPoint(points[i - 1]) && !onGrid(points[i - 1], point)) out.push({ path: `${at}.points[${i}]`, message: STEP_MESSAGE });
     });
   });
 };

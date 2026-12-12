@@ -32,6 +32,18 @@ const COLUMNS = 6;
 /** Several drawings of one piece in a cell. */
 const merge = (...parts: Drawn[]): Drawn => ({ body: parts.flatMap((part) => part.body), text: parts.flatMap((part) => part.text) });
 
+/** Drawings around 0, 0 at `scale`, in the middle of the cell at (x, y). The words sit in the group, over the shapes. */
+const shrunk = (x: number, y: number, scale: number, ...parts: Drawn[]): Drawn => {
+  const { body, text } = merge(...parts);
+  return { body: [g({ transform: `translate(${x + 120} ${y + 106}) scale(${scale})` }, ...body, ...text)], text: [] };
+};
+/** A plug or a port without its cable, which would cross the other cells: `depth` groups down, the first two nodes. */
+const body = ({ body: nodes, text }: Drawn, depth: 0 | 1): Drawn => {
+  if (depth === 0) return { body: nodes.slice(2), text };
+  const [group] = nodes;
+  return { body: [{ ...group, children: group.children.slice(2) }], text };
+};
+
 type Library = typeof Library;
 
 /** The library with every piece that takes `surface` drawing on `surface` (light: the library itself). */
@@ -140,6 +152,18 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
   keyboard: (x, y) => P.keyboard({ x: x + 45, y: y + 100 }),
   // The five signs at the default radius, and one larger (change colour-roles, task 2.1).
   stateSign: (x, y) => merge(...STATE_SIGN_KINDS.map((kind, i) => P.stateSign({ kind, cx: x + 36 + i * 42, cy: y + 70 })), P.stateSign({ kind: "blocked", cx: x + 120, cy: y + 150, r: 36 })),
+  // The board parts are as large as a cover needs: each is drawn at its size in a cover and shown smaller (change board-covers).
+  boardChip: (x, y) => shrunk(x, y, 0.6, P.boardChip({ cx: 0, cy: 0, width: 250, height: 234, symbol: "flask" })),
+  boardTrace: (x, y) => shrunk(x, y, 0.6, P.boardTrace({ points: [[-170, 60], [-60, 60], [60, -60], [170, -60]] })),
+  boardPad: (x, y) => shrunk(x, y, 0.6, P.boardPad({ cx: -120, cy: 0, text: "1" }), P.boardPad({ cx: 0, cy: 0, state: "healthy" }), P.boardPad({ cx: 120, cy: 0, text: "O", state: "transitional" })),
+  boardDoor: (x, y) => shrunk(x, y, 0.6, P.boardDoor({ x: -60, top: -150, bottom: 150, gaps: [0] }), P.boardDoor({ x: 60, top: -150, bottom: 150 })),
+  boardSwitch: (x, y) => shrunk(x, y, 0.42, P.boardSwitch({ x: -180, y: 80 })),
+  boardCard: (x, y) => shrunk(x, y, 0.6, P.boardCard({ cx: 0, cy: -70 }), P.boardCard({ cx: 0, cy: 70, text: "400", state: "blocked" })),
+  boardPlug: (x, y) => shrunk(x, y, 0.6, body(P.boardPlug({ cx: 20, cy: 0 }), 1)),
+  boardPort: (x, y) => shrunk(x, y, 0.6, body(P.boardPort({ cx: 0, cy: 0 }), 0)),
+  boardSocket: (x, y) => shrunk(x, y, 0.6, P.boardSocket({ cx: 0, cy: 0, width: 110, height: 56 })),
+  boardStick: (x, y) => shrunk(x, y, 0.32, P.boardStick({ cx: 0, cy: 0, cells: [{ kind: "letter", text: "S" }, { kind: "letter", text: "O", state: "transitional" }, { kind: "message" }, { kind: "gap", text: "?" }, { kind: "empty" }] })),
+  boardMemory: (x, y) => shrunk(x, y, 0.34, P.boardMemory({ cx: 0, cy: 0, cells: ["1", "0", "0"] })),
 });
 
 /** The light sheet's samples. */

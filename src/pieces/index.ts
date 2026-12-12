@@ -20,3 +20,4 @@ export { BRAND_NOTATION_ICON_NAMES, type BrandNotationIconName, type BrandNotati
 export { CATEGORY_ICON_NAMES, type CategoryIconName, type CategoryIconParams } from "./category-icon.ts";
 export { type QuestionTokenParams } from "./question-token.ts";
 export { STATE_SIGN_KINDS, type StateSignKind, type StateSignParams } from "./state-sign.ts";
+export { BOARD_SYMBOL_NAMES, type BoardSymbolName } from "./board-symbols.ts";

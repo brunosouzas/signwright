@@ -238,8 +238,8 @@ describe("Cover spec format", () => {
     const lines = await problems({ ...minimal(), background: "pink", pieces: [{ piece: "rocket" }] });
     expect(lines).toHaveLength(2);
     expect(lines[0]).toBe('background: expected one of aiLilac, aiSky, deliveryMint, deliveryOlive, integrationClay, integrationSand, neutral, neutralDark, personalRose, trackAi, trackDelivery, trackIntegration, trackPersonal, found "pink"');
-    expect(lines[1]).toMatch(/^pieces\[0\]\.piece: unknown piece "rocket" \(expected one of pill, rings, sheet, .*, eipIcon, lineBadge, .*, ledgerMark, renewalRing, suggestedHalo, licenceMark, zone, uiIcon, linkIcon, diagramBox, decisionNode, storeNode, queueNode, exchangeNode, taggedContainer, lifeline, phaseBand, altFrame, edgeLabel, stateStart, emote, bankObject, symbol, brandNotationIcon, categoryIcon, headline, questionToken, keyboard, stateSign\)$/);
-    expect(lines[1].split("expected one of ")[1].replace(/\)$/, "").split(", ")).toHaveLength(61);
+    expect(lines[1]).toMatch(/^pieces\[0\]\.piece: unknown piece "rocket" \(expected one of pill, rings, sheet, .*, eipIcon, lineBadge, .*, ledgerMark, renewalRing, suggestedHalo, licenceMark, zone, uiIcon, linkIcon, diagramBox, decisionNode, storeNode, queueNode, exchangeNode, taggedContainer, lifeline, phaseBand, altFrame, edgeLabel, stateStart, emote, bankObject, symbol, brandNotationIcon, categoryIcon, headline, questionToken, keyboard, stateSign, boardChip, .*, boardMemory\)$/);
+    expect(lines[1].split("expected one of ")[1].replace(/\)$/, "").split(", ")).toHaveLength(72);
   });
 
   test("Unsafe id", async () => {
@@ -590,8 +590,8 @@ describe("Emote on a cover", () => {
     });
     expect(await ws.run("spec.json", "--out", "cast.svg")).toBe(1);
     expect(ws.err[0]).toMatch(/^pieces\[0\]\.piece: unknown piece "mascot"/);
-    expect(ws.err[0].split(", ")).toHaveLength(61);
-    expect(ws.err[0]).toMatch(/, headline, questionToken, keyboard, stateSign\)$/);
+    expect(ws.err[0].split(", ")).toHaveLength(72);
+    expect(ws.err[0]).toMatch(/, headline, questionToken, keyboard, stateSign, boardChip, .*, boardMemory\)$/);
     expect(ws.err[1]).toMatch(/^pieces\[1\]\.kind: expected one of idea, doubt, problem, worked, refused, pressure, liked, waiting, found "zzz"$/);
     expect(readdirSync(ws.root)).toEqual(["spec.json"]);
   });
@@ -886,8 +886,8 @@ describe("Question token and keyboard in a spec", () => {
     const ws = workspace();
     ws.write("spec.json", { ...minimal(), pieces: [{ piece: "mira", x: 100, y: 300 }] });
     expect(await ws.run("spec.json", "--out", "cast.svg")).toBe(1);
-    expect(ws.err[0]).toMatch(/^pieces\[0\]\.piece: unknown piece "mira" \(expected one of pill, .*, stateSign\)$/);
-    expect(ws.err[0].split(", ")).toHaveLength(61);
+    expect(ws.err[0]).toMatch(/^pieces\[0\]\.piece: unknown piece "mira" \(expected one of pill, .*, boardMemory\)$/);
+    expect(ws.err[0].split(", ")).toHaveLength(72);
     expect(readdirSync(ws.root)).toEqual(["spec.json"]);
   });
 });

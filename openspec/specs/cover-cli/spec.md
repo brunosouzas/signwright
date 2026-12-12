@@ -55,7 +55,7 @@ A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (
 
 #### Scenario: Unknown background and piece
 - **WHEN** a spec has `background: "pink"` and a piece `{ "piece": "rocket" }`
-- **THEN** both are reported, `background` before `pieces[0].piece`, the second listing the 61 piece names, the last `stateSign`
+- **THEN** both are reported, `background` before `pieces[0].piece`, the second listing the 72 piece names, the last `boardMemory`
 
 #### Scenario: Unsafe id
 - **WHEN** `id` is `../sdd` or `SDD`
@@ -502,7 +502,7 @@ A cover, banner or diagram spec SHALL accept `emote` in `pieces` like any other 
 
 #### Scenario: Mascot refused
 - **WHEN** a cover spec has `{ "piece": "mascot", "who": "dev", "x": 0, "y": 0 }` and `{ "piece": "emote", "kind": "zzz", "x": 0, "y": 0 }`
-- **THEN** both are reported, `pieces[0].piece` ("unknown piece \"mascot\"", listing the 61 piece names, the last `stateSign`) before `pieces[1].kind`, the command exits 1 and writes nothing
+- **THEN** both are reported, `pieces[0].piece` ("unknown piece \"mascot\"", listing the 72 piece names, the last `boardMemory`) before `pieces[1].kind`, the command exits 1 and writes nothing
 
 ### Requirement: Only track and neutral cover backgrounds
 `coverBackground` SHALL hold the pairs of design-tokens "Measured cover backgrounds": the four track defaults, their seven tones, `neutral` and `neutralDark`. All but `neutralDark` are usable by a cover, banner, LinkedIn card, LinkedIn banner, og or social spec (and an avatar); `neutralDark` only by a banner without `signature`. The 21 entries measured before 0.6.0 stay removed.
@@ -765,7 +765,7 @@ Every format that takes `pieces` but `icon` SHALL accept `questionToken` and `ke
 
 #### Scenario: A character in a spec
 - **WHEN** a cover spec holds `{ "piece": "mira", "x": 100, "y": 300 }`
-- **THEN** `pieces[0].piece` is reported as `unknown piece "mira"`, listing the 61 piece names, the command exits 1 and writes nothing
+- **THEN** `pieces[0].piece` is reported as `unknown piece "mira"`, listing the 72 piece names, the command exits 1 and writes nothing
 
 ### Requirement: Traces behind a mark
 A `cover`, `banner`, `linkedin-card`, `og`, `linkedin-banner` or `social` spec SHALL take `traces` in place of `rings`: the copper of a board, drawn in the rings' layer and clipped like them. Each trace is a line through its `points`, in the background's ring colour at `cover.traceWidth`, with round caps and joins. With `pad: true` it ends in a circle of `cover.tracePadRadius` at its last point, stroked like the line and filled with the background. Pads are drawn after every line.
@@ -794,11 +794,15 @@ A spec of those formats SHALL have `rings` or `traces`, not both: with both, `tr
 - **THEN** each run reports `traces` as "not used by the <format> format" and writes nothing
 
 ### Requirement: Trace keys
-`traces` SHALL be an array of 1 to 60 objects with `points`, 2 to 40 pairs of numbers within ±10000, and an optional boolean `pad`. Each step between two points is horizontal, vertical or at 45°, within 0.01, and has a length. Every problem is reported at its JSON path, and a `color` as "unknown parameter: the trace colour comes from the background".
+`traces` SHALL be an array of 0 to 60 objects with `points`, 2 to 40 pairs of numbers within ±10000, and an optional boolean `pad`. Each step between two points is horizontal, vertical or at 45°, within 0.01, and has a length. An empty array draws the background alone. Every problem is reported at its JSON path, and a `color` as "unknown parameter: the trace colour comes from the background".
+
+#### Scenario: Plain ground
+- **WHEN** a cover spec has `traces: []`
+- **THEN** the frame holds the background's fill and no ring, line or pad under the pieces
 
 #### Scenario: Traces that are not traces
-- **WHEN** a cover spec has `traces: []`, then `traces: [1, { "points": [[0, 0]] }, { "points": [[0, 0], [1, "a"]], "pad": 1, "color": "color.ink", "width": 3 }]`
-- **THEN** the first run reports `traces` as "expected 1 to 60 traces", and the second reports `traces[0]` as "expected an object with points and an optional pad", `traces[1].points` as "expected 2 to 40 points", `traces[2].color`, `traces[2].pad` as "expected true or false", `traces[2].points[1]` as "expected [x, y], two numbers from -10000 to 10000" and `traces[2].width` as "unknown parameter (expected points, pad)"
+- **WHEN** a cover spec has `traces: {}`, then `traces: [1, { "points": [[0, 0]] }, { "points": [[0, 0], [1, "a"]], "pad": 1, "color": "color.ink", "width": 3 }]`
+- **THEN** the first run reports `traces` as "expected 0 to 60 traces", and the second reports `traces[0]` as "expected an object with points and an optional pad", `traces[1].points` as "expected 2 to 40 points", `traces[2].color`, `traces[2].pad` as "expected true or false", `traces[2].points[1]` as "expected [x, y], two numbers from -10000 to 10000" and `traces[2].width` as "unknown parameter (expected points, pad)"
 
 #### Scenario: A pin rounded to two decimals
 - **WHEN** a trace has `points` `[[100, 0], [100.01, 100]]`, then `[[100, 0], [100.02, 100]]`
@@ -814,3 +818,18 @@ A spec of those formats SHALL have `rings` or `traces`, not both: with both, `tr
 #### Scenario: A trace at every pin
 - **WHEN** the test reads the two specs
 - **THEN** neither has `rings`, and the first points of the first twelve traces are the twelve pin ends of the chip at the symbol's `x`, `y` and `scale`, within 0.01
+
+### Requirement: Covers on the board
+The repository SHALL hold three board covers as examples, each with its golden: `board-circuit-breaker` and `board-solid`, with one part on a plain ground, and `board-orders-api`, with a chip on its copper.
+
+#### Scenario: Board goldens
+- **WHEN** the test builds the three specs
+- **THEN** each output is byte for byte its golden
+
+#### Scenario: Copper at every pin
+- **WHEN** the test reads `board-orders-api`
+- **THEN** it has one trace for each of the chip's 18 pins, starting at the pin's end, within 0.01
+
+#### Scenario: A board part with a wrong parameter
+- **WHEN** a cover spec has a `boardChip` with a word and a symbol and a `boardTrace` with a bend off the grid
+- **THEN** `pieces[0].symbol` and `pieces[1].points[2]` are reported, the command exits 1 and writes nothing

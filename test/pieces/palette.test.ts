@@ -7,7 +7,7 @@
 // decorative colour through another path with the same value would still pass,
 // which is what the reader sees.
 import { describe, expect, test } from "vitest";
-import { BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, MARK_FORMS, STATE_SIGN_KINDS } from "../../src/pieces/index";
+import { BOARD_SYMBOL_NAMES, BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, MARK_FORMS, STATE_SIGN_KINDS } from "../../src/pieces/index";
 import * as P from "../../src/pieces/library";
 import type { Drawn, SvgNode } from "../../src/pieces/node";
 import { BRANDS, SIGNS } from "../../src/pieces/symbol";
@@ -75,6 +75,15 @@ const STATE_PARTS: Record<string, readonly StatePart[]> = {
   "brandNotationIcon:deadLetterChannel": [{ part: "dead letter (blocked)", within: "0", attr: "fill", values: BLOCKED_LINE }, { part: "dead letter (blocked)", within: "0", attr: "stroke", values: BLOCKED_LINE }],
   "messageArrow:failFast": [{ part: "line (blocked)", at: "0", attr: "stroke", values: BLOCKED_LINE }, { part: "head (blocked)", at: "1", attr: "fill", values: BLOCKED_LINE }, { part: "head's outline (blocked)", at: "1", attr: "stroke", values: BLOCKED_LINE }],
   "messageArrow:failure": [{ part: "line (failure)", at: "0", attr: "stroke", values: [S.failure] }, { part: "head (failure)", at: "1", attr: "fill", values: [S.failure] }, { part: "head's outline (failure)", at: "1", attr: "stroke", values: [S.failure] }],
+  // A state on a board part of a cover: the fill of the part that holds it (change board-covers).
+  boardSwitch: [{ part: "bar (blocked)", at: "1", attr: "stroke", values: [S.blocked] }, { part: "contact (blocked)", at: "2", attr: "fill", values: [S.blocked] }],
+  "boardTrace:state": [{ part: "line (blocked)", at: "0", attr: "stroke", values: [S.blocked] }],
+  "boardPad:state": [{ part: "pad (done)", at: "0", attr: "fill", values: [S.healthy] }],
+  "boardCard:state": [{ part: "card (blocked)", at: "0", attr: "fill", values: [S.blocked] }],
+  "boardStick:state": [{ part: "cell (transitional)", at: "2", attr: "fill", values: [S.transitional] }],
+  "boardChip:breaker": [{ part: "bar (blocked)", at: "3/2", attr: "stroke", values: [S.blocked] }, { part: "contact (blocked)", at: "3/3", attr: "fill", values: [S.blocked] }],
+  "boardChip:calls": [...[0, 2, 4, 6, 8].map((i) => ({ part: `call ${i / 2 + 1} (failure)`, at: `3/${i}`, attr: "fill" as const, values: [S.failure] })), { part: "call 6 (blocked)", at: "3/10", attr: "fill", values: [S.blocked] }],
+  "boardChip:pipeline": [{ part: "last stage (done)", at: "3/3", attr: "fill", values: [S.healthy] }],
   // The published EIP notation ("Icon colours"), alone or on a name tag: anywhere in the icon.
   eipIcon: [{ part: "icon", within: "0", attr: "fill", values: EIP_STATES }, { part: "icon's signal line", within: "0", attr: "stroke", values: [S.healthy] }],
   nameTag: [{ part: "icon", within: "1/2", attr: "fill", values: EIP_STATES }, { part: "icon's signal line", within: "1/2", attr: "stroke", values: [S.healthy] }],
@@ -142,6 +151,11 @@ const STATE_CALLS: Partial<Record<P.PieceName, { label: string; params: Record<s
   // A queue with words, for the same reason (change flat-eip-icons-and-empty-queue, task 2.4).
   queueNode: [{ label: "queueNode:words", params: { text: ["a"] } }],
   messageArrow: ["reply", "failure", "failFast"].map((kind) => ({ label: `messageArrow:${kind}`, params: { kind } })),
+  boardChip: BOARD_SYMBOL_NAMES.map((symbol) => ({ label: `boardChip:${symbol}`, params: { symbol } })),
+  boardTrace: [{ label: "boardTrace:state", params: { state: "blocked" } }],
+  boardPad: [{ label: "boardPad:state", params: { state: "healthy" } }],
+  boardCard: [{ label: "boardCard:state", params: { state: "blocked" } }],
+  boardStick: [{ label: "boardStick:state", params: { cells: [{ kind: "letter", text: "O", state: "transitional" }, { kind: "empty" }, { kind: "gap", text: "?" }, { kind: "message" }, { kind: "message" }] } }],
   brandNotationIcon: BRAND_NOTATION_ICON_NAMES.map((name) => ({ label: `brandNotationIcon:${name}`, params: { name } })),
 };
 

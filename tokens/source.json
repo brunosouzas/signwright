@@ -239,6 +239,16 @@
       "$type": "dimension",
       "$description": "Pad at the end of a trace."
     },
+    "boardOutline": {
+      "$value": 10,
+      "$type": "dimension",
+      "$description": "The one outline of every board part on a cover, whatever its size (ADR 0025)."
+    },
+    "boardTrace": {
+      "$value": 22,
+      "$type": "dimension",
+      "$description": "A trace between board parts on a cover."
+    },
     "signatureMargin": {
       "$value": 24,
       "$type": "dimension"

@@ -87,6 +87,8 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "cover.ringRadius": "dimension",
   "cover.traceWidth": "dimension",
   "cover.tracePadRadius": "dimension",
+  "cover.boardOutline": "dimension",
+  "cover.boardTrace": "dimension",
   "cover.labelWeight": "fontWeight",
   "surface.light.background": "color",
   "surface.light.text": "color",

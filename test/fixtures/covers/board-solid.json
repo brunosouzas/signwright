@@ -1,0 +1,38 @@
+{
+  "id": "board-solid",
+  "title": "The five SOLID letters on a memory stick",
+  "description": "Illustration. A memory stick with five cells, one letter in each: S, O, L, I and D. The O is yellow, with the half-filled sign of something in transition.",
+  "background": "integrationClay",
+  "traces": [],
+  "pieces": [
+    {
+      "piece": "boardStick",
+      "cx": 400,
+      "cy": 210,
+      "cells": [
+        {
+          "kind": "letter",
+          "text": "S"
+        },
+        {
+          "kind": "letter",
+          "text": "O",
+          "state": "transitional"
+        },
+        {
+          "kind": "letter",
+          "text": "L"
+        },
+        {
+          "kind": "letter",
+          "text": "I"
+        },
+        {
+          "kind": "letter",
+          "text": "D"
+        }
+      ]
+    }
+  ],
+  "signature": true
+}

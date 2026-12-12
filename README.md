@@ -139,7 +139,7 @@ The stage a video scene is drawn on is in the `scene.*` tokens (0.12.0), in comp
 - `toSvg(node)` writes a tree as SVG text; `toReact(node)` turns the same tree into React elements. Both describe the same elements, attributes and text, which the tests check.
 - `pose(node, { x, y, tilt, squash, hop, scale, shake, opacity })` animates any piece around its base point; a scene recomputes the numbers every frame.
 - Every colour parameter is a token path (`"color.state.healthy"`, `"color.ink"`), never a hex value, except the three data fills of the map pieces below. Each piece checks its parameters before drawing and names the first wrong one. Positions and points take any finite number, because a map has no edge; sizes stay within 10000. A drawing that would hold a non-finite number throws `<piece>: the drawing overflows`.
-- The 61 pieces, with their anchors, parameters and defaults, are listed in [design §4](openspec/changes/archive/2026-10-23-illustration-pieces/design.md) (the 26 cover pieces), in [design §3](openspec/changes/archive/2026-10-23-metro-and-diagram-pieces/design.md) of `metro-and-diagram-pieces` (the nine map and diagram pieces) and in [design §3, §5 and §6](openspec/changes/archive/2026-10-23-stackledger-map-and-link-pieces/design.md) of `stackledger-map-and-link-pieces` (the six markers, zones and icons) and in [design §3 to §5](openspec/changes/archive/2026-10-23-body-diagram-pieces/design.md) of `body-diagram-pieces` (the ten body diagram pieces), plus `stateStart` ([design §4](openspec/changes/archive/2026-10-24-designer-formats/design.md) of `designer-formats`), `headline`, `questionToken`, `keyboard` and `stateSign` (below); the rules are in [`openspec/specs/illustration-pieces/`](openspec/specs/illustration-pieces/spec.md). `npm run pieces:sheet -- --out <file.svg>` draws them all, and `--surface dark` draws every piece that takes `surface` on the dark surface.
+- The 72 pieces, with their anchors, parameters and defaults, are listed in [design §4](openspec/changes/archive/2026-10-23-illustration-pieces/design.md) (the 26 cover pieces), in [design §3](openspec/changes/archive/2026-10-23-metro-and-diagram-pieces/design.md) of `metro-and-diagram-pieces` (the nine map and diagram pieces) and in [design §3, §5 and §6](openspec/changes/archive/2026-10-23-stackledger-map-and-link-pieces/design.md) of `stackledger-map-and-link-pieces` (the six markers, zones and icons) and in [design §3 to §5](openspec/changes/archive/2026-10-23-body-diagram-pieces/design.md) of `body-diagram-pieces` (the ten body diagram pieces), plus `stateStart` ([design §4](openspec/changes/archive/2026-10-24-designer-formats/design.md) of `designer-formats`), `headline`, `questionToken`, `keyboard` and `stateSign` (below); the rules are in [`openspec/specs/illustration-pieces/`](openspec/specs/illustration-pieces/spec.md). `npm run pieces:sheet -- --out <file.svg>` draws them all, and `--surface dark` draws every piece that takes `surface` on the dark surface.
 
 ### The signs of a state
 
@@ -236,10 +236,52 @@ A cover is a JSON spec kept with its article, outside this repository: drafts ar
   | no track | `neutral` | cream (unchanged) | `#F6F3EC` | `#D8D6D0` |
 
 - `pieces` are drawn in order; their words go on top.
-- `traces` takes the place of `rings` behind a Part, in a cover, banner, LinkedIn card, og, social or `linkedin-banner` spec: the copper of a board, so a chip stands on a circuit and not on radio waves. Each is `{ "points": [[x, y], …], "pad": true }`, 1 to 60 of them with 2 to 40 points; a step runs straight or at 45 degrees, and `pad` ends the line in a pad. The colour is the background's ring colour, the line `cover.traceWidth` (5) and the pad `cover.tracePadRadius` (8). Start one at the end of each pin of the chip: in the mark's 32-unit box the pins end at 1 and 31, at 10.1, 16 and 21.9 along each side, so the middle pin on the right ends at `x + scale × 31`, `y + scale × 16`. The plug and the memory stick have no pins: start at their contact edge (y 2 of the plug, y 26 of the stick). Keep the lines off the title and the pieces. A cover without a Part keeps its rings. `test/fixtures/covers/og-headline.json` is an example.
+- `traces` takes the place of `rings` behind a Part, in a cover, banner, LinkedIn card, og, social or `linkedin-banner` spec: the copper of a board, so a chip stands on a circuit and not on radio waves. Each is `{ "points": [[x, y], …], "pad": true }`, up to 60 of them with 2 to 40 points; a step runs straight or at 45 degrees, and `pad` ends the line in a pad. The colour is the background's ring colour, the line `cover.traceWidth` (5) and the pad `cover.tracePadRadius` (8). Start one at the end of each pin of the chip: in the mark's 32-unit box the pins end at 1 and 31, at 10.1, 16 and 21.9 along each side, so the middle pin on the right ends at `x + scale × 31`, `y + scale × 16`. The plug and the memory stick have no pins: start at their contact edge (y 2 of the plug, y 26 of the stick). Keep the lines off the title and the pieces. `"traces": []` draws the background alone, for a [board cover](#covers-on-the-board). `test/fixtures/covers/og-headline.json` is an example.
 - The `rings` centre stays within ±10000 in a cover spec, and a piece that overflows is reported at its entry (`pieces[1]: the drawing overflows`).
 - `custom` (optional) is the cover's one free-form object, a JSON node tree limited to drawing tags and a fixed list of attributes, with no external references. An object that repeats becomes a piece instead. It is painted after every piece's shapes; `customAt: <i>` paints it before `pieces[i]` instead, so a pill can sit on top of it (words always stay on top).
 - The three published covers that proved the pieces are the test fixtures in `test/fixtures/covers/`.
+
+### Covers on the board
+
+The covers of the site are drawn with the parts of the circuit board, large and on the colour of their track ([ADR 0025](docs/adr/0025-covers-on-the-board.md)). An article takes one idea in one or two parts, on a plain ground (`"traces": []`). A project takes one chip with its symbol, on copper that runs from each pin to an edge or to a small pad.
+
+```json
+{
+  "id": "breaker",
+  "title": "An open circuit breaker on the path of a call",
+  "description": "Illustration. A thick line stops at a contact …",
+  "background": "trackIntegration",
+  "traces": [],
+  "pieces": [
+    { "piece": "boardTrace", "points": [[-20, 285], [208, 285]] },
+    { "piece": "boardTrace", "points": [[568, 285], [820, 285]] },
+    { "piece": "boardSwitch", "x": 208, "y": 285 }
+  ],
+  "signature": true
+}
+```
+
+| Piece | What it is | Parameters |
+|---|---|---|
+| `boardChip` | an application: a chip with a word or a symbol | `cx`, `cy`, `width`, `height` (from 120), `pins` (the sides that have them), `word` with `wordSize` (60), or `symbol` with `symbolSize` (160) |
+| `boardTrace` | the path of a message, 22 wide | `points`, each step straight or at 45 degrees; `state` |
+| `boardPad` | a stop on the path | `cx`, `cy`, `r` (36), `text` with `textSize`, `state` |
+| `boardDoor` | what may let a message through | `x`, `top`, `bottom`, `gaps` (the y of each opening), `gap` (92) |
+| `boardSwitch` | an open circuit breaker | `x`, `y` of its first contact; the second is `SWITCH_LENGTH` (360) to the right |
+| `boardCard` | a message | `cx`, `cy`, `height` (100), `text`, `state` |
+| `boardPlug` | who calls | `cx`, `cy`, `to` (`right`, `down`, `left`, `up`), `height` (170) |
+| `boardPort` | a system outside | `cx`, `cy`, `height` (240) |
+| `boardSocket` | an opening on another part | `cx`, `cy`, `width`, `height` |
+| `boardStick` | a queue, or five things in a row: a memory stick of 680 x 206 | `cx`, `cy`, five `cells` of `kind` `message`, `letter`, `empty` or `gap` (the missing one), with `text` (one character) and `state` |
+| `boardMemory` | a small memory of 640 x 180 | `cx`, `cy`, two or three short texts in `cells` |
+
+- Every part has the same outline, `cover.boardOutline` (10), whatever its size. Only a line inside a part is thinner.
+- A `state` (`healthy`, `transitional`, `blocked`, `failure`) fills the part and draws its sign. A `boardTrace` cannot draw one: end it in a `boardPad` of the same state.
+- Let the frame cut a part, with the pins only on the sides that show. Keep the bottom right corner free for the signature: it takes 24 units, 24 from both edges.
+- The parts are for the light grounds: on `neutralDark` their ink lines vanish.
+- The symbols are `BOARD_SYMBOL_NAMES`, a closed set of 26. A new one enters with a drawing the owner approved.
+- A project's chip is 250 x 234 at the centre. `chipPins(length)` gives the places of the pins of a side from its centre, and `CHIP_PIN` (22) how far they reach, so a trace can start at each. Copy the `traces` of `test/fixtures/covers/board-orders-api.json`.
+- `board-circuit-breaker`, `board-solid` and `board-orders-api` in `test/fixtures/covers/` are the examples. Look at a cover at 800 and at 160 wide: a list shows it that small.
 
 ### Banners
 
@@ -370,6 +412,16 @@ const github = toSvg(el("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "
 `src/pieces/eip-icons.ts` holds 34 Enterprise Integration Patterns icons as data. They are redrawn from the icons by Gregor Hohpe and Bobby Woolf ([enterpriseintegrationpatterns.com](https://www.enterpriseintegrationpatterns.com/)), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); each icon keeps that credit in its description. Like every other piece, they draw no hard offset shadow (ADR 0009): the 46 ink copies the published notation drew under its faces were removed in change `flat-eip-icons-and-empty-queue`, so `eipIcon`, `nameTag` and any cover or scene that draws an icon look flat from the next release. The tests in `test/pieces/eip-icons.test.ts` and "Every cover piece is flat" in `test/pieces/node.test.ts` apply the rule in `test/pieces/eip-shadows.ts` and find any such copy again.
 
 Two patterns have no published icon, so theirs is drawn from the pattern's sketch: `canonical-data-model` and `message-history`.
+
+## Upgrading to 0.25.0
+
+0.25.0 (SW-417, change `board-covers`, [ADR 0025](docs/adr/0025-covers-on-the-board.md)) adds the parts of the circuit board for a cover (see Covers on the board, above). Nothing is removed or renamed, and every 0.24.0 call and spec draws the same.
+
+| New or changed | What it does |
+|---|---|
+| `PIECE_NAMES` | 72 names, ending with the eleven `board…` pieces: a check of the exact list or an exhaustive `switch` over `PieceName` must add them |
+| `cover.boardOutline`, `cover.boardTrace` (`--ds-cover-board-outline`, `--ds-cover-board-trace`) | 10 and 22; a check of the exact list of `cover` tokens must add them |
+| `"traces": []` in a spec | a plain ground, with no rings; it was refused |
 
 ## Upgrading to 0.24.0
 
@@ -576,6 +628,7 @@ Project-wide decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md)
 - **One piece grammar.** No hard shadow, white bodies, colour only where it means a state, ink muted on dark; a test checks every piece. [ADR 0009](docs/adr/0009-one-piece-grammar.md)
 - **Orange is a state.** Four states, each with a fill, a text colour and a sign; the part that holds the state takes the colour; a role is told by shape. [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)
 - **A board of parts.** On the circuit board what exists is a part (a plug, a chip, a memory stick, a port) and what happens is on the trace. [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)
+- **Covers on the board.** A cover is one part of the board, as large as the frame; a project is a chip with its symbol. [ADR 0025](docs/adr/0025-covers-on-the-board.md)
 - **The scroll is the reader's.** Three behaviours play a drawing with the page's own scroll, for the pages that earn them; a story that cannot play is its final drawing and its text. [ADR 0019](docs/adr/0019-scroll-behaviours.md)
 - **Videos in their own repository.** This library keeps the pieces, the tokens, the fonts, the cover command and the motion components; the scenes live in the private repository `brunosouzas/brunosouzas-videos`, where the scene rules of ADRs 0001, 0004 and 0005 apply. [ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)
 

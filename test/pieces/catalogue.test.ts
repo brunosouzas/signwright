@@ -12,6 +12,8 @@ import { REQUIRED_ONLY } from "./required-only";
 const METRO = new Set([
   "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone",
   "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel",
+  // The sizes of a word and of a symbol need what they measure (change board-covers).
+  "boardChip", "boardPad",
 ]);
 const ink = (extra: Record<string, unknown>) => [{ ...extra, inkScale: 0.25 }, { ...extra, inkScale: 8 }];
 export const METRO_BOUNDARY: Record<string, Record<string, unknown>[]> = {
@@ -99,6 +101,16 @@ export const METRO_BOUNDARY: Record<string, Record<string, unknown>[]> = {
     { x: 0, y: 0, lines: ["a"], backdrop: true, width: 0.01, textSize: 6 },
     { x: 0, y: 0, lines: ["a", "b", "c", "d"], backdrop: true, width: 10000, textSize: 48, anchor: "end", surface: "dark" },
   ],
+  boardChip: [
+    { cx: 0, cy: 0, width: 120, height: 120, word: "a", wordSize: 16 },
+    { cx: 0, cy: 0, width: 10000, height: 10000, word: "a", wordSize: 200 },
+    { cx: 0, cy: 0, width: 120, height: 10000, symbol: "calls", symbolSize: 60 },
+    { cx: 0, cy: 0, width: 10000, height: 120, symbol: "breaker", symbolSize: 10000 },
+  ],
+  boardPad: [
+    { cx: 0, cy: 0, r: 20, text: "a", textSize: 16, state: "blocked" },
+    { cx: 0, cy: 0, r: 10000, text: "a", textSize: 200, state: "healthy" },
+  ],
 };
 
 const call = (name: P.PieceName, params: Record<string, unknown>) => (P.PIECES[name] as unknown as (p: Record<string, unknown>) => ReturnType<typeof P.pill>)(params);
@@ -116,7 +128,7 @@ const TOKEN_COLOURS = new Set(COLOUR_TOKENS.values());
 describe("Pieces of the package", () => {
   test("Every piece draws with its defaults", () => {
     expect(P.PIECE_NAMES).toEqual(Object.keys(REQUIRED_ONLY));
-    expect(P.PIECE_NAMES).toHaveLength(61);
+    expect(P.PIECE_NAMES).toHaveLength(72);
     for (const name of P.PIECE_NAMES) {
       const drawn = call(name, REQUIRED_ONLY[name]);
       // edgeLabel without a backdrop (change body-diagram-pieces) and headline (change headline-piece) draw words only.
@@ -148,8 +160,8 @@ describe("Pieces of the package", () => {
   // Change sdd-scene-pieces (AB#333), task 4.2.
   test("Question token in the catalogue", async () => {
     const root: Record<string, unknown> = await import("../../src/pieces/index");
-    expect(root.PIECE_NAMES).toHaveLength(61);
-    // The 59th of the 61 names, after headline (change marks-in-two-forms, task 2.4).
+    expect(root.PIECE_NAMES).toHaveLength(72);
+    // The 59th of the 72 names, after headline (change marks-in-two-forms, task 2.4).
     expect((root.PIECE_NAMES as string[]).indexOf("questionToken")).toBe(58);
     expect((root.PIECE_NAMES as string[])[57]).toBe("headline");
     expect((root.PIECES as Record<string, unknown>).questionToken).toBe(root.questionToken);
@@ -160,7 +172,7 @@ describe("Pieces of the package", () => {
   test("First cast gone", async () => {
     const root: Record<string, unknown> = await import("../../src/pieces/index");
     // Written out, so a reorder of the catalogue fails here.
-    expect(root.PIECE_NAMES).toEqual(["pill", "rings", "sheet", "blockArrow", "arcArrow", "rail", "checkBadge", "priceTag", "nameTag", "codePanel", "serverStack", "cloud", "stamp", "robot", "magnifier", "gear", "parcel", "road", "milestonePin", "browserWindow", "speechBubble", "steps", "folder", "book", "muleFlow", "eipIcon", "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone", "uiIcon", "linkIcon", "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel", "stateStart", "emote", "bankObject", "symbol", "brandNotationIcon", "categoryIcon", "headline", "questionToken", "keyboard", "stateSign"]);
+    expect(root.PIECE_NAMES).toEqual(["pill", "rings", "sheet", "blockArrow", "arcArrow", "rail", "checkBadge", "priceTag", "nameTag", "codePanel", "serverStack", "cloud", "stamp", "robot", "magnifier", "gear", "parcel", "road", "milestonePin", "browserWindow", "speechBubble", "steps", "folder", "book", "muleFlow", "eipIcon", "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone", "uiIcon", "linkIcon", "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel", "stateStart", "emote", "bankObject", "symbol", "brandNotationIcon", "categoryIcon", "headline", "questionToken", "keyboard", "stateSign", "boardChip", "boardTrace", "boardPad", "boardDoor", "boardSwitch", "boardCard", "boardPlug", "boardPort", "boardSocket", "boardStick", "boardMemory"]);
     for (const name of ["mira", "visor", "drone", "kiu", "sinal", "balao", "chaves"]) {
       expect(name in root, name).toBe(false);
       expect(root.PIECE_NAMES, name).not.toContain(name);

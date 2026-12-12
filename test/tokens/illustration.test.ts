@@ -123,6 +123,8 @@ describe("Required cover tokens", () => {
 
   test("Measured cover values", () => {
     expect(tokens.cover).toEqual({
+      boardOutline: 10,
+      boardTrace: 22,
       height: 420,
       labelSize: 19,
       labelWeight: 700,
@@ -135,6 +137,12 @@ describe("Required cover tokens", () => {
       traceWidth: 5,
       width: 800,
     });
+  });
+});
+
+describe("Board measures", () => {
+  test("Board measure missing", () => {
+    expect(problemsOf(sourceWith(remove("cover.boardOutline")))).toEqual(["cover.boardOutline: missing required token (type dimension)"]);
   });
 });
 

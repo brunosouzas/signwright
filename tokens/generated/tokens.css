@@ -66,6 +66,8 @@
   --ds-color-state-healthy: #3DDC84;
   --ds-color-state-transitional: #FFD25A;
   --ds-color-white: #FFFFFF;
+  --ds-cover-board-outline: 10px;
+  --ds-cover-board-trace: 22px;
   --ds-cover-height: 420px;
   --ds-cover-label-size: 19px;
   --ds-cover-label-weight: 700;

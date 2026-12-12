@@ -94,6 +94,8 @@ export const tokens = {
     "white": "#FFFFFF"
   },
   "cover": {
+    "boardOutline": 10,
+    "boardTrace": 22,
     "height": 420,
     "labelSize": 19,
     "labelWeight": 700,

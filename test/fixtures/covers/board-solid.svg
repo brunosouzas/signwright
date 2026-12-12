@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="board-solid-title board-solid-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="board-solid-title">The five SOLID letters on a memory stick</title>
+  <desc id="board-solid-desc">Illustration. A memory stick with five cells, one letter in each: S, O, L, I and D. The O is yellow, with the half-filled sign of something in transition.</desc>
+  <style>@font-face{font-family:'IBM Plex Sans';font-weight:550 900;font-style:normal;src:url(data:font/ttf;base64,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) format('truetype')}</style>
+  <defs>
+    <clipPath id="board-solid-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#E9CDBE"/>
+  <g clip-path="url(#board-solid-frame)">
+    <g fill="none" stroke="#D3B3A3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M60 127a20 20 0 0 1 20 -20h640a20 20 0 0 1 20 20V194a19 19 0 0 0 0 38V313H460v-28h-34v28H60V232a19 19 0 0 0 0 -38Z" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M94 285v12M132 285v12M170 285v12M208 285v12M246 285v12M284 285v12M322 285v12M360 285v12M398 285v12M512 285v12M550 285v12M588 285v12M626 285v12M664 285v12M702 285v12" fill="none" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="128" y="139" width="88" height="94" rx="11" stroke-width="8" fill="#FFFFFF" stroke="#121212"/>
+    <rect x="242" y="139" width="88" height="94" rx="11" stroke-width="8" fill="#FFD25A" stroke="#121212"/>
+    <g transform="translate(330 139) scale(1.8461538461538463)" stroke="none">
+      <circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2"/>
+      <path d="M0 -5.5A5.5 5.5 0 0 1 0 5.5Z" fill="#121212"/>
+      <circle r="5.5" fill="none" stroke="#121212" stroke-width="2"/>
+    </g>
+    <rect x="356" y="139" width="88" height="94" rx="11" stroke-width="8" fill="#FFFFFF" stroke="#121212"/>
+    <rect x="470" y="139" width="88" height="94" rx="11" stroke-width="8" fill="#FFFFFF" stroke="#121212"/>
+    <rect x="584" y="139" width="88" height="94" rx="11" stroke-width="8" fill="#FFFFFF" stroke="#121212"/>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="172" y="208.01" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">S</text>
+    <text x="286" y="208.01" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">O</text>
+    <text x="400" y="208.01" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">L</text>
+    <text x="514" y="208.01" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">I</text>
+    <text x="628" y="208.01" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#121212" stroke="none" text-anchor="middle">D</text>
+  </g>
+</svg>

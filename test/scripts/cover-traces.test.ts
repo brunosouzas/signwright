@@ -66,8 +66,15 @@ describe("Rings or traces", () => {
 });
 
 describe("Trace keys", () => {
+  // Change board-covers, task 3.1: a board cover has no copper and no rings.
+  test("Plain ground", async () => {
+    const svg = await svgOf(spec({ traces: [] }));
+    expect(svg).toContain('<rect width="800" height="420" fill="#F7C6A1"');
+    expect(svg).not.toMatch(/<(path|circle|line) /);
+  });
+
   test("Traces that are not traces", async () => {
-    expect(await problems(spec({ traces: [] }))).toEqual(["traces: expected 1 to 60 traces"]);
+    expect(await problems(spec({ traces: {} }))).toEqual(["traces: expected 0 to 60 traces"]);
     expect(await problems(spec({ traces: [1, { points: [[0, 0]] }, { points: [[0, 0], [1, "a"]], pad: 1, color: "color.ink", width: 3 }] }))).toEqual([
       "traces[0]: expected an object with points and an optional pad",
       "traces[1].points: expected 2 to 40 points",
@@ -78,7 +85,7 @@ describe("Trace keys", () => {
     ]);
     const line = { points: [[0, 0], [10, 0]] };
     expect(await problems(spec({ traces: Array(60).fill(line) }))).toEqual([]);
-    expect(await problems(spec({ traces: Array(61).fill(line) }))).toEqual(["traces: expected 1 to 60 traces"]);
+    expect(await problems(spec({ traces: Array(61).fill(line) }))).toEqual(["traces: expected 0 to 60 traces"]);
     expect(await problems(spec({ traces: [{ points: [[0, 0], [10001, 0]] }] }))).toEqual(["traces[0].points[1]: expected [x, y], two numbers from -10000 to 10000"]);
     const steps = (count: number) => [{ points: Array.from({ length: count }, (_, i) => [i, 0]) }];
     expect(await problems(spec({ traces: steps(40) }))).toEqual([]);
