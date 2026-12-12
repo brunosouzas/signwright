@@ -155,7 +155,7 @@ The library SHALL export 72 pieces with the parameters and defaults of their des
 - **THEN** `PIECE_NAMES` has `headline`, `questionToken`, `keyboard` and `stateSign` in a row, and ends with the eleven board parts, from `boardChip` to `boardMemory`; `mira`, `visor`, `drone`, `kiu`, `sinal`, `balao` and `chaves` are in neither; and `CAST_EXPRESSIONS`, `CAST_VIEWS`, `CAST_FACINGS` and `VISOR_FACINGS` are not exported
 
 ### Requirement: State colours only on a state
-A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `blocked`, `failure`) SHALL appear in "V2 palette of every piece" only where it means a state: `checkBadge`'s disc, a `tail` check on a `sheet`, `stamp`'s face, `serverStack`'s failing light, the emotes `problem`, `refused` and `worked`, `renewalRing`'s inner band, an owned `licenceMark`, `eipIcon` and `nameTag`'s icon, the `deadLetterChannel` icon, a `failure` or `failFast` `messageArrow`, and what "State of a board part" lists.
+A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `blocked`, `failure`) SHALL appear in "V2 palette of every piece" only where it means a state: `checkBadge`'s disc, a `tail` check on a `sheet`, `stamp`'s face, `serverStack`'s failing light, the emotes `problem`, `refused` and `worked`, `renewalRing`'s inner band, an owned `licenceMark`, `eipIcon` and `nameTag`'s icon, `deadLetterChannel`'s icon, a `failure` or `failFast` `messageArrow`, and "State of a board part".
 
 #### Scenario: State colours where they mean a state
 - **WHEN** `checkBadge`, `stamp`, `licenceMark` and `renewalRing` are drawn with their required parameters
