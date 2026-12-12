@@ -28,6 +28,8 @@ What the page does itself:
 - **Loads IBM Plex**, when the drawing has words.
 - **Describes each drawing**: `role="img"` and an `aria-label` that tells the whole story.
 - **Writes the skip link** of a pinned scene in its own language.
+- **Lets the stage stick.** No element around a story has `overflow: hidden`, `auto` or `scroll`: inside one the drawing does not stay, and nothing warns you.
+- **Keeps a fixed header out of the way.** The drawing sticks at the top of the window, so a header that stays there covers it.
 - **Leaves some page after a walking text**, at least 45% of the window's height, or its last step cannot end.
 - **Takes every word from an approved source** ([ADR 0004](adr/0004-scenes-illustrate-published-articles.md)).
 

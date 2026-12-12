@@ -49,7 +49,7 @@ describe("Trace drawn by the scroll", () => {
   test("Drawn", () => {
     const { paint } = draw(inside, steps(3));
     for (const [step, done] of [[2, 0.72], [2, 0.9], [3, 0]] as const) {
-      paint(2, 0);
+      paint(2, 0.71999);
       paint(step, done);
       expect(dashes(), `step ${step}, ${done}`).toEqual(["", ""]);
       expect(get("#a").style.visibility).toBe("");

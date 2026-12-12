@@ -54,3 +54,5 @@ package keeps shipping `dist/`, `tokens/generated/` and `fonts/` only.
 Going live changes a pinned box from about 970 to 4040 px. Browsers may keep the place of what is being read (scroll
 anchoring), but in the review's run Chrome did not when the script arrived late. The module scrolls to the exact position it
 wants instead of by an amount, so a browser that already corrected is not corrected twice.
+A story counts as passed by what is behind the reader, not by its end alone: a short story at the top of a page also ends
+above the middle of the window, and nobody has read it yet.

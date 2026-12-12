@@ -29,7 +29,8 @@ describe("The stylesheet", () => {
   });
 
   test("Words not on screen", () => {
-    show((pinned("", ["One", "Two"]) + index(item(1) + item(2))).replaceAll(`data-scroll="`, `data-live data-scroll="`).replace("<li>", "<li data-current>"));
+    show((pinned("", ["One", "Two"]) + index(item(1) + item(2))).replaceAll(`data-scroll="`, `data-live data-scroll="`));
+    for (const first of all("li:first-child")) first.toggleAttribute("data-current", true);
     const words = all("li, figure, .ds-scroll-scene");
     expect(words.length).toBeGreaterThan(7);
     for (const node of words) {
@@ -38,7 +39,10 @@ describe("The stylesheet", () => {
         expect([shown === "none", visibility === "hidden"]).toEqual([false, false]);
       }
     }
-    expect(all(".ds-scroll-steps > li").map((step) => getComputedStyle(step).opacity)).toEqual(["1", "0"]);
+    for (const layer of [".ds-scroll-steps > li", "figure"]) {
+      const styles = all(layer).map((node) => getComputedStyle(node));
+      expect(styles.map(({ opacity, pointerEvents }) => [opacity, pointerEvents]), layer).toEqual([["1", "auto"], ["0", "none"]]);
+    }
     // The script hides nothing but the parts of a drawing.
     expect(readFileSync(join(folder, "index.ts"), "utf8")).not.toMatch(/aria-hidden|\.hidden|inert|display|visibility/);
   });

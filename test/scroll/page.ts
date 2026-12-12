@@ -26,9 +26,9 @@ const reducedListeners = new Set<() => void>();
 let frames: FrameRequestCallback[] = [];
 let clock = 1000;
 
-/** Run the animation frames asked for, and those they ask for, 16 ms apart. */
-export function settle(): void {
-  for (let i = 0; frames.length > 0; i++) {
+/** Run the animation frames asked for, and those they ask for, 16 ms apart: all, or only the first `count`. */
+export function settle(count = Infinity): void {
+  for (let i = 0; frames.length > 0 && i < count; i++) {
     if (i > 500) throw new Error("the page never comes to rest");
     const now = frames;
     frames = [];
@@ -83,6 +83,8 @@ export function setUp(): void {
     const { top, height } = at(this);
     return { top: top - page.scroll, height, bottom: top - page.scroll + height } as DOMRect;
   });
+  // Placed, and not in a closed section, whose content keeps a height in Chrome.
+  Object.defineProperty(Element.prototype, "checkVisibility", { configurable: true, value(this: Element) { return at(this).height > 0 && this.closest("details:not([open])") === null; } });
   Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, get(this: HTMLElement) { return at(this).height; } });
   // On every SVG element, because jsdom gives a `path` no interface of its own.
   Object.assign(SVGElement.prototype, {
@@ -144,13 +146,13 @@ export const STEP = 360;
 export const STILL = 970;
 
 /** Place a pinned box at `top`: high when live, with its stage held in the window as `position: sticky` does. */
-export function placePinned(box: HTMLElement, top: number): void {
+export function placePinned(box: HTMLElement, top: number, still = STILL): void {
   const live = () => box.hasAttribute("data-live");
-  const height = () => (live() ? page.height + Number(box.style.getPropertyValue("--steps")) * STEP : STILL);
+  const height = () => (live() ? page.height + Number(box.style.getPropertyValue("--steps")) * STEP : still);
   const stage = box.querySelector(".ds-scroll-stage")!;
   place(box, () => ({ top, height: height() }));
   place(stage, () => {
-    const own = live() ? page.height : STILL;
+    const own = live() ? page.height : still;
     return { top: Math.min(Math.max(page.scroll, top), top + height() - own), height: own };
   });
 }

@@ -129,7 +129,7 @@ export function readDrawing(frame: HTMLElement, looks: readonly (number | undefi
   return {
     paint(step, done) {
       const moved = reduced.matches ? 1 : clamp(done / ARRIVES, 0, 1);
-      const key = `${step} ${moved.toFixed(3)} ${phone.matches}`;
+      const key = `${step} ${moved} ${phone.matches}`;
       if (key === last) return;
       last = key;
       let traveller: number | null = null;

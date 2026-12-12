@@ -53,7 +53,7 @@ const mark = (nodes: readonly HTMLElement[], current: HTMLElement) => {
 };
 
 /** The last whose top has passed `line`, or the first. */
-const passed = <T>(all: readonly T[], topOf: (item: T) => number, line: number): T => all.filter((item) => topOf(item) <= line).at(-1) ?? all[0]!;
+const reached = <T>(all: readonly T[], topOf: (item: T) => number, line: number): T => all.filter((item) => topOf(item) <= line).at(-1) ?? all[0]!;
 
 type Played = Pick<Story, "begin" | "play" | "end">;
 
@@ -127,7 +127,7 @@ function walk(box: HTMLElement): Played {
     play() {
       const under = stacked.matches ? scene.getBoundingClientRect().bottom : 0;
       const line = under + (innerHeight - under) * LINE.walk;
-      const { node, first, count } = passed(blocks, (block) => top(block.node), line);
+      const { node, first, count } = reached(blocks, (block) => top(block.node), line);
       const place = node.getBoundingClientRect();
       const at = clamp((line - place.top) / (place.height || 1), 0, END) * count;
       const i = Math.floor(at);
@@ -148,7 +148,7 @@ function index(box: HTMLElement): Played {
   const nodes = items.map(({ node }) => node);
   return {
     begin() {},
-    play: () => mark(nodes, passed(items, ({ text }) => top(text), innerHeight * LINE.index).node),
+    play: () => mark(nodes, reached(items, ({ text }) => top(text), innerHeight * LINE.index).node),
     end() {},
   };
 }
@@ -183,11 +183,16 @@ function change(story: Story, live: boolean): void {
   const { box } = story;
   const before = box.getBoundingClientRect();
   const from = scrollY;
-  if (live) story.begin();
-  else story.end();
+  if (live) {
+    story.begin();
+    // Its first moment can change its height: a phone's drawing is taller.
+    story.play();
+  } else story.end();
   story.live = live;
+  // Passed: its end is above the middle of the window, with more of it behind than in the window.
+  const passed = before.bottom <= Math.min(innerHeight / 2, -before.top);
   // To a place, not by an amount: a browser that already kept the place is not moved twice.
-  if (before.bottom <= innerHeight / 2) scrollTo({ top: from + box.getBoundingClientRect().height - before.height, behavior: "instant" });
+  if (passed) scrollTo({ top: from + box.getBoundingClientRect().height - before.height, behavior: "instant" });
   else if (!live && before.top < 0) scrollTo({ top: from + before.top, behavior: "instant" });
 }
 
@@ -210,8 +215,8 @@ export function scrollStories(): () => void {
 
   const run = () => {
     for (const story of stories) {
-      const room = !story.noRoom.matches && story.box.offsetHeight > 0;
       try {
+        const room = !story.noRoom.matches && story.box.checkVisibility();
         if (room !== story.live) change(story, room);
         if (story.live) story.play();
       } catch (error) {

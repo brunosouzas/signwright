@@ -90,16 +90,24 @@ describe("Stories of a page", () => {
     get("[data-scroll=pinned]").setAttribute("style", "margin: 0");
     get("#m", get("[data-scroll=walk]")).setAttribute("style", "opacity: 1");
     const before = all("[data-scroll]").map((box) => box.outerHTML);
-    page.width = 390;
-    page.height = 844;
-    play();
-    for (const top of [500, 4200, 5300]) scrollPage(top);
-    expect(all("[data-scroll]").map((box) => box.outerHTML)).not.toEqual(before);
-    stop();
-    expect(all("[data-scroll]").map((box) => box.outerHTML)).toEqual(before);
-    scrollPage(600);
-    resize(1280, 800);
-    expect(all("[data-scroll]").map((box) => box.outerHTML)).toEqual(before);
+    // The index plays only on a wide page, and the camera only on a phone.
+    for (const [width, height] of [[1280, 800], [390, 844]] as const) {
+      for (const top of [500, 4100, 5300]) {
+        Object.assign(page, { width, height, scroll: 0 });
+        play();
+        page.scroll = top;
+        window.dispatchEvent(new Event("scroll"));
+        // The camera is still on its way.
+        settle(2);
+        expect(all("[data-scroll]").map((box) => box.outerHTML)).not.toEqual(before);
+        stop();
+        settle();
+        expect(all("[data-scroll]").map((box) => box.outerHTML), `${width}, ${top}`).toEqual(before);
+        scrollPage(600);
+        resize(width + 1, height);
+        expect(all("[data-scroll]").map((box) => box.outerHTML)).toEqual(before);
+      }
+    }
   });
 
   test("Called twice", () => {
@@ -313,6 +321,17 @@ describe("Window with no room", () => {
     expect(live()).toEqual([true]);
     expect(errors).not.toHaveBeenCalled();
   });
+
+  test("A closed section that keeps its height", () => {
+    document.body.innerHTML = `<details>${pinned(MESSAGE, words(3))}</details>`;
+    placePinned(get("[data-scroll]"), 0);
+    page.scroll = 3000;
+    play();
+    expect([live(), scrolls]).toEqual([[false], []]);
+    get("details").toggleAttribute("open", true);
+    scrollPage(1);
+    expect(live()).toEqual([true]);
+  });
 });
 
 describe("Reader's place", () => {
@@ -351,8 +370,32 @@ describe("Reader's place", () => {
     expect(page.scroll).toBe(2000);
   });
 
-  test("Turned in the middle of a story", () => {
+  test("A short story at the top of the page", () => {
+    document.body.innerHTML = pinned(MESSAGE, words(4));
+    placePinned(get("[data-scroll]"), 0, 369);
+    Object.assign(page, { width: 390, height: 844 });
+    play();
+    expect([live(), current(), page.scroll, scrolls]).toEqual([[true], ["Step 1"], 0, []]);
+  });
+
+  test("A drawing that grows on a phone", () => {
+    oneWalk(1, 2);
+    const box = get("[data-scroll]");
+    const scene = get(".ds-scroll-scene");
+    place(box, () => ({ top: 1000, height: scene.style.getPropertyValue("--ds-scroll-ratio") ? 1357 : 1200 }));
+    Object.assign(page, { width: 390, height: 844, scroll: 2300 });
+    const end = () => box.getBoundingClientRect().bottom;
+    const before = end();
+    play();
+    expect([live(), page.scroll, end()]).toEqual([[true], 2457, before]);
+    stop();
+    expect([page.scroll, end()]).toEqual([2300, before]);
+  });
+
+  test.each([970, 369])("Turned in the middle of a story (%i px high when still)", (still) => {
     onePinned();
+    // The text above wraps otherwise on its side, so the story comes back a little above the window's top.
+    placePinned(get("[data-scroll]"), PINNED_TOP, still);
     Object.assign(page, { width: 390, height: 844 });
     play();
     at(4.5);
@@ -360,8 +403,18 @@ describe("Reader's place", () => {
     resize(844, 390);
     expect(page.scroll).toBe(PINNED_TOP);
     expect(scrolls).toEqual([{ top: PINNED_TOP, behavior: "instant" }]);
+    page.scroll += 13;
     resize(390, 844);
-    expect([page.scroll, live(), current()]).toEqual([PINNED_TOP, [true], ["Step 1"]]);
+    expect([page.scroll, live(), current()]).toEqual([PINNED_TOP + 13, [true], ["Step 1"]]);
+    expect([get("#m").style.display, get("#last").style.display]).toEqual(["inline", "none"]);
+  });
+
+  test("Still and back at the same step", () => {
+    onePinned();
+    play();
+    resize(1280, 500);
+    resize(1280, 800);
+    expect([transform("#m"), get("#last").style.display]).toEqual(["translate(100 0)", "none"]);
   });
 
   test("A story still to come", () => {
