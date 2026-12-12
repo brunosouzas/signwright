@@ -1,6 +1,6 @@
 # ADR 0007: Mira and the pillar cast
 
-- Status: accepted, amended by [ADR 0012](0012-videos-in-their-own-repository.md) (its scene clauses apply in `brunosouzas-videos`)
+- Status: the cast is superseded by [ADR 0023](0023-the-first-cast-retires.md) (nothing new uses it; its pieces leave with SW-416); the bank objects and the emotes stand; amended by [ADR 0012](0012-videos-in-their-own-repository.md) (its scene clauses apply in `brunosouzas-videos`)
 - Amended by [ADR 0005's amendment of 2026-11-09](0005-neutral-videos-and-the-cast.md) (words on screen are English)
 - Amended by [ADR 0009](0009-one-piece-grammar.md) (bank objects and the robot show the idle eyes; the emotes are kept and restyled)
 - Amended 2026-11-12 (AB#337): the supporting characters Balão and Chaves

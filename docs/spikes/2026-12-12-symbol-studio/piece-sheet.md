@@ -2,6 +2,8 @@
 
 The contract of SW-416. The drawings are in [piece-sheet.html](piece-sheet.html) (in Portuguese); the decision is [ADR 0021](../../adr/0021-marks-in-two-forms.md). The drawings are studio sketches: they are redrawn as pieces, from the tokens, and the owner approves the renders. Where this page and a drawing differ, this page holds.
 
+Amended by [ADR 0023](../../adr/0023-the-first-cast-retires.md): the cast leaves the package, so its rows and checks below no longer apply, and the Signature signs an image alone, without Mira.
+
 ## Which form goes where
 
 The Signature signs; the Part is the subject. The size is the one shown to the reader; inside an image it is in the units of its format.

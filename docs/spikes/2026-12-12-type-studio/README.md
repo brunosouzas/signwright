@@ -12,3 +12,7 @@ Nothing here ships. The question: do the images and the videos take IBM Plex, th
 | IBM Plex Sans Condensed | x0.980 | 0 |
 
 The check sees a word that leaves its shape, leaves the image or runs into another word, not one that only comes close to an edge. IBM Plex has no weight above 700, so the words at 900 today are drawn at 700.
+
+In Remotion (4.0.549, `brunosouzas-videos` copied outside its repository): one frame of `circuit-breaker-states`, `idempotent-receiver-board`, `circuit-breaker-topology` and `idempotent-receiver-mule`, and ten seconds of the first, rendered in IBM Plex from `@remotion/google-fonts`. Every text fitted; "Simulated charge" comes close to the edge of its box.
+
+The decision is [ADR 0022](../../adr/0022-one-type-family-ibm-plex.md); the session's record is the [critique](critique-2026-12-12.md).

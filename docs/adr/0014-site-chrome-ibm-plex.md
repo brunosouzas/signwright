@@ -1,6 +1,6 @@
 # ADR 0014: Site chrome type is IBM Plex; illustration type stays Source
 
-- Status: accepted
+- Status: accepted; its split by role is superseded by [ADR 0022](0022-one-type-family-ibm-plex.md) (the images and the videos take IBM Plex too, with SW-406)
 - Date: 2026-12-09
 - Amends: [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (`site.font.*` values only)
 - Does not supersede: [ADR 0008](0008-type-inside-the-image.md) (Source remains embedded in written SVGs)

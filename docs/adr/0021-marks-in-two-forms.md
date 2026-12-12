@@ -2,6 +2,7 @@
 
 - Status: accepted by the owner's approval of the pull request that adds it (SW-415); the pieces change in their own change (SW-416, roadmap 13r)
 - Date: 2026-12-12
+- Amended by [ADR 0023](0023-the-first-cast-retires.md): the cast leaves the package instead of going to ink, and an image is signed by the Signature alone, without Mira
 - Amends: [ADR 0013](0013-one-brand-family.md) (the construction and colours of the marks), [ADR 0017](0017-colour-roles-orange-is-a-state.md) (its exception for the marks and the cast ends), [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (`stackledgerAccent`, and the parent accent leaves), [ADR 0007](0007-mira-and-the-pillar-cast.md) (the cast's orange, and where new characters come from) and [ADR 0009](0009-one-piece-grammar.md) (a mark's Part is a solid body with no outline; the one accent of a piece is ink)
 
 ## Context
