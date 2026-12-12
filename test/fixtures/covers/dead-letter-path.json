@@ -1,0 +1,61 @@
+{
+  "id": "dead-letter-path",
+  "format": "flow",
+  "title": "@title",
+  "description": "@description",
+  "lanes": [
+    { "id": "mq", "name": "Anypoint MQ" },
+    { "id": "app" }
+  ],
+  "nodes": [
+    { "id": "q", "lane": "mq", "col": 0, "name": "`order-created-invoice`", "icon": "queue", "note": "@w1" },
+    { "id": "dlq", "lane": "mq", "col": 1, "name": "`order-created-invoice-dlq`", "icon": "queue", "note": "DLQ", "state": "blocked" },
+    { "id": "c", "lane": "app", "col": 0, "name": "@w2", "icon": "application", "note": "@w3" },
+    { "id": "own", "lane": "app", "col": 1, "name": "@w4", "icon": "person", "note": "@w5" },
+    { "id": "gone", "lane": "app", "col": 0, "row": 1, "name": "@w6", "icon": "done", "state": "healthy" }
+  ],
+  "links": [
+    { "from": "q", "to": "c", "words": [ "@w7" ] },
+    { "from": "c", "to": "q", "words": [ "NACK", "@w8" ], "back": true },
+    { "from": "q", "to": "dlq", "words": [ "@w9", "@w10" ] },
+    { "from": "dlq", "to": "own" },
+    { "from": "c", "to": "gone", "words": [ "ACK", "@w11" ] }
+  ],
+  "main": [
+    "q",
+    "c",
+    "gone"
+  ],
+  "text": {
+    "pt": {
+      "title": "O caminho da mensagem com a DLQ",
+      "description": "Fluxograma. Dentro do Anypoint MQ ficam a fila order-created-invoice (fila de nota fiscal) e a fila order-created-invoice-dlq (DLQ). A fila faz a entrega ao Consumidor de nota fiscal, um flow Mule. Com ACK, quando o flow terminou sem erro, a mensagem é removida da fila. Com NACK, ou nenhuma resposta no acknowledgementTimeout, a mensagem volta para a fila (linha tracejada). Quando esgotou as tentativas de entrega, 10 por padrão, a fila move a mensagem para a DLQ (linha tracejada). Quem cuida da DLQ analisa e reprocessa.",
+      "w1": "fila de nota fiscal",
+      "w2": "Consumidor de nota fiscal",
+      "w3": "flow Mule",
+      "w4": "Quem cuida da DLQ",
+      "w5": "analisa e reprocessa",
+      "w6": "Mensagem removida da fila",
+      "w7": "entrega",
+      "w8": "ou nenhuma resposta no `acknowledgementTimeout`",
+      "w9": "esgotou as tentativas de entrega",
+      "w10": "10 por padrão",
+      "w11": "flow terminou sem erro"
+    },
+    "en": {
+      "title": "The message's path with the DLQ",
+      "description": "Flowchart. Inside Anypoint MQ sit the order-created-invoice queue (invoice queue) and the order-created-invoice-dlq queue (DLQ). The queue delivers to the Invoice consumer, a Mule flow. With ACK, when the flow finished without error, the message is removed from the queue. With NACK, or no response within the acknowledgementTimeout, the message goes back to the queue (dashed line). When the delivery attempts are exhausted, 10 by default, the queue moves the message to the DLQ (dashed line). The DLQ owner analyzes and reprocesses.",
+      "w1": "invoice queue",
+      "w2": "Invoice consumer",
+      "w3": "Mule flow",
+      "w4": "DLQ owner",
+      "w5": "analyzes and reprocesses",
+      "w6": "Message removed from the queue",
+      "w7": "delivery",
+      "w8": "or no response within `acknowledgementTimeout`",
+      "w9": "delivery attempts exhausted",
+      "w10": "10 by default",
+      "w11": "flow finished without error"
+    }
+  }
+}

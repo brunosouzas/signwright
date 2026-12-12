@@ -1,8 +1,9 @@
 # ADR 0020: A flow diagram is written as lanes, columns and links; the program draws it
 
-- Status: proposed; accepted by the owner's approval of its pull request. Built in its own change
+- Status: accepted (2026-12-12, by the owner's approval of its pull request, #83); built by the change `flow-diagram-format` (SW-413)
 - Date: 2026-12-12
 - Amends: [ADR 0009](0009-one-piece-grammar.md) for body diagrams of a flow (line weight, lanes, icons, no rings behind); keeps [ADR 0004](0004-scenes-illustrate-published-articles.md) and [ADR 0017](0017-colour-roles-orange-is-a-state.md)
+- Amended 2026-12-12 (SW-413; see the last section)
 
 ## Context
 
@@ -51,3 +52,15 @@ The owner adopted the model from the test page: lanes, columns and links in, our
 - The format is an OpenSpec change of this package (roadmap 13q), beside the hand-placed `diagram` format, which stays for sequences, states and icon sheets.
 - New diagrams use it once it is released. A published one changes when its page is edited, not in a batch.
 - The `illustration` and `diagrams` skills (`atelier`) change after the release, with the pinned version.
+
+## Amended, 2026-12-12: what building it decided (SW-413)
+
+The owner accepted the proposal of `flow-diagram-format` and the first point below; the rest is in that proposal.
+
+- **The open shapes.** A decision is a box with a diamond icon, not a drawn diamond, whose question would have half the room (rule 3 stands as written). A store and an exchange are boxes with their icon too. A container that is not a lane has no drawing: a lane is the container.
+- **A link around a box** takes the first free way of a fixed list, never a way the author gives; with none free the build fails and names the link.
+- **A name breaks into at most three rows**, not two (rule 2): a long queue name on a phone needs the third.
+- **A lane may have more than one line of boxes**: a node can say its `row`, like its `col`.
+- **The sign of a queue's message** is over the last cell of the icon, not beside it (rule 4): beside it, it met the name.
+- **Steps (rule 7) are not in the format yet.** They come with the page that reads them (SW-414).
+- **How a page serves the two drawings**: two files, one per layout, chosen by the page's `<picture>`. The site's own change does it.

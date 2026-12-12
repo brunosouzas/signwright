@@ -7,6 +7,17 @@ export const tokens = {
     "width": 1200
   },
   "bodyDiagram": {
+    "flow": {
+      "laneSize": 15,
+      "link": 2,
+      "linkMain": 3,
+      "nameSize": 16,
+      "noteSize": 14,
+      "outline": 1.8,
+      "outlineMain": 2.6,
+      "standingWidth": 343,
+      "wideMax": 933
+    },
     "layoutWidth": 560,
     "radius": 14,
     "ringRadius": 70,

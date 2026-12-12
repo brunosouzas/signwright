@@ -1,6 +1,6 @@
 # ADR 0019: Three scroll behaviours, for the pages that earn them
 
-- Status: proposed; accepted by the owner's approval of its pull request
+- Status: accepted (2026-12-12, by the owner's approval of its pull request, #83); to be built by SW-414
 - Date: 2026-12-12
 - Builds on: [ADR 0018](0018-motherboard-parts-and-patterns.md) (the board's parts and stories)
 - Amends: ADR 0018 and behaviour rule 4 of [circuit-board.md](../circuit-board.md), for a page on a phone only: there the camera may follow the message across the board. A video keeps the rule

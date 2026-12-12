@@ -837,6 +837,53 @@
       "$value": 11,
       "$type": "dimension",
       "$description": "Start dot of a state diagram, at the shown size (circuit-breaker-states)."
+    },
+    "flow": {
+      "standingWidth": {
+        "$value": 343,
+        "$type": "dimension",
+        "$description": "Width of the standing drawing of a flow diagram, for a phone (ADR 0020)."
+      },
+      "wideMax": {
+        "$value": 933,
+        "$type": "dimension",
+        "$description": "Widest wide drawing of a flow diagram: shown at 800, its size 14 text is then 12 px."
+      },
+      "nameSize": {
+        "$value": 16,
+        "$type": "dimension",
+        "$description": "Name of a node of a flow diagram."
+      },
+      "noteSize": {
+        "$value": 14,
+        "$type": "dimension",
+        "$description": "Note of a node and words of a link of a flow diagram."
+      },
+      "laneSize": {
+        "$value": 15,
+        "$type": "dimension",
+        "$description": "Name of a lane of a flow diagram."
+      },
+      "outline": {
+        "$value": 1.8,
+        "$type": "dimension",
+        "$description": "Outline of a node off the main path of a flow diagram."
+      },
+      "outlineMain": {
+        "$value": 2.6,
+        "$type": "dimension",
+        "$description": "Outline of a node on the main path of a flow diagram."
+      },
+      "link": {
+        "$value": 2,
+        "$type": "dimension",
+        "$description": "Link off the main path of a flow diagram."
+      },
+      "linkMain": {
+        "$value": 3,
+        "$type": "dimension",
+        "$description": "Link on the main path of a flow diagram."
+      }
     }
   },
   "cast": {

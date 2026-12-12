@@ -1,0 +1,62 @@
+{
+  "id": "orders-api-delivery",
+  "format": "flow",
+  "title": "@title",
+  "description": "@description",
+  "lanes": [
+    { "id": "main", "name": "main" },
+    { "id": "rel", "name": "@w1" },
+    { "id": "tag", "name": "tag" }
+  ],
+  "nodes": [
+    { "id": "feature", "lane": "main", "col": 0, "name": "`feature/*`", "icon": "branch" },
+    { "id": "main", "lane": "main", "col": 1, "name": "`main`", "icon": "branch" },
+    { "id": "test", "lane": "main", "col": 2, "name": "TEST", "icon": "server" },
+    { "id": "fix", "lane": "rel", "col": 0, "name": "`fix/*`", "icon": "branch" },
+    { "id": "release", "lane": "rel", "col": 1, "name": "`release/X.Y.Z`", "icon": "branch" },
+    { "id": "uat", "lane": "rel", "col": 2, "name": "UAT", "icon": "server" },
+    { "id": "tag", "lane": "tag", "col": 1, "name": "`tag vX.Y.Z`", "icon": "tag" },
+    { "id": "uat2", "lane": "tag", "col": 2, "name": "UAT", "icon": "server" },
+    { "id": "gate", "lane": "tag", "col": 3, "name": "@w2", "icon": "person", "state": "transitional" },
+    { "id": "prod", "lane": "tag", "col": 4, "name": "PROD", "icon": "server" }
+  ],
+  "links": [
+    { "from": "feature", "to": "main", "words": [ "PR" ] },
+    { "from": "main", "to": "test" },
+    { "from": "main", "to": "release", "words": [ "Criar release", "@w3" ] },
+    { "from": "fix", "to": "release", "words": [ "PR" ] },
+    { "from": "release", "to": "uat" },
+    { "from": "release", "to": "tag", "words": [ "Release", "@w4" ] },
+    { "from": "tag", "to": "uat2" },
+    { "from": "uat2", "to": "gate" },
+    { "from": "gate", "to": "prod" },
+    { "from": "prod", "to": "main", "words": [ "back-merge" ], "back": true }
+  ],
+  "main": [
+    "feature",
+    "main",
+    "release",
+    "tag",
+    "uat2",
+    "gate",
+    "prod"
+  ],
+  "text": {
+    "pt": {
+      "title": "Fluxo de entrega do mulesoft-orders-api",
+      "description": "Diagrama de fluxo. Um pull request de feature/* entra em main, que implanta em TEST. Criar release leva os pull requests escolhidos, sobre a última tag, para release/X.Y.Z, que implanta em UAT; um pull request de fix/* corrige um defeito achado em UAT. Release (Maven release) gera a tag vX.Y.Z, que implanta em UAT, passa por aprovação e implanta em PROD, seguido de um back-merge em main.",
+      "w1": "branch de release",
+      "w2": "aprovação",
+      "w3": "pull requests escolhidos, sobre a última tag",
+      "w4": "Maven release, a tag"
+    },
+    "en": {
+      "title": "Delivery flow of mulesoft-orders-api",
+      "description": "Flow diagram. A pull request from feature/* enters main, which deploys to TEST. Criar release takes the chosen pull requests, onto the latest tag, into release/X.Y.Z, which deploys to UAT; a pull request from fix/* fixes a defect found in UAT. Release (Maven release) creates the tag vX.Y.Z, which deploys to UAT, passes an approval and deploys to PROD, followed by a back-merge into main.",
+      "w1": "release branch",
+      "w2": "approval",
+      "w3": "chosen pull requests, onto the latest tag",
+      "w4": "Maven release, the tag"
+    }
+  }
+}

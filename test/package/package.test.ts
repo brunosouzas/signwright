@@ -92,7 +92,7 @@ describe("Package contents", () => {
     expect(manifest.dependencies.harfbuzzjs).toMatch(/^\d+\.\d+\.\d+$/);
     // The piece modules stay free of file access: the dependency is used only by src/fonts/.
     const pieces = join(ROOT, "src/pieces");
-    for (const name of readdirSync(pieces)) expect(readFileSync(join(pieces, name), "utf8"), name).not.toMatch(/from "node:|require\("node:/);
+    for (const name of readdirSync(pieces, { recursive: true, encoding: "utf8" }).filter((path) => path.endsWith(".ts"))) expect(readFileSync(join(pieces, name), "utf8"), name).not.toMatch(/from "node:|require\("node:/);
     // The stylesheet must survive tree shaking in a consumer's bundle.
     expect(manifest.sideEffects).toEqual(["**/*.css"]);
     expect(manifest.peerDependenciesMeta.react.optional).toBe(true);

@@ -1,0 +1,65 @@
+{
+  "id": "invalid-message-channel",
+  "format": "flow",
+  "title": "@title",
+  "description": "@description",
+  "lanes": [
+    { "id": "f" }
+  ],
+  "nodes": [
+    { "id": "req", "lane": "f", "col": 0, "name": "`POST /eip/invoices/requests`" },
+    { "id": "ct", "lane": "f", "col": 0, "row": 1, "name": "@w1", "icon": "decision" },
+    { "id": "js", "lane": "f", "col": 0, "row": 2, "name": "@w2", "icon": "decision" },
+    { "id": "fi", "lane": "f", "col": 0, "row": 3, "name": "@w3", "icon": "decision" },
+    { "id": "ok", "lane": "f", "col": 0, "row": 4, "name": "@w4", "icon": "store", "note": "202", "state": "healthy" },
+    { "id": "inv", "lane": "f", "col": 1, "row": 2, "name": "@w5", "icon": "store", "note": "@w6", "state": "blocked" },
+    { "id": "rem", "lane": "f", "col": 1, "row": 4, "name": "@w7", "icon": "person" }
+  ],
+  "links": [
+    { "from": "req", "to": "ct" },
+    { "from": "ct", "to": "js", "words": [ "@w8" ] },
+    { "from": "js", "to": "fi", "words": [ "@w8" ] },
+    { "from": "fi", "to": "ok", "words": [ "@w8" ] },
+    { "from": "ct", "to": "inv", "words": [ "@w9" ] },
+    { "from": "js", "to": "inv", "words": [ "@w9" ] },
+    { "from": "fi", "to": "inv", "words": [ "@w9" ] },
+    { "from": "inv", "to": "rem", "words": [ "@w10" ] }
+  ],
+  "main": [
+    "req",
+    "ct",
+    "js",
+    "fi",
+    "ok"
+  ],
+  "text": {
+    "pt": {
+      "title": "O Invalid Message Channel no flow que valida o pedido de nota",
+      "description": "O endpoint POST /eip/invoices/requests passa à primeira decisão, se o Content-Type é JSON. Se não, o pedido vai para o canal inválido, com o motivo e o corpo. Se sim, a decisão seguinte pergunta se o JSON está bem formado; se não, vai para o canal inválido. Se sim, a decisão seguinte pergunta se há campos obrigatórios; se não, vai para o canal inválido. Se sim, o pedido é aceito, com 202. Do canal inválido, a resposta 400 com o id volta ao remetente.",
+      "w1": "`Content-Type` é JSON?",
+      "w2": "JSON bem formado?",
+      "w3": "campos obrigatórios?",
+      "w4": "pedido aceito",
+      "w5": "canal inválido",
+      "w6": "motivo + corpo",
+      "w7": "remetente",
+      "w8": "sim",
+      "w9": "não",
+      "w10": "400 com o id"
+    },
+    "en": {
+      "title": "The Invalid Message Channel in the flow that validates the invoice request",
+      "description": "The POST /eip/invoices/requests endpoint goes to the first decision, whether the Content-Type is JSON. If not, the request goes to the invalid channel, with the reason and the body. If yes, the next decision asks whether the JSON is well-formed; if not, it goes to the invalid channel. If yes, the next decision asks whether the required fields are present; if not, it goes to the invalid channel. If yes, the request is accepted, with 202. From the invalid channel, the 400 response with the id goes back to the sender.",
+      "w1": "`Content-Type` is JSON?",
+      "w2": "JSON well-formed?",
+      "w3": "required fields?",
+      "w4": "request accepted",
+      "w5": "invalid channel",
+      "w6": "reason + body",
+      "w7": "sender",
+      "w8": "yes",
+      "w9": "no",
+      "w10": "400 with the id"
+    }
+  }
+}

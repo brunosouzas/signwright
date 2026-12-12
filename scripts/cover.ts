@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// `npm run cover -- <spec.json> --out <file.svg> [--lang <code>]`, installed as the bin
+// `npm run cover -- <spec.json> --out <file.svg> [--lang <code>] [--layout wide|standing]`, installed as the bin
 // `signwright-cover` (spec cover-cli; design §6):
 // builds one blog cover from a cover spec kept with its article in the vault.
 //
@@ -21,29 +21,33 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { embedFonts } from "../src/fonts/embed.ts";
 import { coverTree, LANGUAGE, validateCoverSpec, type CoverSpec } from "../src/pieces/cover.ts";
+import { FLOW_LAYOUTS, type FlowLayoutName } from "../src/pieces/flow/index.ts";
 import { toSvg } from "../src/pieces/render.ts";
 
-export const COVER_USAGE = "usage: npm run cover -- <spec.json> --out <file.svg> [--lang <code>]";
+export const COVER_USAGE = "usage: npm run cover -- <spec.json> --out <file.svg> [--lang <code>] [--layout wide|standing]";
 
 export type CoverIo = { cwd: string; log: (line: string) => void; error: (line: string) => void };
 
 /** The first invocation problem, in the order of the spec, or the two paths. */
-export const parseCoverArgs = (args: string[], cwd: string): { ok: true; spec: string; out: string; lang?: string } | { ok: false; problem: string } => {
+export const parseCoverArgs = (args: string[], cwd: string): { ok: true; spec: string; out: string; lang?: string; layout?: FlowLayoutName } | { ok: false; problem: string } => {
   const specs: string[] = [];
   const outs: string[] = [];
   const langs: string[] = [];
+  const layouts: string[] = [];
   let unknown: string | undefined;
   let outWithoutValue = false;
   let langWithoutValue = false;
+  let layoutWithoutValue = false;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
-    if (arg === "--out" || arg === "--lang") {
+    if (arg === "--out" || arg === "--lang" || arg === "--layout") {
       const value = args[i + 1];
       if (value === undefined || value.startsWith("--")) {
         if (arg === "--out") outWithoutValue = true;
-        else langWithoutValue = true;
+        else if (arg === "--lang") langWithoutValue = true;
+        else layoutWithoutValue = true;
       } else {
-        (arg === "--out" ? outs : langs).push(value);
+        (arg === "--out" ? outs : arg === "--lang" ? langs : layouts).push(value);
         i++;
       }
     } else if (arg.startsWith("-")) unknown ??= arg;
@@ -62,9 +66,13 @@ export const parseCoverArgs = (args: string[], cwd: string): { ok: true; spec: s
   if (langWithoutValue) return { ok: false, problem: "--lang needs a value: <code>" };
   if (langs.length > 1) return { ok: false, problem: "--lang given more than once" };
   if (langs.length === 1 && !LANGUAGE.test(langs[0])) return { ok: false, problem: `--lang expects a language code such as pt or en, found ${langs[0]}` };
+  if (layoutWithoutValue) return { ok: false, problem: `--layout needs a value: ${FLOW_LAYOUTS.join(" or ")}` };
+  if (layouts.length > 1) return { ok: false, problem: "--layout given more than once" };
+  const layout = FLOW_LAYOUTS.find((name) => name === layouts[0]);
+  if (layouts.length === 1 && layout === undefined) return { ok: false, problem: `--layout expects ${FLOW_LAYOUTS.join(" or ")}, found ${layouts[0]}` };
   if (specs.length === 0) return { ok: false, problem: "missing the cover spec: <spec.json>" };
   if (specs.length > 1) return { ok: false, problem: `one cover spec at a time, found ${specs.length}` };
-  return { ok: true, spec: specs[0], out, ...(langs.length === 1 ? { lang: langs[0] } : {}) };
+  return { ok: true, spec: specs[0], out, ...(langs.length === 1 ? { lang: langs[0] } : {}), ...(layout === undefined ? {} : { layout }) };
 };
 
 /** Parses the spec text; a syntax error names the line and column. */
@@ -89,12 +97,12 @@ const parseJson = (text: string, label: string): { value: unknown } | { problem:
  * Builds the cover text for a spec file's contents, its fonts embedded, or the
  * problem lines. Rejects when embedding fails (a font file, or harfbuzzjs).
  */
-export const buildCover = async (text: string, label: string, lang?: string): Promise<{ ok: true; svg: string } | { ok: false; lines: string[] }> => {
+export const buildCover = async (text: string, label: string, lang?: string, layout?: FlowLayoutName): Promise<{ ok: true; svg: string } | { ok: false; lines: string[] }> => {
   const parsed = parseJson(text, label);
   if ("problem" in parsed) return { ok: false, lines: [parsed.problem] };
-  const problems = validateCoverSpec(parsed.value, { lang });
+  const problems = validateCoverSpec(parsed.value, { lang, layout });
   if (problems.length > 0) return { ok: false, lines: problems.map((p) => `${p.path}: ${p.message}`) };
-  return { ok: true, svg: `${toSvg(await embedFonts(coverTree(parsed.value as CoverSpec, { lang })))}\n` };
+  return { ok: true, svg: `${toSvg(await embedFonts(coverTree(parsed.value as CoverSpec, { lang, layout })))}\n` };
 };
 
 export const runCover = async (args: string[], io: CoverIo): Promise<number> => {
@@ -115,7 +123,7 @@ export const runCover = async (args: string[], io: CoverIo): Promise<number> => 
   }
   let result: Awaited<ReturnType<typeof buildCover>>;
   try {
-    result = await buildCover(text, invocation.spec, invocation.lang);
+    result = await buildCover(text, invocation.spec, invocation.lang, invocation.layout);
   } catch (error) {
     // The embedding failed: no image ships without its faces.
     io.error(error instanceof Error ? error.message : String(error));

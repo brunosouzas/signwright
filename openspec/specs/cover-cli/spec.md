@@ -17,7 +17,7 @@ Builds a blog cover from a JSON spec kept with the article in the private vault,
 - **THEN** the file is byte-identical after both runs
 
 ### Requirement: Invocation problems
-The command SHALL exit 1 with the problem and the usage line, writing nothing, when: an option other than `--out` or `--lang` is given, `--out` has no value, is missing or is repeated, the out path does not end in `.svg`, its folder does not exist, it names a folder, `--lang` has no value, is repeated or is not a language code, no spec path or more than one is given, or the spec cannot be read. Only the first is reported, in that order.
+The command SHALL exit 1 with the problem and the usage line, writing nothing, when: an option other than `--out`, `--lang` or `--layout` is given, `--out` has no value, is missing or is repeated, the out path does not end in `.svg`, its folder does not exist, it names a folder, `--lang` has no value, is repeated or is not a language code, `--layout` has a problem ("Layout choice"), no spec path or more than one is given, or the spec cannot be read. Only the first is reported, in that order.
 
 #### Scenario: Missing out
 - **WHEN** the owner runs `npm run cover -- cover.json`
@@ -51,7 +51,7 @@ The command SHALL write the cover to a new temporary file with an unpredictable 
 - **THEN** the other file keeps its bytes and `cover.svg` becomes a regular file holding the cover
 
 ### Requirement: Cover spec format
-A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (non-empty strings), optional `format` (`cover`, `banner`, `diagram`, `icon`, `favicon`, `linkedin-card`, `og`, `avatar`, `linkedin-banner`, `social`; default `cover`) and the keys its format allows: `background`, `rings` (`cx`, `cy`, optional `radius`), `pieces`, `custom`, `customAt`, `height`, `text`, `signature`, `brand`, `sign`. Each format says which it refuses or needs. Another top-level key is an error.
+A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (non-empty strings), optional `format` (`cover`, `banner`, `diagram`, `icon`, `favicon`, `linkedin-card`, `og`, `avatar`, `linkedin-banner`, `social`, `flow`; default `cover`) and the keys its format allows: `background`, `rings` (`cx`, `cy`, optional `radius`), `pieces`, `custom`, `customAt`, `height`, `text`, `signature`, `brand`, `sign`. `flow` has its own ("Flow spec keys"). Any other key is an error.
 
 #### Scenario: Unknown background and piece
 - **WHEN** a spec has `background: "pink"` and a piece `{ "piece": "rocket" }`
@@ -67,11 +67,15 @@ A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (
 
 #### Scenario: Unknown format
 - **WHEN** a spec has `format: "poster"`, or `format: 1`
-- **THEN** exactly one problem is printed for `format`: "expected one of cover, banner, diagram, icon, favicon, linkedin-card, og, avatar, linkedin-banner, social", the command exits 1 and writes nothing
+- **THEN** exactly one problem is printed for `format`: "expected one of cover, banner, diagram, icon, favicon, linkedin-card, og, avatar, linkedin-banner, social, flow", the command exits 1 and writes nothing
 
 #### Scenario: Ring count in a spec
 - **WHEN** a cover, banner or diagram spec has `rings.count: 30`
 - **THEN** `rings.count` is reported as "unknown parameter: the ring count comes from the format"
+
+#### Scenario: Flow keys in another format
+- **WHEN** a diagram spec has `lanes: []`
+- **THEN** `lanes` is reported as an unknown key
 
 ### Requirement: Piece parameters checked
 Each entry of `pieces` SHALL be checked against its piece's parameters: a required one missing, an unknown one, a wrong JSON type, a non-finite or out-of-range number, an unknown enum value, or a colour that is not a token path of type `color` is a problem naming its JSON path.
@@ -85,7 +89,7 @@ Each entry of `pieces` SHALL be checked against its piece's parameters: a requir
 - **THEN** that path is reported with "colour literals are not allowed; use a token path"
 
 ### Requirement: Every spec problem at once
-When a readable spec breaks several rules, the command SHALL print every problem as `<json path>: <message>`, sorted by path (indexes as numbers, names by code point), then by message, exit 1 and write nothing. Exceptions: a wrong container (`pieces` not an array, an entry not an object, an unknown `piece`) is one problem, children unchecked; a colour literal is reported once and replaces any other problem at its path, format refusals included; text problems stop the check ("Language choice").
+When a readable spec has problems, the command SHALL print them all as `<json path>: <message>`, sorted by path (indexes as numbers, names by code point), then message, exit 1 and write nothing. Exceptions: a wrong container (`pieces` not an array, an entry not an object, an unknown `piece`) is one problem, children unchecked; a colour literal replaces any other problem at its path, refusals included; text problems stop the check ("Language choice"); `flow` has steps ("Flow checks in order").
 
 #### Scenario: Problems sorted
 - **WHEN** a spec has a bad `title`, a bad `pieces[10]` and a bad `pieces[2]`
@@ -741,3 +745,22 @@ An `avatar` spec with `brand: "tenavu"` SHALL accept `sign` (`log`, `errors`, `a
 #### Scenario: Social without a background
 - **WHEN** a `social` spec has no `background`, and `height: 100`
 - **THEN** `background` and `height` are reported, and nothing is written
+
+### Requirement: Layout choice
+`--layout` SHALL take `wide` or `standing` and choose which drawing of a `flow` spec is written; without it the wide one is. With no value, repeated or with another value it is an invocation problem, after those of `--lang` and before those of the spec path. With a spec of another known format it is a spec problem at `format`: "--layout is for the flow format"; an unknown format is reported as that alone.
+
+#### Scenario: The two drawings
+- **WHEN** the `orders-api-delivery` fixture is built with `--lang pt`, then with `--lang pt --layout wide`, then with `--lang pt --layout standing`
+- **THEN** the first two files are byte-identical and equal the wide golden, and the third equals the standing golden
+
+#### Scenario: Layout option problems
+- **WHEN** the owner runs the command with a valid `--out` and `--layout` with no value, then with `--layout wide --layout standing`, then with `--layout tall`
+- **THEN** it prints `--layout needs a value: wide or standing`, then `--layout given more than once`, then `--layout expects wide or standing, found tall`, each with the usage, exits 1 and writes nothing
+
+#### Scenario: Layout on a cover
+- **WHEN** a cover spec is built with `--layout standing`
+- **THEN** `format: --layout is for the flow format` is printed, the command exits 1 and writes nothing
+
+#### Scenario: Layout on an unknown format
+- **WHEN** a spec with `format: "poster"` is built with `--layout standing`
+- **THEN** the only problem at `format` is that of an unknown format

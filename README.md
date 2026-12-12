@@ -100,9 +100,11 @@ npm run typecheck                                 # tsc over src/, scripts/ and 
 npm test                                          # unit and integration tests (no rendering, no network)
 npm run build                                     # compile the package into dist/ (the package test needs it)
 npm run cover -- cover.json --out card.svg        # build a blog cover (or a banner, diagram or icon) from its spec
+npm run cover -- flow.json --out flow.svg --layout standing  # a flow diagram's drawing for a phone (default: wide)
 npm run pieces:sheet -- --out out/pieces.svg      # every piece once, labelled, for review
 npm run pieces:sheet -- --out out/dark.svg --surface dark  # the same on the dark surface
 npm run png -- card.svg --out card.png            # a written SVG as PNG, through Chrome (repository only)
+npm run advances                                  # rewrite the flow diagrams' letter widths after a font in fonts/ changes
 ```
 
 - Change a token value in `tokens/source.json` and run `npm run tokens`; never edit `tokens/generated/` by hand. An invalid source prints every problem and writes nothing.
@@ -329,7 +331,38 @@ npx --yes --package @brunosouzas/signwright@<version> signwright-cover design/<t
 - `"format": "diagram"` takes a `height` in layout units (1 to 10000) and no `background`: the spec is laid out 560 wide and written 800 wide, on the `color.panel` panel with rounded corners (`bodyDiagram.radius`, 14 at 800) and rings in `color.ring` that show at step 28 and width 2, out to the farthest corner. Pieces get the map outline (3) and label size (13), which show at 4.3 and 18.6. `test/fixtures/covers/circuit-breaker-states.json` is the circuit breaker article's state diagram.
 - `"format": "icon"` holds one `eipIcon`, `uiIcon`, `linkIcon` or `categoryIcon` at 0,0 and writes it in a box of its own size (64x40 for an EIP icon, 42 × `scale` for a category badge). An EIP icon takes its title and description, with the CC BY 4.0 credit, from the icon's data, so its spec has neither; a UI, link or category icon spec needs both. No `background`, `rings`, `custom` or `signature`.
 - **Text tables.** `"text": { "pt": { "open": ["taxa de falha", "> limite"] }, "en": { ... } }` holds one table per language with the same keys; any string `"@open"` elsewhere in the spec (pieces, `title`, `description`, even `id`) is replaced by that key's value for the language passed with `--lang <code>`. Every language must define every key, and the ids in the output gain the language (`<id>-pt`). Without `text`, strings are drawn as written, so `"@home"` stays a label.
+- `"format": "flow"` draws a flow diagram from lanes, columns and links, with no coordinate: see [Flow diagrams](#flow-diagrams).
 - Like a cover, a diagram or icon is a standalone image: `uiIcon` `colour: "currentColor"` is refused in every format.
+
+### Flow diagrams
+
+Who does what, in which order: the author writes the lanes, the column of each node, the links and the main path, and the command places, sizes and checks the drawing ([ADR 0020](docs/adr/0020-flow-diagrams-from-lanes-and-links.md)). One spec gives two drawings: `--layout wide` (the default, 800 to 933 wide) and `--layout standing` (343 wide, one column, for a phone), with text of the same size.
+
+| `--layout wide` | `--layout standing` |
+|---|---|
+| ![The message's path with the DLQ, wide](test/fixtures/covers/dead-letter-path-en-wide.svg) | ![The same diagram, standing](test/fixtures/covers/dead-letter-path-en-standing.svg) |
+
+```json
+{
+  "id": "two-steps", "format": "flow", "title": "An order is stored", "description": "The API stores the order.",
+  "lanes": [{ "id": "app" }, { "id": "data", "name": "Data" }],
+  "nodes": [
+    { "id": "api", "lane": "app", "col": 0, "name": "Orders API", "icon": "application" },
+    { "id": "db", "lane": "data", "col": 0, "name": "`orders`", "icon": "store", "note": "table", "state": "healthy" }
+  ],
+  "links": [{ "from": "api", "to": "db", "words": ["insert", "one row"] }],
+  "main": ["api", "db"]
+}
+```
+
+- **Lanes** (1 to 12) go top to bottom; one with a `name` is a panel, one without has none.
+- **Nodes** (2 to 40) have `lane`, `col` (0 to 11), a `name` and, when they need it, `row` (the line of boxes inside the lane, default 0), `note` (a second line), `icon` (`application`, `branch`, `decision`, `done`, `exchange`, `person`, `queue`, `server`, `store`, `tag`) and `state` (`healthy`, `transitional`, `blocked`, `failure`: the only colour of the drawing, for whoever holds the state; on a queue, its message). A decision is a box with the `decision` icon and a question as its name.
+- **Links** (1 to 80) have `from`, `to` and, when they need it, `words` (one or two strings, the first in bold) and `back: true` (dashed: the flow goes back). `main` is the path drawn heavier.
+- Text between backticks is code, and text tables work as in the other formats. A name breaks into at most three rows; text never shrinks.
+- **Both drawings are checked on every run**, whichever is written: words that do not fit or touch something, a link with no free way, a drawing over 933 wide. Nothing is written until the spec is fixed, usually with another column or row, or shorter words. The standing drawing ignores columns and rows: there, write the nodes in another order, or the lanes when the nodes are in different ones.
+- `test/fixtures/covers/` has four real ones: `orders-api-delivery`, `dead-letter-path`, `invalid-message-channel` and `publish-subscribe`.
+
+Sequences, states and anything that is not a flow stay in `"format": "diagram"`.
 
 ### The brand family
 
