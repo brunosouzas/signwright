@@ -76,7 +76,7 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 - **THEN** it throws a `RangeError` naming `brand` and listing the three brands
 
 ### Requirement: Signs of the tenavu products
-`symbol` with `brand: "tenavu"` SHALL take an optional `sign` (`log`, `errors`, `audit`, `contract`), which draws tenavu's Part with that sign cut out of the plug in place of the letter and the moon (design.md of `marks-in-two-forms`, "Geometry"). A `sign` asks for the Part by itself: `form` may be left out. `sign` with any other brand, or with `form: "signature"`, is refused.
+`symbol` with `brand: "tenavu"` SHALL take an optional `sign` (`log`, `errors`, `audit`, `contract`), which draws tenavu's Part with that sign cut out of the plug in place of the letter and the moon (design.md of `marks-in-two-forms`, "Geometry"). A `sign` asks for the Part by itself: `form` may be left out. `sign` with any other brand, or with `form: "signature"`, is refused. Of several refusals only the first is reported: the brand, the form, then the size.
 
 #### Scenario: A sign inside the plug
 - **WHEN** `symbol` is called with `brand: "tenavu"` and each of the four signs, with and without `form: "part"`
@@ -90,6 +90,10 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 - **WHEN** `symbol` is called with `brand: "tenavu"`, `sign: "log"` and `form: "signature"`
 - **THEN** it throws a `RangeError` naming `sign`: "a sign needs the part"
 
+#### Scenario: Several reasons, one refusal
+- **WHEN** `symbol` is called at `scale` 0.5 with `sign: "log"` and `form: "signature"`, for `stackledger`, then for `tenavu`
+- **THEN** the first error is "only the tenavu mark takes a sign" and the second "a sign needs the part"
+
 ### Requirement: Mark parts
 `symbol` SHALL take `form`: `signature` (the default) or `part`. `form: "part"` draws the brand as a piece of the motherboard, brunosouzas a chip, tenavu a network plug, stackledger a memory stick: one group with `stroke="none"` holding one `path` in one colour, `brand.<surface>.text` for `brunosouzas` and the product's accent for a product. The letter, the moon or the sign, and the contacts, are holes or notches of that path. The package exports `MARK_FORMS` and the type `MarkForm`.
 
@@ -99,19 +103,23 @@ A `color.state.*` value or a `brand.<theme>` state role (`success`, `warning`, `
 
 #### Scenario: Unknown form
 - **WHEN** `symbol` is called with `form: "chip"`
-- **THEN** it throws a `RangeError` naming `form` and listing `signature, part`
+- **THEN** it throws a `RangeError` naming `form` and listing `signature, part`, the names in `MARK_FORMS` of the package root
 
 ### Requirement: Part geometry
 Each Part SHALL follow the geometry of `marks-in-two-forms` design.md ("Geometry") in the 32 × 32 box: a point that lies more than 0.05 from every edge is inside the path when it is in the body or a pin, and not in a contact, the letter, the moon or the sign as that table places them.
 
 #### Scenario: The path is the part
 - **GIVEN** the seven Parts: the three brands, and tenavu with each sign
-- **WHEN** a grid of points 0.25 apart over the box is tested against the path and against the table's shapes (a stroke is every point within half its width of its line), leaving out the points within 0.05 of an edge
+- **WHEN** a grid of points 0.1 apart over the box is tested against the path and against the table's shapes (a stroke is every point within half its width of its line), leaving out the points within 0.05 of an edge
 - **THEN** both agree on every point, and every path lies inside the 32 × 32 box
 
 #### Scenario: A moved letter is caught
 - **WHEN** the same test gets the chip with the letter's offset moved by 0.5
 - **THEN** it reports points that disagree
+
+#### Scenario: A notch outside the body is caught
+- **WHEN** the same test gets a memory stick whose notches are holes that run to y 26.2, past the body's edge at 26
+- **THEN** it reports points under the stick, which such a path fills
 
 ### Requirement: The Part starts at 24 units
 A Part SHALL be refused below `scale` 0.75, 24 units wide, where its contacts and its letter no longer read: the error names `scale` when `form: "part"` asked for it, and `sign` when only the sign did. The Signature has no such limit.
@@ -128,8 +136,12 @@ A Part SHALL be refused below `scale` 0.75, 24 units wide, where its contacts an
 - **WHEN** `symbol({ x: 0, y: 0, scale: 0.5 })` is called
 - **THEN** it draws the Signature
 
+#### Scenario: A part too small in a spec
+- **WHEN** a cover spec holds `{ "piece": "symbol", "x": 10, "y": 10, "form": "part", "scale": 0.5 }`
+- **THEN** the command reports `pieces[0].scale: a part needs 24 units: use the signature below scale 0.75`, exits 1 and writes nothing
+
 ### Requirement: The old orange is gone
-No token SHALL hold `#E04E17`, `#FF7A45` or `#B83A0C`, the parent accent of 0.23.0, and no piece SHALL draw one, so orange means blocked everywhere in the package (ADR 0017, ADR 0021). A token path that held one is an unknown path.
+No token SHALL hold `#E04E17`, `#FF7A45` or `#B83A0C`, the parent accent of 0.23.0, and no piece SHALL draw one of its own, so orange means blocked everywhere in the package (ADR 0017, ADR 0021). A token path that held one is an unknown path. A data colour that a call passes is drawn as given ("Line colours from data").
 
 #### Scenario: The accent is caught
 - **WHEN** the palette check is given a `robot` tree whose antenna tip is filled `#E04E17`, then a `symbol` tree whose moon is
@@ -156,7 +168,7 @@ No token SHALL hold `#E04E17`, `#FF7A45` or `#B83A0C`, the parent accent of 0.23
 
 #### Scenario: Only the set fill changes
 - **WHEN** the fixture is compared with the one of `main` before this change
-- **THEN** the four calls without `fill` are deep-equal, and the other four differ only in the fill, as parameter and in the tree
+- **THEN** the four calls without `fill` are deep-equal, and the other four differ only in the fill: as parameter, in the tree and in the pinned SVG
 
 ## MODIFIED Requirements
 
@@ -180,7 +192,7 @@ No token SHALL hold `#E04E17`, `#FF7A45` or `#B83A0C`, the parent accent of 0.23
 - **THEN** it throws a `RangeError` naming `surface` and listing `light, dark`
 
 ### Requirement: Existing calls unchanged
-Every call valid in 0.2.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid and draw the tree pinned in `test/fixtures/pieces-0.2.0.json` (`stackledger-map-and-link-pieces` design §6b). 0.7.0 regenerated the fixture from the v2 drawing with the same calls except that rewrite; 0.8.1 replaced the trees of its three `ledgerMark` calls (card 303), ADR 0017 those of its 16 `focus` nodes, and ADR 0021 the line of two `ledgerMark` calls.
+Every call valid in 0.2.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid, unless it names a token removed since, and draw the tree pinned in `test/fixtures/pieces-0.2.0.json` (`stackledger-map-and-link-pieces` design §6b). 0.7.0 regenerated it from the v2 drawing with that rewrite; 0.8.1 replaced the trees of its three `ledgerMark` calls (card 303), ADR 0017 those of its 16 `focus` nodes, and ADR 0021 the line of two `ledgerMark` calls.
 
 #### Scenario: Goldens unchanged
 - **WHEN** the four golden fixtures are built
@@ -205,6 +217,51 @@ Every call valid in 0.2.0, with each top-level `color.<state>` value written `co
 #### Scenario: Only the mark lines change with ADR 0021
 - **WHEN** the fixture's three `ledgerMark` trees are compared with those of `main` before this change
 - **THEN** the two calls without `line` differ only in the bent line's stroke, `#E04E17` then `#0019A8`, and the one with `line` is deep-equal
+
+### Requirement: Piece calls of 0.5.0 unchanged
+Every `milestonePin`, `countBadge`, `pill` and `messageArrow` call valid in 0.5.0, with each top-level `color.<state>` value written `color.state.<state>`, SHALL stay valid, unless it names a token removed since, and draw the tree and the `toSvg` bytes pinned in `test/fixtures/pieces-0.5.0.json`, regenerated with 0.7.0 output and that rewrite. The `failFast` arrows alone differ from 0.7.0: their paint is that of "Message arrow kinds".
+
+#### Scenario: Frozen 0.5.0 calls
+- **WHEN** the test re-calls the 44 calls of `test/fixtures/pieces-0.5.0.json`
+- **THEN** all 44 trees deep-equal their pinned trees, and their body then text nodes through `toSvg`, joined with no separator, equal the pinned strings; the pill with ``text: "a `b` c"`` has the children `a `, a `tspan` holding `b`, and ` c`
+
+#### Scenario: A changed pin is caught
+- **WHEN** the default stem of `milestonePin` changes
+- **THEN** the test fails and names the pin calls that differ
+
+#### Scenario: Same 0.5.0 calls after the regeneration
+- **WHEN** the regenerated fixture is compared with the 0.6.1 one
+- **THEN** both list the same 44 calls in the same order with the same parameters, except that each `color.<state>` value (for example a `milestonePin` or `pill` `fill: "color.transitional"`) is now `color.state.<state>`
+
+### Requirement: Bank objects
+The package SHALL export one `bankObject({ name, x, y, surface, scale })` piece and `BANK_OBJECT_NAMES` (`courier`, `lume`, `carga`, `anel`, `modulo`, `hub`), each object drawn with two idle eyes in `cast.eyes` on its screen and no other expression, for use on track covers; `modulo` has no inner strokes between its legs. A bank object SHALL NOT accept an `expression` or `face` parameter.
+
+#### Scenario: Every bank object draws
+- **WHEN** `bankObject` is called once for each name in `BANK_OBJECT_NAMES`, in both themes
+- **THEN** every call returns a valid tree
+
+#### Scenario: Idle eyes on every screen
+- **WHEN** each bank object is drawn in both themes
+- **THEN** each tree holds the idle eyes, filled `#FFC98A`, inside its screen, and the eyes are the same shapes in both themes
+
+#### Scenario: Modulo legs
+- **WHEN** `bankObject({ name: "modulo", x: 0, y: 0 })` is called
+- **THEN** its tree holds no path `M-22 -40 L-32 -2 M22 -40 L32 -2`, the 0.6.1 drawing's two inner strokes between its legs
+
+#### Scenario: Bank object has no face
+- **WHEN** `bankObject({ name: "carga", x: 0, y: 0, face: "done" })` is called
+- **THEN** it throws a `RangeError` naming `face` as an unknown parameter
+
+### Requirement: Robot in the v2 grammar
+`robot({ cx, top })` SHALL draw a white body and white ears, a `brand.light.text` visor showing two idle eyes in `cast.eyes`, one grille bar in `brand.light.border`, and an antenna tip in `color.ink`. No shape takes a state colour: the 0.6.1 green body, green ears and eyes, three mouth bars and orange `color.blocked` tip are gone.
+
+#### Scenario: V2 robot
+- **WHEN** `robot({ cx: 400, top: 140 })` is called
+- **THEN** its body fills are only `#FFFFFF`, `#121212`, `#FFC98A` and `#D7D1C5`, with `#FFC98A` inside the visor and exactly one grille bar filled `#D7D1C5`, and no fill is `#3DDC84`, `#2BB673`, `#FF8A3D` or `#E04E17`
+
+#### Scenario: Robot takes no colour
+- **WHEN** `robot` gets `fill: "color.state.healthy"`
+- **THEN** it throws a `RangeError` naming `fill` as an unknown parameter
 
 ### Requirement: Emote colours
 An emote SHALL draw no shadow, its idea bulb in `cast.eyes` and its base in `brand.light.border`, no disc behind a burst (rays only), its drops and Zs in `color.white`, and its heart in `color.ink`; `problem` and `refused` keep `color.state.failure` and `worked` `color.state.healthy`. It reads no `cast` colour other than `cast.eyes`.

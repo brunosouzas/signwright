@@ -15,7 +15,9 @@ without `form` keeps a drawing of the same shapes. A `sign` asks for the Part by
 Painting the letter in the ground's colour needs a parameter nobody can check. One `path` with `fill-rule="evenodd"`
 has neither problem. Its cost is that the letters, drawn as strokes in the Signature, need their outline written once as
 data. "Part geometry" proves that data against the table below, point by point, so how it was made does not matter. The
-pins and contacts are in the same outline: no second shape lies under a hole or shares an edge with the body.
+pins and contacts are in the same outline: no second shape lies under a hole or shares an edge with the body. A contact
+that reaches the edge is a notch of the outline, cut at the body: as a hole it would be painted where it leaves the body,
+and the memory stick's contacts do leave it, by 0.2.
 
 **D3. The refusal is at `scale`, in the piece.** 24 units is the size in the image, which the package knows; the size on
 the reader's screen is the page's choice, and the README says it. In a spec the same rule is reported at its JSON path.
@@ -34,7 +36,9 @@ would only make the two copies differ. `cast.eyes` and `cast.emotePop` stay for 
 bank objects and the idea emote.
 
 **D7. The board signs with the Signature, at today's place and size.** The corner of `StatusAndLegend` is a `b` typed in a
-heavy face on a square. It is a signature, so it takes that form; a Part on the board would read as a component.
+heavy face on a square. It is a signature, so it takes that form; a Part on the board would read as a component. The board's
+folder imports nothing from the pieces ("A scene-free, Remotion-free module"), and one corner is no reason to open that
+rule: the folder holds its own three shapes, and "The corner holds the Signature" compares them with `symbol`.
 
 **D8. The frozen baselines of the old marks leave.** `symbol-0.19.0.json`, `favicon-0.19.0.svg`, `avatar-0.9.1.svg` and
 `cast-0.11.0.json` pin drawings this change replaces or removes. The shapes of the Signature are written in full in its
@@ -78,7 +82,8 @@ The avatar's tile is 50 units: the corner of the mark's box is 22.6 from its cen
 | `skin.ts`: `Skin.accent` | the parent accent | removed; `body`, `outline`, `visor`, `eye` stay for the bank objects |
 | `cover.ts`: `signatureGroup` | Mira and the symbol | the Signature (D5) |
 | `cover.ts`: the avatar's ground and margin | parent `accentText`, no margin; product a 38-unit tile | `brand.light.bg`, 50 units, the mark at (9, 9) |
-| `circuit/chrome.tsx`: the corner | a typed `b` on a `text` square | the Signature in `text` (D7) |
+| `circuit/chrome.tsx`: the corner | a typed `b` on a `text` square | the Signature in `text`, its own copy of the shapes (D7) |
+| `index.ts` | `type SymbolParams` | and `MARK_FORMS`, `type MarkForm` |
 | `brand-cast.ts`, `supporting-cast.ts`, their names in `library.ts` and `index.ts` | seven pieces | removed |
 | `paper.ts`, `stamp.ts`, `keyboard.ts` | split out for the cast | stay; their comments stop naming a character |
 | `scripts/pieces-sheet.ts` | one cell per character | removed; `symbol` shows both forms, each brand and each sign |
@@ -87,7 +92,7 @@ The avatar's tile is 50 units: the corner of the mark's box is 22.6 from its cen
 | `scripts/freeze-stamp.ts`, `stamp-0.12.0.json` | `fill: illustration.accent` | `color.white` |
 | `linkedin-banner.json` and `.svg`, and the README's text on it | Mira at (470, 140) | the chip, at a size the owner sees in the renders, outside `LINKEDIN_PHOTO_ZONES` |
 | `og-headline.json` and `.svg` | `symbol`, signed with Mira | `symbol` with `form: "part"`, signed by the Signature |
-| `dead-letter-path.json` and its four goldens | the description says dashed | it says solid; no shape changes |
+| `dead-letter-path.json` and its four goldens | in both languages, the sentence on the link to the DLQ says "dashed line" | it says solid, as drawn; the NACK sentence keeps "dashed", which is true; no shape changes |
 
 Consumers, for the release notes: `brunosouzas.com` (404 page, share image, header, home banners, icons),
 `brunosouzas-content` (cards that name the old accent, every signed cover), `stackledger` (home banner with Sinal, site art,

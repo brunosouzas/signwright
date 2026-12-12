@@ -22,10 +22,6 @@ Wherever a format outlines its pieces, a `symbol` or the signature SHALL keep `s
 - **WHEN** a cover spec holds a `symbol` of each brand, in both forms, and `signature: true`
 - **THEN** each mark's group has `stroke="none"`, and no shape of a mark inherits the frame's outline
 
-#### Scenario: A part too small in a spec
-- **WHEN** a cover spec holds `{ "piece": "symbol", "x": 10, "y": 10, "form": "part", "scale": 0.5 }`
-- **THEN** the command reports `pieces[0].scale: a part needs 24 units: use the signature below scale 0.75`, exits 1 and writes nothing
-
 ### Requirement: Question token and keyboard in a spec
 Every format that takes `pieces` but `icon` SHALL accept `questionToken` and `keyboard` like any piece: checked against their parameters, with each problem at its JSON path. Their shapes go in the outlined group, and the token's `?` in the labels group, never stroked.
 

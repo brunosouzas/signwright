@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Signature on the board
-`StatusAndLegend` SHALL sign its bottom right corner with the Signature of brunosouzas, the shapes `symbol` draws, all in `COLORS.text`, 28 units wide at (892, 458), with no square behind it. A Part is never drawn on the board, where a chip, a stick and a plug are neutral components.
+`StatusAndLegend` SHALL sign its bottom right corner with the Signature of brunosouzas, the same shapes as `symbol`, all in `COLORS.text`, 28 units wide at (892, 458), with no square behind it. A Part is never drawn on the board, where a chip, a stick and a plug are neutral components.
 
 #### Scenario: The corner holds the Signature
 - **WHEN** `StatusAndLegend` is rendered

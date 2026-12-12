@@ -25,7 +25,8 @@ every signed image. Orange now means blocked (ADR 0017), so the ✓ of `audit` i
   removed, and the heart of the emote `liked` is ink.
 - **The circuit board is signed by the Signature**, not by a `b` typed on a square.
 - The examples follow: `linkedin-banner` has the chip where Mira stood, `og-headline` draws the Part, and the
-  description of `dead-letter-path` says what its drawing shows (it said dashed where the line is solid).
+  description of `dead-letter-path` says that the line to the DLQ is solid, as drawn (it said dashed). This last one is a
+  correction found while reading the fixtures; no ADR asks for it.
 
 ## Capabilities
 
