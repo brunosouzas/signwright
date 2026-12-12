@@ -64,6 +64,7 @@
   "scripts": {
     "tokens": "tsx scripts/tokens.ts",
     "tokens:check": "tsx scripts/tokens.ts --check",
+    "advances": "tsx scripts/advances.ts",
     "cover": "tsx scripts/cover.ts",
     "pieces:sheet": "tsx scripts/pieces-sheet.ts",
     "png": "tsx scripts/png.ts",

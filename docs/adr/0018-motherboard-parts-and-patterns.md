@@ -3,7 +3,7 @@
 - Status: accepted by the owner's approval of pull request #82; the board changes in its own change (SW-411, roadmap 13o)
 - Date: 2026-12-11
 - Amends: [ADR 0015](0015-circuit-board-module.md) and its grammar ([circuit-board.md](../circuit-board.md)): how a component, a pattern and the background are drawn, and behaviour rules 1 to 4
-- Amended by [ADR 0019](0019-scroll-behaviours.md), once accepted: on a phone page the camera may follow the message across the board
+- Amended by [ADR 0019](0019-scroll-behaviours.md): on a phone page the camera may follow the message across the board
 
 ## Context
 

@@ -51,3 +51,5 @@ SHA-256 `e2526829b5cbf4c3f6ec9ac2c0e3dd7282b7f5d616c8d38a31df8af48dcb6f81`. The 
 |---|---|
 | `favicon-0.19.0.svg` | `ce72dac577db570170290ccf5a9257e750744b111178785b279e582fb1ede21c` |
 | `symbol-0.19.0.json` | `ec68f2334ec4255de5996125b9dc1f3705a8bce995f3c59312ceb5ff050b0dcb` |
+
+`orders-api-delivery.json`, `dead-letter-path.json`, `invalid-message-channel.json` and `publish-subscribe.json` (change `flow-diagram-format`, SW-413) are the four flow diagrams (format `flow`), each with four goldens, `<name>-<pt|en>-<wide|standing>.svg`, written with `--lang` and `--layout`. They may be public because the diagrams they redraw are already published, on the projects page and on the Dead Letter Channel, Invalid Message Channel and Publish-Subscribe Channel pages of brunosouzas.com. They are test copies: the published images have not changed. Their words are those of the published diagrams, except the names of the lanes of `orders-api-delivery`, which are words of its article's opening sentence.

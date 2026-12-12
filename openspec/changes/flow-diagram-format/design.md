@@ -47,8 +47,9 @@ top, centre and bottom each break one fixture); a row (chosen: like `col`, it is
 | Rails | none | 14 at each side plus 16 a rail; a box is 343 wide less both sides less 20 |
 
 Box corner 12; icon centred 25 from the box's left edge, 24 x 24; words from 45; badge of radius 13 centred 6 left of
-and 4 under the top right corner, of radius 7.8 on a queue; back links dashed 7 and 6; bends of radius 10; arrow head 11
-long and 12 wide. The lane's name is bold, `surface.light.muted`, size 15; in the wide drawing it starts at the panel's left or,
+and 4 under the top right corner, of radius 7.8 over the last cell on a queue. So that no word touches a badge, a box
+with a badge and a note gives its words 10 less, and a standing gap whose words end over a badge is 8 taller (found when
+the real images were looked at). Back links dashed 7 and 6; bends of radius 10; arrow head 11 long and 12 wide. The lane's name is bold, `surface.light.muted`, size 15; in the wide drawing it starts at the panel's left or,
 when a link passes there, 12 after that link, and every panel is widened to hold the widest name with its padding
 (rejected: a link that goes around the name, a long detour over a common layout).
 

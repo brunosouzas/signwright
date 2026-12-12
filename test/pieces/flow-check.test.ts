@@ -1,0 +1,131 @@
+// Unit tests of the words of a flow diagram and of its problems (spec
+// flow-diagrams, "Name of a lane", "Words on a drawing", "Both drawings
+// checked"; change flow-diagram-format, task 2.5). Each test title is the spec
+// scenario it proves.
+import { describe, expect, test } from "vitest";
+import { validateCoverSpec } from "../../src/pieces/cover";
+import { placeWords, touched, type Scene } from "../../src/pieces/flow/check";
+import { enters, overlap, stretches } from "../../src/pieces/flow/geometry";
+import { layoutStanding, layoutWide } from "../../src/pieces/flow/layout";
+import { widthOf } from "../../src/pieces/flow/measure";
+import { boxOf, changed, FLOW_FIXTURES, flowFixture, flowSpec, linkOf, rawFixture } from "./flow-fixtures";
+
+const problems = (spec: unknown): string[] => validateCoverSpec(spec).map(({ path, message }) => `${path}: ${message}`);
+
+describe("Name of a lane", () => {
+  const entering = (name: string) =>
+    flowSpec([["a", 0], ["b", 0, 0, { lane: "m" }]], ["a>b"], { lanes: [{ id: "l" }, { id: "m", name }] });
+
+  test("A link over the name", () => {
+    const spec = entering("branch de release");
+    const layout = layoutWide(spec);
+    const { way } = linkOf(layout, "a", "b");
+    expect(way).toHaveLength(2);
+    expect(way[0][0]).toBe(way[1][0]);
+    const [{ nameBox, panel }] = layout.lanes;
+    expect(nameBox.x).toBeGreaterThan(way[0][0]);
+    expect(nameBox.x + nameBox.width).toBeLessThanOrEqual(panel.x + panel.width);
+    expect(nameBox.y).toBeGreaterThan(panel.y);
+    expect(problems(spec)).toEqual([]);
+  });
+
+  test("A name wider than a phone", () => {
+    expect(problems(entering("m".repeat(49)))).toEqual(["lanes[1].name: does not fit the standing drawing"]);
+  });
+});
+
+describe("Words on a drawing", () => {
+  test("The fixtures are clean", () => {
+    for (const name of FLOW_FIXTURES) {
+      for (const lang of ["pt", "en"] as const) {
+        for (const layout of [layoutWide, layoutStanding]) expect(layout(flowFixture(name, lang)).problems, `${name} ${lang}`).toEqual([]);
+        expect(validateCoverSpec(rawFixture(name), { lang })).toEqual([]);
+      }
+    }
+  });
+
+  test.each(FLOW_FIXTURES)("No word of a link touches anything (%s)", (name) => {
+    // Computed from the layout, apart from the check that placed the words.
+    for (const layout of [layoutWide(flowFixture(name)), layoutStanding(flowFixture(name))]) {
+      for (const { link, rows } of layout.words) {
+        for (const { box } of rows) {
+          expect(layout.nodes.filter((node) => overlap(box, node.box)).map(({ node }) => node.id), link).toEqual([]);
+          expect(layout.lanes.filter(({ nameBox }) => overlap(box, nameBox)), link).toEqual([]);
+          expect(layout.words.filter((other) => other.link !== link && other.rows.some((row) => overlap(box, row.box))), link).toEqual([]);
+          expect(layout.links.filter((other) => `${other.link.from}-${other.link.to}` !== link && stretches(other.way).some((stretch) => enters(stretch, box))), link).toEqual([]);
+        }
+      }
+    }
+  });
+
+  test("Words move to the other side", () => {
+    for (const lang of ["pt", "en"] as const) {
+      const layout = layoutWide(flowFixture("dead-letter-path", lang));
+      const wordsOf = (link: string) => layout.words.find((words) => words.link === link)!.rows;
+      const delivery = linkOf(layout, "q", "c").way[0][0];
+      const nack = linkOf(layout, "c", "q").way[0][0];
+      for (const { box } of wordsOf("q-c")) expect(box.x + box.width).toBeLessThan(delivery);
+      for (const { box } of wordsOf("c-q")) expect(box.x).toBeGreaterThan(nack);
+    }
+  });
+
+  const empty: Scene = { frame: { x: 0, y: 0, width: 400, height: 200 }, boxes: new Map(), badges: new Map(), names: new Map(), words: [], ways: [] };
+  const first = placeWords(["first words"], 40, 60, "start")!;
+
+  test("Words over words", () => {
+    const later = placeWords(["later"], 60, 64, "start")!;
+    expect(touched(later, empty)).toBeUndefined();
+    expect(touched(later, { ...empty, words: [{ link: "a-b", rows: first }] })).toBe("the words of a-b");
+    // In a drawing: one problem, at the later link, naming the other. The words of the outer links take the outer sides;
+    // those of the link between them have no side left.
+    const spec = flowSpec([["a", 0], ["b", 0, 1], ["c", 1], ["d", 1, 1], ["e", 2], ["f", 2, 1]], ["a>b", "e>f", "c>d"]);
+    const worded = changed(spec, (copy) => copy.links.forEach((link) => void (link.words = ["m".repeat(10)])));
+    expect(layoutWide(worded).problems).toEqual([{ path: "links[2].words", message: "touch the words of e-f in the wide drawing" }]);
+  });
+
+  test("What the words touch, in order", () => {
+    const here = { x: 50, y: 50, width: 20, height: 20 };
+    const all: Scene = { frame: { x: 60, y: 0, width: 300, height: 200 }, boxes: new Map([["b", here]]), badges: new Map([["s", here]]), names: new Map([["m", here]]), words: [{ link: "a-b", rows: first }], ways: [[[0, 55], [300, 55]]] };
+    const without = (...keys: (keyof Scene)[]): Scene => ({ ...all, ...Object.fromEntries(keys.map((key) => [key, empty[key]])) });
+    expect(touched(first, all)).toBe("the frame");
+    expect(touched(first, without("frame"))).toBe("the box b");
+    expect(touched(first, without("frame", "boxes"))).toBe("the box s");
+    expect(touched(first, without("frame", "boxes", "badges"))).toBe("the lane m");
+    expect(touched(first, without("frame", "boxes", "badges", "names"))).toBe("the words of a-b");
+    expect(touched(first, without("frame", "boxes", "badges", "names", "words"))).toBe("a link");
+    expect(touched(first, empty)).toBeUndefined();
+  });
+
+  test("Words off the badges", () => {
+    const layout = layoutStanding(flowFixture("invalid-message-channel"));
+    const ok = boxOf(layout, "ok");
+    const no = layout.words.find(({ link }) => link === "fi-inv")!.rows[0];
+    // The badge of `ok` stands 10 over its box, at its right corner.
+    expect(no.box.x + no.box.width).toBeGreaterThan(ok.x + ok.width - 20);
+    expect(no.box.y + no.box.height).toBeLessThanOrEqual(ok.y - 10);
+  });
+});
+
+describe("State of a node", () => {
+  test("A name off the badge of its own box", () => {
+    // With a note the name is high enough to meet the badge, which starts 20 left of the box's right edge.
+    const spec = flowSpec([["a", 0, 0, { name: "invalid channel", icon: "store", note: "202", state: "blocked" }], ["b", 0, 1]], ["a>b"]);
+    const layout = layoutWide(spec);
+    const { box, names } = layout.nodes[0];
+    expect(box.x + 45 + widthOf(names[0], { size: 16, bold: true })).toBeLessThan(box.x + box.width - 20);
+  });
+});
+
+describe("Both drawings checked", () => {
+  test("The phone drawing fails", () => {
+    const spec = flowSpec([["a", 0, 0, { name: "m".repeat(40) }], ["b", 0, 1]], ["a>b"]);
+    expect(layoutWide(spec).problems).toEqual([]);
+    expect(problems(spec)).toEqual(["nodes[0].name: does not fit the standing drawing"]);
+  });
+
+  test("A note and a link's words that do not fit a phone", () => {
+    const spec = flowSpec([["a", 0, 0, { note: "m".repeat(40) }], ["b", 0, 1]], ["a>b"]);
+    spec.links[0].words = ["m".repeat(30)];
+    expect(problems(spec)).toEqual(["links[0].words: does not fit the standing drawing", "nodes[0].note: does not fit the standing drawing"]);
+  });
+});

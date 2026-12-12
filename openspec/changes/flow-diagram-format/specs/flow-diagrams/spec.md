@@ -142,7 +142,7 @@ A node SHALL be a `color.white` box with rounded corners and one `color.ink` out
 - **THEN** `nodes[<i>].icon` is reported as "expected one of application, branch, decision, done, exchange, person, queue, server, store, tag"
 
 ### Requirement: State of a node
-`state` SHALL be `healthy`, `transitional`, `blocked` or `failure`. It draws a round badge at the box's top right corner, filled with that state's `color.state` token, with its sign in ink (✓, half disc, ❚❚, ✕), drawn as paths. On a `queue` the state belongs to the message: the last cell of the icon takes the colour and a small white badge beside it holds the sign. No other part of the drawing has a colour.
+`state` SHALL be `healthy`, `transitional`, `blocked` or `failure`. It draws a round badge at the box's top right corner, filled with that state's `color.state` token, with its sign in ink (✓, half disc, ❚❚, ✕), drawn as paths. On a `queue` the state belongs to the message: the last cell of the icon takes the colour and a small white badge over it holds the sign. No other part of the drawing has a colour.
 
 #### Scenario: A parked message
 - **WHEN** the `dead-letter-path` fixture, whose DLQ has `state: "blocked"`, is drawn
@@ -209,7 +209,7 @@ The name of a lane SHALL be in one row at the top left of its panel, and no link
 - **THEN** `lanes[<i>].name` is reported as not fitting the standing drawing, the command exits 1 and writes nothing
 
 ### Requirement: Words on a drawing
-Words of a link SHALL take the first place of the list in design.md D6 where they stay inside the frame and touch no box, no lane name, no other words and no other link. With no such place the problem is at `links[<i>].words`: "touch <what> in the <layout> drawing", where <what> is `the frame`, `the box <id>`, `the lane <id>`, `the words of <from>-<to>` or `a link`, the first found in that order at the first place. Two links whose words touch give one problem, at the later one.
+Words of a link SHALL take the first place of the list in design.md D6 where they stay inside the frame and touch no box or its badge, no lane name, no other words and no other link. With no such place the problem is at `links[<i>].words`: "touch <what> in the <layout> drawing", where <what> is `the frame`, `the box <id>`, `the lane <id>`, `the words of <from>-<to>` or `a link`, the first found in that order at the first place. Two links whose words touch give one problem, at the later one.
 
 #### Scenario: The fixtures are clean
 - **WHEN** the four fixtures are drawn in both layouts and both languages

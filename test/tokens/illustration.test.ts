@@ -243,6 +243,21 @@ describe("Required banner tokens", () => {
   });
 });
 
+// Change flow-diagram-format (SW-413), design-tokens "Flow diagram tokens".
+const FLOW = { standingWidth: 343, wideMax: 933, nameSize: 16, noteSize: 14, laneSize: 15, outline: 1.8, outlineMain: 2.6, link: 2, linkMain: 3 };
+describe("Flow diagram tokens", () => {
+  test("Flow token missing", () => {
+    for (const name of Object.keys(FLOW)) expect(problemsOf(sourceWith(remove(`bodyDiagram.flow.${name}`)))).toEqual([`bodyDiagram.flow.${name}: missing required token (type dimension)`]);
+  });
+  test("Flow token with the wrong type", () => {
+    expect(problemsOf(sourceWith(set("bodyDiagram.flow.nameSize", token(16, "number"))))).toEqual(["bodyDiagram.flow.nameSize: expected type dimension, found number"]);
+  });
+  test("Flow values", () => {
+    expect(tokens.bodyDiagram.flow).toEqual(FLOW);
+    expect(readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8")).toContain("--ds-body-diagram-flow-standing-width: 343px;");
+  });
+});
+
 // Change designer-formats (AB#173), design-tokens "Required body diagram tokens".
 describe("Required body diagram tokens", () => {
   test("Body diagram token missing", () => {
@@ -252,7 +267,7 @@ describe("Required body diagram tokens", () => {
     expect(problemsOf(sourceWith(set("bodyDiagram.radius", token(14, "number"))))).toEqual(["bodyDiagram.radius: expected type dimension, found number"]);
   });
   test("Measured body diagram values", () => {
-    expect(tokens.bodyDiagram).toEqual({ width: 800, layoutWidth: 560, radius: 14, ringRadius: 70, startRadius: 11 });
+    expect(tokens.bodyDiagram).toEqual({ width: 800, layoutWidth: 560, radius: 14, ringRadius: 70, startRadius: 11, flow: FLOW });
     expect(readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8")).toContain("--ds-body-diagram-layout-width: 560px;");
   });
 });

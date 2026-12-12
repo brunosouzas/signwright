@@ -66,10 +66,12 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `tokens/source.json`, `tokens/generated/` | The only place token values are written, and the committed CSS, TypeScript and JSON exports |
 | `scripts/tokens.ts` | Validates the source and generates the exports |
 | `src/pieces/` | Illustration pieces, node tree, parameter schemas, SVG and React renderers, `pose`, cover specs |
+| `src/pieces/flow/` | The `flow` format (ADR 0020): `spec.ts` the keys and references, `measure.ts` the width of words and their rows, `layout.ts` the wide and standing places, `route.ts` the ways of the links, `check.ts` the words of the links and what they touch, `draw.ts` the drawing. `advances.ts` is a generated table |
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
 | `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, layout, camera, traces, chrome and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016) |
 | `src/brand/` (the rest) | Remotion components and their frame logic; not in the package yet |
 | `scripts/cover.ts`, `pieces-sheet.ts`, `png.ts` | Image commands |
+| `scripts/advances.ts` | Writes the flow format's table of letter widths from `fonts/`; a test fails when the two differ |
 | `scripts/freeze-*.ts` | Write the frozen fixtures that tests compare against |
 | `scripts/release-detect.mjs`, `check-release-tag.mjs`, `release-publish.sh` | Release steps |
 | `test/` | vitest suites: pieces, tokens, scripts, brand, package |

@@ -464,9 +464,15 @@ const ringRadii = (svg: string): number[] => {
 };
 
 describe("Banner format", () => {
+  // Change flow-diagram-format (SW-413).
+  test("Flow keys in another format", async () => {
+    const lines = await problems({ id: "d", title: "T", description: "D", format: "diagram", height: 300, rings: { cx: 1, cy: 1 }, pieces: [], lanes: [] });
+    expect(lines).toEqual([expect.stringMatching(/^lanes: unknown key \(expected id, title, /)]);
+  });
+
   test("Unknown format", async () => {
-    expect(await problems({ ...minimal(), format: "poster" })).toEqual(["format: expected one of cover, banner, diagram, icon, favicon, linkedin-card, og, avatar, linkedin-banner, social"]);
-    expect(await problems({ ...minimal(), format: 1 })).toEqual(["format: expected one of cover, banner, diagram, icon, favicon, linkedin-card, og, avatar, linkedin-banner, social"]);
+    expect(await problems({ ...minimal(), format: "poster" })).toEqual(["format: expected one of cover, banner, diagram, icon, favicon, linkedin-card, og, avatar, linkedin-banner, social, flow"]);
+    expect(await problems({ ...minimal(), format: 1 })).toEqual(["format: expected one of cover, banner, diagram, icon, favicon, linkedin-card, og, avatar, linkedin-banner, social, flow"]);
     const ws = workspace();
     ws.write("spec.json", { ...minimal(), format: "poster" });
     expect(await ws.run("spec.json", "--out", "cover.svg")).toBe(1);

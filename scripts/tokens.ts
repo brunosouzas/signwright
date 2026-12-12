@@ -143,6 +143,16 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "bodyDiagram.radius": "dimension",
   "bodyDiagram.ringRadius": "dimension",
   "bodyDiagram.startRadius": "dimension",
+  // Flow diagrams (SW-413, ADR 0020).
+  "bodyDiagram.flow.standingWidth": "dimension",
+  "bodyDiagram.flow.wideMax": "dimension",
+  "bodyDiagram.flow.nameSize": "dimension",
+  "bodyDiagram.flow.noteSize": "dimension",
+  "bodyDiagram.flow.laneSize": "dimension",
+  "bodyDiagram.flow.outline": "dimension",
+  "bodyDiagram.flow.outlineMain": "dimension",
+  "bodyDiagram.flow.link": "dimension",
+  "bodyDiagram.flow.linkMain": "dimension",
   // Emote pop-in (AB#152), from the approved spike.
   "cast.emotePop.damping": "number",
   "cast.emotePop.stiffness": "number",

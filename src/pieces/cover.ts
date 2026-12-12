@@ -18,15 +18,18 @@ import { mira } from "./brand-cast.ts";
 import { BRANDS, SIGNS, symbol, type Brand, type ProductBrand, type Sign } from "./symbol.ts";
 import { el, g, r2, type SvgNode, type SvgTag } from "./node.ts";
 import { UI_ICON_SIZE } from "./ui-icons.ts";
+import { describe, isPlainObject, SAFE_ID } from "./spec-values.ts";
+import { flowProblems, flowTree, type FlowLayoutName, type FlowSpec } from "./flow/index.ts";
 import { COLOUR_TOKENS, CURRENT_COLOUR, checkParams, isColourLiteral, MAX_SIZE, PATH_DATA, type Problem } from "./params.ts";
 
-export const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export { SAFE_ID };
 const TOP_LEVEL = ["id", "title", "description", "format", "background", "rings", "pieces", "custom", "customAt", "height", "text", "signature", "brand", "sign"] as const;
 /** Cover (800x420, the default), banner (1200x420, rounded corners), body diagram (560 laid out, 800 shown),
  * icon, favicon (the symbol, both themes, or a product's tile), linkedin-card (1080x1080), avatar (500x500, a mark only),
- * linkedin-banner (1584x396, a profile background) or social (1280x640, a repository's social preview): spec cover-cli, "Banner output", "Diagram output",
+ * linkedin-banner (1584x396, a profile background), social (1280x640, a repository's social preview) or flow (a flow
+ * diagram from lanes and links, its frame the size of the drawing: spec flow-diagrams): spec cover-cli, "Banner output", "Diagram output",
  * "Icon output", "New icon formats", "LinkedIn banner output". */
-export const FORMATS = ["cover", "banner", "diagram", "icon", "favicon", "linkedin-card", "og", "avatar", "linkedin-banner", "social"] as const;
+export const FORMATS = ["cover", "banner", "diagram", "icon", "favicon", "linkedin-card", "og", "avatar", "linkedin-banner", "social", "flow"] as const;
 export type CoverFormat = (typeof FORMATS)[number];
 /** Fixed frame sizes of the platform-shaped formats (not style, so not tokens — like EIP_ICON_WIDTH). */
 export const FAVICON_SIZE = 32;
@@ -135,11 +138,9 @@ export type CoverSpec =
       customAt?: never;
       height?: never;
       signature?: never;
-    });
-
-const isPlainObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-const describe = (value: unknown): string => (value === undefined ? "nothing" : JSON.stringify(value));
+    })
+  // The keys the other formats share stay readable on a CoverSpec, as they were before this format.
+  | (FlowSpec & { pieces?: never[]; background?: never; rings?: never; custom?: never; customAt?: never; height?: never; signature?: never });
 
 export const backgroundNames = (): string[] => Object.keys(tokens.coverBackground);
 
@@ -241,7 +242,8 @@ export const LANGUAGE = /^[a-z]{2}(-[a-z]{2})?$/;
 const TEXT_KEY = /^[A-Za-z][A-Za-z0-9_-]*$/;
 const REFERENCE = /^@([A-Za-z][A-Za-z0-9_-]*)$/;
 type TextValue = string | string[];
-export type CoverOptions = { lang?: string };
+/** `layout` picks the drawing of a flow spec (default `wide`); no other format takes it. */
+export type CoverOptions = { lang?: string; layout?: FlowLayoutName };
 
 const isTextValue = (value: unknown): value is TextValue =>
   (typeof value === "string" && value !== "") ||
@@ -395,11 +397,16 @@ const checkBrand = (spec: Record<string, unknown>, format: CoverFormat, out: Pro
   else if (!(SIGNS as readonly unknown[]).includes(spec.sign)) out.push({ path: "sign", message: oneOf(SIGNS, spec.sign) });
 };
 
-/** Every problem of a resolved spec (no text references left to resolve). */
-const validateResolved = (spec: Record<string, unknown>): { problems: Problem[]; blocked: string[] } => {
+/** Every problem of a resolved spec (`unresolved`: some text reference names no key, so the words are not all known). */
+const validateResolved = (spec: Record<string, unknown>, unresolved: boolean): { problems: Problem[]; blocked: string[] } => {
   const out: Problem[] = [];
   const blocked: string[] = [];
   colourLiterals(spec, "", out);
+  if (spec.format === "flow") {
+    // A colour literal is a problem of the keys: the references and the drawings wait for it ("Flow checks in order").
+    const flow = flowProblems(spec, unresolved || out.length > 0);
+    return { problems: [...out, ...flow.problems], blocked: flow.blocked };
+  }
   for (const key of Object.keys(spec)) {
     if (!(TOP_LEVEL as readonly string[]).includes(key)) out.push({ path: key, message: `unknown key (expected ${TOP_LEVEL.join(", ")})` });
   }
@@ -551,7 +558,10 @@ export const validateCoverSpec = (spec: unknown, options: CoverOptions = {}): Pr
   const { table, problems: textProblems } = pickTable(spec, options.lang);
   if (textProblems.length > 0) return finish(textProblems);
   const { spec: resolved, unknown } = table ? resolveText(spec, table) : { spec, unknown: [] };
-  const { problems, blocked } = validateResolved(resolved);
+  const { problems, blocked } = validateResolved(resolved, unknown.length > 0);
+  // An unknown format is reported as that alone ("Layout choice").
+  const known = resolved.format === undefined || (FORMATS as readonly unknown[]).includes(resolved.format);
+  if (options.layout !== undefined && known && resolved.format !== "flow") problems.push({ path: "format", message: "--layout is for the flow format" });
   // A container with the wrong shape is one problem: nothing inside it is reported (its `piece` problem stays).
   // An unknown text key replaces every other problem at its path.
   const insideBlocked = (path: string) => blocked.some((b) => under(path, b) && path !== b && path !== `${b}.piece`);
@@ -730,9 +740,17 @@ const avatarTree = (spec: Extract<CoverSpec, { format: "avatar" }>): SvgNode => 
   );
 };
 
+/** A flow diagram (spec flow-diagrams, "Flow output"). The standing drawing has ids of its own, so a page can hold both. */
+const flowDiagramTree = (spec: FlowSpec, layout: FlowLayoutName): SvgNode => {
+  const { width, height, children } = flowTree(spec, layout);
+  const id = layout === "standing" ? `${spec.id}-standing` : spec.id;
+  return root(id, width, r2(height), `0 0 ${width} ${r2(height)}`, el("title", { id: `${id}-title` }, spec.title), el("desc", { id: `${id}-desc` }, spec.description), ...children);
+};
+
 /** The cover's (banner's, diagram's, icon's, favicon's, avatar's) node tree. The spec must be valid for `lang` (validateCoverSpec returned no problem). */
 export const coverTree = (input: CoverSpec, options: CoverOptions = {}): SvgNode => {
   const spec = forLanguage(input, options.lang);
+  if (spec.format === "flow") return flowDiagramTree(spec, options.layout ?? "wide");
   if (spec.format === "icon") return iconTree(spec);
   if (spec.format === "diagram") return diagramTree(spec);
   if (spec.format === "favicon") return faviconTree(spec);

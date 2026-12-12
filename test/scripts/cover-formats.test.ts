@@ -1,5 +1,7 @@
 // Integration tests of the cover command's diagram and icon formats, text tables,
-// --lang and customAt (spec cover-cli; change designer-formats, tasks 3.1-3.4).
+// --lang and customAt (spec cover-cli; change designer-formats, tasks 3.1-3.4),
+// and of the flow format and --layout (spec flow-diagrams; change
+// flow-diagram-format, tasks 3.1 and 3.2).
 // Each test title is the spec scenario it proves.
 import { createHash } from "node:crypto";
 import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -77,7 +79,7 @@ describe("Invocation problems", () => {
     expect(ws.err).toEqual(["--lang given more than once", COVER_USAGE]);
     expect(await ws.run("spec.json", "--out", "d.svg", "--lang", "PT")).toBe(1);
     expect(ws.err).toEqual(["--lang expects a language code such as pt or en, found PT", COVER_USAGE]);
-    expect(COVER_USAGE).toBe("usage: npm run cover -- <spec.json> --out <file.svg> [--lang <code>]");
+    expect(COVER_USAGE).toBe("usage: npm run cover -- <spec.json> --out <file.svg> [--lang <code>] [--layout wide|standing]");
     expect(readdirSync(ws.root)).toEqual(["spec.json"]);
   });
 });
@@ -790,5 +792,129 @@ describe("Brand family marks in a spec", () => {
     expect(await problems(framed("og", { background: "neutralDark" }))).toEqual(["background: neutralDark is only for a banner"]);
     expect(await problems(avatar({ background: "neutralDark" }))).toEqual(["background: neutralDark is only for a banner"]);
     expect(await problems(framed("banner", { background: "neutralDark", signature: true }))).toEqual(["signature: not drawn on neutralDark"]);
+  });
+});
+
+// ---------- flow (change flow-diagram-format, SW-413) ----------
+
+const FLOWS = ["orders-api-delivery", "dead-letter-path", "invalid-message-channel", "publish-subscribe"];
+const LAYOUTS = ["wide", "standing"] as const;
+type Link = [from: string, to: string];
+/** A flow spec of one unnamed lane: nodes as [id, col, row, name], the first link as the main path. */
+const flow = (nodes: [id: string, col: number, row: number, name?: string][], links: Link[], extra: Record<string, unknown> = {}) => ({
+  id: "f",
+  format: "flow",
+  title: "Title",
+  description: "Description",
+  lanes: [{ id: "l" }],
+  nodes: nodes.map(([id, col, row, name = id]) => ({ id, lane: "l", col, row, name })),
+  links: links.map(([from, to]) => ({ from, to })),
+  main: links[0],
+  ...extra,
+});
+const ids = (count: number): string[] => Array.from({ length: count }, (_, i) => `n${i}`);
+
+describe("Layout choice", () => {
+  test("The two drawings", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "orders-api-delivery.json"), join(ws.root, "spec.json"));
+    expect(await ws.run("spec.json", "--out", "a.svg", "--lang", "pt")).toBe(0);
+    expect(await ws.run("spec.json", "--out", "b.svg", "--lang", "pt", "--layout", "wide")).toBe(0);
+    expect(await ws.run("spec.json", "--out", "c.svg", "--lang", "pt", "--layout", "standing")).toBe(0);
+    const [a, b, c] = ["a", "b", "c"].map((name) => readFileSync(join(ws.root, `${name}.svg`), "utf8"));
+    const golden = (layout: string) => readFileSync(join(FIXTURES, `orders-api-delivery-pt-${layout}.svg`), "utf8");
+    expect(a === b && a === golden("wide")).toBe(true);
+    expect(c === golden("standing")).toBe(true);
+    expect(a).not.toBe(c);
+  });
+
+  test("Layout option problems", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "orders-api-delivery.json"), join(ws.root, "spec.json"));
+    const run = async (...args: string[]) => {
+      expect(await ws.run("spec.json", "--out", "d.svg", ...args)).toBe(1);
+      return ws.err;
+    };
+    expect(await run("--layout")).toEqual(["--layout needs a value: wide or standing", COVER_USAGE]);
+    expect(await run("--layout", "wide", "--layout", "standing")).toEqual(["--layout given more than once", COVER_USAGE]);
+    expect(await run("--layout", "tall")).toEqual(["--layout expects wide or standing, found tall", COVER_USAGE]);
+    // After the problems of --lang, before those of the spec path.
+    expect(await run("--layout", "tall", "--lang", "PT")).toEqual(["--lang expects a language code such as pt or en, found PT", COVER_USAGE]);
+    expect(await run("another.json", "--layout", "tall")).toEqual(["--layout expects wide or standing, found tall", COVER_USAGE]);
+    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
+  });
+
+  test("Layout on a cover", async () => {
+    const ws = workspace();
+    ws.write("spec.json", cover());
+    expect(await ws.run("spec.json", "--out", "c.svg", "--layout", "standing")).toBe(1);
+    expect(ws.err).toEqual(["format: --layout is for the flow format", "cover: 1 problem(s) in spec.json; no file written"]);
+    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
+  });
+
+  test("Layout on an unknown format", async () => {
+    const ws = workspace();
+    ws.write("spec.json", cover({ format: "poster" }));
+    expect(await ws.run("spec.json", "--out", "c.svg", "--layout", "standing")).toBe(1);
+    expect(ws.err.filter((line) => line.startsWith("format:"))).toEqual([expect.stringMatching(/^format: expected one of cover, /)]);
+  });
+});
+
+describe("Flow problems stop the command", () => {
+  const name = (value: string) => flow([["a", 0, 0, value], ["b", 0, 1]], [["a", "b"]]);
+  test.each([
+    ["A word that cannot break", name("m".repeat(40)), /^nodes\[0\]\.name: does not fit the standing drawing$/],
+    ["Too many columns", flow(ids(8).map((id, i) => [id, i, 0, "abcdefghijklm"]), ids(7).map((id, i) => [id, `n${i + 1}`])), /^nodes: the wide drawing is \d+ wide, at most 933: use fewer columns or shorter words$/],
+    ["No way left", flow(ids(8).map((id, i) => [id, 0, i]), ids(8).flatMap((id, i) => ids(8).slice(i + 1).map((to): Link => [id, to]))), /^links\[\d+\]: no free way from n\d to n\d in the wide drawing: move a node to another column or row$/],
+    ["Too many rails", flow(ids(14).map((id, i) => [id, i % 2, Math.floor(i / 2)]), ids(7).map((id, i) => [id, `n${i + 7}`])), /^links: the standing drawing needs 7 rails, at most 6$/],
+    ["A name wider than a phone", { ...name("a"), lanes: [{ id: "l", name: "m".repeat(49) }] }, /^lanes\[0\]\.name: does not fit the standing drawing$/],
+    ["The phone drawing fails", name("order ".repeat(3) + "m".repeat(30)), /^nodes\[0\]\.name: does not fit the standing drawing$/],
+  ])("%s", async (_, spec, line) => {
+    const ws = workspace();
+    ws.write("spec.json", spec);
+    expect(await ws.run("spec.json", "--out", "f.svg", "--layout", "wide")).toBe(1);
+    expect(ws.err.some((found) => line.test(found)), ws.err.join("\n")).toBe(true);
+    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
+  });
+});
+
+describe("Both drawings checked", () => {
+  test("Running twice", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "publish-subscribe.json"), join(ws.root, "spec.json"));
+    const build = async () => {
+      expect(await ws.run("spec.json", "--out", "f.svg", "--lang", "en", "--layout", "standing")).toBe(0);
+      return readFileSync(join(ws.root, "f.svg"));
+    };
+    expect((await build()).equals(await build())).toBe(true);
+  });
+});
+
+describe("Flow output", () => {
+  test("Frame and ids", async () => {
+    const result = await buildCover(readFileSync(join(FIXTURES, "dead-letter-path.json"), "utf8"), "s", "pt", "standing");
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const root = rootOf(result.svg);
+    const [, width, height] = / width="(\d+)" height="([\d.]+)"/.exec(root)!;
+    expect(width).toBe("343");
+    expect(root).toContain(`viewBox="0 0 343 ${height}"`);
+    expect(root).toContain('aria-labelledby="dead-letter-path-pt-standing-title dead-letter-path-pt-standing-desc"');
+    expect(/<\/desc>\s*(?:<defs>[\s\S]*?<\/defs>\s*|<style>[\s\S]*?<\/style>\s*)*<(\w+) ([^>]*)>/.exec(result.svg)!.slice(1)).toEqual(["rect", expect.stringMatching(/^width="343" .*rx="14" fill="#F6F3EC"/)]);
+    expect(result.svg).not.toMatch(/<circle[^>]*#EDE8DE/);
+    expect(result.svg.endsWith("</svg>\n")).toBe(true);
+    expect(result.svg).not.toContain("\r");
+  });
+
+  test("Wide ids without a language", async () => {
+    const svg = await svgOf(flow([["a", 0, 0], ["b", 1, 0]], [["a", "b"]], { id: "two-steps" }));
+    expect(rootOf(svg)).toContain('aria-labelledby="two-steps-title two-steps-desc"');
+    expect(rootOf(svg)).toContain('width="800"');
+  });
+
+  test.each(FLOWS.flatMap((name) => ["pt", "en"].flatMap((lang) => LAYOUTS.map((layout) => [name, lang, layout] as const))))("Golden output (%s, %s, %s)", async (name, lang, layout) => {
+    const result = await buildCover(readFileSync(join(FIXTURES, `${name}.json`), "utf8"), name, lang, layout);
+    // Compared as a boolean: a diff of two embedded fonts is unreadable.
+    expect(result.ok && result.svg === readFileSync(join(FIXTURES, `${name}-${lang}-${layout}.svg`), "utf8"), `${name}-${lang}-${layout}.svg differs from the command's output`).toBe(true);
   });
 });

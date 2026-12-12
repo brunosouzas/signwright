@@ -3,6 +3,15 @@
   --ds-banner-height: 420px;
   --ds-banner-radius: 20px;
   --ds-banner-width: 1200px;
+  --ds-body-diagram-flow-lane-size: 15px;
+  --ds-body-diagram-flow-link: 2px;
+  --ds-body-diagram-flow-link-main: 3px;
+  --ds-body-diagram-flow-name-size: 16px;
+  --ds-body-diagram-flow-note-size: 14px;
+  --ds-body-diagram-flow-outline: 1.8px;
+  --ds-body-diagram-flow-outline-main: 2.6px;
+  --ds-body-diagram-flow-standing-width: 343px;
+  --ds-body-diagram-flow-wide-max: 933px;
   --ds-body-diagram-layout-width: 560px;
   --ds-body-diagram-radius: 14px;
   --ds-body-diagram-ring-radius: 70px;
