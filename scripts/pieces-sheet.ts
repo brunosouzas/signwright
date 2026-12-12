@@ -17,6 +17,7 @@ import { tokens } from "../tokens/generated/tokens.ts";
 import { embedFonts } from "../src/fonts/embed.ts";
 import * as Library from "../src/pieces/library.ts";
 import { STATE_SIGN_KINDS } from "../src/pieces/state-sign.ts";
+import { BRANDS, SIGNS } from "../src/pieces/symbol.ts";
 import { el, g, type Drawn, type SvgNode } from "../src/pieces/node.ts";
 import type { Piece } from "../src/pieces/piece.ts";
 import { toSvg } from "../src/pieces/render.ts";
@@ -120,13 +121,12 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
   uiIcon: (x, y) => merge(...P.UI_ICON_NAMES.map((name, i) => P.uiIcon({ name, x: x + 20 + (i % 4) * 52, y: y + 50 + Math.floor(i / 4) * 52, size: 32 }))),
   linkIcon: (x, y) => merge(...P.LINK_ICON_NAMES.map((icon, i) => P.linkIcon({ icon, x: x + 20 + (i % 2) * 110, y: y + 30 + Math.floor(i / 2) * 80, size: 64 }))),
   emote: (x, y) => merge(P.emote({ kind: "idea", x: x + 70, y: y + 90, scale: 0.8 }), P.emote({ kind: "worked", x: x + 170, y: y + 160, scale: 0.8 })),
-  mira: (x, y) => merge(P.mira({ x: x + 90, y: y + 200, scale: 0.9, expression: "done" }), P.mira({ x: x + 180, y: y + 200, scale: 0.9, surface: "dark", needleAngle: -10, carries: true })),
-  visor: (x, y) => merge(P.visor({ x: x + 90, y: y + 120, scale: 0.75 }), P.visor({ x: x + 180, y: y + 120, scale: 0.75, surface: "dark", holds: true, points: false })),
-  drone: (x, y) => merge(P.drone({ x: x + 90, y: y + 150, scale: 0.9 }), P.drone({ x: x + 180, y: y + 150, scale: 0.9, surface: "dark", view: "back" })),
-  kiu: (x, y) => P.kiu({ x: x + 60, y: y + 160, scale: 0.9, steps: 4 }),
-  sinal: (x, y) => merge(P.sinal({ x: x + 90, y: y + 180, scale: 0.9 }), P.sinal({ x: x + 180, y: y + 180, scale: 0.9, surface: "dark" })),
   bankObject: (x, y) => merge(...["courier", "lume", "carga", "anel"].map((name, i) => P.bankObject({ name: name as Library.BankObjectName, x: x + 60 + (i % 2) * 100, y: y + 80 + Math.floor(i / 2) * 90, scale: 0.65 }))),
-  symbol: (x, y) => merge(P.symbol({ x: x + 70, y: y + 60, scale: 2 }), P.symbol({ x: x + 170, y: y + 170, scale: 2, surface: "dark" })),
+  // Both forms of each brand, then the plug with each sign (change marks-in-two-forms, task 2.4).
+  symbol: (x, y) => merge(
+    ...BRANDS.flatMap((brand, i) => [P.symbol({ x: x + 20 + i * 72, y: y + 16, scale: 1.7, brand }), P.symbol({ x: x + 20 + i * 72, y: y + 84, scale: 1.7, brand, form: "part" })]),
+    ...SIGNS.map((sign, i) => P.symbol({ x: x + 18 + i * 54, y: y + 156, scale: 1.3, brand: "tenavu", sign })),
+  ),
   brandNotationIcon: (x, y) => merge(...["message", "contentBasedRouter", "deadLetterChannel", "toolCall"].map((name, i) => P.brandNotationIcon({ name: name as Library.BrandNotationIconName, x: x + 20 + (i % 2) * 100, y: y + 60 + Math.floor(i / 2) * 60, scale: 1.4 }))),
   categoryIcon: (x, y) => P.categoryIcon({ category: "personalTools", x: x + 70, y: y + 70, scale: 2.4 }),
   headline: (x, y) => P.headline({ x: x + 120, y: y + 130, lines: ["Title"], anchor: "middle" }),
@@ -137,9 +137,6 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
     P.questionToken({ cx: x + 60, cy: y + 150, surface: "dark" }),
     P.questionToken({ cx: x + 150, cy: y + 150, scale: 2, surface: "dark" }),
   ),
-  // The supporting cast at rest on light and acting on dark (change supporting-characters, task 3.5).
-  balao: (x, y) => merge(P.balao({ x: x + 62, y: y + 200, scale: 0.5 }), P.balao({ x: x + 175, y: y + 200, scale: 0.5, surface: "dark", speaks: true })),
-  chaves: (x, y) => merge(P.chaves({ x: x + 66, y: y + 190, scale: 0.45 }), P.chaves({ x: x + 176, y: y + 190, scale: 0.45, surface: "dark", points: true })),
   keyboard: (x, y) => P.keyboard({ x: x + 45, y: y + 100 }),
   // The five signs at the default radius, and one larger (change colour-roles, task 2.1).
   stateSign: (x, y) => merge(...STATE_SIGN_KINDS.map((kind, i) => P.stateSign({ kind, cx: x + 36 + i * 42, cy: y + 70 })), P.stateSign({ kind: "blocked", cx: x + 120, cy: y + 150, r: 36 })),

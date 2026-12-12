@@ -3,7 +3,6 @@
 // and of the flow format and --layout (spec flow-diagrams; change
 // flow-diagram-format, tasks 3.1 and 3.2).
 // Each test title is the spec scenario it proves.
-import { createHash } from "node:crypto";
 import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,6 +12,8 @@ import { bannerRingCount, coverTree, validateCoverSpec, type CoverSpec } from ".
 import { LINKEDIN_PHOTO_MARGIN, LINKEDIN_PHOTO_ZONES } from "../../src/pieces/index";
 import { EIP_ICONS } from "../../src/pieces/eip-icons";
 import type { SvgNode } from "../../src/pieces/node";
+import { toSvg } from "../../src/pieces/render";
+import { symbol } from "../../src/pieces/symbol";
 import { tokens } from "../../tokens/generated/tokens";
 
 const FIXTURES = new URL("../fixtures/covers/", import.meta.url).pathname;
@@ -233,7 +234,7 @@ describe("Icon output", () => {
     const text = { title: "stackledger", description: "stackledger icon: the product's mark, an s with the family's moon." };
     const svg = await svgOf(icon({ piece: "linkIcon", icon: "stackledger" }, text));
     expect(rootOf(svg)).toContain('width="46" height="46" viewBox="0 0 46 46"');
-    expect(svg).toContain('<g transform="translate(5.16 5.12) scale(0.875)">');
+    expect(svg).toContain('<g transform="translate(7.01 3.26) scale(0.875)">');
     // The palette check on the drawn tree, on both surfaces: the v2 palette (ADR 0009), no state colour.
     const palette = new Set<string>([
       ...Object.values(tokens.brand).flatMap((theme) => Object.entries(theme).flatMap(([role, value]) => (role === "stackledgerAccent" || role === "tenavuAccent" ? [] : [value]))),
@@ -270,7 +271,7 @@ describe("Icon output", () => {
     for (const surface of ["light", "dark"] as const) {
       const svg = await svgOf(icon({ piece: "linkIcon", icon: "brunosouzas", surface }, text));
       expect(rootOf(svg)).toContain('width="46" height="46" viewBox="0 0 46 46"');
-      expect(svg).toContain('<g transform="translate(5.56 6.52) scale(0.875)">');
+      expect(svg).toContain('<g transform="translate(7.9 7.11) scale(0.875)">');
       expect(svg).toContain(surface === "dark" ? 'stroke="#ADA79D"' : 'stroke="#121212"');
     }
     // The palette check on the drawn tree, on both surfaces: the v2 palette (ADR 0009), no state colour.
@@ -288,7 +289,7 @@ describe("Icon output", () => {
       expect(validateCoverSpec(spec)).toEqual([]);
       const found = paints(coverTree(spec as CoverSpec));
       expect(found.filter((value) => !palette.has(value))).toEqual([]);
-      expect(found).toContain(tokens.brand.light.accent);
+      expect(found).toContain(tokens.color.ink);
     }
   });
 });
@@ -701,37 +702,67 @@ describe("Brand family marks in a spec", () => {
   const framed = (format: string, extra: Record<string, unknown> = {}) => ({ ...cover({ background: "neutral", ...extra }), format });
   const mark = { piece: "symbol", x: 100, y: 100, scale: 4 };
   const headline = { piece: "headline", x: 100, y: 400, lines: ["tenavu"], size: 96 };
-  const T = "M11.5 5.75 V21.5";
+  /** The letter and the moon of each Signature, and the body of each Part, as the first words of their paths. */
+  const LETTER = { tenavu: "M8.7 5.6 A2.5", stackledger: "M17.53 11 H12.6" } as const;
+  const ACCENT = { tenavu: "#0B6E75", stackledger: "#0019A8" } as const;
+  /** What `symbol` draws for these parameters, written as the command writes it. */
+  const drawn = (params: Parameters<typeof symbol>[0]): string => symbol(params).body.map((node) => toSvg(node)).join("");
+  const unspaced = (svg: string) => svg.replace(/>\s+</g, "><");
 
   test("Product favicon", async () => {
-    for (const [brand, letter] of [["tenavu", T], ["stackledger", "M19.2 15.4"]]) {
+    for (const brand of ["tenavu", "stackledger"] as const) {
       const svg = await svgOf(favicon({ brand }));
       expect(rootOf(svg)).toContain('width="32" height="32" viewBox="0 0 38 38"');
       expect(svg).toContain('<rect width="38" height="38" rx="7" fill="#F6F3EC"/>');
-      expect(svg).toContain('<g transform="translate(3 3) scale(1)" stroke="none">');
-      expect(svg).toContain(`d="${letter}`);
+      expect(unspaced(svg)).toContain(unspaced(drawn({ x: 3, y: 3, brand })));
+      expect(svg).toContain(`<path d="${LETTER[brand]}`);
+      expect(svg).toMatch(/<path d="[^"]+" fill="#121212"/);
+      expect(svg).toMatch(new RegExp(`<circle [^>]*fill="${ACCENT[brand]}"`));
       expect(svg).not.toContain("<style>");
     }
   });
 
   test("Product avatar", async () => {
-    const svg = await svgOf(avatar({ brand: "tenavu" }));
+    for (const brand of ["tenavu", "stackledger"] as const) {
+      const svg = await svgOf(avatar({ brand }));
+      expect(rootOf(svg)).toContain('width="500" height="500" viewBox="0 0 500 500"');
+      expect(svg).toContain('<rect width="500" height="500" fill="#F6F3EC"/>');
+      expect(unspaced(svg)).toContain(unspaced(`<g transform="scale(10)">${drawn({ x: 9, y: 9, brand, form: "part" })}</g>`));
+      expect(svg).toContain(`fill="${ACCENT[brand]}" fill-rule="evenodd"`);
+    }
+  });
+
+  test("Default avatar", async () => {
+    const svg = await svgOf(avatar());
     expect(rootOf(svg)).toContain('width="500" height="500" viewBox="0 0 500 500"');
     expect(svg).toContain('<rect width="500" height="500" fill="#F6F3EC"/>');
-    expect(svg).toContain('<g transform="scale(13.157894736842104)">');
-    expect(svg).toContain('<g transform="translate(3 3) scale(1)" stroke="none">');
-    expect(svg).toContain(`d="${T}`);
+    expect(unspaced(svg)).toContain(unspaced(`<g transform="scale(10)">${drawn({ x: 9, y: 9, form: "part" })}</g>`));
+  });
+
+  test("Avatar on a cover ground", async () => {
+    const svg = await svgOf(avatar({ background: "trackAi" }));
+    expect(rootOf(svg)).toContain('width="500" height="500" viewBox="0 0 500 500"');
+    expect(svg).toContain('<rect width="500" height="500" fill="#C5CDF2"/>');
+    expect(svg.replace("#C5CDF2", "#F6F3EC")).toBe(await svgOf(avatar()));
+  });
+
+  test("Round crop", async () => {
+    // Every mark of an avatar stays in its 32-unit box (mark-parts.test.ts), and the box's corners are inside the circle.
+    for (const extra of [{}, { brand: "tenavu" }, { brand: "tenavu", sign: "log" }, { brand: "stackledger" }]) {
+      const placed = /<g transform="scale\(10\)">\s*<g transform="translate\((\d+) (\d+)\) scale\(1\)"/.exec(await svgOf(avatar(extra)))!;
+      const [x, y] = [Number(placed[1]), Number(placed[2])];
+      const corners = [x, x + 32].flatMap((cx) => [y, y + 32].map((cy) => Math.hypot(cx - 25, cy - 25)));
+      expect(Math.max(...corners)).toBeLessThan(25);
+    }
   });
 
   test("Parent output unchanged", async () => {
-    const av = readFileSync(join(FIXTURES, "avatar-0.9.1.svg"), "utf8");
-    const fav = readFileSync(join(FIXTURES, "favicon-0.19.0.svg"), "utf8");
-    for (const extra of [{}, { brand: "brunosouzas" }]) {
-      expect(await svgOf(avatar(extra))).toBe(av);
-      expect(await svgOf(favicon(extra))).toBe(fav);
-    }
-    const sha = createHash("sha256").update(fav).digest("hex");
-    expect(readFileSync(join(FIXTURES, "README.md"), "utf8")).toContain(sha);
+    expect(await svgOf(avatar({ brand: "brunosouzas" }))).toBe(await svgOf(avatar()));
+    const svg = await svgOf(favicon());
+    expect(await svgOf(favicon({ brand: "brunosouzas" }))).toBe(svg);
+    const groups = [...unspaced(svg).matchAll(/<g class="ds-favicon-(light|dark)">(.*?<\/g>)<\/g>/g)].map((m) => [m[1], m[2]]);
+    expect(groups).toEqual((["light", "dark"] as const).map((surface) => [surface, unspaced(drawn({ x: 0, y: 0, surface }))]));
+    expect(groups.map(([, mark]) => [...new Set([...mark.matchAll(/fill="([^"]+)"/g)].map((m) => m[1]))])).toEqual([["#121212"], ["#F1EEE8"]]);
   });
 
   test("Brand refused", async () => {
@@ -745,7 +776,11 @@ describe("Brand family marks in a spec", () => {
 
   test("Connector icon", async () => {
     const svg = await svgOf(avatar({ brand: "tenavu", sign: "log" }));
-    for (const part of [T, "M7.5 13.2 H18", '<circle cx="27.5" cy="9" r="2.8"', "M24.9 22.8 H30.1"]) expect(svg).toContain(part);
+    expect(unspaced(svg)).toContain(unspaced(`<g transform="scale(10)">${drawn({ x: 9, y: 9, brand: "tenavu", sign: "log" })}</g>`));
+    // One path, the plug with its sign: no `t`, no moon.
+    expect(svg.match(/<path /g)).toHaveLength(1);
+    expect(svg).not.toContain("<circle");
+    expect(svg).not.toContain(LETTER.tenavu);
   });
 
   test("Sign refused", async () => {
@@ -784,7 +819,8 @@ describe("Brand family marks in a spec", () => {
     const svg = await svgOf(framed("banner", { background: "neutralDark", pieces: [{ ...mark, brand: "tenavu", surface: "dark" }, { ...headline, surface: "dark" }] }));
     expect(svg).toMatch(/<rect width="1200" height="420" rx="[\d.]+" fill="#121110"\/>/);
     expect(svg).toMatch(/<g fill="none" stroke="#1D1C1A"/);
-    expect(svg).toContain('<path d="M11.5 5.75 V21.5 Q11.5 27.35 17.4 27.35 H18.6" fill="none" stroke="#55C2C9"');
+    expect(svg).toMatch(new RegExp(`<path d="${LETTER.tenavu}[^"]*" fill="#F1EEE8"`));
+    expect(svg).toMatch(/<circle [^>]*fill="#55C2C9"/);
     expect(svg).toMatch(/fill="#F1EEE8"[^>]*>\s*(<[^>]*>\s*)*tenavu<\/text>/);
   });
 

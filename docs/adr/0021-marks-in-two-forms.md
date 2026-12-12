@@ -1,6 +1,6 @@
 # ADR 0021: Every mark has two forms, a signature and a part, and no orange
 
-- Status: accepted by the owner's approval of the pull request that adds it (SW-415); the pieces change in their own change (SW-416, roadmap 13r)
+- Status: accepted by the owner's approval of the pull request that adds it (SW-415); implemented by the change `marks-in-two-forms` (SW-416, roadmap 13r)
 - Date: 2026-12-12
 - Amended by [ADR 0023](0023-the-first-cast-retires.md): the cast leaves the package instead of going to ink, and an image is signed by the Signature alone, without Mira
 - Amended on 2026-12-12 (SW-416): the moon is the end of the letter's line ([below](#amendment-2026-12-12-sw-416))

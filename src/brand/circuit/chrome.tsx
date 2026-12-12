@@ -7,7 +7,6 @@ import { viewBoxOf, type CameraRect } from "./camera.ts";
 import type { BoardLayers, Box } from "./layout.ts";
 import { COLORS, STROKE } from "./tokens.ts";
 
-const sans = tokens.font.sans;
 const mono = tokens.font.mono;
 
 export type PadTone = "idle" | "lit" | "ok" | "warn" | "err";
@@ -144,7 +143,16 @@ function LegendMark({ item }: { item: LegendItem }) {
   }
 }
 
-/** The status band (a label and a status) and the legend under it, with the brand mark. */
+/**
+ * The Signature of brunosouzas in its 32 x 32 box (ADR 0021). This folder imports nothing from the pieces, so it
+ * holds its own copy of the two shapes; `test/brand/circuit.test.ts` compares them with the `symbol` piece.
+ */
+const SIGNATURE = {
+  letter: "M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z",
+  moon: { cx: 8, cy: 4.4, r: 3.35 },
+} as const;
+
+/** The status band (a label and a status) and the legend under it, signed in the corner. */
 export function StatusAndLegend({
   layers,
   left,
@@ -192,10 +200,10 @@ export function StatusAndLegend({
         ))}
       </g>
       <g transform="translate(892, 458)">
-        <rect x="0" y="0" width="28" height="28" rx="6" fill={c.text} />
-        <text x="14" y="20" textAnchor="middle" fill={c.ink} fontSize="18" fontWeight="900" style={{ fontFamily: sans }}>
-          b
-        </text>
+        <g transform="scale(0.875)">
+          <path d={SIGNATURE.letter} fill={c.text} fillRule="evenodd" />
+          <circle cx={SIGNATURE.moon.cx} cy={SIGNATURE.moon.cy} r={SIGNATURE.moon.r} fill={c.text} />
+        </g>
       </g>
     </g>
   );

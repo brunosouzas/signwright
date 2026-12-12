@@ -13,9 +13,9 @@ const problemsOf = (source: Source): string[] => {
   return result.ok ? [] : result.problems.map(formatProblem);
 };
 
-// A third brand theme with the eighteen tokens of a valid one.
+// A third brand theme with the sixteen tokens of a valid one.
 const SEPIA_BRAND: Source = Object.fromEntries(
-  ["bg", "cardBg", "text", "textMuted", "border", "borderStrong", "accent", "accentText", "success", "warning", "blocked", "failure", "trackIntegration", "trackDelivery", "trackAi", "trackPersonal", "stackledgerAccent", "tenavuAccent"].map((key) => [
+  ["bg", "cardBg", "text", "textMuted", "border", "borderStrong", "success", "warning", "blocked", "failure", "trackIntegration", "trackDelivery", "trackAi", "trackPersonal", "stackledgerAccent", "tenavuAccent"].map((key) => [
     key,
     token("#FFFFFF", "color"),
   ]),
@@ -23,7 +23,7 @@ const SEPIA_BRAND: Source = Object.fromEntries(
 
 describe("Brand colour roles", () => {
   test("Missing brand role", () => {
-    expect(problemsOf(sourceWith(remove("brand.light.accent")))).toEqual(["brand.light.accent: missing required token (type color)"]);
+    expect(problemsOf(sourceWith(remove("brand.light.text")))).toEqual(["brand.light.text: missing required token (type color)"]);
     expect(problemsOf(sourceWith(remove("brand.dark.trackPersonal")))).toEqual(["brand.dark.trackPersonal: missing required token (type color)"]);
     expect(problemsOf(sourceWith(remove("brand.dark.stackledgerAccent")))).toEqual(["brand.dark.stackledgerAccent: missing required token (type color)"]);
     expect(problemsOf(sourceWith(remove("brand.light.tenavuAccent")))).toEqual(["brand.light.tenavuAccent: missing required token (type color)"]);
@@ -40,9 +40,22 @@ describe("Brand colour roles", () => {
     expect(problemsOf(sourceWith(set("brand.light.onAccent", token("#FFFFFF", "color"))))).toEqual(["brand.light.onAccent: unexpected token in brand"]);
   });
 
+  // Change marks-in-two-forms, task 1.1 (ADR 0021): the old orange has no token left.
+  test("The parent accent is gone", () => {
+    expect(problemsOf(sourceWith(set("brand.light.accent", token("#E04E17", "color"))))).toEqual(["brand.light.accent: unexpected token in brand"]);
+    expect(problemsOf(sourceWith(set("brand.dark.accentText", token("#FF7A45", "color"))))).toEqual(["brand.dark.accentText: unexpected token in brand"]);
+  });
+
+  test("No token holds it", () => {
+    const values = (node: unknown): string[] => (typeof node === "object" && node !== null ? Object.values(node).flatMap(values) : [String(node).toUpperCase()]);
+    const all = values(generatedJson);
+    expect(all).toContain("#0019A8");
+    expect(all.filter((value) => ["#E04E17", "#FF7A45", "#B83A0C"].includes(value))).toEqual([]);
+  });
+
   test("Extra brand theme", () => {
     const problems = problemsOf(sourceWith(set("brand.sepia", SEPIA_BRAND)));
-    expect(Object.keys(SEPIA_BRAND)).toHaveLength(18);
+    expect(Object.keys(SEPIA_BRAND)).toHaveLength(16);
     expect(problems).toEqual([expect.stringMatching(/^brand\.sepia: unexpected surface \(expected light and dark\)/)]);
   });
 
@@ -54,8 +67,6 @@ describe("Brand colour roles", () => {
       textMuted: "#5C5852",
       border: "#D7D1C5",
       borderStrong: "#5C5852",
-      accent: "#E04E17",
-      accentText: "#B83A0C",
       success: "#2B7A4B",
       warning: "#8F5F00",
       blocked: "#A34A00",
@@ -64,7 +75,7 @@ describe("Brand colour roles", () => {
       trackDelivery: "#B9DEC3",
       trackAi: "#C5CDF2",
       trackPersonal: "#F4DD8E",
-      stackledgerAccent: "#3B5BDB",
+      stackledgerAccent: "#0019A8",
       tenavuAccent: "#0B6E75",
     });
   });
@@ -77,8 +88,6 @@ describe("Brand colour roles", () => {
       textMuted: "#ADA79D",
       border: "#3B3834",
       borderStrong: "#ADA79D",
-      accent: "#FF7A45",
-      accentText: "#FF7A45",
       success: "#5BBF86",
       warning: "#EBB34B",
       blocked: "#FFA366",
@@ -87,7 +96,7 @@ describe("Brand colour roles", () => {
       trackDelivery: "#18231D",
       trackAi: "#1B1F28",
       trackPersonal: "#29240F",
-      stackledgerAccent: "#7D8CFF",
+      stackledgerAccent: "#5B7BFF",
       tenavuAccent: "#55C2C9",
     });
   });

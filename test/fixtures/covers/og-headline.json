@@ -1,7 +1,7 @@
 {
   "id": "og-headline",
   "title": "brunosouzas: Code that runs for the problem you have.",
-  "description": "The slogan \"Code that runs for the problem you have.\" in three serif lines on the cream page, the brunosouzas symbol on the right, the badges of the four categories under the slogan, and the signature in the bottom-right corner.",
+  "description": "The slogan \"Code that runs for the problem you have.\" in three serif lines on the cream page, the mark of brunosouzas, a chip with its letter cut out, on the right, the badges of the four categories under the slogan, and the signature in the bottom-right corner.",
   "format": "og",
   "background": "neutral",
   "rings": {
@@ -11,9 +11,10 @@
   "pieces": [
     {
       "piece": "symbol",
-      "x": 960,
-      "y": 120,
-      "scale": 2.6
+      "form": "part",
+      "x": 954,
+      "y": 94,
+      "scale": 3.5
     },
     {
       "piece": "categoryIcon",

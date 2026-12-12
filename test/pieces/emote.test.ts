@@ -61,14 +61,14 @@ describe("Emote colours", () => {
     const idea = kids(E({ kind: "idea", x: 0, y: 0, burst: false }));
     expect(idea[0].attrs.fill).toBe("#FFC98A");
     expect(idea.filter((node) => node.tag === "rect").map((node) => node.attrs.fill)).toEqual(["#D7D1C5", "#D7D1C5"]);
-    expect(kids(E({ kind: "liked", x: 0, y: 0 }))[0].attrs.fill).toBe("#E04E17");
+    expect(kids(E({ kind: "liked", x: 0, y: 0 }))[0].attrs.fill).toBe("#121212");
     for (const kind of ["idea", "liked"] as const) {
       expect(nodesOf([E({ kind, x: 0, y: 0 })]).some((node) => node.attrs.fill === INK && /translate/.test(String(node.attrs.transform ?? "")))).toBe(false);
     }
   });
 
   test("Every colour is allowed", () => {
-    const allowed = new Set<string>(["none", tokens.color.white, INK, MUTED, tokens.cast.eyes, tokens.brand.light.border, tokens.brand.light.accent, tokens.color.state.failure, tokens.color.state.healthy]);
+    const allowed = new Set<string>(["none", tokens.color.white, INK, MUTED, tokens.cast.eyes, tokens.brand.light.border, tokens.color.state.failure, tokens.color.state.healthy]);
     const found = new Set<string>();
     for (const call of calls()) {
       for (const node of nodesOf([E({ ...call, x: 0, y: 0 })])) for (const attr of ["fill", "stroke"]) if (node.attrs[attr] !== undefined) found.add(String(node.attrs[attr]));

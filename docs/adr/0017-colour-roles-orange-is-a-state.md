@@ -3,7 +3,7 @@
 - Status: accepted (the owner, 2026-12-11); implemented by the change `colour-roles` (SW-409, roadmap 13n)
 - Date: 2026-12-11
 - Amends: [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (the brand accent, the state and UI status roles and their meanings), [ADR 0009](0009-one-piece-grammar.md) (the one accent inside a piece), [ADR 0013](0013-one-brand-family.md) (where the parent accent may appear) and the colour roles of the circuit board ([ADR 0015](0015-circuit-board-module.md), [circuit-board.md](../circuit-board.md))
-- Amended by [ADR 0021](0021-marks-in-two-forms.md): the symbol studio is closed, so the exception for the marks and the cast (rule 1) ends with SW-416
+- Amended by [ADR 0021](0021-marks-in-two-forms.md): the symbol studio is closed, so the exception for the marks and the cast (rule 1) ended with the change `marks-in-two-forms` (SW-416): the accent tokens are gone
 
 ## Context
 

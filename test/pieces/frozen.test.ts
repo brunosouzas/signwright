@@ -142,37 +142,6 @@ describe("Piece calls of 0.5.0 unchanged", () => {
   });
 });
 
-// Change sdd-scene-pieces (AB#333), task 5.3: spec illustration-pieces, "Cast calls of 0.11.0 unchanged".
-// The fixture was written by scripts/freeze-cast.ts on the 0.11.0 code (d162a39), before Visor gained
-// `holdsSheet` and `facing`; its `svg` is toSvg(g({}, ...body, ...text)).
-const frozenCast = load<FrozenSvg[]>("cast-0.11.0");
-const castSvgOf = (drawn: Written) => toSvg(g({}, ...drawn.body, ...(drawn.text ?? [])));
-
-describe("Cast calls of 0.11.0 unchanged", () => {
-  test("Frozen cast calls", () => {
-    expect(frozenCast).toHaveLength(138);
-    const perPiece = Object.fromEntries(["mira", "visor", "drone", "kiu", "sinal"].map((name) => [name, frozenCast.filter(({ piece }) => piece === name).length]));
-    expect(perPiece).toEqual({ mira: 18, visor: 66, drone: 18, kiu: 18, sinal: 18 });
-    expect(changedCalls(frozenCast, call, castSvgOf)).toEqual([]);
-  });
-
-  test("A changed cast drawing is caught", () => {
-    // Visor's pointing hand moved by one unit along x, wherever it sits in the tree.
-    const HAND = "translate(88,-104) rotate(-35)";
-    const moveHand = (node: SvgNode): SvgNode =>
-      node.tag === "g" && node.attrs.transform === HAND
-        ? { ...node, attrs: { ...node.attrs, transform: "translate(89,-104) rotate(-35)" } }
-        : { ...node, children: node.children.map((child) => (typeof child === "string" ? child : moveHand(child))) };
-    const altered: Draw = (piece, params) => {
-      const drawn = call(piece, params);
-      return piece === "visor" ? { ...drawn, body: drawn.body.map(moveHand) } : drawn;
-    };
-    const pointing = frozenCast.filter(({ piece, params }) => piece === "visor" && params.points !== false).map(({ piece, params }) => `${piece} ${JSON.stringify(params)}`);
-    expect(pointing).toHaveLength(34);
-    expect(changedCalls(frozenCast, altered, castSvgOf)).toEqual(pointing);
-  });
-});
-
 // Change supporting-characters (AB#337), task 2.0: spec illustration-pieces, "Stamp calls of 0.12.0 unchanged".
 // The fixture was written by scripts/freeze-stamp.ts on the 0.12.0 code (655525d), before `stamp` moved
 // unchanged from library.ts to stamp.ts; its `svg` is the body then the text nodes through toSvg (`svgOf`).

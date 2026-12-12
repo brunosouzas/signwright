@@ -585,7 +585,7 @@
       "burst": true,
       "surface": "light"
     },
-    "sha256": "6f08f7d642682e8b869b8dec9ad8972ed0812b2d3dc201620ac066a48bd171ef"
+    "sha256": "399006d7774cbe20c294f0ab8d5af691c8586b2db9eb113740e03dba4466309e"
   },
   {
     "piece": "emote",
@@ -597,7 +597,7 @@
       "burst": true,
       "surface": "light"
     },
-    "sha256": "9cf23c7d59f5a24a360374203fb2887d929d05d1f37393fb429c0f7c1804edd1"
+    "sha256": "5f8b952403447a1338450a82d1e7de8b0f6b1f4726edf22fa16b481833d28e2a"
   },
   {
     "piece": "emote",
@@ -609,7 +609,7 @@
       "burst": true,
       "surface": "dark"
     },
-    "sha256": "2ba631429a26c1e9ec17f194ae6ff872ae6729040ddc4ebdeeb1f5bd9fbe3591"
+    "sha256": "cbf7a8eb540684f283ab103c419a9f6f3b152563ed50521971a3d01c9c1b171e"
   },
   {
     "piece": "emote",
@@ -621,7 +621,7 @@
       "burst": true,
       "surface": "dark"
     },
-    "sha256": "7cb2a9310202b715df5a4af8c8d5f87fb78cbc4ca5ec858b6cff5c92a9af8e17"
+    "sha256": "19a7bf523e72df5ce56a068bdc8bbd5dcafc3c706e12c4ba7a60b2c4bf391562"
   },
   {
     "piece": "emote",
@@ -633,7 +633,7 @@
       "burst": false,
       "surface": "light"
     },
-    "sha256": "6f08f7d642682e8b869b8dec9ad8972ed0812b2d3dc201620ac066a48bd171ef"
+    "sha256": "399006d7774cbe20c294f0ab8d5af691c8586b2db9eb113740e03dba4466309e"
   },
   {
     "piece": "emote",
@@ -645,7 +645,7 @@
       "burst": false,
       "surface": "light"
     },
-    "sha256": "9cf23c7d59f5a24a360374203fb2887d929d05d1f37393fb429c0f7c1804edd1"
+    "sha256": "5f8b952403447a1338450a82d1e7de8b0f6b1f4726edf22fa16b481833d28e2a"
   },
   {
     "piece": "emote",
@@ -657,7 +657,7 @@
       "burst": false,
       "surface": "dark"
     },
-    "sha256": "2ba631429a26c1e9ec17f194ae6ff872ae6729040ddc4ebdeeb1f5bd9fbe3591"
+    "sha256": "cbf7a8eb540684f283ab103c419a9f6f3b152563ed50521971a3d01c9c1b171e"
   },
   {
     "piece": "emote",
@@ -669,7 +669,7 @@
       "burst": false,
       "surface": "dark"
     },
-    "sha256": "7cb2a9310202b715df5a4af8c8d5f87fb78cbc4ca5ec858b6cff5c92a9af8e17"
+    "sha256": "19a7bf523e72df5ce56a068bdc8bbd5dcafc3c706e12c4ba7a60b2c4bf391562"
   },
   {
     "piece": "emote",

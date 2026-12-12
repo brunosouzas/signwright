@@ -1,5 +1,5 @@
 // The v2 palette of every piece (spec illustration-pieces, "V2 palette of every
-// piece", "State colours that keep a meaning"; task 3.7 of
+// piece", "State colours only on a state"; task 3.7 of
 // identity-v2-type-pieces-cleanup, ADR 0009). Each test title is the spec
 // scenario it proves.
 //
@@ -7,17 +7,18 @@
 // decorative colour through another path with the same value would still pass,
 // which is what the reader sees.
 import { describe, expect, test } from "vitest";
-import { BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, STATE_SIGN_KINDS } from "../../src/pieces/index";
+import { BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, MARK_FORMS, STATE_SIGN_KINDS } from "../../src/pieces/index";
 import * as P from "../../src/pieces/library";
 import type { Drawn, SvgNode } from "../../src/pieces/node";
+import { BRANDS, SIGNS } from "../../src/pieces/symbol";
 import { tokens } from "../../tokens/generated/tokens";
 import { REQUIRED_ONLY } from "./required-only";
 
 const valuesOf = (tree: object): string[] =>
   Object.values(tree).flatMap((value) => (typeof value === "string" ? [value] : typeof value === "object" && value !== null ? valuesOf(value) : []));
 
-/** The accents: the products' where a spec names one (card 303), the parent's only in the marks (change colour-roles, ADR 0017). */
-const ACCENT_ROLES = new Set(["stackledgerAccent", "tenavuAccent", "accent", "accentText"]);
+/** The products' accents: each only on its own marks (ADR 0021), or where a spec names one (card 303). */
+const ACCENT_ROLES = new Set(["stackledgerAccent", "tenavuAccent"]);
 /** A state's text and line colours: allowed where the state's fill is, part by part, never as decoration. */
 const STATE_ROLES = ["success", "warning", "blocked", "failure"] as const;
 const brandRoles = Object.values(tokens.brand).flatMap((theme) => Object.entries(theme).flatMap(([role, value]) => (ACCENT_ROLES.has(role) || (STATE_ROLES as readonly string[]).includes(role) ? [] : [value])));
@@ -30,7 +31,7 @@ const ALLOWED = new Set<string>([
   tokens.color.ink,
   tokens.color.ring,
   tokens.color.panel,
-  ...Object.entries(tokens.illustration).flatMap(([name, value]) => (name === "accent" ? [] : [value])),
+  ...valuesOf(tokens.illustration),
   tokens.cast.eyes,
   // The category badge's disc rings (change site-palette-and-category-badges, design.md Decision 2); its fills are brand.light.track*.
   tokens.coverBackground.trackIntegration.ring,
@@ -39,17 +40,19 @@ const ALLOWED = new Set<string>([
   tokens.coverBackground.trackPersonal.ring,
   "none",
 ]);
-/** "No parent accent outside the marks": the marks, the seven characters and the emote `liked`, until `marks-in-two-forms`. */
-const PARENT_ACCENT = new Set<string>([tokens.brand.light.accent, tokens.brand.dark.accent, tokens.illustration.accent]);
-const DRAWS_PARENT_ACCENT = new Set(["symbol", "ledgerMark", "linkIcon:brunosouzas", "linkIcon:tenavu", "linkIcon:stackledger", "mira", "visor", "drone", "kiu", "sinal", "balao", "chaves", "emote:liked"]);
-/** A product's link icon names its product, so it may draw its accent. */
-const PRODUCT_ICON = new Map<string, string>([["linkIcon:tenavu", tokens.brand.light.tenavuAccent], ["linkIcon:stackledger", tokens.brand.light.stackledgerAccent]]);
+/** The accents a call may draw: a product's own, on its marks. */
+const OWN_ACCENT: readonly (readonly [RegExp, readonly string[]])[] = [
+  [/^symbol:tenavu:/, [tokens.brand.light.tenavuAccent, tokens.brand.dark.tenavuAccent]],
+  [/^symbol:stackledger:/, [tokens.brand.light.stackledgerAccent, tokens.brand.dark.stackledgerAccent]],
+  [/^linkIcon:tenavu$/, [tokens.brand.light.tenavuAccent]],
+  [/^(linkIcon:stackledger|ledgerMark)$/, [tokens.brand.light.stackledgerAccent]],
+];
 const STATE = new Set<string>([...valuesOf(tokens.color.state), ...STATE_ROLES.flatMap((role) => [tokens.brand.light[role], tokens.brand.dark[role]])]);
 const BLOCKED_LINE = [tokens.brand.light.blocked, tokens.brand.dark.blocked];
 const S = tokens.color.state;
 
 /**
- * Where a state colour keeps its meaning ("State colours that keep a meaning"),
+ * Where a state colour keeps its meaning ("State colours only on a state"),
  * per call label: the part, where its node sits (child indexes from the
  * drawing's body, then text: `at` the node itself, or `within` its subtree), the
  * attribute and the values it may take. A state value anywhere else in a call,
@@ -63,15 +66,6 @@ const STATE_PARTS: Record<string, readonly StatePart[]> = {
   "sheet:tail": [{ part: "tail check (done)", at: "1/1", attr: "fill", values: [S.healthy] }],
   stamp: [{ part: "face (approved)", at: "0/0", attr: "fill", values: [S.healthy] }],
   "serverStack:failing": [{ part: "failing unit's light", at: "5", attr: "fill", values: [S.failure] }],
-  // Visor's held sheet (change sdd-scene-pieces): root group, held group, the sheet's marks group, its second mark.
-  "visor:sheet": [{ part: "held sheet's tail check (done)", at: "0/0/1/1", attr: "fill", values: [S.healthy] }],
-  "visor:sheet:left": [{ part: "held sheet's tail check (done)", at: "0/0/1/1", attr: "fill", values: [S.healthy] }],
-  // The supporting cast (change supporting-characters, task 3.7): Balão's held stamp (root, held group, the stamp's
-  // turned group, its face), Chaves's held sheet (root, held group, the sheet's marks group, its second mark).
-  "balao:stamp": [{ part: "held stamp's face (approved)", at: "0/0/0/0", attr: "fill", values: [S.healthy] }],
-  "balao:stamp:left": [{ part: "held stamp's face (approved)", at: "0/0/0/0", attr: "fill", values: [S.healthy] }],
-  "chaves:sheet": [{ part: "held sheet's tail check (done)", at: "0/0/1/1", attr: "fill", values: [S.healthy] }],
-  "chaves:sheet:left": [{ part: "held sheet's tail check (done)", at: "0/0/1/1", attr: "fill", values: [S.healthy] }],
   "emote:problem": [{ part: "warning sign (failure)", at: "0/5", attr: "fill", values: [S.failure] }],
   "emote:refused": [{ part: "disc (failure)", at: "0/0", attr: "fill", values: [S.failure] }],
   "emote:worked": [{ part: "disc (done)", at: "0/5", attr: "fill", values: [S.healthy] }],
@@ -115,8 +109,7 @@ const paletteProblems = (label: string, drawn: Drawn): string[] => {
     for (const attr of ["fill", "stroke"]) {
       const value = node.attrs[attr];
       if (value === undefined || ALLOWED.has(String(value)) || STATE.has(String(value))) continue;
-      if (PARENT_ACCENT.has(String(value)) && (DRAWS_PARENT_ACCENT.has(label) || DRAWS_PARENT_ACCENT.has(label.split(":")[0]))) continue;
-      if (PRODUCT_ICON.get(label) === value) continue;
+      if (OWN_ACCENT.some(([own, values]) => own.test(label) && values.includes(String(value)))) continue;
       problems.add(`${label}: ${value}`);
     }
   }
@@ -139,8 +132,6 @@ const COLOURED: Partial<Record<P.PieceName, Record<string, unknown>>> = {
 const draw = (name: P.PieceName, params: Record<string, unknown>): Drawn => (P.PIECES[name] as unknown as (p: Record<string, unknown>) => Drawn)(params);
 const takesSurface = (name: P.PieceName) => Object.hasOwn((P.PIECES[name] as unknown as { schema: object }).schema, "surface");
 
-const HELD_WITH_CHECK = { width: 150, height: 160, rows: [{ lead: "question", bar: 40, tail: "check" }], label: "proposal.md" };
-
 // The calls that draw the state parts the required-only calls leave out.
 const STATE_CALLS: Partial<Record<P.PieceName, { label: string; params: Record<string, unknown> }[]>> = {
   // A question row with a tail check (its tail rect is the second mark, 1/1), then a checked row without one.
@@ -150,29 +141,15 @@ const STATE_CALLS: Partial<Record<P.PieceName, { label: string; params: Record<s
   storeNode: [{ label: "storeNode:words", params: { text: ["a"] } }],
   // A queue with words, for the same reason (change flat-eip-icons-and-empty-queue, task 2.4).
   queueNode: [{ label: "queueNode:words", params: { text: ["a"] } }],
-  // Visor holding a sheet with a question row and a tail check, facing right and left (change sdd-scene-pieces, task 5.4).
-  visor: [
-    { label: "visor:sheet", params: { holdsSheet: HELD_WITH_CHECK } },
-    { label: "visor:sheet:left", params: { holdsSheet: HELD_WITH_CHECK, facing: "left" } },
-  ],
   messageArrow: ["reply", "failure", "failFast"].map((kind) => ({ label: `messageArrow:${kind}`, params: { kind } })),
   brandNotationIcon: BRAND_NOTATION_ICON_NAMES.map((name) => ({ label: `brandNotationIcon:${name}`, params: { name } })),
-  // Every action of the supporting cast, facing right and left (change supporting-characters, task 3.7).
-  balao: [
-    { label: "balao:speaks", params: { speaks: true } },
-    { label: "balao:speaks:left", params: { speaks: true, facing: "left" } },
-    { label: "balao:stamp", params: { holdsStamp: { word: "GO" } } },
-    { label: "balao:stamp:left", params: { holdsStamp: { word: "GO" }, facing: "left" } },
-  ],
-  chaves: [
-    { label: "chaves:types", params: { types: true } },
-    { label: "chaves:types:left", params: { types: true, facing: "left" } },
-    { label: "chaves:points", params: { points: true } },
-    { label: "chaves:points:left", params: { points: true, facing: "left" } },
-    { label: "chaves:sheet", params: { holdsSheet: HELD_WITH_CHECK } },
-    { label: "chaves:sheet:left", params: { holdsSheet: HELD_WITH_CHECK, facing: "left" } },
-  ],
 };
+
+/** Every mark: each brand in each form, and tenavu's Part with each sign. */
+const MARKS = [
+  ...BRANDS.flatMap((brand) => MARK_FORMS.map((form) => ({ label: `symbol:${brand}:${form}`, params: { brand, form } }))),
+  ...SIGNS.map((sign) => ({ label: `symbol:tenavu:${sign}`, params: { brand: "tenavu", sign } })),
+];
 
 /** Each piece's required-only call (and its STATE_CALLS), on both surfaces when it takes one, and every emote kind. */
 const calls = (): { label: string; drawn: Drawn }[] =>
@@ -187,6 +164,8 @@ const calls = (): { label: string; drawn: Drawn }[] =>
             ? STATE_SIGN_KINDS.map((kind) => ({ label: `stateSign:${kind}`, params: { ...base, kind } }))
             : name === "linkIcon"
               ? LINK_ICON_NAMES.map((icon) => ({ label: `linkIcon:${icon}`, params: { ...base, icon } }))
+              : name === "symbol"
+                ? MARKS.map(({ label, params }) => ({ label, params: { ...base, ...params } }))
               : [{ label: name, params: base }, ...(STATE_CALLS[name] ?? []).map(({ label, params }) => ({ label, params: { ...base, ...params } }))];
     const surfaces = takesSurface(name) ? (["light", "dark"] as const) : [undefined];
     return variants.flatMap(({ label, params }) => surfaces.map((surface) => ({ label, drawn: draw(name, surface === undefined ? params : { ...params, surface }) })));
@@ -238,7 +217,7 @@ describe("V2 palette of every piece", () => {
 
   // Change stackledger-product-layer (card 303), task 2.5.
   test("The product accent is caught", () => {
-    expect([tokens.brand.light.stackledgerAccent, tokens.brand.dark.stackledgerAccent]).toEqual(["#3B5BDB", "#7D8CFF"]);
+    expect([tokens.brand.light.stackledgerAccent, tokens.brand.dark.stackledgerAccent]).toEqual(["#0019A8", "#5B7BFF"]);
     const pill = P.pill({ x: 0, y: 0, text: "a" });
     // Both themes' accents are refused: the light one is the scenario, the dark one keeps the exclusion whole.
     for (const accent of [tokens.brand.light.stackledgerAccent, tokens.brand.dark.stackledgerAccent, tokens.brand.light.tenavuAccent, tokens.brand.dark.tenavuAccent]) {
@@ -246,24 +225,30 @@ describe("V2 palette of every piece", () => {
         nodes.map((node) => (typeof node === "string" ? node : { ...node, attrs: node.attrs.fill === undefined || node.attrs.fill === "none" ? node.attrs : { ...node.attrs, fill: accent }, children: accentFill(node.children) }));
       expect(paletteProblems("pill", { body: accentFill(pill.body) as SvgNode[], text: pill.text })).toContain(`pill: ${accent}`);
     }
+    // A product's mark draws its own accent, never another product's.
+    const [mark] = P.symbol({ x: 0, y: 0, brand: "tenavu" }).body;
+    const [letter, moon] = mark.children as SvgNode[];
+    const wrong: Drawn = { body: [{ ...mark, children: [letter, { ...moon, attrs: { ...moon.attrs, fill: "#0019A8" } }] }], text: [] };
+    expect(paletteProblems("symbol:tenavu:signature", wrong)).toEqual(["symbol:tenavu:signature: #0019A8"]);
   });
-  // Change colour-roles, task 2.5 ("No parent accent outside the marks").
+  // Change marks-in-two-forms, task 2.5 ("The old orange is gone").
   test("The accent is caught", () => {
-    const repaint = (drawn: Drawn, from: string, to: string): Drawn => {
-      const walk = (nodes: readonly (SvgNode | string)[]): (SvgNode | string)[] => nodes.map((node) => (typeof node === "string" ? node : { ...node, attrs: node.attrs.fill === from ? { ...node.attrs, fill: to } : node.attrs, children: walk(node.children) }));
+    const repaintCircles = (drawn: Drawn, fill: string): Drawn => {
+      const walk = (nodes: readonly (SvgNode | string)[]): (SvgNode | string)[] => nodes.map((node) => (typeof node === "string" ? node : { ...node, attrs: node.tag === "circle" ? { ...node.attrs, fill } : node.attrs, children: walk(node.children) }));
       return { ...drawn, body: walk(drawn.body) as SvgNode[] };
     };
     const robot = P.robot({ cx: 0, top: 0 });
-    const tip: Drawn = { ...robot, body: robot.body.map((node) => (node.tag === "circle" ? { ...node, attrs: { ...node.attrs, fill: "#E04E17" } } : node)) };
     expect(paletteProblems("robot", robot)).toEqual([]);
-    expect(paletteProblems("robot", tip)).toEqual(["robot: #E04E17"]);
-    const panel = P.codePanel({ x: 0, y: 0, width: 200, height: 200, lines: [{ indent: 0, w: 40, color: "white" }] });
-    expect(paletteProblems("codePanel", repaint(panel, tokens.brand.dark.text, "#FF7A45"))).toEqual(["codePanel: #FF7A45"]);
-    for (const surface of ["light", "dark"] as const) expect(paletteProblems("symbol", P.symbol({ x: 0, y: 0, surface }))).toEqual([]);
+    expect(paletteProblems("robot", repaintCircles(robot, "#E04E17"))).toEqual(["robot: #E04E17"]);
+    for (const brand of BRANDS) {
+      const mark = P.symbol({ x: 0, y: 0, brand });
+      expect(paletteProblems(`symbol:${brand}:signature`, mark)).toEqual([]);
+      for (const old of ["#E04E17", "#FF7A45"]) expect(paletteProblems(`symbol:${brand}:signature`, repaintCircles(mark, old))).toEqual([`symbol:${brand}:signature: ${old}`]);
+    }
   });
 });
 
-describe("State colours that keep a meaning", () => {
+describe("State colours only on a state", () => {
   test("State colours where they mean a state", () => {
     expect(P.checkBadge({ cx: 0, cy: 0 }).body[0].attrs.fill).toBe("#3DDC84");
     expect(nodesOf(P.stamp({ cx: 0, cy: 0, word: "GO" }).body).find((node) => node.tag === "circle")!.attrs.fill).toBe("#3DDC84");
@@ -271,26 +256,12 @@ describe("State colours that keep a meaning", () => {
     expect(P.renewalRing({ cx: 0, cy: 0, r: 18 }).body.at(-1)!.attrs.stroke).toBe("#FF8A3D");
   });
 
-  // Change sdd-scene-pieces (AB#333), task 5.4.
-  test("A held sheet's check", () => {
+  test("A sheet's check", () => {
     const states = (drawn: Drawn) => nodesOf(drawn.body).filter((node) => STATE.has(String(node.attrs.fill)) || STATE.has(String(node.attrs.stroke)));
-    const answered = states(P.visor({ x: 0, y: 0, holdsSheet: { width: 150, height: 120, rows: [{ lead: "question", bar: 40, tail: "check" }] } }));
-    expect(answered).toHaveLength(1);
-    expect(answered[0]).toMatchObject({ tag: "rect", attrs: { width: 22, height: 22, fill: "#3DDC84" } });
-    expect(states(P.visor({ x: 0, y: 0, holdsSheet: { width: 150, height: 120, rows: [{ lead: "question", bar: 40 }] } }))).toEqual([]);
-  });
-
-  // Change supporting-characters (AB#337), task 3.7.
-  test("The supporting cast's state colours", () => {
-    const states = (drawn: Drawn) => nodesOf([...drawn.body, ...drawn.text]).filter((node) => STATE.has(String(node.attrs.fill)) || STATE.has(String(node.attrs.stroke)));
-    const stamped = states(P.balao({ x: 0, y: 0, holdsStamp: { word: "GO" } }));
-    expect(stamped).toHaveLength(1);
-    expect(stamped[0]).toMatchObject({ tag: "circle", attrs: { r: 24, fill: "#3DDC84" } });
-    expect(states(P.balao({ x: 0, y: 0 }))).toEqual([]);
-    const answered = states(P.chaves({ x: 0, y: 0, holdsSheet: { width: 150, height: 120, rows: [{ lead: "question", bar: 40, tail: "check" }] } }));
-    expect(answered).toHaveLength(1);
-    expect(answered[0]).toMatchObject({ tag: "rect", attrs: { width: 22, height: 22, fill: "#3DDC84" } });
-    expect(states(P.chaves({ x: 0, y: 0, holdsSheet: { width: 150, height: 120, rows: [{ lead: "question", bar: 40 }] } }))).toEqual([]);
+    const checked = states(P.sheet({ x: 0, y: 0, width: 150, height: 120, rows: [{ lead: "question", bar: 40, tail: "check" }] }));
+    expect(checked).toHaveLength(1);
+    expect(checked[0]).toMatchObject({ tag: "rect", attrs: { width: 22, height: 22, fill: "#3DDC84" } });
+    expect(states(P.sheet({ x: 0, y: 0, width: 150, height: 120, rows: [{ lead: "question", bar: 40 }] }))).toEqual([]);
   });
 
   test("Failing light only when failing", () => {

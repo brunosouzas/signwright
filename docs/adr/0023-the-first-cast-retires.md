@@ -1,6 +1,6 @@
 # ADR 0023: The first cast retires, and the next characters come from the board
 
-- Status: accepted by the owner's approval of the pull request that adds it; the pieces leave in SW-416 (roadmap 13r)
+- Status: accepted by the owner's approval of the pull request that adds it; the pieces left in the change `marks-in-two-forms` (SW-416, roadmap 13r)
 - Date: 2026-12-12
 - Supersedes: [ADR 0007](0007-mira-and-the-pillar-cast.md), the cast (Mira, Visor, Drone, Kiu, Sinal, Balão and Chaves); its bank objects and emotes stay
 - Amends: [ADR 0021](0021-marks-in-two-forms.md) (the cast is no longer redrawn in ink; the signature of an image is the mark alone)

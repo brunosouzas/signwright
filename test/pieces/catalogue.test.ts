@@ -1,5 +1,5 @@
-// Unit tests of the piece catalogue (spec illustration-pieces, "Piece
-// catalogue", "Pure pieces", "Piece parameters checked", "Words come from the
+// Unit tests of the piece catalogue (spec illustration-pieces, "Pieces of
+// the package", "Pure pieces", "Piece parameters checked", "Words only from the
 // caller"; tasks 3.1; stackledger-map-and-link-pieces task 5.1).
 import { describe, expect, test } from "vitest";
 import * as P from "../../src/pieces/library";
@@ -113,10 +113,10 @@ const walk = (nodes: readonly (SvgNode | string)[], visit: (node: SvgNode) => vo
 
 const TOKEN_COLOURS = new Set(COLOUR_TOKENS.values());
 
-describe("Piece catalogue", () => {
+describe("Pieces of the package", () => {
   test("Every piece draws with its defaults", () => {
     expect(P.PIECE_NAMES).toEqual(Object.keys(REQUIRED_ONLY));
-    expect(P.PIECE_NAMES).toHaveLength(68);
+    expect(P.PIECE_NAMES).toHaveLength(61);
     for (const name of P.PIECE_NAMES) {
       const drawn = call(name, REQUIRED_ONLY[name]);
       // edgeLabel without a backdrop (change body-diagram-pieces) and headline (change headline-piece) draw words only.
@@ -148,29 +148,24 @@ describe("Piece catalogue", () => {
   // Change sdd-scene-pieces (AB#333), task 4.2.
   test("Question token in the catalogue", async () => {
     const root: Record<string, unknown> = await import("../../src/pieces/index");
-    expect(root.PIECE_NAMES).toHaveLength(68);
-    // The 64th of the 68 names, after headline (change supporting-characters, task 3.5).
-    expect((root.PIECE_NAMES as string[]).indexOf("questionToken")).toBe(63);
-    expect((root.PIECE_NAMES as string[])[62]).toBe("headline");
+    expect(root.PIECE_NAMES).toHaveLength(61);
+    // The 59th of the 61 names, after headline (change marks-in-two-forms, task 2.4).
+    expect((root.PIECE_NAMES as string[]).indexOf("questionToken")).toBe(58);
+    expect((root.PIECE_NAMES as string[])[57]).toBe("headline");
     expect((root.PIECES as Record<string, unknown>).questionToken).toBe(root.questionToken);
     expect(typeof root.questionToken).toBe("function");
   });
 
-  // Change supporting-characters (AB#337), task 3.5: the three new names last, every 0.12.0 name at its index.
-  test("Supporting cast in the catalogue", async () => {
+  // Change marks-in-two-forms (SW-416), task 2.4: the first cast leaves, and every other name keeps its order.
+  test("First cast gone", async () => {
     const root: Record<string, unknown> = await import("../../src/pieces/index");
-    const names = root.PIECE_NAMES as string[];
-    // PIECE_NAMES of 0.12.0 (655525d), written out so a reorder of the catalogue fails here.
-    const names012 = ["pill", "rings", "sheet", "blockArrow", "arcArrow", "rail", "checkBadge", "priceTag", "nameTag", "codePanel", "serverStack", "cloud", "stamp", "robot", "magnifier", "gear", "parcel", "road", "milestonePin", "browserWindow", "speechBubble", "steps", "folder", "book", "muleFlow", "eipIcon", "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone", "uiIcon", "linkIcon", "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel", "stateStart", "emote", "mira", "visor", "drone", "kiu", "sinal", "bankObject", "symbol", "brandNotationIcon", "categoryIcon", "headline", "questionToken"];
-    expect(names012).toHaveLength(64);
-    expect(names).toHaveLength(68);
-    expect(names.slice(0, 64)).toEqual(names012);
-    expect(names.slice(-6)).toEqual(["headline", "questionToken", "balao", "chaves", "keyboard", "stateSign"]);
-    const pieces = root.PIECES as Record<string, unknown>;
-    for (const name of ["balao", "chaves", "keyboard"]) {
-      expect(pieces[name], name).toBe(root[name]);
-      expect(typeof root[name], name).toBe("function");
+    // Written out, so a reorder of the catalogue fails here.
+    expect(root.PIECE_NAMES).toEqual(["pill", "rings", "sheet", "blockArrow", "arcArrow", "rail", "checkBadge", "priceTag", "nameTag", "codePanel", "serverStack", "cloud", "stamp", "robot", "magnifier", "gear", "parcel", "road", "milestonePin", "browserWindow", "speechBubble", "steps", "folder", "book", "muleFlow", "eipIcon", "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone", "uiIcon", "linkIcon", "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel", "stateStart", "emote", "bankObject", "symbol", "brandNotationIcon", "categoryIcon", "headline", "questionToken", "keyboard", "stateSign"]);
+    for (const name of ["mira", "visor", "drone", "kiu", "sinal", "balao", "chaves"]) {
+      expect(name in root, name).toBe(false);
+      expect(root.PIECE_NAMES, name).not.toContain(name);
     }
+    for (const name of ["CAST_EXPRESSIONS", "CAST_VIEWS", "CAST_FACINGS", "VISOR_FACINGS"]) expect(name in root, name).toBe(false);
   });
 });
 
@@ -255,7 +250,7 @@ describe("Piece parameters checked", () => {
   });
 });
 
-describe("Words come from the caller", () => {
+describe("Words only from the caller", () => {
   test("Stamp word", () => {
     const drawn = P.stamp({ cx: 488, cy: 300, word: "GO" });
     expect(drawn.text).toHaveLength(1);
@@ -271,19 +266,6 @@ describe("Words come from the caller", () => {
     const words: string[] = [];
     walk(P.questionToken({ cx: 0, cy: 0 }).text, (node) => words.push(...node.children.filter((c): c is string => typeof c === "string")));
     expect(words).toEqual(["?"]);
-  });
-
-  // Change supporting-characters (AB#337), task 3.5.
-  test("Balão's and Chaves's words", () => {
-    const wordsOf = (drawn: { text: readonly SvgNode[] }) => {
-      const words: string[] = [];
-      walk(drawn.text, (node) => words.push(...node.children.filter((c): c is string => typeof c === "string")));
-      return words;
-    };
-    expect(wordsOf(P.balao({ x: 0, y: 0, holdsStamp: { word: "GO" } }))).toEqual(["GO"]);
-    expect(wordsOf(P.chaves({ x: 0, y: 0, holdsSheet: { width: 150, height: 160, rows: [{ lead: "question", bar: 40 }, { lead: "none", bar: 40 }], label: "proposal.md" } }))).toEqual(["?", "proposal.md"]);
-    expect(wordsOf(P.chaves({ x: 0, y: 0, types: true }))).toEqual([]);
-    expect(wordsOf(P.keyboard({ x: 0, y: 0 }))).toEqual([]);
   });
 
   test("No piece invents a word", () => {

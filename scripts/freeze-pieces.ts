@@ -19,8 +19,11 @@
 // against the 0.8.0 fixture, test/fixtures/pieces-0.8.0.json.
 //
 // Re-run once for change colour-roles (SW-409, ADR 0017): only the 16 focus nodes
-// change, to a white face and a thicker outline. Do not run it again on a later
-// tree.
+// change, to a white face and a thicker outline.
+//
+// Re-run once for change marks-in-two-forms (SW-416, ADR 0021): only the line of
+// the two ledgerMark calls without `line` changes, to stackledger's light
+// accent. Do not run it again on a later tree.
 import { writeFileSync } from "node:fs";
 import { hexNode, ledgerMark, lineBadge, nodeBlock, pillNode } from "../src/pieces/metro.ts";
 

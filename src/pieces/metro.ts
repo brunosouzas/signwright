@@ -310,11 +310,11 @@ export type LedgerMarkParams = { x: number; y: number; size?: number; line?: str
 /** stackledger's mark (favicon, header), the "Folha" of card 303: a white page with one outline, a bent line and
  * two stations, 32 units scaled to `size`. The outline is ink on the light surface and surface.dark.muted on the dark
  * one, so the page keeps one outline that reads on either background (ADR 0009); the stations sit on the white page
- * and stay ink. */
+ * and stay ink, and the line takes stackledger's light accent on both surfaces (ADR 0021). */
 export const ledgerMark = definePiece<LedgerMarkParams>(
   "ledgerMark",
   { x: pos(), y: pos(), size: { kind: "number", min: 12, max: 512 }, line: col(), surface: surfaceParam },
-  ({ x, y, size: side = 32, line = "illustration.accent", surface = "light" }) => {
+  ({ x, y, size: side = 32, line = "brand.light.stackledgerAccent", surface = "light" }) => {
     // The stroke is centred on the rect's edge: inset by half the outline, the page stays inside the 32 box.
     const outline = 1.25;
     const inset = outline / 2;

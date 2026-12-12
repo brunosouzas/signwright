@@ -4,13 +4,13 @@
 // cast.ts in 0.7.0, when the seven-role cast was removed (ADR 0007 amendment).
 //
 // The v2 drawing is the one the owner approved in the card 301 preview: no hard
-// shadow; the idea bulb glows in the cast's eye amber (`cast.eyes`) on a
+// shadow; the idea bulb glows in the screens' eye amber (`cast.eyes`) on a
 // `brand.light.border` base, its burst is rays only (no disc); drops and Zs are
-// white; the heart takes the one accent; `problem` and `refused` keep the
+// white; the heart is ink (ADR 0021); `problem` and `refused` keep the
 // failure colour and `worked` the healthy one, because they mean it.
 //
 // On the dark surface the outlines, the rays and the Z casings take
-// `surface.dark.muted` (ink vanishes on black, the cast's rule); the marks drawn
+// `surface.dark.muted` (ink vanishes on black); the marks drawn
 // over a light or state fill (?, !, tick, X, the bulb filament) stay ink. The
 // shapes are the same on both surfaces, only those strokes change.
 //
@@ -89,7 +89,7 @@ const drawEmote = (p: EmoteParams): Drawn => {
       );
       break;
     case "liked":
-      parts.push(el("path", { d: `M${cx},${cy + 30} C${cx - 50},${cy} ${cx - 34},${cy - 40} ${cx},${cy - 16} C${cx + 34},${cy - 40} ${cx + 50},${cy} ${cx},${cy + 30} Z`, fill: c("brand.light.accent"), ...outline(line) }));
+      parts.push(el("path", { d: `M${cx},${cy + 30} C${cx - 50},${cy} ${cx - 34},${cy - 40} ${cx},${cy - 16} C${cx + 34},${cy - 40} ${cx + 50},${cy} ${cx},${cy + 30} Z`, fill: ink(), ...outline(line) }));
       break;
     case "worked":
       if (burst) parts.push(...rays(line, cx, cy, 48, 68, 5));

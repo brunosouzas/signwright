@@ -14,7 +14,6 @@ import { PIECE_NAMES, PIECES, rings, type PieceName } from "./library.ts";
 import { EIP_ICON_HEIGHT, EIP_ICON_WIDTH, EIP_ICONS } from "./eip-icons.ts";
 import { CATEGORY_ICON_SIZE } from "./category-icon.ts";
 import { LINK_ICON_SIZE } from "./link-icons.ts";
-import { mira } from "./brand-cast.ts";
 import { BRANDS, SIGNS, symbol, type Brand, type ProductBrand, type Sign } from "./symbol.ts";
 import { el, g, r2, type SvgNode, type SvgTag } from "./node.ts";
 import { UI_ICON_SIZE } from "./ui-icons.ts";
@@ -25,7 +24,7 @@ import { COLOUR_TOKENS, CURRENT_COLOUR, checkParams, isColourLiteral, MAX_SIZE, 
 export { SAFE_ID };
 const TOP_LEVEL = ["id", "title", "description", "format", "background", "rings", "pieces", "custom", "customAt", "height", "text", "signature", "brand", "sign"] as const;
 /** Cover (800x420, the default), banner (1200x420, rounded corners), body diagram (560 laid out, 800 shown),
- * icon, favicon (the symbol, both themes, or a product's tile), linkedin-card (1080x1080), avatar (500x500, a mark only),
+ * icon, favicon (the Signature, both themes, or a product's tile), linkedin-card (1080x1080), avatar (500x500, the Part only),
  * linkedin-banner (1584x396, a profile background), social (1280x640, a repository's social preview) or flow (a flow
  * diagram from lanes and links, its frame the size of the drawing: spec flow-diagrams): spec cover-cli, "Banner output", "Diagram output",
  * "Icon output", "New icon formats", "LinkedIn banner output". */
@@ -40,10 +39,15 @@ export const OG_HEIGHT = 630;
 /** GitHub's recommended repository social preview (2:1). */
 export const SOCIAL_WIDTH = 1280;
 export const SOCIAL_HEIGHT = 640;
-/** A product's tile (favicon, avatar): the symbol's box at (3, 3) of a 38-unit square (change brand-family-marks, design §3). */
+/** A product's favicon: the mark's 32-unit box at (3, 3) of a 38-unit tile (change brand-family-marks, design §3). */
 const TILE = 38;
 const TILE_INSET = 3;
 const TILE_RADIUS = 7;
+/** An avatar: the mark's box at (9, 9) of a 50-unit square, so its corners clear a round crop (change marks-in-two-forms, "Geometry"). */
+const AVATAR_UNITS = 50;
+const AVATAR_INSET = 9;
+/** The width of the signature of an image, in its units. */
+const SIGNATURE_SIZE = 24;
 /** LinkedIn's recommended upload for a personal profile background (4:1). */
 export const LINKEDIN_BANNER_WIDTH = 1584;
 export const LINKEDIN_BANNER_HEIGHT = 396;
@@ -89,7 +93,7 @@ type Framed = SpecCommon & {
   custom?: CustomNode;
   /** `custom` is drawn before `pieces[customAt]`; default after every piece. */
   customAt?: number;
-  /** Mira and the symbol, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
+  /** The Signature of brunosouzas, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
   signature?: boolean;
 };
 /** A cover spec, by format (spec cover-cli, "Cover spec format" and each format's keys). */
@@ -111,7 +115,7 @@ export type CoverSpec =
     })
   | (Omit<SpecCommon, "pieces"> & {
       format: "favicon";
-      /** A product brand draws its cream tile; none or `brunosouzas`, the parent symbol (spec cover-cli, "Brand on favicon and avatar"). */
+      /** A product brand draws its cream tile; none or `brunosouzas`, the parent's Signature (spec cover-cli, "Brand on favicon and avatar"). */
       brand?: Brand;
       pieces?: never[];
       title?: string;
@@ -126,12 +130,12 @@ export type CoverSpec =
   | (Omit<SpecCommon, "pieces"> & {
       format: "avatar";
       brand?: Brand;
-      /** A tenavu product's sign. */
+      /** A tenavu product's sign, inside the plug. */
       sign?: Sign;
       pieces?: never[];
       title?: string;
       description?: string;
-      /** A `coverBackground` name: the square takes its fill (spec cover-cli, "Avatar ground"). */
+      /** A `coverBackground` name: the square takes its fill (spec cover-cli, "Avatar is the Part on a square"). */
       background?: string;
       rings?: never;
       custom?: never;
@@ -433,7 +437,7 @@ const validateResolved = (spec: Record<string, unknown>, unresolved: boolean): {
     for (const key of ["background", "rings", "custom", "customAt", "height", "signature"]) if (spec[key] !== undefined) out.push({ path: key, message: NOT_FOR_ICONS });
     for (const key of ["background", "rings", "custom"]) if (spec[key] !== undefined) blocked.push(key);
   } else if (format === "favicon" || format === "avatar") {
-    // An avatar takes an optional ground, a coverBackground name (spec cover-cli, "Avatar ground").
+    // An avatar takes an optional ground, a coverBackground name (spec cover-cli, "Avatar is the Part on a square").
     const refused = format === "avatar" ? ["rings", "custom", "customAt", "height", "signature"] : ["background", "rings", "custom", "customAt", "height", "signature"];
     for (const key of refused) {
       if (spec[key] !== undefined) out.push({ path: key, message: `not used by the ${format} format` });
@@ -457,10 +461,10 @@ const validateResolved = (spec: Record<string, unknown>, unresolved: boolean): {
         out.push({ path: "background", message: `expected one of ${backgroundNames().join(", ")}, found ${describe(spec.background)}` });
       } else if (spec.background === DARK_GROUND && format !== "banner") out.push({ path: "background", message: DARK_ONLY_BANNER });
       if (spec.height !== undefined) out.push({ path: "height", message: "only a diagram takes a height" });
-      // The photo and the name sign a LinkedIn profile already; a 44-unit lockup would show about 12 pt on a phone.
+      // The photo and the name sign a LinkedIn profile already.
       if (format === "linkedin-banner" && spec.signature !== undefined) out.push({ path: "signature", message: "not used by the linkedin-banner format" });
       else if (spec.signature !== undefined && typeof spec.signature !== "boolean") out.push({ path: "signature", message: "expected true or false" });
-      // The lockup draws the light symbol and Mira: ink on a dark ground.
+      // The signature is the light one: ink on a dark ground.
       else if (spec.signature === true && format === "banner" && spec.background === DARK_GROUND) out.push({ path: "signature", message: "not drawn on neutralDark" });
     }
     checkRings(spec, out);
@@ -670,30 +674,14 @@ const diagramTree = (spec: Extract<CoverSpec, { format: "diagram" }>): SvgNode =
   );
 };
 
-/** Mira (scale 0.25) and the symbol, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
+/** The Signature of brunosouzas, bottom-right corner, `cover.signatureMargin` from both edges (spec cover-cli, "Signature lockup"). */
 const signatureGroup = (width: number, height: number): SvgNode => {
-  const margin = tokens.cover.signatureMargin;
-  const miraScale = 0.25;
-  // Mira's own viewBox (sheet7.py's VB): 220 wide, 175 tall, ground at the box's bottom.
-  const miraWidth = 220 * miraScale;
-  const miraHeight = 175 * miraScale;
-  const symbolSize = 24;
-  const gap = 6;
-  const groupWidth = miraWidth + gap + symbolSize;
-  const groupHeight = Math.max(miraHeight, symbolSize);
-  const left = width - margin - groupWidth;
-  const top = height - margin - groupHeight;
-  return g(
-    { "data-piece": "signature" },
-    ...mira({ x: r2(left + miraWidth / 2), y: r2(top + miraHeight), scale: miraScale }).body,
-    ...symbol({ x: r2(left + miraWidth + gap), y: r2(top + (groupHeight - symbolSize) / 2), scale: symbolSize / 32 }).body,
-  );
+  const inset = tokens.cover.signatureMargin + SIGNATURE_SIZE;
+  return g({ "data-piece": "signature" }, ...symbol({ x: r2(width - inset), y: r2(height - inset), scale: SIGNATURE_SIZE / 32 }).body);
 };
 
-/** A product's tile behind its mark, on the light surface, cream in both themes. */
-const productMark = (brand: ProductBrand, sign?: Sign): readonly SvgNode[] => symbol({ x: TILE_INSET, y: TILE_INSET, brand, sign }).body;
-
-/** A favicon (spec cover-cli, "New icon formats"): the symbol, both themes, switched by `prefers-color-scheme`. */
+/** A favicon (spec cover-cli, "New icon formats", "Brand on favicon and avatar"): the parent's Signature in both themes,
+ * switched by `prefers-color-scheme`, or a product's on its cream tile. */
 const faviconTree = (spec: Extract<CoverSpec, { format: "favicon" }>): SvgNode => {
   const size = FAVICON_SIZE;
   if (isProduct(spec.brand)) {
@@ -705,7 +693,7 @@ const faviconTree = (spec: Extract<CoverSpec, { format: "favicon" }>): SvgNode =
       el("title", { id: `${spec.id}-title` }, spec.title),
       el("desc", { id: `${spec.id}-desc` }, spec.description),
       el("rect", { width: TILE, height: TILE, rx: TILE_RADIUS, fill: tokens.brand.light.bg }),
-      ...productMark(spec.brand),
+      ...symbol({ x: TILE_INSET, y: TILE_INSET, brand: spec.brand }).body,
     );
   }
   return root(
@@ -721,13 +709,11 @@ const faviconTree = (spec: Extract<CoverSpec, { format: "favicon" }>): SvgNode =
   );
 };
 
-/** An avatar (spec cover-cli, "New icon formats", "Avatar ground"): the symbol only, filling the frame, on
- * `brand.light.accentText` or on the `background` pair's fill. Without `background` the tree is 0.9.1's. */
+/** An avatar (spec cover-cli, "Avatar is the Part on a square"): the brand's Part, or a tenavu product's plug with its
+ * sign, on `brand.light.bg` or on the `background` pair's fill. */
 const avatarTree = (spec: Extract<CoverSpec, { format: "avatar" }>): SvgNode => {
   const size = AVATAR_SIZE;
-  const product = isProduct(spec.brand) ? spec.brand : undefined;
-  const scale = size / (product ? TILE : 32);
-  const fill = product ? tokens.brand.light.bg : spec.background === undefined ? tokens.brand.light.accentText : tokens.coverBackground[spec.background as keyof typeof tokens.coverBackground].fill;
+  const fill = spec.background === undefined ? tokens.brand.light.bg : tokens.coverBackground[spec.background as keyof typeof tokens.coverBackground].fill;
   return root(
     spec.id,
     size,
@@ -736,7 +722,7 @@ const avatarTree = (spec: Extract<CoverSpec, { format: "avatar" }>): SvgNode => 
     el("title", { id: `${spec.id}-title` }, spec.title),
     el("desc", { id: `${spec.id}-desc` }, spec.description),
     el("rect", { width: size, height: size, fill }),
-    g({ transform: `scale(${scale})` }, ...(product ? productMark(product, spec.sign) : symbol({ x: 0, y: 0, surface: "light" }).body)),
+    g({ transform: `scale(${size / AVATAR_UNITS})` }, ...symbol({ x: AVATAR_INSET, y: AVATAR_INSET, brand: spec.brand, form: "part", sign: spec.sign }).body),
   );
 };
 

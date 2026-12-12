@@ -11,8 +11,9 @@
 // invisible white highlight of the `pressure` drops was removed; only the
 // pressure entries changed. It writes test/fixtures/emote-0.7.0.json: each kind, with and without its
 // burst, on both surfaces, at scale 1 and 2, with the SHA-256 of
-// toSvg(g({}, ...body, ...text)). Do not run it again on a later tree: the
-// fixture is the record of the approved 0.7.0 emotes.
+// toSvg(g({}, ...body, ...text)). Re-run once for change marks-in-two-forms (ADR
+// 0021): only the hashes of `liked` changed, whose heart is ink. Do not run it
+// again on a later tree: the fixture is the record of the approved emotes.
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { EMOTE_KINDS, emote, type EmoteParams } from "../src/pieces/emote.ts";
