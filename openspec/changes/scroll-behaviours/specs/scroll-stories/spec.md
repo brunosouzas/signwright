@@ -137,7 +137,7 @@ A story that is not live SHALL be an ordinary block: the final drawing (no eleme
 - **THEN** the elements with `data-to` and the skip link have `display: none`, and every step is shown
 
 ### Requirement: Window with no room
-A story SHALL be still, and play again when there is room, in these windows: 520 px high or lower, for `pinned` and `walk`; 1000 px wide or narrower and at least as wide as high, for `walk`; 1000 px wide or narrower, for `index`. A box that is not shown, as in a closed section, is also still until the first scroll or resize after it has one.
+A story SHALL be still, and play again when there is room, in these windows: 520 px high or lower, for `pinned` and `walk`; 1000 px wide or narrower and at least as wide as high, for `walk`; 1000 px wide or narrower, for `index`. A box that is not shown, as in a closed section, is also still until the first scroll or resize after it is shown, and the page does not scroll for it.
 
 #### Scenario: A phone turned on its side
 - **WHEN** a 390 x 844 window with a live pinned story becomes 844 x 390, then 390 x 844 again

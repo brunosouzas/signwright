@@ -189,6 +189,8 @@ function change(story: Story, live: boolean): void {
     story.play();
   } else story.end();
   story.live = live;
+  // In a section the reader closed, nothing on the page changed its height.
+  if (!box.checkVisibility()) return;
   // Passed: its end is above the middle of the window, with more of it behind than in the window.
   const passed = before.bottom <= Math.min(innerHeight / 2, -before.top);
   // To a place, not by an amount: a browser that already kept the place is not moved twice.

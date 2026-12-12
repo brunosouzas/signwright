@@ -331,6 +331,11 @@ describe("Window with no room", () => {
     get("details").toggleAttribute("open", true);
     scrollPage(1);
     expect(live()).toEqual([true]);
+    get("details").toggleAttribute("open", false);
+    for (const top of [301, 3127]) {
+      scrollPage(top);
+      expect([live(), page.scroll, scrolls]).toEqual([[false], top, []]);
+    }
   });
 });
 
