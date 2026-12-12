@@ -6,6 +6,8 @@ This page is the board's grammar. Every scene follows it, and a change to it is 
 
 [ADR 0018](adr/0018-motherboard-parts-and-patterns.md) changes how components, patterns and the background are drawn, and behaviour rules 1 to 4. Until its change ships (SW-411), this page describes what is published.
 
+[ADR 0019](adr/0019-scroll-behaviours.md), once accepted, lets the camera follow the message across the board on a web page on a phone. A video keeps behaviour rule 4.
+
 ## What the module gives a scene
 
 | Part | Names |

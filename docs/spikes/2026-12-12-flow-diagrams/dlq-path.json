@@ -1,0 +1,24 @@
+{
+  "title": "O caminho da mensagem com a DLQ",
+  "description": "Fluxograma. Dentro do Anypoint MQ ficam a fila order-created-invoice (fila de nota fiscal) e a fila order-created-invoice-dlq (DLQ). A fila faz a entrega ao Consumidor de nota fiscal, um flow Mule. Com ACK, quando o flow terminou sem erro, a mensagem é removida da fila. Com NACK, ou nenhuma resposta no acknowledgementTimeout, a mensagem volta para a fila (linha tracejada). Quando esgotou as tentativas de entrega, 10 por padrão, a fila move a mensagem para a DLQ. Quem cuida da DLQ analisa e reprocessa.",
+  "lanes": [
+    {"id": "mq", "label": "Anypoint MQ"},
+    {"id": "app", "label": "Quem recebe"},
+    {"id": "end", "label": "Fim"}
+  ],
+  "nodes": [
+    {"id": "queue", "lane": "mq", "col": 0, "icon": "queue", "label": "order-created-invoice", "sub": "fila de nota fiscal", "code": true},
+    {"id": "dlq", "lane": "mq", "col": 1, "icon": "queue", "label": "order-created-invoice-dlq", "sub": "DLQ", "code": true, "state": "blocked"},
+    {"id": "consumer", "lane": "app", "col": 0, "icon": "chip", "label": "Consumidor de nota fiscal", "sub": "flow Mule"},
+    {"id": "owner", "lane": "app", "col": 1, "icon": "person", "label": "Quem cuida da DLQ", "sub": "analisa e reprocessa"},
+    {"id": "gone", "lane": "end", "col": 0, "icon": "check", "label": "Mensagem removida da fila", "state": "ok"}
+  ],
+  "mainPath": ["queue", "consumer", "gone"],
+  "edges": [
+    {"from": "queue", "to": "consumer", "label": ["entrega"]},
+    {"from": "consumer", "to": "queue", "label": ["NACK", "ou nenhuma resposta no acknowledgementTimeout"], "back": true},
+    {"from": "queue", "to": "dlq", "label": ["esgotou as tentativas de entrega", "10 por padrão"]},
+    {"from": "dlq", "to": "owner"},
+    {"from": "consumer", "to": "gone", "label": ["ACK", "flow terminou sem erro"]}
+  ]
+}
