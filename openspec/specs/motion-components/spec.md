@@ -125,17 +125,6 @@ A reusable token SHALL support scene-supplied stationary points and path travel 
 - **WHEN** `hop(f, 246, 60)` is read at 245, 253 and 261, and `blinking` with starts `[18]` at 17, 18, 21 and 22
 - **THEN** the hop gives 0, 60 and 0, and the blink false, true, true and false
 
-### Requirement: Scene fonts
-The motion components' font module, `src/brand/fonts.ts`, SHALL load Source Sans 3 (400, 700, 900) and Source Code Pro (400, 700) through `@remotion/google-fonts` and compose each loaded family with its token stack (`font.sans`, `font.mono`). No file under `src/` loads Lato. Tests and scripts never import the font module, so they need no network.
-
-#### Scenario: Source families loaded
-- **WHEN** the test reads `src/brand/fonts.ts`
-- **THEN** it imports `@remotion/google-fonts/SourceSans3` with weights 400, 700 and 900 and `@remotion/google-fonts/SourceCodePro` with weights 400 and 700, and exports a sans and a mono family that end with `font.sans` and `font.mono`
-
-#### Scenario: No Lato left
-- **WHEN** the test scans `src/` for `google-fonts/Lato` or the word `Lato`
-- **THEN** it finds nothing
-
 ### Requirement: Stage ring radii
 `src/brand/motion.ts` SHALL export `stageRingRadii(width, height, values = tokens.scene)` (`values`: `ringRadius`, `ringStep`, `ringReach`): the radii from `ringRadius` in steps of `ringStep` while below max(`width`, `height`) × `ringReach`, ascending, none when the first is not. All five inputs are positive finite numbers and a call gives at most 1000 radii; else a `RangeError` names the first problem in that order (`values.ringStep` for too many).
 
@@ -292,19 +281,6 @@ The `Rings` component SHALL draw, over a `color.panel` rect, one circle per `sta
 - **WHEN** the test reads the `Rings` component in `src/brand/components.tsx`, and `fadeIn` over the range 0 to 20 at frames -1, 0, 10, 20 and 25
 - **THEN** a rect of the frame's size filled `color.panel` comes before a group with no fill, stroked `color.ring` at `scene.ringWidth`, with the opacity `fadeIn(frame, fade)` of the current frame, holding one circle per radius at `cx`, `cy`; and `fadeIn` gives 0, 0, 0.5, 1 and 1
 
-### Requirement: Sans family mapping for SVG words
-`src/brand/` SHALL export `withSansFamily(node, family)`, a pure function returning a copy of a piece tree in which every `font-family` equal to the `font.sans` token stack becomes `family`, leaving every other attribute, node and family unchanged, so SVG words draw in the face Remotion loads.
-
-#### Scenario: Sans mapped, mono kept
-- **GIVEN** a tree holding a `diagramBox` word in the sans stack and an `edgeLabel` code span in the mono stack
-- **WHEN** `withSansFamily(tree, "Loaded Sans, sans-serif")` runs
-- **THEN** no `font-family` equals `font.sans`, the sans nodes read the loaded family, the mono nodes keep `font.mono`, the number of `font-family` attributes is unchanged, and the input tree is not modified
-
-#### Scenario: Tree without words
-- **GIVEN** a tree with no `font-family` attribute
-- **WHEN** `withSansFamily` runs
-- **THEN** it returns a tree deep-equal to the input
-
 ### Requirement: Caption at a frame
 `captionAt(frame, phases)` SHALL return no caption before the first phase starts, and from then on the state of the latest phase that has started. Its opacity SHALL rise linearly from 0 at that phase's start to 1 `motion.fade` frames after it, and stay 1.
 
@@ -331,3 +307,18 @@ The `Rings` component SHALL draw, over a `color.panel` rect, one circle per `sta
 - **GIVEN** that timeline, where `toHalf` fires at 380 and 630
 - **WHEN** `pillAt` is read for `toHalf`
 - **THEN** it gives 370, from the first fire only
+
+### Requirement: Motion fonts
+The motion components' font module, `src/brand/fonts.ts`, SHALL load IBM Plex Sans and IBM Plex Mono, each at 400 and 700, through `@remotion/google-fonts` and compose each loaded family with its token stack (`font.sans`, `font.mono`). The name `@remotion/google-fonts` gives each family SHALL be the first family of the token stack, so the words of a piece or of the circuit board draw in the loaded face with no mapping. Tests and scripts never import the font module.
+
+#### Scenario: IBM Plex families loaded
+- **WHEN** the test reads `src/brand/fonts.ts`
+- **THEN** its only `@remotion/google-fonts` imports are `IBMPlexSans` and `IBMPlexMono`, each with weights 400 and 700, and it exports a sans and a mono family that end with `font.sans` and `font.mono`
+
+#### Scenario: Same names as the tokens
+- **WHEN** the test reads, as text, the family name in the installed `@remotion/google-fonts` modules of IBM Plex Sans, Mono and Serif
+- **THEN** each is the first family of `font.sans`, `font.mono` and `font.serif`
+
+#### Scenario: No other face left
+- **WHEN** the test scans `src/` for `google-fonts/Lato`, the word `Lato`, `Source Sans`, `Source Code Pro` and `Source Serif`
+- **THEN** it finds nothing

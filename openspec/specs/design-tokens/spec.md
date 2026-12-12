@@ -97,7 +97,7 @@ The build SHALL accept these types and reject a value that does not fit: `color`
 - **THEN** the build accepts them, and `tokens.css` writes `3.5px` and `12.8px`
 
 ### Requirement: Required tokens
-The source SHALL define these tokens with these types; a missing one, or one with another type, is an error. `color`: ink, white, panel, ring; `color.state`: healthy, transitional, blocked, failure (`color`). `outline`: block, arrow, small; `shadow` and `radius`: block, pill, small (`dimension`). `font`: sans, mono, serif (`fontFamily`); weightBold, weightHeavy (`fontWeight`). The motion, illustration and cover tokens are separate requirements.
+The source SHALL define these tokens with these types; a missing one, or one with another type, is an error. `color`: ink, white, panel, ring; `color.state`: healthy, transitional, blocked, failure (`color`). `outline`: block, arrow, small; `shadow` and `radius`: block, pill, small (`dimension`). `font`: sans, mono, serif (`fontFamily`); weightBold (`fontWeight`). The motion, illustration and cover tokens are separate requirements.
 
 #### Scenario: Missing required token
 - **WHEN** the source lacks `color.state.failure`
@@ -118,6 +118,10 @@ The source SHALL define these tokens with these types; a missing one, or one wit
 #### Scenario: A role is not a state
 - **WHEN** the build runs on the repository's source
 - **THEN** `color.state` holds exactly `healthy`, `transitional`, `blocked` and `failure`: no `caller`, `backend` or `failFast`
+
+#### Scenario: The heavy weight is gone
+- **WHEN** the build runs on the repository's source
+- **THEN** `tokens.json` has `font.weightBold` 700 and no `font.weightHeavy`, and `tokens.css` declares no `--ds-font-weight-heavy`
 
 ### Requirement: Required motion tokens
 The source SHALL define these motion tokens with these types; a missing one, or one with another type, is an error: `motion` fps, drawArrow, travel, fade, readingHold (`frames`); dimOpacity (`opacity`); focusScale (`number`); `motion.pop` and `motion.focus` damping, stiffness, mass (`number`).
@@ -191,7 +195,7 @@ The source SHALL define these `color` tokens: `illustration` codePanel, textBar,
 - **THEN** the build accepts it
 
 ### Requirement: Required cover tokens
-The source SHALL define `cover` width, height, pillHeight, labelSize, ringStep, ringWidth, ringRadius, traceWidth, tracePadRadius (`dimension`) and labelWeight (`fontWeight`). A missing one, or one with another type, is an error. Values: 800, 420, 36, 19, 28, 2, 90, 5, 8 and 700 (Source Sans 3 ships no static 800).
+The source SHALL define `cover` width, height, pillHeight, labelSize, ringStep, ringWidth, ringRadius, traceWidth, tracePadRadius (`dimension`) and labelWeight (`fontWeight`). A missing one, or one with another type, is an error. Values: 800, 420, 36, 19, 28, 2, 90, 5, 8 and 700 (IBM Plex stops at 700).
 
 #### Scenario: Cover token with the wrong type
 - **WHEN** `cover.labelWeight` is declared `dimension`
@@ -410,21 +414,6 @@ The source SHALL define a `brand` group with exactly the entries `light` and `da
 - **WHEN** a bank object draws its body, outline or screen
 - **THEN** it picks `color.white` (body), `brand.light.text`/`brand.dark.textMuted` (outline) or `brand.light.text`/`brand.dark.bg` (visor) itself from its `surface` parameter; the visor is deliberately not the mirror of the outline, since the approved sheets keep the screen face near-black in both themes
 
-### Requirement: Source type tokens
-`font.sans` SHALL be `'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif`, `font.mono` `'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`, and the new required `font.serif` (`fontFamily`) `'Source Serif 4', Georgia, 'Times New Roman', serif`. A missing `font.serif`, or one of another type, is an error. `font.weightBold` stays 700 and `font.weightHeavy` 900.
-
-#### Scenario: Source stacks in the outputs
-- **WHEN** the build runs on the repository's source
-- **THEN** `tokens.json` has `font.sans` `'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif` and `font.mono` `'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`, and `tokens.css` has `--ds-font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;`
-
-#### Scenario: Missing serif stack
-- **WHEN** the source lacks `font.serif`
-- **THEN** the build fails, names `font.serif` as missing (type fontFamily), and writes no file
-
-#### Scenario: Serif stack with another type
-- **WHEN** `font.serif` is declared `fontWeight`
-- **THEN** the build fails, naming `font.serif` and the expected type `fontFamily`, and writes no file
-
 ### Requirement: V2 component values
 The repository's source SHALL give the component tokens the v2 values of ADR 0009, paths unchanged: `color.ink` `#121212` (`brand.light.text`), `color.panel` `#F6F3EC` (`brand.light.bg`), `color.ring` `#EDE8DE`, and `shadow.block`, `shadow.pill`, `shadow.small` 0, so no piece or component draws a hard offset shadow.
 
@@ -576,3 +565,22 @@ In each theme, `brand.<theme>.success`, `warning`, `blocked` and `failure` SHALL
 #### Scenario: A fill used as a text colour
 - **WHEN** the check runs on a copy of the source whose `brand.light.blocked` is `#FF8A3D` (`color.state.blocked`)
 - **THEN** it returns exactly `brand.light.blocked` on `brand.light.bg` at 2.12 and on `brand.light.cardBg` at 2.35
+
+### Requirement: Type tokens
+`font.sans` SHALL be `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif`, `font.mono` `'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`, and `font.serif` (`fontFamily`) `'IBM Plex Serif', Georgia, 'Times New Roman', serif`. A missing `font.serif`, or one of another type, is an error. `font.weightBold` is 700. The three are the stacks of `site.font.primary`, `site.font.mono` and `site.font.secondary`.
+
+#### Scenario: IBM Plex stacks in the outputs
+- **WHEN** the build runs on the repository's source
+- **THEN** `tokens.json` has `font.sans` `'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif` and `font.mono` `'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`, and `tokens.css` has `--ds-font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;`
+
+#### Scenario: Missing serif stack
+- **WHEN** the source lacks `font.serif`
+- **THEN** the build fails, names `font.serif` as missing (type fontFamily), and writes no file
+
+#### Scenario: Serif stack with another type
+- **WHEN** `font.serif` is declared `fontWeight`
+- **THEN** the build fails, naming `font.serif` and the expected type `fontFamily`, and writes no file
+
+#### Scenario: One family with the site
+- **WHEN** the test reads the generated tokens
+- **THEN** `font.sans`, `font.mono` and `font.serif` equal `site.font.primary`, `site.font.mono` and `site.font.secondary`
