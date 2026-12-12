@@ -57,7 +57,7 @@ function Cable({ from, to, y }: { from: number; to: number; y: number }) {
 }
 
 const Part = ({ kind, x, y, children }: At & { kind: string; children: ReactNode }) => (
-  <g data-part={kind} transform={`translate(${x} ${y})`}>
+  <g data-part={kind} transform={`translate(${x} ${y})`} fill="none">
     {children}
   </g>
 );
@@ -85,8 +85,10 @@ export function Message({ x, y, number, state }: MessageProps) {
   );
 }
 
+export type CallerProps = At & { name?: PartName };
+
 /** Who calls: a plug whose cable comes from the board's left edge. It never takes a state. */
-export function Caller({ x, y, name }: At & { name?: PartName }) {
+export function Caller({ x, y, name }: CallerProps) {
   const { w, h } = PART.caller;
   return (
     <>
@@ -297,8 +299,10 @@ export function Memory({ x, y, cells, w = cells.length === 3 ? PART.memory.maxW 
   );
 }
 
+export type WaitProps = At & { turn?: number };
+
 /** A wait: the board's clock battery. Its minute hand has turned `turn` whole turns. */
-export function Wait({ x, y, turn = 0 }: At & { turn?: number }) {
+export function Wait({ x, y, turn = 0 }: WaitProps) {
   checkRange("Wait", "turn", turn, 0);
   return (
     <Part kind="wait" x={x} y={y}>

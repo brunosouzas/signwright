@@ -13,10 +13,11 @@ const L3 = { x: 164, w: 608, h: 342 } as const;
 
 /**
  * The frame of a level. L3 centres on the pattern's height, clamped to the board, and
- * throws a RangeError when the pattern does not fit in it whole.
+ * throws a RangeError without a pattern, or with one that does not fit in it whole.
  */
-export function cameraFor(level: CameraLevel, pattern: Box): CameraRect {
+export function cameraFor(level: CameraLevel, pattern?: Box): CameraRect {
   if (level === "l1") return { ...L1_CAMERA };
+  if (!pattern) throw new RangeError("cameraFor: the l3 frame needs the pattern's box, found none");
   const y = Math.max(0, Math.min(pattern.y + pattern.h / 2 - L3.h / 2, BOARD.h - L3.h));
   const held = pattern.x >= L3.x && pattern.x + pattern.w <= L3.x + L3.w && pattern.y >= y && pattern.y + pattern.h <= y + L3.h;
   // `held` is false for a NaN too, since every comparison with it is.

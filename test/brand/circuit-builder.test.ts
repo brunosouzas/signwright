@@ -90,6 +90,9 @@ describe("Trace back to idle", () => {
     b.hold(1);
     expect(b.frames.at(-1)!.traces).toEqual({ a: 1, b: 0 });
     expect(b.frames.slice(0, -1)).toEqual(before);
+    b.clear("b", "a");
+    b.hold(1);
+    expect(b.frames.at(-1)!.traces).toEqual({ a: 0, b: 0 });
   });
 
   test("Lit again", () => {
@@ -193,6 +196,14 @@ describe("Camera moves in the timeline", () => {
   test("Aim with a bad frame count", () => {
     expect(() => make().aim("l3", Number.NaN)).toThrow(RangeError);
     expect(() => make().aim("l3", -1)).toThrow(/frames/);
+  });
+
+  test("A scene with no pattern", () => {
+    const b = new Builder<string, Id, Live>("start", { a: 0, b: 0 }, { lit: false });
+    b.aim("l1", 0);
+    b.hold(1);
+    expect(b.frames[0]!.camera).toEqual(L1_CAMERA);
+    expect(() => b.aim("l3", 10)).toThrow(/pattern/);
   });
 
   test("Built twice from the same objects", () => {

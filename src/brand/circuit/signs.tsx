@@ -31,8 +31,10 @@ const SIGNS: Readonly<Record<SignKind, ReactNode>> = {
   nack: line("M5 5v-3.4a3.6 3.6 0 0 0 -3.6 -3.6h-6.4m3 -3l-3 3l3 3"),
 };
 
+export type StateSignProps = { kind: SignKind; x: number; y: number };
+
 /** A state's sign on its white disc of radius 18, centred on x, y. */
-export function StateSign({ kind, x, y }: { kind: SignKind; x: number; y: number }) {
+export function StateSign({ kind, x, y }: StateSignProps) {
   return (
     <g transform={`translate(${x} ${y}) scale(${18 / 13})`} stroke="none">
       <circle r={13} fill={COLORS.white} stroke={COLORS.ink} strokeWidth={2} />

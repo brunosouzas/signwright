@@ -430,12 +430,12 @@ In `tokens.css`, `--ds-color-state-caller`, `--ds-color-state-backend`, `--ds-co
 | the packet a scene drew | `Message` |
 | `TraceRole` `"ingress"`, `STROKE.ingress`, the token `circuit.trace.ingress` (`--ds-circuit-trace-ingress`) | `flow`: the caller's trace is part of the path |
 | `CameraLevel` `"l2"` | `l1` |
-| `cameraFor(level, app, pattern)` | `cameraFor(level, pattern)`; a pattern that does not fit in `l3` throws a `RangeError` |
-| `new Builder(beat, traces, live, app, pattern)` | `new Builder(beat, traces, live, pattern)`. In JavaScript an old call still runs, with `app` taken as the pattern: remove the argument |
+| `cameraFor(level, app, pattern)` | `cameraFor(level, pattern)`; `l3` without a pattern, or with one that does not fit, throws a `RangeError` |
+| `new Builder(beat, traces, live, app, pattern)` | `new Builder(beat, traces, live, pattern)`, the pattern only for a scene that uses `l3`. In JavaScript an old call still runs, with `app` taken as the pattern: remove the argument |
 | `COLORS.caller`, `ice`, `brand`, `ingress`, `application`, `pattern`, `system`, `messaging` | `COLORS.lit`; a part has no colour of its own |
 | `COLORS.cardIdle`, `cardActive`, `chipBg` | `COLORS.body` |
-| `COLORS.border`, `zoneBorder`, `chipBorder` | `COLORS.line` |
-| `COLORS.screw`, `grid`, `pageBoard` | `COLORS.fitting`, `COLORS.copper`, `COLORS.board` |
+| `COLORS.border`, `zoneBorder`, `chipBorder` | `COLORS.line`, the outline of a part, which is brighter; `COLORS.soft` keeps the old `#3B3834` |
+| `COLORS.screw`, `grid`, `pageBoard` | `COLORS.fitting` and `COLORS.copper`, which are darker, and `COLORS.board` |
 
 | New or changed in `./motion` | What it does |
 |---|---|

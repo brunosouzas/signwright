@@ -78,12 +78,14 @@ const SIGNATURE = {
   moon: { cx: 8, cy: 4.4, r: 3.35 },
 } as const;
 
+export type BoardShellProps = { camera?: CameraRect; ground?: Ground; children?: ReactNode };
+
 /**
  * The board, framed by a camera, in a `div` that fills its parent (position absolute, inset 0).
  * It draws the background and the Signature, then the scene. Keep a group of the background
  * off the parts, the names, the traces and the Signature (x 52 to 80, y 498 to 526).
  */
-export function BoardShell({ camera, ground = {}, children }: { camera?: CameraRect; ground?: Ground; children?: ReactNode }) {
+export function BoardShell({ camera, ground = {}, children }: BoardShellProps) {
   return (
     <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", backgroundColor: c.board }}>
       <svg
@@ -108,8 +110,10 @@ export function BoardShell({ camera, ground = {}, children }: { camera?: CameraR
   );
 }
 
+export type StatusLineProps = { text: string; color?: string };
+
 /** One line of text under the parts: what is going on. A state's words take its colour. */
-export function StatusLine({ text, color = c.text }: { text: string; color?: string }) {
+export function StatusLine({ text, color = c.text }: StatusLineProps) {
   if (text === "") return null;
   return (
     <text x={PLACE.statusX} y={PLACE.statusY} textAnchor="middle" fill={color} fontSize="30" fontWeight={weightBold} style={{ fontFamily: mono }}>

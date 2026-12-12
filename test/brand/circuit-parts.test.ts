@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import {
   Application,
+  BoardShell,
   Caller,
   COLORS,
   DeadLetterQueue,
@@ -16,6 +17,7 @@ import {
   PART,
   Queue,
   StateSign,
+  StatusLine,
   Switch,
   Wait,
   type ApplicationProps,
@@ -144,6 +146,50 @@ describe("How a part is drawn", () => {
   });
 });
 
+/** One tag per line, so a changed drawing shows as a small diff. */
+const drawing = (markup: string) => markup.replace(/></g, ">\n<");
+
+describe("How a part is drawn", () => {
+  const origin = { x: 0, y: 0 };
+  const given: Record<string, string> = {
+    board: html(BoardShell, { ground: { capacitors: [{ x: 700, y: 60, count: 2 }], resistors: [{ x: 700, y: 420, count: 4 }] } }),
+    "status line": html(StatusLine, { text: "READY" }),
+    message: html(Message, origin),
+    "message, numbered": html(Message, { ...origin, number: "42" }),
+    "message, blocked": html(Message, { ...origin, number: "42", state: "blocked" }),
+    "message, returning": html(Message, { ...origin, state: "returning" }),
+    caller: html(Caller, { x: 110, y: 236, name: "Client" }),
+    application: html(Application, { ...origin, name: ["Invoice", "consumer"] }),
+    "application, large": html<ApplicationProps>(Application, { x: 462, y: 250, w: 440, h: 372, name: "Order Service", namePlace: "top" }),
+    "application, healthy event": html<ApplicationProps>(Application, { ...origin, name: "Orders", state: "healthy", event: true }),
+    "application, after a failure": html<ApplicationProps>(Application, { ...origin, name: "Orders", state: "failure" }),
+    system: html(ExternalSystem, { x: 836, y: 236, name: "ERP" }),
+    "system, failure event": html(ExternalSystem, { x: 836, y: 236, name: "ERP", state: "failure", event: true }),
+    queue: html(Queue, { ...origin, messages: 2, name: "invoice queue" }),
+    "queue, narrow": html(Queue, { ...origin, w: 204, messages: 1 }),
+    "dead letter queue": html(DeadLetterQueue, { ...origin, name: "DLQ" }),
+    "dead letter queue, held": html(DeadLetterQueue, { ...origin, messages: 1 }),
+    "memory, counting": html(Memory, { ...origin, cells: [true, false] }),
+    "memory, keeping": html(Memory, { ...origin, cells: ["42", false, false], name: "Processed IDs" }),
+    wait: html(Wait, origin),
+    "switch, closed": html(Switch, { ...origin, state: "closed" }),
+    "switch, open": html(Switch, { ...origin, state: "open" }),
+    "switch, test": html(Switch, { ...origin, state: "test" }),
+    "door, closed": html(Door, { ...origin, open: 0 }),
+    "door, open": html(Door, { ...origin, open: 1 }),
+  };
+
+  // A change here is a change the owner approves from renders (AGENTS.md); then `vitest -u`.
+  test.each(Object.entries(given))("The approved drawing: %s", (_, markup) => {
+    expect(drawing(markup)).toMatchSnapshot();
+  });
+
+  test("The same outside the board", () => {
+    // With no fill of its own a shape would take black from a plain `svg`.
+    for (const [name, markup] of Object.entries(given)) if (markup.includes("data-part")) expect(markup, name).toMatch(/data-part="[\w-]+"[^>]* fill="none"/);
+  });
+});
+
 describe("Name of a part", () => {
   test("A name in two lines", () => {
     const drawn = words(html(ExternalSystem, { x: 836, y: 236, name: ["Payment", "provider"] }));
@@ -151,6 +197,16 @@ describe("Name of a part", () => {
       ["Payment", "836", "316", "middle", "26", "700", COLORS.text],
       ["provider", "836", "344", "middle", "26", "700", COLORS.text],
     ]);
+  });
+
+  test("Faces of the words", () => {
+    const face = (markup: string) => /font-family:([^,"]+)/.exec(markup.replaceAll("&#x27;", "'"))![1]!.trim();
+    const first = (stack: string) => stack.split(",")[0]!.trim();
+    expect(face(html(Caller, { ...at, name: "Client" }))).toBe(first(tokens.font.sans));
+    expect(face(html(Message, { ...at, number: "42" }))).toBe(first(tokens.font.mono));
+    expect(face(html(Memory, { ...at, cells: ["42", false, false] }))).toBe(first(tokens.font.mono));
+    expect(face(html(StatusLine, { text: "READY" }))).toBe(first(tokens.font.mono));
+    expect(words(html(Caller, { x: 110, y: 236, name: "Client" })).map((w) => [w.x, w.y])).toEqual([["110", "316"]]);
   });
 
   test("Names of the sticks", () => {
@@ -387,6 +443,7 @@ describe("Door", () => {
     expect(open).toBe(49);
     expect(open).toBeGreaterThanOrEqual(PART.message.w + 10);
     expect(gap(html(Door, { ...at, open: 0.5 }))).toBe(23);
+    expect(gap(html(Door, { ...at, open: 1, trace: "vertical" }))).toBe(49);
   });
 
   test("A numbered message on a vertical trace", () => {
@@ -419,7 +476,7 @@ describe("Values a part refuses", () => {
         expect(() => draw(value)).toThrow(new RegExp(`${prop} must be .*found ${value}`));
       }
     }
-    for (const cells of [[true], [true, true, true, true]]) expect(() => html(Memory, { ...at, cells })).toThrow(`cells must be 2 or 3, found ${cells.length}`);
+    for (const cells of [[], [true], [true, true, true, true], [true, true, true, true, true]]) expect(() => html(Memory, { ...at, cells })).toThrow(`cells must be 2 or 3, found ${cells.length}`);
   });
 
   test("At the limits", () => {

@@ -192,6 +192,8 @@ describe("Camera framing", () => {
       expect(() => cameraFor("l3", bad), JSON.stringify(bad)).toThrow(RangeError);
       expect(() => cameraFor("l3", bad)).toThrow(/pattern/);
     }
+    expect(() => cameraFor("l3")).toThrow(RangeError);
+    expect(() => cameraFor("l3")).toThrow(/pattern/);
     expect(cameraFor("l3", { x: 164, y: 81, w: 608, h: 342 })).toEqual({ x: 164, y: 81, w: 608, h: 342 });
   });
 
@@ -283,6 +285,11 @@ describe("Groups of the background", () => {
     const markup = html(BoardShell, { ground: { capacitors: [{ x: 700, y: 60, count: 4 }], resistors: [{ x: 700, y: 420, count: 4 }] } });
     expect(placed(markup, "capacitor")).toEqual([[700, 60], [744, 60], [788, 60], [832, 60]]);
     expect(placed(markup, "resistor")).toEqual([[700, 420], [700, 440], [748, 420], [748, 440]]);
+  });
+
+  test("Every count a group takes", () => {
+    for (const count of [2, 3, 4, 5, 6]) expect(ground(html(BoardShell, { ground: { capacitors: [{ x: 0, y: 0, count }] } }), "capacitor")).toBe(count);
+    for (const count of [2, 4, 6]) expect(ground(html(BoardShell, { ground: { resistors: [{ x: 0, y: 0, count }] } }), "resistor")).toBe(count);
   });
 
   test("A group out of range", () => {

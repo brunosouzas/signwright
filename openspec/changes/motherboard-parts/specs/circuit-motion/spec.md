@@ -27,7 +27,7 @@ The module SHALL export `STROKE` with `idle`, `flow` and `branch`, equal to the 
 - **THEN** every `strokeWidth` it sets is a `STROKE` value
 
 ### Requirement: Camera framing
-`cameraFor(level, pattern)` SHALL return `L1_CAMERA` (the whole board) for `l1`, and for `l3` the 608 x 342 rectangle from x 164 to 772, between a caller and an external system at their standard places, with y centred on the pattern and clamped to the board. A pattern that this frame does not hold whole, or with a value not finite, throws a `RangeError`. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
+`cameraFor(level, pattern?)` SHALL return `L1_CAMERA` (the whole board) for `l1`, and for `l3` the 608 x 342 rectangle from x 164 to 772, between a caller and an external system at their standard places, with y centred on the pattern and clamped to the board. For `l3`, no pattern, one this frame does not hold whole, or one with a value not finite throws a `RangeError`. `mixCamera(a, b, t)` eases from `a` to `b` (smoothstep, t clamped to 0 to 1, NaN as 0); `viewBoxOf(rect?)` writes a rectangle, or the whole board, as an SVG `viewBox`.
 
 #### Scenario: Levels keep aspect and stay on the board
 - **WHEN** `cameraFor` is called with `l1` and `l3` for a pattern of 340 x 260 centred at (462, 252)
@@ -38,7 +38,7 @@ The module SHALL export `STROKE` with `idle`, `flow` and `branch`, equal to the 
 - **THEN** neither body overlaps it
 
 #### Scenario: A pattern that does not fit
-- **WHEN** `cameraFor("l3")` is called with a pattern 343 high, one that starts at x 163, and one whose height is `NaN`
+- **WHEN** `cameraFor("l3")` is called with a pattern 343 high, one that starts at x 163, one whose height is `NaN`, and no pattern
 - **THEN** each throws a `RangeError` naming the pattern
 
 #### Scenario: Mixing
@@ -50,7 +50,7 @@ The module SHALL export `STROKE` with `idle`, `flow` and `branch`, equal to the 
 - **THEN** it returns `a`, `a` and `b`, and `0 0 960 540`
 
 ### Requirement: Camera moves in the timeline
-`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, pattern)` (with `l1` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; n not finite or below 0 throws a `RangeError`. The constructor takes the beat, traces, live state (both copied) and the pattern box.
+`aim(level, n)` SHALL move the camera from where it is to `cameraFor(level, pattern)` (with `l1` or `l3`) over the next n frames the builder adds, whatever adds them, and keep it there; n not finite or below 0 throws a `RangeError`. The constructor takes the beat, traces, live state (both copied) and, for a scene that uses `l3`, the pattern box.
 
 #### Scenario: Zoom while moving
 - **WHEN** `aim("l3", 10)` is followed by a move of 20 frames
@@ -59,6 +59,10 @@ The module SHALL export `STROKE` with `idle`, `flow` and `branch`, equal to the 
 #### Scenario: Aim with a bad frame count
 - **WHEN** `aim("l3", NaN)` or `aim("l3", -1)` is called
 - **THEN** it throws a `RangeError` naming `frames`
+
+#### Scenario: A scene with no pattern
+- **WHEN** a builder made without a pattern box is given `aim("l1", 0)` and then `aim("l3", 10)`
+- **THEN** the first keeps the whole board and the second throws a `RangeError` naming the pattern
 
 #### Scenario: Built twice from the same objects
 - **WHEN** two builders start from the same traces and live objects and run the same moves
@@ -130,11 +134,15 @@ A group SHALL be `{ x, y, count }`, with x, y the centre of its first item. Capa
 - **THEN** it throws a `RangeError` naming the group and the count
 
 ### Requirement: How a part is drawn
-`Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory` and `Wait` SHALL have an outline of 4 units in `line`, a `body` fill, details in `line` and inner fills in `soft`. `Message`, `Switch` and `Door` have only the colours their own requirement gives. Every one is flat, with no shadow, gradient or filter, and x, y is the centre of its body (the switch: the contact it turns on).
+`Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory` and `Wait` SHALL have an outline of 4 units in `line`, a `body` fill, details in `line` and inner fills in `soft`. `Message`, `Switch` and `Door` have only the colours their own requirement gives. Every one is flat, with no shadow, gradient or filter, the same inside and outside `BoardShell`, and x, y is the centre of its body (the switch: the contact it turns on).
 
 #### Scenario: A part at rest
 - **WHEN** every part and mechanism is rendered with no state
 - **THEN** no colour it draws is a state's, and no `filter` or gradient appears
+
+#### Scenario: The approved drawing
+- **WHEN** the board and every part and mechanism, in each state, are rendered
+- **THEN** each equals its stored drawing
 
 ### Requirement: Name of a part
 A part's `name`, one line or a list of lines, SHALL be drawn at 26 units, bold, in the sans face and `text`, lines 28 apart: centred under a caller and an external system (first baseline 80 below the centre) and under a memory (70 below), centred above a queue (last baseline 58 above). A message, a wait, a switch and a door have no name.

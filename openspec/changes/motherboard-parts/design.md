@@ -42,8 +42,8 @@ copy of the Signature, and a test compares it with the piece; the five signs of 
 that holds it is nearly the board. No scene uses L2, and it leaves. L3 is the space between the plug and the port at their
 standard places, 608 x 342 from x 164 to 772, so it cuts neither. It holds the studio's patterns (about 340 x 260); a pattern
 it cannot hold is refused. The chip's own name is inside it when the pattern's centre is at y 252 or above. A name wider than
-128 under the port would be cut, and when a queue feeds the application its stick reaches x 230: such a scene stays on the
-whole board. The grammar says all three. At these sizes the whole board reads on a phone.
+128 under the port, or than 108 under the plug, would be cut, and when a queue feeds the application its stick reaches x 230: such a scene stays on the
+whole board. The grammar says all four. At these sizes the whole board reads on a phone.
 
 **D9. The background is described, not free.** Groups have one start, one direction and one spacing, so two scenes that give the same
 numbers draw the same thing. The status line crosses the bottom copper past 39 characters, and a latched stick as low as the
@@ -55,6 +55,9 @@ never behind a name.
 
 **D11. A message's sign stands off its corner.** The sheet centres a sign on the corner. On a card as small as a message the disc
 then covers the number, as the trial showed, so it moves 6 right and 7 up. Agreed with the owner at G1.
+
+**D12. The drawings are stored.** The scenarios check sizes, colours and places one by one; the code review changed 41 details and
+28 passed. A snapshot of every part and state holds the rest, so any change to a drawing shows in the diff and goes to the owner.
 
 ## Risks
 

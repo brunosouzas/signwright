@@ -56,13 +56,13 @@ export class Builder<B, K extends string, L extends object> {
   private camTo: CameraRect = { ...L1_CAMERA };
   private camSpan = 0;
   private camStep = 0;
-  private readonly pattern: Box;
+  private readonly pattern: Box | undefined;
 
   /**
-   * `pattern` is the box the camera frames at L3. `traces` and `live` are copied, so a scene
+   * `pattern` is the box the camera frames at L3; a scene that never goes there gives none. `traces` and `live` are copied, so a scene
    * may build its timeline twice from the same starting objects.
    */
-  constructor(beat: B, traces: TraceMap<K>, live: L, pattern: Box) {
+  constructor(beat: B, traces: TraceMap<K>, live: L, pattern?: Box) {
     this.beat = beat;
     this.traces = { ...traces };
     this.live = { ...live };

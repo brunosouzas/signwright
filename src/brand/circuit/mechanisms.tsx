@@ -25,7 +25,7 @@ export function Switch({ x, y, state, lift = state === "open" ? 1 : 0 }: SwitchP
   const color = { closed: c.lit, open: c.blocked, test: c.warn }[state];
   const contacts = { r: contact, stroke: c.line, strokeWidth: 5 };
   return (
-    <g data-part="switch" transform={`translate(${x} ${y})`}>
+    <g data-part="switch" transform={`translate(${x} ${y})`} fill="none">
       <g data-role="bar" transform={`rotate(${turned})`}>
         {state === "closed" ? null : <path d={`M 0 0 H ${length}`} stroke={c.lit} strokeWidth="24" strokeLinecap="round" />}
         <path d={`M 0 0 H ${length}`} stroke={color} strokeWidth={bar} strokeLinecap="round" />
@@ -59,7 +59,7 @@ export function Door({ x, y, open, trace = "horizontal", wide = false }: DoorPro
   const far = (length - plate) / 2;
   const turned = trace === "vertical" ? " rotate(90)" : "";
   return (
-    <g data-part="door" transform={`translate(${x} ${y})${turned}`}>
+    <g data-part="door" transform={`translate(${x} ${y})${turned}`} fill="none">
       {[-1, 1].map((side) => (
         <path key={side} data-role="plate" d={`M 0 ${side * (7 + moved)} V ${side * (far + moved)}`} stroke={c.line} strokeWidth={plate} strokeLinecap="round" />
       ))}
