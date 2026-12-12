@@ -1,6 +1,6 @@
 # Flow diagrams: lanes, columns and links in, drawing out
 
-Exploration only (2026-12-12), never shipped. The owner asked what we could do for our diagrams after seeing Archify's. Two published diagrams, drawn again from a file that holds no coordinate.
+Exploration only (2026-12-12), never shipped. The owner asked what we could do for our diagrams after seeing Archify's. Two published diagrams, drawn again from a file that holds no coordinate. The owner adopted the model ("Sim, adotar", 2026-12-12): [ADR 0020](../../adr/0020-flow-diagrams-from-lanes-and-links.md).
 
 - `orders-api-delivery.json`, `dlq-path.json`: lanes, nodes (lane, column, icon, name, state) and links. `flow.py`: `wide()` and `tall()`, two drawings of the same file. `build.py` writes `flow.html` (`python3 docs/spikes/2026-12-12-flow-diagrams/build.py`).
 - `today-*.svg`: copies of the published images, for comparison.

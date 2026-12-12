@@ -1,0 +1,49 @@
+# ADR 0020: A flow diagram is written as lanes, columns and links; the program draws it
+
+- Status: proposed; accepted by the owner's approval of its pull request. Built in its own change
+- Date: 2026-12-12
+- Amends: [ADR 0009](0009-one-piece-grammar.md) for body diagrams of a flow (line weight, lanes, icons); keeps [ADR 0004](0004-approved-article-is-the-source-of-truth.md) and [ADR 0017](0017-colour-roles-orange-is-a-state.md)
+
+## Context
+
+A body diagram is a JSON spec whose every box, arrow and label has its coordinates written by hand: the two specs of the test carry 120 and 72 numbers. It is laid out once, 560 units wide, so on a phone its text shrinks to 6 to 8 px. 64 of the 72 published diagrams use only boxes, queues, stores, decisions and arrows.
+
+The owner saw Archify's workflow diagram, liked it, and asked what we could do for ours. In Archify the author writes lanes, columns and links, and a program computes the geometry. The [test](../spikes/2026-12-12-flow-diagrams/) drew two published diagrams again that way, in our language. The owner adopted the model.
+
+## Options considered
+
+1. **Use Archify.** Its output is an HTML page of about 1 MB, its small text is 7 to 12 px, and its colour says the kind of a box, where ours says a state.
+2. **Publish Mermaid with a theme.** It stays the draft's language, but its drawing is what the owner does not want on the site.
+3. **A general layout engine** (ELK, dagre). It would be a second runtime dependency and it decides the order of the boxes, which the author knows.
+4. **Our own small layout: the author gives lane and column, the program computes the rest.** Chosen.
+
+## Decision
+
+1. **The spec says what, never where.** Lanes, nodes (lane, column, icon, name, second line, state), links (from, to, words, "goes back") and the main path. No coordinate, width or height. Text stays in one table per language.
+2. **One spec, two drawings.** A wide one, columns side by side, and a standing one for a phone, lanes stacked, whose text keeps its size. A name that does not fit breaks into two rows; nothing shrinks.
+3. **The look.** White boxes with one thin ink outline and a line icon; lanes are neutral panels with a name; the main path is heavier than the other links; a link that goes back is dashed. No rings behind the drawing.
+4. **Colour only for a state**, as the sign of ADR 0017 on the box that holds it. A lane, an icon or a kind of box never has a colour.
+5. **The words come from the approved text** (ADR 0004), the lanes' names and the links' words included.
+6. **The program checks its own drawing** and fails the build: words out of their box, words over words, words out of the frame, a link over a box it does not touch.
+7. **Steps are part of the spec, and optional.** The walking text of [ADR 0019](0019-scroll-behaviours.md) lights the nodes each step names.
+
+Which drawing for which question:
+
+| Question | Drawing |
+|---|---|
+| Who does what, in which order | Flow diagram (this ADR) |
+| How a message pattern behaves, in a video or with the scroll | The circuit board (ADR 0018) |
+| Who calls whom over time; which states a thing goes through | The sequence and state pieces of today |
+| Any diagram in a draft | Mermaid, replaced when the text is approved |
+
+## Not decided here
+
+- The shapes of a decision and of a store, and the route of a link around a box in its way: the test has neither. The change that builds this has both before it ships.
+- How a page serves the two drawings (`<picture>` with two files, or one inline SVG): the change's design, with the site.
+- The icons: the test's are sketches; the change proposes the set and the owner chooses from renders.
+
+## Consequences
+
+- The format is an OpenSpec change of this package (roadmap 13q), beside the hand-placed `diagram` format, which stays for sequences, states and icon sheets.
+- New diagrams use it once it is released. A published one changes when its page is edited, not in a batch.
+- The `illustration` and `diagrams` skills (`atelier`) change after the release, with the pinned version.
