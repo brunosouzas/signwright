@@ -6,6 +6,7 @@
 - Amended by [ADR 0021](0021-marks-in-two-forms.md): a mark's Part is a solid body with no outline, and the accent of the cast and the emotes is ink (SW-416)
 - Amended by [ADR 0023](0023-the-first-cast-retires.md): the cast leaves the package instead
 - Amended by [ADR 0020](0020-flow-diagrams-from-lanes-and-links.md): the line weight, lanes and icons of a flow diagram, and no rings behind it
+- Amended by [ADR 0025](0025-covers-on-the-board.md): a board part on a cover has an outline of 10, at any size
 - Date: 2026-11-06
 - Amended on 2026-11-06 by the category badge (see the last section)
 - Supersedes: the outline and shadow values of ADR 0003 and ADR 0006 ("keep their exact values", "nothing published changes appearance"), and the dark-surface rim of cards 167 and 187

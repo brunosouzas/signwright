@@ -10,3 +10,5 @@ Nothing here ships. The demand: the covers of the site's texts were only recolou
 References: the Swiss object poster ([Swiss National Library](https://www.nb.admin.ch/snl/en/home/publications-research/dossiers/swiss-poster/object-poster.html), [Larger Than Life](https://internationalposter.com/exhibitions/larger-than-life/)) for C; [the art of PCBs](https://magazine.raspberrypi.com/articles/the-art-of-pcbs) for A and B.
 
 The sketches scale the video's parts and swap their dark colours for the light ones by text replacement, so their outlines are not all the same width. The built pieces draw each part at the cover's own weight.
+
+`built-articles.png` and `built-projects.png` are the same 42 covers written as specs and drawn by the cover command with the pieces of `board-covers` (SW-417), with one outline on every part. The specs live with their texts.

@@ -1,0 +1,29 @@
+{
+  "id": "board-circuit-breaker",
+  "title": "An open circuit breaker on the path of a call",
+  "description": "Illustration. A thick line comes in from the left and stops at a round contact. The bar that would carry it to the next contact is up, orange, with a pause sign on its end: the circuit is open and no call goes through.",
+  "background": "trackIntegration",
+  "traces": [],
+  "pieces": [
+    {
+      "piece": "boardTrace",
+      "points": [
+        [-20, 285],
+        [208, 285]
+      ]
+    },
+    {
+      "piece": "boardTrace",
+      "points": [
+        [568, 285],
+        [820, 285]
+      ]
+    },
+    {
+      "piece": "boardSwitch",
+      "x": 208,
+      "y": 285
+    }
+  ],
+  "signature": true
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="board-circuit-breaker-title board-circuit-breaker-desc" font-family="'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="board-circuit-breaker-title">An open circuit breaker on the path of a call</title>
+  <desc id="board-circuit-breaker-desc">Illustration. A thick line comes in from the left and stops at a round contact. The bar that would carry it to the next contact is up, orange, with a pause sign on its end: the circuit is open and no call goes through.</desc>
+  <defs>
+    <clipPath id="board-circuit-breaker-frame">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F7C6A1"/>
+  <g clip-path="url(#board-circuit-breaker-frame)">
+    <g fill="none" stroke="#E3AB84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M-20 285L208 285" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M568 285L820 285" fill="none" stroke="#121212" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M208 285L529 121" fill="none" stroke="#121212" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M208 285L529 121" fill="none" stroke="#FF8A3D" stroke-width="50" stroke-linecap="round"/>
+    <circle cx="208" cy="285" r="55" fill="#FF8A3D" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="568" cy="285" r="55" fill="#FFFFFF" stroke="#121212" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(529 121) scale(3.076923076923077)" stroke="none">
+      <circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2"/>
+      <path d="M-3 -5v10M3 -5v10" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g data-piece="signature">
+      <g transform="translate(752 372) scale(0.75)" stroke="none">
+        <path d="M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z" fill="#121212" fill-rule="evenodd"/>
+        <circle cx="8" cy="4.4" r="3.35" fill="#121212"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle"/>
+</svg>

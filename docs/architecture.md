@@ -68,6 +68,7 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `tokens/source.json`, `tokens/generated/` | The only place token values are written, and the committed CSS, TypeScript and JSON exports |
 | `scripts/tokens.ts` | Validates the source and generates the exports |
 | `src/pieces/` | Illustration pieces, node tree, parameter schemas, SVG and React renderers, `pose`, cover specs |
+| `src/pieces/board.ts`, `board-symbols.ts`, `trace-steps.ts` | The board's parts on a cover (ADR 0025), the symbols of a chip, and the 45 degree rule that a trace and a cover's `traces` share |
 | `src/pieces/flow/` | The `flow` format (ADR 0020): `spec.ts` the keys and references, `measure.ts` the width of words and their rows, `layout.ts` the wide and standing places, `route.ts` the ways of the links, `check.ts` the words of the links and what they touch, `draw.ts` the drawing. `advances.ts` is a generated table |
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
 | `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, camera, traces, the board (`chrome.tsx`), the parts (`parts.tsx`), the mechanisms on the trace (`mechanisms.tsx`), the signs (`signs.tsx`) and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016, ADR 0018) |
@@ -100,3 +101,4 @@ Status and amendments are in the [ADR index](adr/README.md).
 - [ADR 0022](adr/0022-one-type-family-ibm-plex.md): one type family, IBM Plex, in the site, the images and the videos (SW-406).
 - [ADR 0023](adr/0023-the-first-cast-retires.md): the first cast leaves the package; the next characters are the board's parts (SW-416).
 - [ADR 0024](adr/0024-how-a-part-enters-the-board.md): a part enters the board with a second video or an approved sheet (SW-411).
+- [ADR 0025](adr/0025-covers-on-the-board.md): the covers of the site are drawn with the board's parts (SW-417).
