@@ -9,17 +9,16 @@ and the program draws. This change builds that format in the image command.
 
 ## What Changes
 
-- A new `format` of the image command, `flow`: `lanes`, `nodes` (lane, column, icon, name, note, state), `links`
+- A new `format` of the image command, `flow`: `lanes`, `nodes` (lane, column, row, icon, name, note, state), `links`
   (from, to, words, "goes back") and the `main` path. No coordinate, width or height.
 - Two drawings of one spec, chosen with a new option: `--layout wide` (the default) and `--layout standing` (343 units
   wide, for a phone). Each run writes one file, as today.
 - The icons of the test (branch, server, tag, person, queue, application, done) and the three it lacked: decision,
-  store and exchange. A container is a lane with a name; a lane without a name draws no panel; nodes of the same lane
-  and column stack.
+  store and exchange. A container is a lane with a name; a lane without a name draws no panel; a lane can have rows.
 - A link that would cross a box goes around it. When there is no free way, the command says which link and writes
   nothing.
 - The command checks both drawings on every run, whichever it writes.
-- A committed table of the letter widths of the three embedded faces, generated from `fonts/`.
+- A committed table of the letter widths of the embedded faces, generated from `fonts/`.
 - Tokens for the sizes and line weights of the format, `bodyDiagram.flow.*`.
 
 ## Capabilities
@@ -30,8 +29,8 @@ and the program draws. This change builds that format in the image command.
 
 ### Modified Capabilities
 
-- `cover-cli`: "Cover spec format" (the `flow` format and its keys), "Invocation problems" (`--layout`) and a new
-  requirement, "Layout choice".
+- `cover-cli`: "Cover spec format" (the `flow` format and its keys), "Invocation problems" (`--layout`), "Every spec
+  problem at once" (the steps of a flow check) and a new requirement, "Layout choice".
 - `design-tokens`: a new requirement for `bodyDiagram.flow`.
 
 ## Out of scope
@@ -51,15 +50,21 @@ and the program draws. This change builds that format in the image command.
 ## What the approval also confirms
 
 - ADR 0020 rule 2 says a name breaks into two rows. Three are allowed here, because a flow name such as
-  `sf-route-order-to-international-fulfilment` needs three on a phone. The ADR text changes with this change.
+  `sf-route-order-to-international-fulfilment` needs three on a phone.
+- ADR 0020 rule 7 says steps are an optional part of the spec. This change refuses the key until SW-414 reads it.
+- Both drawings must be good for either to be written: a spec whose names do not fit a phone is refused even when the
+  author asks for the wide one.
+- Names are size 16, not the 17 of the test, the size its code names already had.
 - A wide drawing is at most 933 units wide: at the 800 px a page shows it, its 14 px text is then 12 px.
 - The secondary links use `surface.light.muted`, darker than the grey of the test, so no new colour enters.
+- The panels of `orders-api-delivery` are named `main`, `branch de release` / `release branch` and `tag`. The published
+  diagram has no panels; the names are words of the article's own opening sentence. The other fixtures add no word.
 
 ## Implicit requirements
 
 - **Errors and invalid input:** every problem with its JSON path, as the other formats; a drawing that breaks a check
   names the layout and the lane, node or link.
-- **Limits:** 1 to 12 lanes, 2 to 40 nodes, 1 to 80 links, columns 0 to 11, three rows in a name.
+- **Limits:** 1 to 12 lanes, 2 to 40 nodes, 1 to 80 links, columns and rows 0 to 11, three rows in a name, six rails on a phone.
 - **Repetition and idempotency:** the same spec and layout give the same bytes.
 - **Concurrency:** n/a: a pure function and one exclusive temporary file, as today.
 - **Security:** the spec holds no free-form drawing (`custom` is refused), so it adds no markup to the SVG; words are
@@ -71,7 +76,8 @@ and the program draws. This change builds that format in the image command.
 
 - `README.md`: "Body diagrams and icons from a spec" gains the flow format, and "Commands" the `--layout` option.
 - `docs/architecture.md`: the module map (`src/pieces/flow/`, the width table and its script).
-- `docs/adr/0020-flow-diagrams-from-lanes-and-links.md`: accepted; rule 2 (three rows); the open shapes decided here.
+- `docs/adr/0020-flow-diagrams-from-lanes-and-links.md`: accepted, with a dated amendment (three rows, the row of a
+  lane, steps with SW-414, and the open shapes decided here).
   `docs/adr/0019-scroll-behaviours.md` and the ADR index: accepted by the approval of pull request #83.
 - `docs/roadmap.md`: row 13q.
 - `AGENTS.md`: the layout line (the width table is generated, never edited by hand).

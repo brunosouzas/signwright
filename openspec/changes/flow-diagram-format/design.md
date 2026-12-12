@@ -1,8 +1,9 @@
 # Design: flow-diagram-format
 
-The test ([spike](../../../docs/spikes/2026-12-12-flow-diagrams/)) proved the two layouts on two diagrams. Before this
-proposal, a throwaway prototype drew two more (`invalid-message-channel-in-mulesoft-flow` and
-`publish-subscribe-in-mulesoft-anypoint-mq`) with the missing shapes and routes; D3 to D6 come from what it showed.
+The test ([spike](../../../docs/spikes/2026-12-12-flow-diagrams/)) proved the two layouts on two diagrams. D4 to D6 were
+then proved on the four specs of `fixtures/` in this change, in both languages and both layouts, by
+`docs/spikes/2026-12-12-flow-diagrams/rules.py`: no problem in any of the sixteen drawings. Where this text leaves a
+number out, the one in that file holds; where the two differ, the requirements win, then this text.
 
 ## D1. Where the format lives
 
@@ -17,9 +18,9 @@ the frame); a format of the image command. Choice: the format. `validateCoverSpe
 The layout needs the width of a word, and `src/pieces` is synchronous and reads no file. Options: an estimate by
 character count, as `pill` does (rejected: a check against an estimate is not a check); `harfbuzzjs` at run time
 (rejected: asynchronous, so `validateCoverSpec` and `coverTree` would change for every consumer); a committed table of
-advance widths, generated from `fonts/`. Choice: the table, `src/pieces/flow/advances.ts`, for Source Sans 3 Regular
-and Bold and Source Code Pro Bold, written by `scripts/advances.ts`; a test reads the fonts and compares. A character
-without an entry counts as the widest entry of its face. Kerning is ignored.
+advance widths, generated from `fonts/`. Choice: the table, `src/pieces/flow/advances.ts`, written by
+`scripts/advances.ts` for Source Sans 3 and Source Code Pro, Regular and Bold, from U+0020 to U+02FF (Latin with every
+accent the blog uses); a test reads the fonts and compares. A character outside it counts as one em. Kerning is ignored.
 
 ## D3. Two layouts, one option
 
@@ -30,36 +31,64 @@ still learns that a name does not fit a phone.
 
 ## D4. The grid
 
-Wide: columns left to right, lanes top to bottom. Nodes of the same lane and column stack in writing order, which is
-how a decision opens into several ways and how an exchange stands above a queue. A container is a lane with a name; a
-lane without one is a plain row. Standing: one column, in the order lanes are written and, inside a lane, nodes are
-written; the author controls the reading order by writing order. (The prototype ordered by column first, and drew a
-queue above the exchange that feeds it.)
+A node says its lane, its `col` and, when a lane needs more than one line of boxes, its `row`. Options for two nodes of
+one lane and column: stack them in writing order (rejected: a stack beside a single node needs an alignment rule, and
+top, centre and bottom each break one fixture); a row (chosen: like `col`, it is a place in a grid, not a coordinate).
 
-Sizes: node height 60 (wide) and 56 (standing), 20 more per extra row of the name and, in the wide drawing, the tallest
-node sets its row; padding of a panel 22; 46 from a panel's top to its first node; gaps of at least 52 between rows, 60
-between lanes and 60 between columns, wider when a link's words need it.
+| | Wide | Standing |
+|---|---|---|
+| Margin of the frame | 4; 38 at the right and at the top when a link goes back to another column | 4 |
+| Box | least height 60; rows of a name 20, of a note 18 | least height 56; the same |
+| Room of a name | the box less 59 with an icon, 28 without | the same |
+| Between columns | 44, or the words of a link between two boxes side by side plus 34 | none |
+| Between rows of a lane | 52 | 30, or the words in it, 18 a row, plus 24 |
+| Between lanes | 60 | the same 30 or words |
+| Panel | padding 22, 46 over its first row, corner 18 | 8 outside the boxes, 42 over the first, 16 under the last, corner 16 |
+| Rails | none | 14 at each side plus 16 a rail |
 
-## D5. Routes
+Box corner 12; icon centred 25 from the box's left edge, 24 x 24; words from 45; badge of radius 13 centred 6 left of
+and 4 under the top right corner, of radius 7.8 on a queue; back links dashed 7 and 6; bends of radius 10; arrow head 11
+long and 12 wide. The lane's name is bold, `surface.light.muted`, size 15.
 
-A link is tried on a fixed list of ways, and the first free one is taken: straight; one bend (leave by the side, enter
-by the top or bottom, and the reverse); two bends through the gap between columns or between rows; around the outside.
-Each is tried centred and then 24 to 28 units off centre. A way is free when it crosses no box but its own two, keeps 8
-units from the others, and does not run on top of another link. Straight links are placed first, so writing order
-decides only between links of the same kind. Options rejected: a path search on a grid (more code, and small changes to
-a spec move unrelated links); the author giving the way (a coordinate by another name).
+## D5. The way of a link
 
-In the standing drawing a link to the next node runs straight, unless one of the two is in a named lane and the other
-is not in it; any other link runs on a rail, on the left when it is part of the main path and on the right otherwise.
+Options: a path search on a grid (rejected: more code, and a small change to a spec moves links it did not touch); the
+author giving the way (rejected: a coordinate by another name); a fixed list, first free wins. Choice: the list. Links
+whose two boxes share a column or a row of the grid are placed first, then the others, each group in writing order.
 
-## D6. Where a link's words go
+Wide, in this order (c is the centre of the side, and c-24, c+24 are tried after it unless the line says otherwise):
 
-Wide: beside the first stretch of the link. Standing: a straight link's words in its gap; a left rail's above the node
-or lane it enters; a right rail's under the node it leaves. The check of words over words, boxes and lines decides
-whether a spec is drawn at all, so a crowded spec fails instead of shipping an unreadable image.
+1. Same row: straight, side to side.
+2. Same column: straight, at c, c-28, c+28; when the two nodes are linked both ways, 26 to the left going down and 26 to
+   the right going up, then the reverse.
+3. `back`, neither: out by the right side, up at 18 outside the panels, along 12 from the top, in by the top.
+4. Neither: out by the side, in by the top or bottom.
+5. Neither: side to side, with the bend 30, 42 or 18 before the box it enters.
+6. Neither: out by the top or bottom, in by the side.
+7. Neither: out by the top or bottom, along 26 before the box it enters, in by the top or bottom.
+8. Same row: out by the bottom, along 24 or 36 under the boxes, in by the bottom.
+9. Any: out by the right side, down or up at 18 or 32 outside the panels, in by the right side.
+
+Standing: the rule is the requirement. A rail meets the middle of a box's side; where one rail leaves and another enters
+the same side of a box, the one that leaves is 10 lower and the one that enters 10 higher.
+
+## D6. The place of a link's words
+
+Placed after every link has its way, in writing order. Wide, in this order:
+
+1. First stretch horizontal: the first string 10 over the line and the second under it, centred when the link is
+   straight, else from 14 after the box; then both under the line.
+2. First stretch vertical: at its right, then at its left, 12 from the line, in one row a string; then the same with
+   rows of at most 220; then 150. Centred in the gap between the two panels, or in the stretch when there is none.
+3. A link with a bend: over, then under, the middle of its longest horizontal stretch.
+
+Standing: the words of a straight link start beside the arrow, in its gap; those of a left rail start at the left edge
+of the boxes, in the gap over the node it enters, or over its panel when the rail comes from before that lane; those of
+a right rail end at the right edge, in the gap under the node it leaves, or over the node it enters when more than one
+right rail with words leaves that node. Words at the right go under those at the left when the two would touch.
 
 ## D7. The decision (G1 question 1)
 
-Box with a diamond icon, or a drawn diamond. The diamond is the known flow chart sign; but a question inside it needs
-about twice the width of a box, so in the standing drawing (about 250 units for a node) most questions would break into
-three rows. ADR 0020 rule 3 already says "white boxes with one thin ink outline and a line icon". Recommended: the box.
+Box with a diamond icon, or a drawn diamond. The diamond is the known flow chart sign; but a question inside it has about
+half the room of a box, so on a phone it breaks into two rows and each decision takes about 40 more units of height.
+ADR 0020 rule 3 already says "white boxes with one thin ink outline and a line icon". Recommended: the box.

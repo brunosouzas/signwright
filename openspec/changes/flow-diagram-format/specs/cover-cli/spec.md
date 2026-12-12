@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Layout choice
-`--layout` SHALL take `wide` or `standing` and choose which drawing of a `flow` spec is written; without it the wide one is. With no value, repeated or with another value it is an invocation problem, after those of `--lang` and before those of the spec path. With a spec of any other format it is a spec problem at `format`: "--layout is for the flow format".
+`--layout` SHALL take `wide` or `standing` and choose which drawing of a `flow` spec is written; without it the wide one is. With no value, repeated or with another value it is an invocation problem, after those of `--lang` and before those of the spec path. With a spec of another known format it is a spec problem at `format`: "--layout is for the flow format"; an unknown format is reported as that alone.
 
 #### Scenario: The two drawings
 - **WHEN** the `orders-api-delivery` fixture is built with `--lang pt`, then with `--lang pt --layout wide`, then with `--lang pt --layout standing`
@@ -14,6 +14,10 @@
 #### Scenario: Layout on a cover
 - **WHEN** a cover spec is built with `--layout standing`
 - **THEN** `format: --layout is for the flow format` is printed, the command exits 1 and writes nothing
+
+#### Scenario: Layout on an unknown format
+- **WHEN** a spec with `format: "poster"` is built with `--layout standing`
+- **THEN** the only problem at `format` is that of an unknown format
 
 ## MODIFIED Requirements
 
@@ -66,3 +70,30 @@ A spec SHALL be a JSON object with `id` (safe slug), `title` and `description` (
 #### Scenario: Flow keys in another format
 - **WHEN** a diagram spec has `lanes: []`
 - **THEN** `lanes` is reported as an unknown key
+
+### Requirement: Every spec problem at once
+When a readable spec breaks several rules, the command SHALL print every problem as `<json path>: <message>`, sorted by path (indexes as numbers, names by code point), then by message, exit 1 and write nothing. Exceptions: a wrong container (`pieces` not an array, an entry not an object, an unknown `piece`) is one problem, children unchecked; a colour literal is reported once and replaces any other problem at its path, format refusals included; text problems stop the check ("Language choice"); a flow spec has steps ("Flow checks in order").
+
+#### Scenario: Problems sorted
+- **WHEN** a spec has a bad `title`, a bad `pieces[10]` and a bad `pieces[2]`
+- **THEN** the order is `pieces[2]`, `pieces[10]`, `title`
+
+#### Scenario: One problem per path
+- **WHEN** `pieces[0]` is a `pill` with `fill: "#fff"`
+- **THEN** exactly one problem is printed for `pieces[0].fill`: "colour literals are not allowed; use a token path"
+
+#### Scenario: Wrong container
+- **WHEN** `pieces` is an object holding `fill: "#fff"`, or an entry has an unknown `piece` and a colour literal
+- **THEN** one problem is printed for `pieces` (or for that entry's `piece`) and nothing inside it is reported
+
+#### Scenario: Paths in code-point order
+- **WHEN** two problem paths differ only in a character above U+FFFF and one in the private-use area U+E000
+- **THEN** the U+E000 path comes first
+
+#### Scenario: Colour literal in a refused key
+- **WHEN** a diagram spec has `background: "#fff"`
+- **THEN** exactly one problem is printed for `background`: "colour literals are not allowed; use a token path"
+
+#### Scenario: Table problems stop the check
+- **WHEN** a spec has `text.en.open: 5` and `title: ""`
+- **THEN** only `text.en.open` is reported; after the table is fixed, a second run reports `title`

@@ -1,0 +1,56 @@
+{
+  "id": "publish-subscribe",
+  "format": "flow",
+  "title": "@title",
+  "description": "@description",
+  "lanes": [
+    { "id": "a" },
+    { "id": "mq", "name": "Anypoint MQ" },
+    { "id": "c" }
+  ],
+  "nodes": [
+    { "id": "api", "lane": "a", "col": 1, "name": "@w1", "icon": "application", "note": "@w2" },
+    { "id": "ex", "lane": "mq", "col": 1, "name": "`order-created`", "icon": "exchange", "note": "Message exchange" },
+    { "id": "q0", "lane": "mq", "col": 0, "row": 1, "name": "`order-created-payment`", "icon": "queue", "note": "@w3" },
+    { "id": "q1", "lane": "mq", "col": 1, "row": 1, "name": "`order-created-inventory`", "icon": "queue", "note": "@w3" },
+    { "id": "q2", "lane": "mq", "col": 2, "row": 1, "name": "`order-created-invoice`", "icon": "queue", "note": "@w3" },
+    { "id": "c0", "lane": "c", "col": 0, "name": "@w4", "icon": "application", "note": "@w2" },
+    { "id": "c1", "lane": "c", "col": 1, "name": "@w5", "icon": "application", "note": "@w2" },
+    { "id": "c2", "lane": "c", "col": 2, "name": "@w6", "icon": "application", "note": "@w2" }
+  ],
+  "links": [
+    { "from": "api", "to": "ex", "words": [ "Publish" ] },
+    { "from": "ex", "to": "q0", "words": [ "binding" ] },
+    { "from": "ex", "to": "q1", "words": [ "binding" ] },
+    { "from": "ex", "to": "q2", "words": [ "binding" ] },
+    { "from": "q0", "to": "c0", "words": [ "Subscriber" ] },
+    { "from": "q1", "to": "c1", "words": [ "Subscriber" ] },
+    { "from": "q2", "to": "c2", "words": [ "Subscriber" ] }
+  ],
+  "main": [
+    "api",
+    "ex"
+  ],
+  "text": {
+    "pt": {
+      "title": "O pedido criado no message exchange do Anypoint MQ",
+      "description": "Fluxograma de cima para baixo. A API de pedidos, uma aplicação Mule, faz Publish no message exchange order-created. Dentro do Anypoint MQ ficam o message exchange e três filas: order-created-payment, order-created-inventory e order-created-invoice. Um binding liga cada fila ao message exchange. Cada fila tem um Subscriber: a fila order-created-payment alimenta o Consumidor de pagamento, a fila order-created-inventory o Consumidor de estoque e a fila order-created-invoice o Consumidor de nota fiscal, cada um uma aplicação Mule.",
+      "w1": "API de pedidos",
+      "w2": "aplicação Mule",
+      "w3": "fila",
+      "w4": "Consumidor de pagamento",
+      "w5": "Consumidor de estoque",
+      "w6": "Consumidor de nota fiscal"
+    },
+    "en": {
+      "title": "The order-created event on the Anypoint MQ message exchange",
+      "description": "Top-to-bottom flowchart. The Orders API, a Mule application, does a Publish to the message exchange order-created. Inside Anypoint MQ sit the message exchange and three queues: order-created-payment, order-created-inventory and order-created-invoice. A binding links each queue to the message exchange. Each queue has a Subscriber: the order-created-payment queue feeds the Payment consumer, the order-created-inventory queue the Inventory consumer and the order-created-invoice queue the Invoice consumer, each one a Mule application.",
+      "w1": "Orders API",
+      "w2": "Mule application",
+      "w3": "queue",
+      "w4": "Payment consumer",
+      "w5": "Inventory consumer",
+      "w6": "Invoice consumer"
+    }
+  }
+}
