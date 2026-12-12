@@ -25,7 +25,7 @@ export const METRO_BOUNDARY: Record<string, Record<string, unknown>[]> = {
     { cx: 0, cy: 0, r: 10000, inkScale: 8, to: [10000, 10000], state: "deprecated", surface: "dark" },
   ],
   pipe: [
-    { d: "M0,0 L1,0", fill: "color.state.caller", width: 0.01, casing: 0 },
+    { d: "M0,0 L1,0", fill: "color.state.healthy", width: 0.01, casing: 0 },
     { d: "M0,0 L10000,0", fill: "#7B3FE4", width: 100, casing: 50 },
   ],
   countBadge: [
@@ -58,7 +58,7 @@ export const METRO_BOUNDARY: Record<string, Record<string, unknown>[]> = {
   ],
   zone: [
     { points: [[0, 0]], fill: "#7B3FE4", title: "a", titleAt: [0, 0], surface: "dark" },
-    { points: Array.from({ length: 10000 }, (_, i) => [i, i % 7]), fill: "color.state.caller" },
+    { points: Array.from({ length: 10000 }, (_, i) => [i, i % 7]), fill: "color.state.healthy" },
   ],
   // Body diagram pieces (change body-diagram-pieces, task 3.2).
   diagramBox: [
@@ -116,7 +116,7 @@ const TOKEN_COLOURS = new Set(COLOUR_TOKENS.values());
 describe("Piece catalogue", () => {
   test("Every piece draws with its defaults", () => {
     expect(P.PIECE_NAMES).toEqual(Object.keys(REQUIRED_ONLY));
-    expect(P.PIECE_NAMES).toHaveLength(67);
+    expect(P.PIECE_NAMES).toHaveLength(68);
     for (const name of P.PIECE_NAMES) {
       const drawn = call(name, REQUIRED_ONLY[name]);
       // edgeLabel without a backdrop (change body-diagram-pieces) and headline (change headline-piece) draw words only.
@@ -148,8 +148,8 @@ describe("Piece catalogue", () => {
   // Change sdd-scene-pieces (AB#333), task 4.2.
   test("Question token in the catalogue", async () => {
     const root: Record<string, unknown> = await import("../../src/pieces/index");
-    expect(root.PIECE_NAMES).toHaveLength(67);
-    // The 64th of the 67 names, after headline (change supporting-characters, task 3.5).
+    expect(root.PIECE_NAMES).toHaveLength(68);
+    // The 64th of the 68 names, after headline (change supporting-characters, task 3.5).
     expect((root.PIECE_NAMES as string[]).indexOf("questionToken")).toBe(63);
     expect((root.PIECE_NAMES as string[])[62]).toBe("headline");
     expect((root.PIECES as Record<string, unknown>).questionToken).toBe(root.questionToken);
@@ -163,9 +163,9 @@ describe("Piece catalogue", () => {
     // PIECE_NAMES of 0.12.0 (655525d), written out so a reorder of the catalogue fails here.
     const names012 = ["pill", "rings", "sheet", "blockArrow", "arcArrow", "rail", "checkBadge", "priceTag", "nameTag", "codePanel", "serverStack", "cloud", "stamp", "robot", "magnifier", "gear", "parcel", "road", "milestonePin", "browserWindow", "speechBubble", "steps", "folder", "book", "muleFlow", "eipIcon", "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone", "uiIcon", "linkIcon", "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel", "stateStart", "emote", "mira", "visor", "drone", "kiu", "sinal", "bankObject", "symbol", "brandNotationIcon", "categoryIcon", "headline", "questionToken"];
     expect(names012).toHaveLength(64);
-    expect(names).toHaveLength(67);
+    expect(names).toHaveLength(68);
     expect(names.slice(0, 64)).toEqual(names012);
-    expect(names.slice(-5)).toEqual(["headline", "questionToken", "balao", "chaves", "keyboard"]);
+    expect(names.slice(-6)).toEqual(["headline", "questionToken", "balao", "chaves", "keyboard", "stateSign"]);
     const pieces = root.PIECES as Record<string, unknown>;
     for (const name of ["balao", "chaves", "keyboard"]) {
       expect(pieces[name], name).toBe(root[name]);
@@ -394,7 +394,7 @@ describe("White defaults of the cover pieces", () => {
   });
 
   test("Explicit colour still drawn", () => {
-    expect(P.serverStack({ x: 0, y: 0, fill: "color.state.backend" }).body.filter((node) => node.attrs.height === 40).map((node) => node.attrs.fill)).toEqual(["#FF6B6B", "#FF6B6B", "#FF6B6B"]);
+    expect(P.serverStack({ x: 0, y: 0, fill: "color.state.failure" }).body.filter((node) => node.attrs.height === 40).map((node) => node.attrs.fill)).toEqual(["#E04848", "#E04848", "#E04848"]);
     expect(P.gear({ cx: 0, cy: 0, fill: "color.state.transitional" }).body[0].attrs.fill).toBe("#FFD25A");
   });
 
@@ -411,6 +411,13 @@ describe("Ink defaults on pale backgrounds", () => {
     expect(arrow.map((node) => node.attrs.stroke)).toEqual(["#121212", "#121212"]);
     const tag = P.priceTag({ x: 0, y: 0, text: "v1", stringFrom: [40, -40] }).body;
     expect(tag[0].attrs).toMatchObject({ fill: "none", stroke: "#121212" });
+  });
+
+  test("Default block arrow and magnifier", () => {
+    expect(P.blockArrow({ x: 0, y: 0 }).body[0].attrs.fill).toBe("#121212");
+    const [, handle, ring] = P.magnifier({ cx: 0, cy: 0 }).body;
+    // White between its ink outlines, so it shows on the dark code panel too.
+    expect([handle.attrs.stroke, ring.attrs.stroke]).toEqual(["#FFFFFF", "#FFFFFF"]);
   });
 
   test("White arc arrow on request", () => {
@@ -449,7 +456,9 @@ describe("Code panel lines in the v2 grammar", () => {
     ];
     const body = P.codePanel({ x: 0, y: 0, width: 200, height: 200, lines }).body;
     expect(body[0].attrs.fill).toBe("#1D1C1A");
-    expect(fills(body.slice(1))).toEqual(["#ADA79D", "#ADA79D", "#F1EEE8", "#ADA79D", "#FF7A45"]);
+    expect(fills(body.slice(1))).toEqual(["#ADA79D", "#ADA79D", "#F1EEE8", "#ADA79D", "#F1EEE8"]);
+    // The line under review is told by its height.
+    expect(body.slice(1).map((node) => node.attrs.height ?? node.children.map((line) => (line as SvgNode).attrs.height)).flat()).toEqual([10, 10, 10, 10, 16]);
   });
 
   test("Unknown line colour", () => {
@@ -473,8 +482,8 @@ describe("Sheet marks in the v2 grammar", () => {
   });
 
   test("Given lead colour", () => {
-    const all = nodesOf(P.sheet({ x: 0, y: 0, width: 200, height: 200, rows, leadFill: "color.state.caller" }).body);
-    expect(all.find((node) => node.tag === "rect" && node.attrs.width === 22 && node.attrs.x === 22)!.attrs.fill).toBe("#8FB2FF");
+    const all = nodesOf(P.sheet({ x: 0, y: 0, width: 200, height: 200, rows, leadFill: "color.state.transitional" }).body);
+    expect(all.find((node) => node.tag === "rect" && node.attrs.width === 22 && node.attrs.x === 22)!.attrs.fill).toBe("#FFD25A");
   });
 });
 
@@ -483,7 +492,7 @@ describe("Sheet marks in the v2 grammar", () => {
 describe("Robot in the v2 grammar", () => {
   test("V2 robot", () => {
     const body = P.robot({ cx: 400, top: 140 }).body;
-    expect(new Set(fills(body))).toEqual(new Set(["#FFFFFF", "#121212", "#FFC98A", "#E04E17", "#D7D1C5"]));
+    expect(new Set(fills(body))).toEqual(new Set(["#FFFFFF", "#121212", "#FFC98A", "#D7D1C5"]));
     const visor = body.find((node) => node.tag === "rect" && node.attrs.fill === "#121212")!;
     const eyes = body.filter((node) => node.attrs.fill === "#FFC98A");
     expect(eyes).toHaveLength(2);
@@ -495,7 +504,7 @@ describe("Robot in the v2 grammar", () => {
     }
     const grille = nodesOf(body).filter((node) => node.tag === "rect" && (node.attrs.fill === "#D7D1C5" || nodesOf(body).some((g) => g.tag === "g" && g.attrs.fill === "#D7D1C5" && g.children.includes(node))));
     expect(grille).toHaveLength(1);
-    for (const old of ["#3DDC84", "#2BB673", "#FF8A3D"]) expect(fills(body)).not.toContain(old);
+    for (const old of ["#3DDC84", "#2BB673", "#FF8A3D", "#E04E17"]) expect(fills(body)).not.toContain(old);
   });
 
   test("Robot takes no colour", () => {

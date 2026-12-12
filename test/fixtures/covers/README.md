@@ -6,6 +6,8 @@ The goldens were regenerated once for 0.7.0 (change `identity-v2-type-pieces-cle
 
 Two goldens were regenerated again for the release after 0.14.1 (change `flat-eip-icons-and-empty-queue`, SW-249, task 3.1): `integration-patterns.svg` and `eip-splitter.svg`, the two that draw an EIP icon, lost the icons' offset shadows (ADR 0009) and nothing else; each changed only by deleting those nodes. The owner reviewed them next to their 0.14.1 goldens in `docs/spikes/2026-11-27-flat-eip-icons/goldens-sheet.png`.
 
+Six goldens were regenerated for ADR 0017 (change `colour-roles`, SW-409, task 4.1): `spec-driven-development`, `ai-writes-code`, `integration-patterns`, `home-banner`, `og-headline` and `linkedin-banner`. Only fills and strokes changed (the orange arrows and object parts in ink, the pipes and the magnifier white, the dead letter's stop sign in the blocked orange), and the descriptions that named those colours.
+
 These are the only cover specs in this public repository: they describe images already published on brunosouzas.com. Every other cover spec lives with its article in the author's private vault.
 
 `home-banner.json` (change `banner-format`, AB#156) is the one banner: brunosouzas.com's home banner (`public/images/home/home-banner.svg` in the site repository, commit `e8ad098`), redrawn from the pieces. It may be public because the banner it redraws is already public. It has a golden SVG but no parity value, because it is a new drawing of the same idea rather than a copy (the hub is a Mule flow, cream since 0.7.0, where the published banner uses an orange block).
@@ -34,8 +36,8 @@ Published sources of the `designer-formats` fixtures (brain vault commit `016a99
 
 | File | SHA-256 |
 |---|---|
-| `linkedin-banner.json` | `df35ee980f9cd0d300a7d248f5de048a1908be96b7a39c50bf9ef5ef22d2830d` |
-| `linkedin-banner.svg` | `ed4850966eb51539daf9fb6dbcd69f1a2e942566b0cb22dccc99154ecb291c98` |
+| `linkedin-banner.json` | `4f1ffa15fe3d27b5f3ff7a4a956eca4c5cb5583cb007a364ed30f59c8a57609c` |
+| `linkedin-banner.svg` | `7a920527c8b3bfb120b8e42da4d283bb474603e560f43d293bfff3c4139bc0d9` |
 
 `avatar-0.9.1.svg` (change `presence-formats`, AB#325, task 1.1) is the baseline of the default avatar, captured before the avatar took an optional `background`: the `av` avatar spec of `test/scripts/cover.test.ts` (`{ "id": "av", "title": "Symbol", "description": "The b-with-moon symbol, filling the frame.", "format": "avatar" }`) built by the published 0.9.1, from a folder outside this repository (inside it `npx` resolves the local package of the same name and finds no `brunosouzas-cover`):
 

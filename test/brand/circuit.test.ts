@@ -13,6 +13,7 @@ import {
   COLORS,
   FPS,
   PIECE,
+  Pad,
   STROKE,
   StatusAndLegend,
   Trace,
@@ -50,25 +51,28 @@ describe("Board palette and frame rate", () => {
     const dark = tokens.brand.dark;
     const state = tokens.color.state;
     expect(Object.keys(COLORS).sort()).toEqual(
-      ["board", "cardIdle", "cardActive", "border", "zoneBorder", "chipBorder", "chipBg", "text", "muted", "traceIdle", "caller", "ice", "brand", "ingress", "application", "pattern", "system", "messaging", "ok", "warn", "blocked", "err", "screw", "pageBoard", "ink", "grid"].sort(),
+      ["board", "cardIdle", "cardActive", "border", "zoneBorder", "chipBorder", "chipBg", "text", "muted", "traceIdle", "lit", "ok", "warn", "blocked", "err", "screw", "pageBoard", "ink", "grid"].sort(),
     );
     expect(COLORS).toMatchObject({
       traceIdle: tokens.surface.dark.grid,
-      caller: state.caller,
-      ingress: state.caller,
-      application: dark.tenavuAccent,
-      pattern: tokens.illustration.accent,
-      brand: tokens.illustration.accent,
-      system: dark.stackledgerAccent,
-      messaging: dark.warning,
+      lit: tokens.surface.dark.text,
+      screw: dark.border,
       ok: state.healthy,
       warn: state.transitional,
       blocked: state.blocked,
       err: state.failure,
-      ice: dark.text,
     });
     const literal = /#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_])|\b(?:rgba?|hsla?)\(/;
     for (const name of readdirSync(circuitDir)) expect(readFileSync(join(circuitDir, name), "utf8"), name).not.toMatch(literal);
+  });
+
+  // Change colour-roles, task 3.1 (ADR 0017): what a part is, its shape and its name tell.
+  test("Colour only for a state", () => {
+    const { light, dark } = tokens.brand;
+    const states = new Set<string>(Object.values(tokens.color.state));
+    expect(Object.entries(COLORS).filter(([, value]) => states.has(value)).map(([key]) => key).sort()).toEqual(["blocked", "err", "ok", "warn"]);
+    const refused = [light, dark].flatMap((theme) => [theme.stackledgerAccent, theme.tenavuAccent, theme.accent, theme.success, theme.warning, theme.blocked, theme.failure]).concat(tokens.illustration.accent);
+    for (const [key, value] of Object.entries(COLORS)) expect(refused, key).not.toContain(value);
   });
 
   test("Frame rate", () => {
@@ -130,7 +134,7 @@ describe("Trace by role", () => {
   test("A flow trace half lit", () => {
     const [idle, lit] = paths(html(Trace, { points: line, role: "flow", progress: 0.5 }));
     expect(idle).toMatchObject({ d: "M 0 0 L 100 0", stroke: COLORS.traceIdle, "stroke-width": "1.75", fill: "none" });
-    expect(lit).toMatchObject({ d: "M 0 0 L 50 0", stroke: COLORS.ice, "stroke-width": "4.5", fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" });
+    expect(lit).toMatchObject({ d: "M 0 0 L 50 0", stroke: COLORS.lit, "stroke-width": "4.5", fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" });
   });
 
   test("Not lit yet", () => {
@@ -145,9 +149,9 @@ describe("Trace by role", () => {
     expect(drawn[0]).toMatchObject({ stroke: COLORS.err, "stroke-width": "4.5" });
   });
 
-  test("Ingress is lit in the caller colour", () => {
+  test("Ingress is lit in ink", () => {
     const [, lit] = paths(html(Trace, { points: line, role: "ingress", progress: 1 }));
-    expect(lit).toMatchObject({ stroke: COLORS.caller, "stroke-width": "2.5" });
+    expect(lit).toMatchObject({ stroke: COLORS.lit, "stroke-width": "2.5" });
   });
 });
 
@@ -266,9 +270,26 @@ describe("Board chrome and legend", () => {
     expect(lines.slice(0, 2)).toEqual([STROKE.ingress, STROKE.flow]);
   });
 
+  test("Colours of the legend and the mark", () => {
+    expect(baseLegend().map(({ kind, label, color }) => [kind, label, color])).toEqual([
+      ["line", "ingress", COLORS.lit],
+      ["bar", "flow", COLORS.lit],
+      ["dot", "message", COLORS.lit],
+      ["square", "success", COLORS.ok],
+    ]);
+    const markup = renderToStaticMarkup(
+      createElement("svg", null, createElement(StatusAndLegend, { layers: boardLayers(false), left: "L", center: "C", centerColor: COLORS.text })),
+    );
+    expect(markup).toContain(`<rect x="0" y="0" width="28" height="28" rx="6" fill="${COLORS.text}"></rect>`);
+    expect(markup).toMatch(new RegExp(`<text [^>]*fill="${COLORS.ink}"[^>]*>b</text>`));
+  });
+
+  test("A lit pad", () => {
+    expect(html(Pad, { x: 10, y: 10, tone: "lit" })).toContain(`stroke="${COLORS.lit}"`);
+  });
+
   test("Omitted items", () => {
-    const labels = baseLegend(["pattern", "messaging"]).map((item) => item.label);
-    expect(labels).toEqual(["ingress", "flow", "application", "system", "message", "success"]);
+    expect(baseLegend(["message"]).map((item) => item.label)).toEqual(["ingress", "flow", "success"]);
   });
 
   test("Shell framed by a camera", () => {

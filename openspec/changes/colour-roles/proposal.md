@@ -18,8 +18,10 @@ circuit board paints its layers with product colours; and the UI and the drawing
 - **Links:** `site.<theme>.link` is the text colour; the page underlines it.
 - **The signs:** a new piece, `stateSign`, draws ✓ ◐ ❚❚ ✕ ↩ as paths.
 - **The parent accent leaves every piece** but the marks, the seven characters and the emote `liked`: block arrow,
-  magnifier, robot, code panel, bank objects, category icons and brand notation icons use ink.
-- **Roles are neutral:** the blue and coral fills of five EIP icons become white (a line: the icon-line grey), and a
+  robot, code panel, bank objects, category icons and brand notation icons use ink; the magnifier is white between its
+  outlines.
+- **Roles are neutral:** the blue and coral fills of the EIP icons become white (a line: the icon-line grey; the dead
+  letter's stop sign: blocked), and a
   `focus` node is white with a thicker outline.
 - **Fail-fast is blocked:** `messageArrow` `kind: "failFast"` takes `brand.<surface>.blocked`, and the notation icon
   `deadLetterChannel` too (a dead letter is blocked, no longer failed).

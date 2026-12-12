@@ -202,10 +202,10 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "brand.light.borderStrong": "color",
   "brand.light.accent": "color",
   "brand.light.accentText": "color",
-  "brand.light.onAccent": "color",
   "brand.light.success": "color",
-  "brand.light.failure": "color",
   "brand.light.warning": "color",
+  "brand.light.blocked": "color",
+  "brand.light.failure": "color",
   "brand.light.trackIntegration": "color",
   "brand.light.trackDelivery": "color",
   "brand.light.trackAi": "color",
@@ -220,10 +220,10 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "brand.dark.borderStrong": "color",
   "brand.dark.accent": "color",
   "brand.dark.accentText": "color",
-  "brand.dark.onAccent": "color",
   "brand.dark.success": "color",
-  "brand.dark.failure": "color",
   "brand.dark.warning": "color",
+  "brand.dark.blocked": "color",
+  "brand.dark.failure": "color",
   "brand.dark.trackIntegration": "color",
   "brand.dark.trackDelivery": "color",
   "brand.dark.trackAi": "color",
@@ -233,12 +233,9 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   // Diagram-state colours under their three-layer path (AB#268, ADR 0006): the
   // only path since 0.7.0, which removed the top-level duplicates.
   "color.state.healthy": "color",
-  "color.state.blocked": "color",
   "color.state.transitional": "color",
-  "color.state.caller": "color",
-  "color.state.backend": "color",
+  "color.state.blocked": "color",
   "color.state.failure": "color",
-  "color.state.failFast": "color",
   // Mira and the pillar cast (AB#268, ADR 0007): one skin shared by all five
   // characters; body is color.white, outline/visor pick brand.<theme>.text or
   // .textMuted in the piece's own code by its surface parameter (no separate
@@ -325,7 +322,7 @@ const isToken = (value: Record<string, unknown>): boolean => Object.keys(value).
 
 const describe = (value: unknown): string => (value === undefined ? "nothing" : JSON.stringify(value));
 
-/** `failFast` -> `fail-fast`: a `-` before each capital, which is lowercased; digits stay. */
+/** `textMuted` -> `text-muted`: a `-` before each capital, which is lowercased; digits stay. */
 export const kebab = (name: string): string => name.replace(/[A-Z]/g, (capital) => `-${capital.toLowerCase()}`);
 
 export const cssName = (path: string): string => CSS_PREFIX + path.split(".").map(kebab).join("-");

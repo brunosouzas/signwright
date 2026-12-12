@@ -29,6 +29,7 @@ import { SVG_TAGS, el, type Drawn, type SvgNode } from "../../src/pieces/node";
 import { toReact } from "../../src/pieces/react";
 import { toSvg } from "../../src/pieces/render";
 import { renderToStaticMarkup } from "react-dom/server";
+import { STATE_SIGN_KINDS, stateSign } from "../../src/pieces/state-sign";
 import { UI_ICONS, UI_ICON_NAMES, uiIcon } from "../../src/pieces/ui-icons";
 
 const walk = (nodes: readonly (SvgNode | string)[], visit: (node: SvgNode | string, ancestors: SvgNode[]) => void, ancestors: SvgNode[] = []) => {
@@ -136,17 +137,24 @@ describe("Link icons as data", () => {
     expect(LINK_ICONS.find((icon) => icon.name === "github")!.description).toMatch(/Font Awesome.*CC BY 4\.0/);
   });
 
-  test("Faces and glyphs as designed", () => {
-    // design §6: the site's face colours stay in the data; since 0.7.0 every face is drawn white (ADR 0009).
+  // Change colour-roles, task 2.3 (design D6): every face is white, and the data no longer names another.
+  test("Faces", () => {
+    for (const icon of LINK_ICONS) {
+      expect(Object.hasOwn(icon, "face"), icon.name).toBe(false);
+      expect((linkIcon({ icon: icon.name, x: 0, y: 0 }).body[0].children[0] as SvgNode).attrs.fill, icon.name).toBe("#FFFFFF");
+    }
+  });
+
+  test("Glyphs as designed", () => {
     // Glyphs of brunosouzas.com e29b3dd, and the website globe.
-    expect(LINK_ICONS.map((icon) => [icon.name, icon.title, icon.face])).toEqual([
-      ["github", "GitHub", "color.white"],
-      ["linkedin", "LinkedIn", "color.state.caller"],
-      ["email", "Email", "color.state.transitional"],
-      ["website", "Website", "color.state.healthy"],
-      ["stackledger", "stackledger", "color.white"],
-      ["brunosouzas", "brunosouzas.com", "color.white"],
-      ["tenavu", "tenavu", "color.white"],
+    expect(LINK_ICONS.map((icon) => [icon.name, icon.title])).toEqual([
+      ["github", "GitHub"],
+      ["linkedin", "LinkedIn"],
+      ["email", "Email"],
+      ["website", "Website"],
+      ["stackledger", "stackledger"],
+      ["brunosouzas", "brunosouzas.com"],
+      ["tenavu", "tenavu"],
     ]);
     const glyph = (icon: string) => (linkIcon({ icon, x: 0, y: 0 }).body[0].children as SvgNode[]).slice(1);
     const faceFill = (icon: string) => ((linkIcon({ icon, x: 0, y: 0 }).body[0].children as SvgNode[])[0]).attrs.fill;
@@ -227,7 +235,7 @@ describe("Link icons as data", () => {
     const dark = productGlyph("stackledger", "dark").children as SvgNode[];
     expect([dark[0].attrs.stroke, dark[1].attrs.fill]).toEqual(["#3B5BDB", "#E04E17"]);
     const data = LINK_ICONS.find((icon) => icon.name === "stackledger")!;
-    expect([data.title, data.description, data.face]).toEqual(["stackledger", "stackledger icon: the product's mark, an s with the family's moon.", "color.white"]);
+    expect([data.title, data.description]).toEqual(["stackledger", "stackledger icon: the product's mark, an s with the family's moon."]);
   });
 
   test("Same size as the other link icons", () => {
@@ -259,7 +267,7 @@ describe("Link icons as data", () => {
       ] },
     ]);
     const data = LINK_ICONS.find((icon) => icon.name === "brunosouzas")!;
-    expect([data.title, data.description, data.face]).toEqual(["brunosouzas.com", "brunosouzas.com icon: the brand symbol, a b with a moon.", "color.white"]);
+    expect([data.title, data.description]).toEqual(["brunosouzas.com", "brunosouzas.com icon: the brand symbol, a b with a moon."]);
   });
 
   test("brunosouzas on dark", () => {
@@ -338,9 +346,9 @@ describe("New pieces carry their own stroke", () => {
         ["renewalRing", renewalRing({ cx: 0, cy: 0, r: 18, surface })],
         ["suggestedHalo", suggestedHalo({ cx: 0, cy: 0, r: 21, surface })],
         ["licenceMark", licenceMark({ cx: 0, cy: 0, surface })],
-        ["zone 1", zone({ points: [[0, 0]], fill: "color.state.caller", surface })],
-        ["zone 2", zone({ points: [[0, 0], [10, 0]], fill: "color.state.caller", surface })],
-        ["zone 3", zone({ points: [[0, 0], [10, 0], [5, 8]], fill: "color.state.caller", surface })],
+        ["zone 1", zone({ points: [[0, 0]], fill: "color.state.healthy", surface })],
+        ["zone 2", zone({ points: [[0, 0], [10, 0]], fill: "color.state.healthy", surface })],
+        ["zone 3", zone({ points: [[0, 0], [10, 0], [5, 8]], fill: "color.state.healthy", surface })],
         ...UI_ICON_NAMES.map((name) => [`uiIcon ${name}`, uiIcon({ name, x: 0, y: 0 })] as [string, Drawn]),
         ...LINK_ICON_NAMES.map((icon) => [`linkIcon ${icon}`, linkIcon({ icon, x: 0, y: 0, surface })] as [string, Drawn]),
       );
@@ -357,6 +365,8 @@ describe("New pieces carry their own stroke", () => {
         [`stateStart ${surface}`, stateStart({ cx: 0, cy: 0, surface })],
       );
     }
+    // Change colour-roles, task 2.1: the half disc of ◐ has a fill alone, so the piece's group sets the stroke.
+    for (const kind of STATE_SIGN_KINDS) drawings.push([`stateSign ${kind}`, stateSign({ kind, cx: 0, cy: 0 })]);
     const shapes = new Set(["circle", "ellipse", "rect", "line", "polyline", "polygon", "path"]);
     for (const [label, drawn] of drawings) {
       walk(drawn.body, (node, ancestors) => {

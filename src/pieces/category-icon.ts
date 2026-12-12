@@ -43,20 +43,20 @@ const personalToolsGlyph = (): SvgNode =>
   g(
     { transform: "translate(9 9) scale(0.5)", stroke: "none" },
     el("path", { d: "M12 36 L28 20 M24 12 L36 24", stroke: colour("brand.light.text"), "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }),
-    el("circle", { cx: 16, cy: 32, r: 6, fill: "none", stroke: colour("brand.light.accent"), "stroke-width": 3.5 }),
+    el("circle", { cx: 16, cy: 32, r: 6, fill: "none", stroke: colour("brand.light.text"), "stroke-width": 3.5 }),
   );
 
 const line = (d: string, width: number): SvgNode =>
   el("path", { d, stroke: colour("brand.light.text"), "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" });
-const dot = (cx: number, cy: number, r: number, token = "brand.light.text"): SvgNode => el("circle", { cx, cy, r, fill: colour(token) });
+const dot = (cx: number, cy: number, r: number): SvgNode => el("circle", { cx, cy, r, fill: colour("brand.light.text") });
 const ring = (cx: number, cy: number): SvgNode => el("circle", { cx, cy, r: 5, fill: colour("brand.light.bg"), stroke: colour("brand.light.text"), "stroke-width": 3.5 });
 const ownGlyph = (...shapes: SvgNode[]): SvgNode => g({ transform: "translate(9 9) scale(0.5)", stroke: "none" }, ...shapes);
 
 /** The glyphs that are not brand notation, in the same 48 x 48 box: tools, systems joined by an API, a pull request. */
 const OWN_GLYPH: Record<"personalTools" | "mulesoft" | "contributions", () => SvgNode> = {
   personalTools: personalToolsGlyph,
-  mulesoft: () => ownGlyph(line("M8 12 L24 24 L8 36 M24 24 H40", 4), dot(8, 12, 5), dot(8, 36, 5), dot(24, 24, 7, "brand.light.accent"), ring(41, 24)),
-  contributions: () => ownGlyph(line("M14 14 V34", 4), line("M34 18 C34 30 14 24 14 34", 3.5), ring(14, 10), ring(14, 38), dot(34, 13, 6, "brand.light.accent")),
+  mulesoft: () => ownGlyph(line("M8 12 L24 24 L8 36 M24 24 H40", 4), dot(8, 12, 5), dot(8, 36, 5), dot(24, 24, 7), ring(41, 24)),
+  contributions: () => ownGlyph(line("M14 14 V34", 4), line("M34 18 C34 30 14 24 14 34", 3.5), ring(14, 10), ring(14, 38), dot(34, 13, 6)),
 };
 
 const drawCategoryIcon = (p: CategoryIconParams): Drawn => {

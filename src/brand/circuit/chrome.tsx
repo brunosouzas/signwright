@@ -10,12 +10,12 @@ import { COLORS, STROKE } from "./tokens.ts";
 const sans = tokens.font.sans;
 const mono = tokens.font.mono;
 
-export type PadTone = "idle" | "ok" | "caller" | "brand" | "warn" | "err";
+export type PadTone = "idle" | "lit" | "ok" | "warn" | "err";
 
 /** A 10 x 10 pad where a trace meets a component. */
 export function Pad({ x, y, tone = "idle" }: { x: number; y: number; tone?: PadTone }) {
   const c = COLORS;
-  const stroke = { idle: c.chipBorder, ok: c.ok, caller: c.caller, brand: c.brand, warn: c.warn, err: c.err }[tone];
+  const stroke = { idle: c.chipBorder, lit: c.lit, ok: c.ok, warn: c.warn, err: c.err }[tone];
   return <rect x={x - 5} y={y - 5} width="10" height="10" rx="2" fill={c.board} stroke={stroke} strokeWidth="2" />;
 }
 
@@ -114,18 +114,15 @@ export type LegendItem = { kind: "line" | "bar" | "square" | "dot"; color: strin
 
 /**
  * The legend every board starts from: the trace weights (`ingress` line, `flow` bar),
- * the layers, the message and success, without the labels in `omit`.
+ * the message and success, without the labels in `omit`. A layer has no colour, so it
+ * has no item: its zone carries its name.
  */
 export function baseLegend(omit: string[] = []): LegendItem[] {
   const c = COLORS;
   const items: LegendItem[] = [
-    { kind: "line", color: c.caller, label: "ingress" },
-    { kind: "bar", color: c.ice, label: "flow" },
-    { kind: "square", color: c.application, label: "application" },
-    { kind: "square", color: c.pattern, label: "pattern" },
-    { kind: "square", color: c.system, label: "system" },
-    { kind: "square", color: c.messaging, label: "messaging" },
-    { kind: "dot", color: c.brand, label: "message" },
+    { kind: "line", color: c.lit, label: "ingress" },
+    { kind: "bar", color: c.lit, label: "flow" },
+    { kind: "dot", color: c.lit, label: "message" },
     { kind: "square", color: c.ok, label: "success" },
   ];
   return items.filter((item) => !omit.includes(item.label));
@@ -195,7 +192,7 @@ export function StatusAndLegend({
         ))}
       </g>
       <g transform="translate(892, 458)">
-        <rect x="0" y="0" width="28" height="28" rx="6" fill={c.brand} />
+        <rect x="0" y="0" width="28" height="28" rx="6" fill={c.text} />
         <text x="14" y="20" textAnchor="middle" fill={c.ink} fontSize="18" fontWeight="900" style={{ fontFamily: sans }}>
           b
         </text>

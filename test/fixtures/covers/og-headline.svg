@@ -43,7 +43,7 @@
       <circle cx="21" cy="21" r="19.5" fill="#B9DEC3" stroke="#98C6A5" stroke-width="1"/>
       <g data-piece="brand-icon-gateToProduction" transform="translate(9 9) scale(0.5)" stroke="none">
         <path d="M4 24 H44" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <rect x="20" y="10" width="8" height="28" rx="3" fill="#E04E17"/>
+        <rect x="20" y="10" width="8" height="28" rx="3" fill="#121212"/>
         <circle cx="10" cy="24" r="5" fill="#121212"/>
         <circle cx="42" cy="24" r="5" fill="#F6F3EC" stroke="#121212" stroke-width="3.5"/>
       </g>
@@ -62,7 +62,7 @@
       <circle cx="21" cy="21" r="19.5" fill="#F4DD8E" stroke="#DDC46C" stroke-width="1"/>
       <g transform="translate(9 9) scale(0.5)" stroke="none">
         <path d="M12 36 L28 20 M24 12 L36 24" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <circle cx="16" cy="32" r="6" fill="none" stroke="#E04E17" stroke-width="3.5"/>
+        <circle cx="16" cy="32" r="6" fill="none" stroke="#121212" stroke-width="3.5"/>
       </g>
     </g>
     <g data-piece="signature">

@@ -69,7 +69,7 @@
     <g transform="translate(178 190) scale(0.66)" stroke="none">
       <path d="M9,4.5 H53 A2.9250000000000003,6.5 0 0 1 53,17.5 H9 A2.9250000000000003,6.5 0 0 1 9,4.5 Z" fill="#D7D1C5" stroke="#121212" stroke-width="1.75" stroke-linejoin="round"/>
       <ellipse cx="53" cy="11" rx="2.9250000000000003" ry="6.5" fill="#FFFFFF" stroke="#121212" stroke-width="1.75"/>
-      <polygon points="38.93,30.87 34.87,34.93 29.13,34.93 25.07,30.87 25.07,25.13 29.13,21.07 34.87,21.07 38.93,25.13" fill="#FF6B6B" stroke="#121212" stroke-width="1.75" stroke-linejoin="round"/>
+      <polygon points="38.93,30.87 34.87,34.93 29.13,34.93 25.07,30.87 25.07,25.13 29.13,21.07 34.87,21.07 38.93,25.13" fill="#FF8A3D" stroke="#121212" stroke-width="1.75" stroke-linejoin="round"/>
     </g>
     <g transform="translate(132 240) scale(0.66)" stroke="none">
       <rect x="6" y="4" width="52" height="30" rx="3" fill="#3DDC84" stroke="#121212" stroke-width="2"/>

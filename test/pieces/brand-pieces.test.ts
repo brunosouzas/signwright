@@ -120,6 +120,23 @@ describe("Bank objects", () => {
     }
   });
 
+  // Change colour-roles, task 2.2 (design D5).
+  test("Bank objects in ink", () => {
+    const nodes = (n: SvgNode | string): SvgNode[] => (typeof n === "string" ? [] : [n, ...n.children.flatMap(nodes)]);
+    const paints = (name: (typeof BANK_OBJECT_NAMES)[number], surface: "light" | "dark") => nodes(bankObject({ name, x: 0, y: 0, surface }).body[0]).flatMap((node) => [node.attrs.fill, node.attrs.stroke]);
+    for (const [surface, line] of [["light", "#121212"], ["dark", "#ADA79D"]] as const) {
+      for (const name of BANK_OBJECT_NAMES) {
+        const found = new Set(paints(name, surface).filter((paint) => paint !== undefined && paint !== "none"));
+        for (const orange of ["#E04E17", "#FF7A45"]) expect(found.has(orange), `${name} ${surface}`).toBe(false);
+        expect(found.has(line), `${name} ${surface}`).toBe(true);
+      }
+      const label = nodes(bankObject({ name: "courier", x: 0, y: 0, surface }).body[0]).find((node) => node.attrs.x === -40 && node.attrs.y === -82)!;
+      expect(label.attrs.fill).toBe(line);
+      const rays = nodes(bankObject({ name: "lume", x: 0, y: 0, surface }).body[0]).filter((node) => node.attrs["stroke-width"] === 7);
+      expect(rays.map((ray) => ray.attrs.stroke)).toEqual([line, line, line]);
+    }
+  });
+
   test("Modulo legs", () => {
     expect(JSON.stringify(bankObject({ name: "modulo", x: 0, y: 0 }).body)).not.toContain("M-22 -40 L-32 -2 M22 -40 L32 -2");
   });
@@ -141,6 +158,19 @@ describe("Brand notation icons", () => {
 
   test("Notation icon count", () => {
     expect(BRAND_NOTATION_ICON_NAMES).toHaveLength(19);
+  });
+
+  // Change colour-roles, task 2.2 (ADR 0017): a dead letter is blocked; nothing else has a colour.
+  test("Colours of the notation", () => {
+    const paints = (n: SvgNode | string): unknown[] => (typeof n === "string" ? [] : [n.attrs.fill, n.attrs.stroke, ...n.children.flatMap(paints)]);
+    for (const [surface, blocked] of [["light", "#A34A00"], ["dark", "#FFA366"]] as const) {
+      const { text, textMuted, bg } = tokens.brand[surface];
+      for (const name of BRAND_NOTATION_ICON_NAMES) {
+        const found = new Set(brandNotationIcon({ name, x: 0, y: 0, surface }).body.flatMap(paints).filter((paint) => paint !== undefined && paint !== "none"));
+        if (name === "deadLetterChannel") expect([...found], surface).toEqual([blocked]);
+        else for (const paint of found) expect([text, textMuted, bg], `${name} ${surface}`).toContain(paint);
+      }
+    }
   });
 
   test("Drawing a notation icon", () => {
@@ -174,7 +204,7 @@ describe("Category icon", () => {
     const glyph = child(group, 1);
     expect(glyph.attrs.transform).toBe("translate(9 9) scale(0.5)");
     expect(child(glyph, 0).attrs).toMatchObject({ d: "M12 36 L28 20 M24 12 L36 24", stroke: tokens.brand.light.text });
-    expect(child(glyph, 1).attrs).toMatchObject({ stroke: tokens.brand.light.accent });
+    expect(child(glyph, 1).attrs).toMatchObject({ stroke: tokens.brand.light.text });
   });
 
   test("One track tone per category", () => {
@@ -201,7 +231,7 @@ describe("Category icon", () => {
       line("M8 12 L24 24 L8 36 M24 24 H40", 4),
       { cx: 8, cy: 12, r: 5, fill: ink },
       { cx: 8, cy: 36, r: 5, fill: ink },
-      { cx: 24, cy: 24, r: 7, fill: tokens.brand.light.accent },
+      { cx: 24, cy: 24, r: 7, fill: tokens.brand.light.text },
       ring(41, 24),
     ]);
   });
@@ -212,7 +242,7 @@ describe("Category icon", () => {
       line("M34 18 C34 30 14 24 14 34", 3.5),
       ring(14, 10),
       ring(14, 38),
-      { cx: 34, cy: 13, r: 6, fill: tokens.brand.light.accent },
+      { cx: 34, cy: 13, r: 6, fill: tokens.brand.light.text },
     ]);
   });
 

@@ -56,7 +56,7 @@ describe("EIP icons as data", () => {
   test("Icon colours", () => {
     const allowed = new Set<string>([
       tokens.color.ink, tokens.color.white, tokens.color.state.healthy, tokens.color.state.transitional,
-      tokens.color.state.caller, tokens.color.state.backend, tokens.illustration.iconLine,
+      tokens.color.state.blocked, tokens.illustration.iconLine,
     ]);
     const found = new Set<string>();
     const visit = (node: SvgNode) => {
@@ -66,6 +66,25 @@ describe("EIP icons as data", () => {
     EIP_ICONS.forEach((icon) => icon.nodes.forEach(visit));
     for (const entry of found) expect(allowed.has(entry.split("=")[1]), entry).toBe(true);
     expect(found.size).toBeGreaterThan(0);
+  });
+
+  // Change colour-roles, task 2.3 (ADR 0017, rule 5): the shape tells the role.
+  test("Roles are white", () => {
+    const fillOf = (name: string, match: (node: SvgNode) => boolean) => EIP_ICONS.find((icon) => icon.name === name)!.nodes.filter(match).map((node) => [node.attrs.fill, node.attrs.stroke]);
+    const white = [["#FFFFFF", "#121212"]];
+    expect(fillOf("channel-adapter", (node) => String(node.attrs.points).startsWith("14.00,4.00"))).toEqual(white);
+    expect(fillOf("message-history", (node) => node.tag === "rect" && node.attrs.y === "31")).toEqual(white);
+    expect(fillOf("transactional-client", (node) => node.tag === "ellipse")).toEqual(white);
+    expect(fillOf("canonical-data-model", (node) => node.attrs.width === "1.9")).toEqual(Array.from({ length: 3 }, () => ["#D7D1C5", undefined]));
+  });
+
+  // A dead letter is blocked (ADR 0017), so its stop sign holds that state's colour, as in the notation.
+  test("The stop sign is blocked", () => {
+    const { nodes, description } = EIP_ICONS.find((icon) => icon.name === "dead-letter-channel")!;
+    expect(nodes.filter((node) => String(node.attrs.points).startsWith("38.93,30.87")).map((node) => [node.attrs.fill, node.attrs.stroke])).toEqual([["#FF8A3D", "#121212"]]);
+    expect(description).toContain("an orange stop sign");
+    const users = EIP_ICONS.filter((icon) => JSON.stringify(icon.nodes).includes("#FF8A3D")).map((icon) => icon.name);
+    expect(users).toEqual(["dead-letter-channel"]);
   });
 
   test("Unknown icon", () => {
@@ -154,7 +173,7 @@ describe("EIP icons as data", () => {
         rect(30.5, 8, 18, 11, { fill: S.transitional, ...stroked("1.5"), ...round }),
         line("30.5,8 39.5,14.5 48.5,8", "1.5"),
         rect(30.5, 21.5, 7, 7, { fill: S.healthy, ...stroked("1.5"), ...round }),
-        rect(30.5, 31, 7, 7, { fill: S.caller, ...stroked("1.5"), ...round }),
+        rect(30.5, 31, 7, 7, { fill: white, ...stroked("1.5"), ...round }),
       ],
       "message-store": [face, ...cylinder(32, 11, 27, 10, 3.6)],
       "remote-procedure-invocation": [
@@ -224,8 +243,13 @@ describe("EIP icons without offset shadows", () => {
     expect(kept.map(({ name }) => name)).toEqual(frozenIcons.map(({ name }) => name));
     kept.forEach((icon, index) => {
       const before = frozenIcons[index];
-      expect({ title: icon.title, description: icon.description }, icon.name).toEqual({ title: before.title, description: before.description });
-      expect(plain(icon.nodes), icon.name).toEqual(before.nodes.filter((_node, i) => !SHADOWS_0_14_1[icon.name].includes(i)));
+      // The stop sign is orange since ADR 0017, and its description says so.
+      const description = before.description.replace("a red stop sign", "an orange stop sign");
+      expect({ title: icon.title, description: icon.description }, icon.name).toEqual({ title: before.title, description });
+      const kept = before.nodes.filter((_node, i) => !SHADOWS_0_14_1[icon.name].includes(i));
+      // The fills ADR 0017 repainted are those of "Roles are white" and "The stop sign is blocked"; everything else is the frozen node.
+      const now = plain(icon.nodes).map((node, i) => (["#8FB2FF", "#FF6B6B"].includes(String(kept[i]?.attrs.fill)) ? { ...node, attrs: { ...node.attrs, fill: kept[i].attrs.fill } } : node));
+      expect(now, icon.name).toEqual(kept);
     });
   });
 

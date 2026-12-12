@@ -8,11 +8,12 @@
 // be drawn.
 import { tokens } from "../../../tokens/generated/tokens.ts";
 import { el, g, r2, type SvgNode } from "../node.ts";
+import { SIGNS } from "../state-sign.ts";
 import { SMALL_ROW, type Anchor } from "./check.ts";
 import type { Point } from "./geometry.ts";
 import { BADGE, FLOW_TEXT, hasBadge, NAME_ROW, WORDS_AFTER_ICON, type FlowLayout, type PlacedLink, type PlacedNode } from "./layout.ts";
 import type { Row, TextStyle } from "./measure.ts";
-import type { FlowIconName, FlowState } from "./spec.ts";
+import type { FlowIconName } from "./spec.ts";
 
 const F = tokens.bodyDiagram.flow;
 const ink = tokens.color.ink;
@@ -41,7 +42,6 @@ const BOX_RADIUS = 12;
 const BEND_RADIUS = 10;
 const ARROW = { length: 11, half: 6, overlap: 2, gap: 1 } as const;
 const DASH = "7 6";
-const SIGN_STROKE = 2.6;
 /** The badge of a queue, over the last cell of its icon. */
 const QUEUE_BADGE = { scale: 0.6, right: 32, up: 14 } as const;
 /** From the top of a row of words to its base line. */
@@ -50,14 +50,6 @@ const NOTE_BASE = 13;
 
 const line = (d: string, width: number): SvgNode => el("path", { d, fill: "none", stroke: ink, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
 const at = (x: number, y: number, scale = 1): string => `translate(${r2(x)} ${r2(y)})${scale === 1 ? "" : ` scale(${scale})`}`;
-
-/** The signs of the four states, as paths around 0, 0. */
-const SIGNS: Readonly<Record<FlowState, readonly SvgNode[]>> = {
-  healthy: [line("M-5 0l4 4l7 -8", SIGN_STROKE)],
-  transitional: [el("path", { d: "M0 -5.5A5.5 5.5 0 0 1 0 5.5Z", fill: ink }), el("circle", { r: 5.5, fill: "none", stroke: ink, "stroke-width": BADGE.outline })],
-  blocked: [line("M-3 -5v10M3 -5v10", SIGN_STROKE)],
-  failure: [line("M-4 -4l8 8M4 -4l-8 8", SIGN_STROKE)],
-};
 
 /** A row's children: its plain runs as strings, its code runs as tspans in the code face ("Code in words"). */
 const runsOf = (row: Row): (SvgNode | string)[] => {

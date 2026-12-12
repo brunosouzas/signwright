@@ -194,7 +194,7 @@ describe("Required tokens", () => {
     expect(json.color.state.healthy).toBe("#3DDC84");
     expect(Object.keys(json.color).sort()).toEqual(["ink", "panel", "ring", "state", "white"]);
     expect(css).toContain("  --ds-color-state-healthy: #3DDC84;\n");
-    expect(css).toContain("  --ds-color-state-fail-fast: #E0661F;\n");
+    expect(css).toContain("  --ds-color-state-blocked: #FF8A3D;\n");
     for (const name of ["healthy", "blocked", "transitional", "caller", "backend", "failure", "fail-fast"]) expect(css).not.toContain(`--ds-color-${name}:`);
   });
 

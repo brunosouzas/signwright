@@ -20,8 +20,16 @@ describe("Diagram nodes", () => {
 
   test("Focus node on dark", () => {
     const { body, text } = nodeBlock({ x: 0, y: 0, width: 160, title: "This item", state: "focus", surface: "dark" });
-    expect(body.at(-1)!.attrs.fill).toBe("#8FB2FF");
+    expect(body.at(-1)!.attrs).toMatchObject({ fill: "#FFFFFF", stroke: "#ADA79D", "stroke-width": 4.5 });
     expect(text[0].attrs.fill).toBe("#121212");
+  });
+
+  // Change colour-roles, task 2.4 (design D3): told by its outline, not by a colour.
+  test("Focus node on light", () => {
+    const face = (state: "focus" | "normal", inkScale?: number) => nodeBlock({ x: 0, y: 0, width: 200, title: "a", state, ...(inkScale === undefined ? {} : { inkScale }) }).body.at(-1)!.attrs;
+    expect(face("focus")).toMatchObject({ fill: "#FFFFFF", stroke: "#121212", "stroke-width": 4.5 });
+    expect(face("normal")).toMatchObject({ fill: "#FFFFFF", stroke: "#121212", "stroke-width": 3 });
+    expect(face("focus", 1.6)["stroke-width"]).toBe(7.2);
   });
 
   test("Placeholder", () => {
@@ -146,7 +154,12 @@ describe("Message arrow kinds", () => {
   test("Failure and fail-fast", () => {
     expect(paints(messageArrow({ ...straight, kind: "failure" }))).toEqual([["path", "#E04848", "6 8"], ["polygon", "#E04848", undefined]]);
     expect(messageArrow({ ...straight, kind: "failure" }).body[1].attrs.fill).toBe("#E04848");
-    expect(paints(messageArrow({ ...straight, kind: "failFast", surface: "dark" }))).toEqual([["path", "#E0661F", "6 8"], ["polygon", "#E0661F", undefined]]);
+    expect(paints(messageArrow({ ...straight, kind: "failFast", surface: "dark" }))).toEqual([["path", "#FFA366", "6 8"], ["polygon", "#FFA366", undefined]]);
+  });
+
+  // Change colour-roles, task 2.4 (design D2): the text orange, because the fill is 2.12:1 as a line on the panel.
+  test("Fail-fast on light", () => {
+    expect(paints(messageArrow({ ...straight, kind: "failFast" }))).toEqual([["path", "#A34A00", "6 8"], ["polygon", "#A34A00", undefined]]);
   });
 
   test("Message kind is the 0.3.1 drawing", () => {

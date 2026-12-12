@@ -1,7 +1,7 @@
 {
   "id": "home-banner",
   "title": "Integration, delivery and AI between systems",
-  "description": "Illustration on a peach background with soft rings. On the left, a white browser window labelled APIs and a stack of three white server units send orange pipes into a cream Mule flow labelled Integration, with a Choice and a For Each component. From the flow an orange pipe runs right through two green passing checks labelled CI/CD, on a yellow tag, into a white cloud. A white robot with amber eyes stands above the pipe on the right.",
+  "description": "Illustration on a peach background with soft rings. On the left, a white browser window labelled APIs and a stack of three white server units send white pipes into a cream Mule flow labelled Integration, with a Choice and a For Each component. From the flow a white pipe runs right through two green passing checks labelled CI/CD, on a yellow tag, into a white cloud. A white robot with amber eyes stands above the pipe on the right.",
   "format": "banner",
   "background": "trackIntegration",
   "rings": {
@@ -13,21 +13,21 @@
     {
       "piece": "pipe",
       "d": "M250,118 C360,118 380,196 470,196",
-      "fill": "illustration.accent",
+      "fill": "color.white",
       "width": 22,
       "casing": 8
     },
     {
       "piece": "pipe",
       "d": "M244,262 C360,262 380,244 470,244",
-      "fill": "illustration.accent",
+      "fill": "color.white",
       "width": 22,
       "casing": 8
     },
     {
       "piece": "pipe",
       "d": "M730,255 H1010",
-      "fill": "illustration.accent",
+      "fill": "color.white",
       "width": 22,
       "casing": 8
     },

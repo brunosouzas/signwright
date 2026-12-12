@@ -12,8 +12,11 @@
 // Re-run once for 0.7.0 (change identity-v2-type-pieces-cleanup, task 5.6), on
 // the drawing the owner approved from the renders of group 8, with each
 // top-level color.<state> value written color.state.<state> (same calls
-// otherwise): the fixture now pins the 0.5.0 calls as 0.7.0 draws them. Do not
-// run it again on a later tree.
+// otherwise): the fixture now pins the 0.5.0 calls as 0.7.0 draws them.
+//
+// Re-run once for change colour-roles (SW-409, ADR 0017): only the trees of the
+// five failFast arrows change, to brand.<surface>.blocked. Do not run it again
+// on a later tree.
 import { writeFileSync } from "node:fs";
 import { PIECES, type PieceName } from "../src/pieces/library.ts";
 import { toSvg } from "../src/pieces/render.ts";

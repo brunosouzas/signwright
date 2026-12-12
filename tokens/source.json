@@ -24,28 +24,16 @@
         "$value": "#3DDC84",
         "$type": "color"
       },
-      "blocked": {
-        "$value": "#FF8A3D",
-        "$type": "color"
-      },
       "transitional": {
         "$value": "#FFD25A",
         "$type": "color"
       },
-      "caller": {
-        "$value": "#8FB2FF",
-        "$type": "color"
-      },
-      "backend": {
-        "$value": "#FF6B6B",
+      "blocked": {
+        "$value": "#FF8A3D",
         "$type": "color"
       },
       "failure": {
         "$value": "#E04848",
-        "$type": "color"
-      },
-      "failFast": {
-        "$value": "#E0661F",
         "$type": "color"
       }
     }
@@ -188,7 +176,7 @@
     "accent": {
       "$value": "#E04E17",
       "$type": "color",
-      "$description": "Block arrows and the magnifier."
+      "$description": "Default of the marks only (ADR 0017)."
     },
     "codePanel": {
       "$value": "#1D1C1A",
@@ -665,9 +653,9 @@
         "$description": "brand.light.textMuted"
       },
       "link": {
-        "$value": "#B83A0C",
+        "$value": "#121212",
         "$type": "color",
-        "$description": "brand.light.accentText"
+        "$description": "brand.light.text, with an underline on the page (ADR 0017)"
       }
     },
     "dark": {
@@ -712,9 +700,9 @@
         "$description": "brand.dark.textMuted"
       },
       "link": {
-        "$value": "#FF7A45",
+        "$value": "#F1EEE8",
         "$type": "color",
-        "$description": "brand.dark.accentText"
+        "$description": "brand.dark.text, with an underline on the page (ADR 0017)"
       }
     },
     "font": {
@@ -935,27 +923,31 @@
       },
       "accent": {
         "$value": "#E04E17",
-        "$type": "color"
+        "$type": "color",
+        "$description": "The marks only: the moon (ADR 0017)."
       },
       "accentText": {
         "$value": "#B83A0C",
-        "$type": "color"
-      },
-      "onAccent": {
-        "$value": "#FFFFFF",
-        "$type": "color"
+        "$type": "color",
+        "$description": "The marks only: the avatar's ground (ADR 0017)."
       },
       "success": {
         "$value": "#2B7A4B",
         "$type": "color"
       },
-      "failure": {
-        "$value": "#A1124B",
-        "$type": "color"
-      },
       "warning": {
         "$value": "#8F5F00",
         "$type": "color"
+      },
+      "blocked": {
+        "$value": "#A34A00",
+        "$type": "color",
+        "$description": "Text or line colour of the blocked state: fail-fast, a dead letter (ADR 0017)."
+      },
+      "failure": {
+        "$value": "#B3261E",
+        "$type": "color",
+        "$description": "Text or line colour of the failure state (ADR 0017)."
       },
       "trackIntegration": {
         "$value": "#F7C6A1",
@@ -1011,27 +1003,31 @@
       },
       "accent": {
         "$value": "#FF7A45",
-        "$type": "color"
+        "$type": "color",
+        "$description": "The marks only: the moon (ADR 0017)."
       },
       "accentText": {
         "$value": "#FF7A45",
-        "$type": "color"
-      },
-      "onAccent": {
-        "$value": "#121110",
-        "$type": "color"
+        "$type": "color",
+        "$description": "The marks only: the avatar's ground (ADR 0017)."
       },
       "success": {
         "$value": "#5BBF86",
         "$type": "color"
       },
-      "failure": {
-        "$value": "#FF6696",
-        "$type": "color"
-      },
       "warning": {
         "$value": "#EBB34B",
         "$type": "color"
+      },
+      "blocked": {
+        "$value": "#FFA366",
+        "$type": "color",
+        "$description": "Text or line colour of the blocked state: fail-fast, a dead letter (ADR 0017)."
+      },
+      "failure": {
+        "$value": "#FF8080",
+        "$type": "color",
+        "$description": "Text or line colour of the failure state (ADR 0017)."
       },
       "trackIntegration": {
         "$value": "#2A1C15",

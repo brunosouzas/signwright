@@ -12,6 +12,8 @@
 // (card 303, change stackledger-product-layer, task 2.4): only the trees of the
 // three ledgerMark calls changed, to the "Folha" mark the owner approved from
 // renders; test/fixtures/pieces-0.8.0.json keeps the 0.8.0 fixture to prove it.
+// Both were re-run once for ADR 0017 (change colour-roles, task 2.4): only the 16 focus nodes and the five failFast
+// arrows changed.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
@@ -54,9 +56,21 @@ describe("Existing calls unchanged", () => {
   test("Only the mark trees change in 0.8.1", () => {
     const before = load<Frozen[]>("pieces-0.8.0");
     expect(frozen.map(({ piece, params }) => ({ piece, params }))).toEqual(before.map(({ piece, params }) => ({ piece, params })));
-    const changed = frozen.flatMap(({ piece, tree }, index) => (JSON.stringify(tree) === JSON.stringify(before[index].tree) ? [] : [`${index} ${piece}`]));
+    const changed = frozen.flatMap(({ piece, params, tree }, index) => (params.state === "focus" || JSON.stringify(tree) === JSON.stringify(before[index].tree) ? [] : [`${index} ${piece}`]));
     expect(changed).toEqual(["52 ledgerMark", "53 ledgerMark", "54 ledgerMark"]);
     expect(frozen.filter(({ piece }) => piece === "ledgerMark")).toHaveLength(3);
+  });
+
+  // Change colour-roles, task 2.4 (design D3).
+  test("Only the focus nodes change with ADR 0017", () => {
+    const before = load<Frozen[]>("pieces-0.8.0");
+    const focus = frozen.flatMap((entry, index) => (entry.params.state === "focus" ? [{ ...entry, was: before[index].tree }] : []));
+    expect(focus).toHaveLength(16);
+    for (const { piece, params, tree, was } of focus) {
+      // One fill and one width, and nothing else: the 0.8.0 tree with those two replaced is the new tree.
+      const repainted = JSON.stringify(was).replace('"fill":"#8FB2FF"', '"fill":"#FFFFFF"').replace('"stroke-width":3,', '"stroke-width":4.5,');
+      expect(JSON.parse(repainted), `${piece} ${JSON.stringify(params)}`).toEqual(tree);
+    }
   });
 });
 

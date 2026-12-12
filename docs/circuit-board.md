@@ -30,39 +30,37 @@ A trace's width says what the trace is; its colour and its pads say the state. T
 | Role | Width (board units) | Colour | Where |
 |---|---|---|---|
 | `idle` | 1.75 | `traceIdle` | a track not yet lit |
-| `ingress` | 2.5 | `caller` | the caller to the application, or to the first queue it publishes to |
-| `flow` | 4.5 | `ice` | the message's main path: into the application, through the pattern, to messaging and to systems |
-| `branch` | 2.5 | `ice` | a side trip that returns to the main line: a store lookup, a state read |
+| `ingress` | 2.5 | `lit` | the caller to the application, or to the first queue it publishes to |
+| `flow` | 4.5 | `lit` | the message's main path: into the application, through the pattern, to messaging and to systems |
+| `branch` | 2.5 | `lit` | a side trip that returns to the main line: a store lookup, a state read |
 
 - The main line through a pattern is `flow`, so the packet's path reads as one thick line from entry to system. A part of the main line that shows a state (a switch lever) is still `flow`, in the state's colour (`Trace`'s `color`).
 - A dashed guide and the connector between two chips are not traces, and keep their own thin strokes.
 - The camera scales the strokes with the zoom, so the ratio holds at L3. Pads are 10 x 10 with a 2-unit stroke; a `flow` trace lands inside the pad.
-- The legend starts with the `ingress` line and the `flow` bar (`baseLegend()`), then the colour squares.
+- The legend starts with the `ingress` line and the `flow` bar (`baseLegend()`), then the message and success.
 
 ## Colour roles
 
-A component starts on the idle border. It takes its layer colour only when the packet reaches the connection that activates it. Colour means the component is in use, or it shows a status (ADR 0009: a state colour only where it means that state).
+Colour means a state and nothing else ([ADR 0017](adr/0017-colour-roles-orange-is-a-state.md)). A component, a trace and a message are neutral: what a component is, its shape and its name tell, and a layer has no colour. A component starts on the idle border; when the packet reaches it, the trace that reached it is lit, and the component keeps its outline unless it holds a state.
 
 | Role | Colour | Token | `COLORS` |
 |---|---|---|---|
 | Idle component | border gray | `brand.dark.border` | `border` |
-| Ingress | blue | `color.state.caller` | `ingress` |
-| Application | teal | `brand.dark.tenavuAccent` | `application` |
-| Pattern | brand orange | `illustration.accent` | `pattern` |
-| Systems | periwinkle | `brand.dark.stackledgerAccent` | `system` |
-| Messaging | gold | `brand.dark.warning` | `messaging` |
-| Success status | green | `color.state.healthy` | `ok` |
-| Failure status | red | `color.state.failure` | `err` |
-| Transition status | yellow | `color.state.transitional` | `warn` |
-| Blocked or ignored | orange | `color.state.blocked` | `blocked` |
+| Lit trace, the message | cream | `surface.dark.text` | `lit` |
+| Healthy | green | `color.state.healthy` | `ok` |
+| Transitional | yellow | `color.state.transitional` | `warn` |
+| Blocked: fail-fast, a dead letter | orange | `color.state.blocked` | `blocked` |
+| Failure | red | `color.state.failure` | `err` |
 
-[ADR 0017](adr/0017-colour-roles-orange-is-a-state.md) changes these roles (SW-409): no product, brand or state colour marks a layer, and colour goes only to whoever holds a state. Until that change ships, the table above holds. The application frame uses the application colour, not the pattern orange; the pattern uses brand orange because it is the subject of the video. Green and red on a system show the outcome of the call and replace the system colour while that status is visible.
+The state's colour goes to whoever holds it, the component or the message: a system that fails turns red, a message parked in a dead letter queue turns its cell orange, not the queue. Only the current event is at full colour; an earlier state drops its fill and keeps its sign. A NACK is a movement: neutral, with the ↩ sign. The signs are the piece `stateSign`.
+
+An `ingress` trace and a `branch` now differ only by their place: the first enters the application from the edge, the second leaves the main line and returns. SW-411 compares them in renders with the board's parts.
 
 ## Behaviour rules
 
 1. **The packet travels only on traces.** It leaves a component at the exit pad and arrives at the next entry pad; it never crosses the body of a card. While a component handles the call the packet is hidden (`handle`).
 2. **Components change on arrival.** A component, a label or a counter changes when the packet reaches it, never before.
-3. **Lit traces stay lit.** A trace stays idle gray until the packet crosses it; the crossed part takes the line colour and keeps it to the end of the video (`light` never dims).
+3. **Lit traces stay lit.** A trace stays idle gray until the packet crosses it; the crossed part is lit and keeps it to the end of the video (`light` never dims).
 4. **The camera zooms only inside the application.** L3 frames the pattern while the packet travels inside the application; when the packet goes to Systems or Ingress the camera returns to the whole board, so the external response is read there. The zoom runs while the packet keeps moving (`aim`).
 5. **A still ending.** The video ends on a still frame held for more than 90 frames (more than 3 seconds).
 

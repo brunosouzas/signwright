@@ -1,7 +1,7 @@
 {
   "id": "sdd",
   "title": "A one-line request becomes a reviewed spec before any code",
-  "description": "Illustration on a periwinkle background with soft rings. On the left, a small white slip with a single line, labelled request. In the middle, a tall white spec sheet, labelled spec on a yellow tag: every row starts with a white question disc and the first three end with a green tick, the open questions written down and answered, and a green GO stamp sits on its corner. On the right, a dark code block, labelled code, that the orange arrow only reaches after the stamp.",
+  "description": "Illustration on a periwinkle background with soft rings. On the left, a small white slip with a single line, labelled request. In the middle, a tall white spec sheet, labelled spec on a yellow tag: every row starts with a white question disc and the first three end with a green tick, the open questions written down and answered, and a green GO stamp sits on its corner. On the right, a dark code block, labelled code, that the dark arrow only reaches after the stamp.",
   "background": "trackAi",
   "rings": {
     "cx": 400,

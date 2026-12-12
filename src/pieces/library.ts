@@ -27,8 +27,9 @@ import { codeLength, spans } from "./ink.ts";
 import { pill, sheet, type PillParams, type SheetParams, type SheetRow } from "./paper.ts";
 import { stamp, type StampParams } from "./stamp.ts";
 import { keyboard, type KeyboardParams } from "./keyboard.ts";
+import { stateSign } from "./state-sign.ts";
 import { balao, chaves, type BalaoParams, type ChavesParams } from "./supporting-cast.ts";
-export { pill, sheet, stamp, keyboard, balao, chaves };
+export { pill, sheet, stamp, keyboard, balao, chaves, stateSign };
 export type { PillParams, SheetParams, SheetRow, StampParams, KeyboardParams, BalaoParams, ChavesParams };
 export { emote, mira, visor, drone, kiu, sinal, bankObject, symbol, brandNotationIcon, categoryIcon, headline, questionToken };
 export type { MiraParams, VisorParams, DroneParams, KiuParams, SinalParams, BankObjectName, BankObjectParams, SymbolParams, BrandNotationIconName, BrandNotationIconParams, CategoryIconParams, HeadlineParams, QuestionTokenParams };
@@ -64,11 +65,11 @@ export const rings = definePiece<RingsParams>(
 );
 
 // The line kinds of 0.6.x specs, kept so they stay valid (ADR 0009): on the dark card every line is
-// brand.dark.textMuted, a `white` line brand.dark.text, and the `tall` line (the one under review) the accent.
+// brand.dark.textMuted, a `white` line brand.dark.text, and the `tall` line (the one under review) brand.dark.text, told by its height (ADR 0017).
 const CODE_LINE_COLOURS = ["healthy", "caller", "white", "backend"] as const;
 export type CodeLine = { indent: number; w: number; color: (typeof CODE_LINE_COLOURS)[number]; tall?: boolean };
 export type CodePanelParams = { x: number; y: number; width: number; height: number; lines: CodeLine[]; top?: number; step?: number };
-/** Dark code panel with neutral lines; a tall line, the one under review, takes the accent (ADR 0009). */
+/** Dark code panel with neutral lines; a tall line, the one under review, is told by its height (ADR 0017). */
 export const codePanel = definePiece<CodePanelParams>(
   "codePanel",
   {
@@ -99,7 +100,7 @@ export const codePanel = definePiece<CodePanelParams>(
             width: line.w,
             height: line.tall ? 16 : 10,
             rx: line.tall ? 8 : 5,
-            fill: line.tall ? tokens.brand.dark.accent : line.color === "white" ? tokens.brand.dark.text : tokens.brand.dark.textMuted,
+            fill: line.tall || line.color === "white" ? tokens.brand.dark.text : tokens.brand.dark.textMuted,
           }),
         ),
       ),
@@ -182,7 +183,7 @@ export type BlockArrowParams = { x: number; y: number; length?: number; fill?: s
 export const blockArrow = definePiece<BlockArrowParams>(
   "blockArrow",
   { x: pos(), y: pos(), length: size(), fill: col() },
-  ({ x, y, length = 50, fill = "illustration.accent" }) => {
+  ({ x, y, length = 50, fill = "color.ink" }) => {
     const shaft = 12;
     const head = 26;
     const headLength = Math.min(30, length * 0.56);
@@ -315,14 +316,14 @@ export const checkBadge = definePiece<CheckBadgeParams>("checkBadge", { cx: pos(
 );
 
 export type RobotParams = { cx: number; top: number };
-/** Robot in the v2 grammar: white body and ears, a dark visor with the cast's idle eyes, one grille bar, the accent on the antenna tip. Scale it with pose. */
+/** Robot in the v2 grammar: white body and ears, a dark visor with the cast's idle eyes, one grille bar, an ink antenna tip. Scale it with pose. */
 export const robot = definePiece<RobotParams>("robot", { cx: pos(), top: pos() }, ({ cx, top }) => {
   const w = 160;
   const h = 152;
   const x = cx - w / 2;
   return drawn([
     el("line", { x1: cx, y1: top, x2: cx, y2: top - 28 }),
-    el("circle", { cx, cy: top - 34, r: 10, fill: tokens.brand.light.accent }),
+    el("circle", { cx, cy: top - 34, r: 10, fill: tokens.color.ink }),
     el("rect", { x: x - 16, y: top + 44, width: 20, height: 52, rx: 6, fill: tokens.color.white }),
     el("rect", { x: x + w - 4, y: top + 44, width: 20, height: 52, rx: 6, fill: tokens.color.white }),
     el("rect", { x, y: top, width: w, height: h, rx: 22, fill: tokens.color.white }),
@@ -340,7 +341,7 @@ export type MagnifierParams = { cx: number; cy: number; r?: number; color?: stri
 export const magnifier = definePiece<MagnifierParams>(
   "magnifier",
   { cx: pos(), cy: pos(), r: size(false, 12), color: col() },
-  ({ cx, cy, r = 50, color = "illustration.accent" }) => {
+  ({ cx, cy, r = 50, color = "color.white" }) => {
     const c = colour(color, "color");
     const hx = r2(cx + r * 0.88);
     const hy = r2(cy + r * 0.74);
@@ -529,6 +530,7 @@ export const PIECES = {
   balao,
   chaves,
   keyboard,
+  stateSign,
 } as const;
 export type PieceName = keyof typeof PIECES;
 export const PIECE_NAMES = Object.keys(PIECES) as PieceName[];

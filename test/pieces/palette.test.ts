@@ -7,7 +7,7 @@
 // decorative colour through another path with the same value would still pass,
 // which is what the reader sees.
 import { describe, expect, test } from "vitest";
-import { CATEGORY_ICON_NAMES, EMOTE_KINDS } from "../../src/pieces/index";
+import { CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, STATE_SIGN_KINDS } from "../../src/pieces/index";
 import * as P from "../../src/pieces/library";
 import type { Drawn, SvgNode } from "../../src/pieces/node";
 import { tokens } from "../../tokens/generated/tokens";
@@ -16,10 +16,11 @@ import { REQUIRED_ONLY } from "./required-only";
 const valuesOf = (tree: object): string[] =>
   Object.values(tree).flatMap((value) => (typeof value === "string" ? [value] : typeof value === "object" && value !== null ? valuesOf(value) : []));
 
-/** brand.* of both themes but the products' accents, which a piece draws only where a spec names it (card 303). */
-const brandRoles = Object.values(tokens.brand).flatMap((theme) => Object.entries(theme).flatMap(([role, value]) => (role === "stackledgerAccent" || role === "tenavuAccent" ? [] : [value])));
+/** The accents: the products' where a spec names one (card 303), the parent's only in the marks (change colour-roles, ADR 0017). */
+const ACCENT_ROLES = new Set(["stackledgerAccent", "tenavuAccent", "accent", "accentText"]);
+const brandRoles = Object.values(tokens.brand).flatMap((theme) => Object.entries(theme).flatMap(([role, value]) => (ACCENT_ROLES.has(role) ? [] : [value])));
 
-/** The v2 palette: brand.* (but the product accents) and surface.* of both themes, the four neutrals, illustration.*, the cast's eyes. */
+/** The v2 palette: brand.* (but the accents) and surface.* of both themes, the four neutrals, illustration.*, the cast's eyes. */
 const ALLOWED = new Set<string>([
   ...brandRoles,
   ...valuesOf(tokens.surface),
@@ -27,7 +28,7 @@ const ALLOWED = new Set<string>([
   tokens.color.ink,
   tokens.color.ring,
   tokens.color.panel,
-  ...valuesOf(tokens.illustration),
+  ...Object.entries(tokens.illustration).flatMap(([name, value]) => (name === "accent" ? [] : [value])),
   tokens.cast.eyes,
   // The category badge's disc rings (change site-palette-and-category-badges, design.md Decision 2); its fills are brand.light.track*.
   tokens.coverBackground.trackIntegration.ring,
@@ -36,6 +37,11 @@ const ALLOWED = new Set<string>([
   tokens.coverBackground.trackPersonal.ring,
   "none",
 ]);
+/** "No parent accent outside the marks": the marks, the seven characters and the emote `liked`, until `marks-in-two-forms`. */
+const PARENT_ACCENT = new Set<string>([tokens.brand.light.accent, tokens.brand.dark.accent, tokens.illustration.accent]);
+const DRAWS_PARENT_ACCENT = new Set(["symbol", "ledgerMark", "linkIcon:brunosouzas", "linkIcon:tenavu", "linkIcon:stackledger", "mira", "visor", "drone", "kiu", "sinal", "balao", "chaves", "emote:liked"]);
+/** A product's link icon names its product, so it may draw its accent. */
+const PRODUCT_ICON = new Map<string, string>([["linkIcon:tenavu", tokens.brand.light.tenavuAccent], ["linkIcon:stackledger", tokens.brand.light.stackledgerAccent]]);
 const STATE = new Set<string>(valuesOf(tokens.color.state));
 const S = tokens.color.state;
 
@@ -48,7 +54,7 @@ const S = tokens.color.state;
  * problem: the allowance is per part, not per piece.
  */
 type StatePart = { part: string; attr: "fill" | "stroke"; values: readonly string[] } & ({ at: string } | { within: string });
-const EIP_STATES = [S.healthy, S.transitional, S.caller, S.backend];
+const EIP_STATES = [S.healthy, S.transitional, S.blocked];
 const STATE_PARTS: Record<string, readonly StatePart[]> = {
   checkBadge: [{ part: "disc (done)", at: "0", attr: "fill", values: [S.healthy] }],
   "sheet:tail": [{ part: "tail check (done)", at: "1/1", attr: "fill", values: [S.healthy] }],
@@ -102,6 +108,8 @@ const paletteProblems = (label: string, drawn: Drawn): string[] => {
     for (const attr of ["fill", "stroke"]) {
       const value = node.attrs[attr];
       if (value === undefined || ALLOWED.has(String(value)) || STATE.has(String(value))) continue;
+      if (PARENT_ACCENT.has(String(value)) && (DRAWS_PARENT_ACCENT.has(label) || DRAWS_PARENT_ACCENT.has(label.split(":")[0]))) continue;
+      if (PRODUCT_ICON.get(label) === value) continue;
       problems.add(`${label}: ${value}`);
     }
   }
@@ -112,14 +120,14 @@ const paletteProblems = (label: string, drawn: Drawn): string[] => {
   return [...problems];
 };
 
-// The required colour parameters get the one accent, so the check sees the piece's own colours.
-const ACCENT = "illustration.accent";
+// The required colour parameters get ink, so the check sees the piece's own colours.
+const INK = "color.ink";
 const COLOURED: Partial<Record<P.PieceName, Record<string, unknown>>> = {
-  rail: { nodes: [ACCENT] },
-  lineBadge: { fill: ACCENT },
-  pipe: { fill: ACCENT },
-  zone: { fill: ACCENT },
-  phaseBand: { fill: ACCENT },
+  rail: { nodes: [INK] },
+  lineBadge: { fill: INK },
+  pipe: { fill: INK },
+  zone: { fill: INK },
+  phaseBand: { fill: INK },
 };
 const draw = (name: P.PieceName, params: Record<string, unknown>): Drawn => (P.PIECES[name] as unknown as (p: Record<string, unknown>) => Drawn)(params);
 const takesSurface = (name: P.PieceName) => Object.hasOwn((P.PIECES[name] as unknown as { schema: object }).schema, "surface");
@@ -166,7 +174,11 @@ const calls = (): { label: string; drawn: Drawn }[] =>
         ? EMOTE_KINDS.map((kind) => ({ label: `emote:${kind}`, params: { ...base, kind } }))
         : name === "categoryIcon"
           ? CATEGORY_ICON_NAMES.map((category) => ({ label: `categoryIcon:${category}`, params: { ...base, category } }))
-          : [{ label: name, params: base }, ...(STATE_CALLS[name] ?? []).map(({ label, params }) => ({ label, params: { ...base, ...params } }))];
+          : name === "stateSign"
+            ? STATE_SIGN_KINDS.map((kind) => ({ label: `stateSign:${kind}`, params: { ...base, kind } }))
+            : name === "linkIcon"
+              ? LINK_ICON_NAMES.map((icon) => ({ label: `linkIcon:${icon}`, params: { ...base, icon } }))
+              : [{ label: name, params: base }, ...(STATE_CALLS[name] ?? []).map(({ label, params }) => ({ label, params: { ...base, ...params } }))];
     const surfaces = takesSurface(name) ? (["light", "dark"] as const) : [undefined];
     return variants.flatMap(({ label, params }) => surfaces.map((surface) => ({ label, drawn: draw(name, surface === undefined ? params : { ...params, surface }) })));
   });
@@ -184,7 +196,7 @@ describe("V2 palette of every piece", () => {
     const drawn = P.codePanel({ x: 0, y: 0, width: 200, height: 200, lines: [...lines, { indent: 0, w: 40, color: "healthy", tall: true }] });
     expect(paletteProblems("codePanel", drawn)).toEqual([]);
     const seen = new Set(nodesOf(drawn.body).map((node) => node.attrs.fill));
-    for (const value of [tokens.brand.dark.cardBg, tokens.brand.dark.textMuted, tokens.brand.dark.text, tokens.brand.dark.accent]) expect(seen.has(value), value).toBe(true);
+    for (const value of [tokens.brand.dark.cardBg, tokens.brand.dark.textMuted, tokens.brand.dark.text]) expect(seen.has(value), value).toBe(true);
   });
 
   test("A decorative state colour is caught", () => {
@@ -219,7 +231,20 @@ describe("V2 palette of every piece", () => {
       expect(paletteProblems("pill", { body: accentFill(pill.body) as SvgNode[], text: pill.text })).toContain(`pill: ${accent}`);
     }
   });
-
+  // Change colour-roles, task 2.5 ("No parent accent outside the marks").
+  test("The accent is caught", () => {
+    const repaint = (drawn: Drawn, from: string, to: string): Drawn => {
+      const walk = (nodes: readonly (SvgNode | string)[]): (SvgNode | string)[] => nodes.map((node) => (typeof node === "string" ? node : { ...node, attrs: node.attrs.fill === from ? { ...node.attrs, fill: to } : node.attrs, children: walk(node.children) }));
+      return { ...drawn, body: walk(drawn.body) as SvgNode[] };
+    };
+    const robot = P.robot({ cx: 0, top: 0 });
+    const tip: Drawn = { ...robot, body: robot.body.map((node) => (node.tag === "circle" ? { ...node, attrs: { ...node.attrs, fill: "#E04E17" } } : node)) };
+    expect(paletteProblems("robot", robot)).toEqual([]);
+    expect(paletteProblems("robot", tip)).toEqual(["robot: #E04E17"]);
+    const panel = P.codePanel({ x: 0, y: 0, width: 200, height: 200, lines: [{ indent: 0, w: 40, color: "white" }] });
+    expect(paletteProblems("codePanel", repaint(panel, tokens.brand.dark.text, "#FF7A45"))).toEqual(["codePanel: #FF7A45"]);
+    for (const surface of ["light", "dark"] as const) expect(paletteProblems("symbol", P.symbol({ x: 0, y: 0, surface }))).toEqual([]);
+  });
 });
 
 describe("State colours that keep a meaning", () => {

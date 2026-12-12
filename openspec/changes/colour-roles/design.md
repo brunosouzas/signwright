@@ -37,6 +37,12 @@ apart. It is accepted: an ingress trace is the one that enters the application f
 line and returns. The weights stay; SW-411 compares them in renders with the board's parts (ADR 0018). The owner is told
 with the renders of this change.
 
+**D8. Three targets changed after the first renders, after G1.** The magnifier in ink vanished over the dark code panel
+(1.10:1), so it is white between its ink outlines. The banners' pipes in ink lost their outline and weighed more than
+the parts they join; white, they read as pipes again, the white body of ADR 0009. The stop sign of `dead-letter-channel`
+is not a backend role: a dead letter is blocked, and the notation icon of the same pattern already says so in orange.
+The owner judges the three in the renders.
+
 ## Inventory
 
 | User | Was | Becomes |
@@ -46,14 +52,16 @@ with the renders of this change.
 | `brand.light.blocked`, `brand.dark.blocked` | absent | `#A34A00`, `#FFA366` |
 | `brand.*.onAccent` | `#FFFFFF`, `#121110` | removed (no user in the package) |
 | `site.*.link` | `brand.*.accentText` | `brand.*.text` |
-| `blockArrow.fill`, `magnifier.color` defaults | `illustration.accent` | `color.ink` |
+| `blockArrow.fill` default | `illustration.accent` | `color.ink` |
+| `magnifier.color` default | `illustration.accent` | `color.white` (D8) |
 | `robot` antenna tip | `brand.light.accent` | `color.ink` |
 | `codePanel` tall line | `brand.dark.accent` | `brand.dark.text`, told by its height |
 | `bank-objects.ts`, seven uses of `s.accent` | `skin.accent` | `skin.outline` (D5) |
 | `category-icon.ts`: the bolt ring, the `mulesoft` and `contributions` dots | `brand.light.accent` | `brand.light.text` |
 | `brand-notation-icons.ts`: `a` (router, filter, gate, guardrail) | `brand.*.accent` | `brand.*.text` |
 | `brand-notation-icons.ts`: `f` (`deadLetterChannel`) | `brand.*.failure` | `brand.*.blocked` |
-| `eip-icons.ts`: adapter plate, octagon, last history square, transaction ellipse | `caller`, `backend` | `color.white` |
+| `eip-icons.ts`: adapter plate, last history square, transaction ellipse | `caller`, `backend` | `color.white` |
+| `eip-icons.ts`: the stop sign of `dead-letter-channel` | `backend` | `color.state.blocked` (D8) |
 | `eip-icons.ts`: three bars of the canonical data model | `caller` | `illustration.iconLine` |
 | `metro.ts`: focus face | `caller` | `color.white` and D3 |
 | `metro.ts`: `failFast` arrow | `failFast` | `brand.<surface>.blocked` (D2) |
@@ -62,7 +70,8 @@ with the renders of this change.
 | `circuit/chrome.tsx`: the `b` square | `illustration.accent` | `text`, with the `b` in `ink`; SW-416 redraws the mark |
 | `scripts/pieces-sheet.ts` | `caller`, `illustration.accent` samples | `color.white`, `color.ink` or a state |
 | `scripts/png.ts`: the photo zone's safe circle | `illustration.accent` | `color.state.blocked` (a blocked area; never in an image) |
-| `home-banner.json`, `linkedin-banner.json`: pipes | `illustration.accent` | `color.ink` |
+| `eip-icons.ts`: the `dead-letter-channel` description, and those of two covers | "a red stop sign", "orange arrow" | "an orange stop sign", "dark arrow": a description names what is drawn |
+| `home-banner.json`, `linkedin-banner.json`: pipes | `illustration.accent` | `color.white` (D8) |
 | `pieces-0.5.0.json`: its `failFast` arrows | `#E0661F` | regenerated; no other call changes |
 | `pieces-0.2.0.json`: its 16 `focus` nodes | `#8FB2FF`, 3 wide | regenerated; no other call changes. `pieces-0.8.0.json` is never regenerated |
 | `test/brand/flow-components.test.ts` | `color.state.caller` as any fill | `color.white` |

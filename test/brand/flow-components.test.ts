@@ -14,7 +14,7 @@ test("Generic shapes match the diagram language",()=>{
     expect(JSON.stringify(s)).not.toMatch(/Anypoint|order-created/);
   }
   expect(positionedTokenStyle({x:1,y:2})).toEqual({point:{x:1,y:2},radius:17,fill:tokens.color.white,stroke:tokens.color.ink,strokeWidth:tokens.outline.small+1,shadow:tokens.shadow.small});
-  expect(positionedTokenStyle({x:1,y:2},tokens.color.state.failure,tokens.color.state.caller)).toMatchObject({fill:tokens.color.state.caller,stroke:tokens.color.state.failure});
+  expect(positionedTokenStyle({x:1,y:2},tokens.color.state.failure,tokens.color.white)).toMatchObject({fill:tokens.color.white,stroke:tokens.color.state.failure});
 });
 test("Flow shapes drawn from the tokens",()=>{
   expect(tokens.shadow.block).toBe(0);

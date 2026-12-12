@@ -15,7 +15,7 @@ const problemsOf = (source: Source): string[] => {
 
 // A third brand theme with the eighteen tokens of a valid one.
 const SEPIA_BRAND: Source = Object.fromEntries(
-  ["bg", "cardBg", "text", "textMuted", "border", "borderStrong", "accent", "accentText", "onAccent", "success", "failure", "warning", "trackIntegration", "trackDelivery", "trackAi", "trackPersonal", "stackledgerAccent", "tenavuAccent"].map((key) => [
+  ["bg", "cardBg", "text", "textMuted", "border", "borderStrong", "accent", "accentText", "success", "warning", "blocked", "failure", "trackIntegration", "trackDelivery", "trackAi", "trackPersonal", "stackledgerAccent", "tenavuAccent"].map((key) => [
     key,
     token("#FFFFFF", "color"),
   ]),
@@ -27,11 +27,17 @@ describe("Brand colour roles", () => {
     expect(problemsOf(sourceWith(remove("brand.dark.trackPersonal")))).toEqual(["brand.dark.trackPersonal: missing required token (type color)"]);
     expect(problemsOf(sourceWith(remove("brand.dark.stackledgerAccent")))).toEqual(["brand.dark.stackledgerAccent: missing required token (type color)"]);
     expect(problemsOf(sourceWith(remove("brand.light.tenavuAccent")))).toEqual(["brand.light.tenavuAccent: missing required token (type color)"]);
+    expect(problemsOf(sourceWith(remove("brand.light.blocked")))).toEqual(["brand.light.blocked: missing required token (type color)"]);
   });
 
   // Change stackledger-product-layer, task 1.1; "writes no file" in files.test.ts.
   test("Product accent with the wrong type", () => {
     expect(problemsOf(sourceWith(set("brand.light.stackledgerAccent", token(4, "dimension"))))).toEqual(["brand.light.stackledgerAccent: expected type color, found dimension"]);
+  });
+
+  // Change colour-roles, task 1.1 (ADR 0017): no text sits on the accent.
+  test("Text on the accent is gone", () => {
+    expect(problemsOf(sourceWith(set("brand.light.onAccent", token("#FFFFFF", "color"))))).toEqual(["brand.light.onAccent: unexpected token in brand"]);
   });
 
   test("Extra brand theme", () => {
@@ -50,10 +56,10 @@ describe("Brand colour roles", () => {
       borderStrong: "#5C5852",
       accent: "#E04E17",
       accentText: "#B83A0C",
-      onAccent: "#FFFFFF",
       success: "#2B7A4B",
-      failure: "#A1124B",
       warning: "#8F5F00",
+      blocked: "#A34A00",
+      failure: "#B3261E",
       trackIntegration: "#F7C6A1",
       trackDelivery: "#B9DEC3",
       trackAi: "#C5CDF2",
@@ -73,10 +79,10 @@ describe("Brand colour roles", () => {
       borderStrong: "#ADA79D",
       accent: "#FF7A45",
       accentText: "#FF7A45",
-      onAccent: "#121110",
       success: "#5BBF86",
-      failure: "#FF6696",
       warning: "#EBB34B",
+      blocked: "#FFA366",
+      failure: "#FF8080",
       trackIntegration: "#2A1C15",
       trackDelivery: "#18231D",
       trackAi: "#1B1F28",
@@ -88,8 +94,9 @@ describe("Brand colour roles", () => {
 });
 
 describe("State colours", () => {
-  test("The seven state meanings", () => {
-    expect(Object.keys(generatedJson.color.state).sort()).toEqual(["backend", "blocked", "caller", "failFast", "failure", "healthy", "transitional"]);
+  // Change colour-roles, task 1.1 (ADR 0017, rule 5): caller and backend are told by shape, fail-fast is blocked.
+  test("A role is not a state", () => {
+    expect(generatedJson.color.state).toEqual({ healthy: "#3DDC84", transitional: "#FFD25A", blocked: "#FF8A3D", failure: "#E04848" });
   });
 });
 

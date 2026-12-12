@@ -1617,7 +1617,7 @@
           "attrs": {
             "d": "M0,0 C100,0 100,100 187.5,100",
             "fill": "none",
-            "stroke": "#E0661F",
+            "stroke": "#A34A00",
             "stroke-width": 2.5,
             "stroke-linecap": "round",
             "stroke-dasharray": "6 8"
@@ -1628,8 +1628,8 @@
           "tag": "polygon",
           "attrs": {
             "points": "200,100 187.5,105 187.5,95",
-            "fill": "#E0661F",
-            "stroke": "#E0661F",
+            "fill": "#A34A00",
+            "stroke": "#A34A00",
             "stroke-width": 1,
             "stroke-linejoin": "round"
           },
@@ -1638,7 +1638,7 @@
       ],
       "text": []
     },
-    "svg": "<path d=\"M0,0 C100,0 100,100 187.5,100\" fill=\"none\" stroke=\"#E0661F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"200,100 187.5,105 187.5,95\" fill=\"#E0661F\" stroke=\"#E0661F\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
+    "svg": "<path d=\"M0,0 C100,0 100,100 187.5,100\" fill=\"none\" stroke=\"#A34A00\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"200,100 187.5,105 187.5,95\" fill=\"#A34A00\" stroke=\"#A34A00\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
   },
   {
     "piece": "messageArrow",
@@ -1661,7 +1661,7 @@
           "attrs": {
             "d": "M0,0 L87.5,0",
             "fill": "none",
-            "stroke": "#E0661F",
+            "stroke": "#A34A00",
             "stroke-width": 2.5,
             "stroke-linecap": "round",
             "stroke-dasharray": "6 8"
@@ -1672,8 +1672,8 @@
           "tag": "polygon",
           "attrs": {
             "points": "100,0 87.5,5 87.5,-5",
-            "fill": "#E0661F",
-            "stroke": "#E0661F",
+            "fill": "#A34A00",
+            "stroke": "#A34A00",
             "stroke-width": 1,
             "stroke-linejoin": "round"
           },
@@ -1682,7 +1682,7 @@
       ],
       "text": []
     },
-    "svg": "<path d=\"M0,0 L87.5,0\" fill=\"none\" stroke=\"#E0661F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"100,0 87.5,5 87.5,-5\" fill=\"#E0661F\" stroke=\"#E0661F\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
+    "svg": "<path d=\"M0,0 L87.5,0\" fill=\"none\" stroke=\"#A34A00\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"100,0 87.5,5 87.5,-5\" fill=\"#A34A00\" stroke=\"#A34A00\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
   },
   {
     "piece": "messageArrow",
@@ -1714,7 +1714,7 @@
           "attrs": {
             "d": "M0,0 C0,50 100,50 100,87.5",
             "fill": "none",
-            "stroke": "#E0661F",
+            "stroke": "#A34A00",
             "stroke-width": 2.5,
             "stroke-linecap": "round",
             "stroke-dasharray": "6 8"
@@ -1725,8 +1725,8 @@
           "tag": "polygon",
           "attrs": {
             "points": "100,100 95,87.5 105,87.5",
-            "fill": "#E0661F",
-            "stroke": "#E0661F",
+            "fill": "#A34A00",
+            "stroke": "#A34A00",
             "stroke-width": 1,
             "stroke-linejoin": "round"
           },
@@ -1735,7 +1735,7 @@
       ],
       "text": []
     },
-    "svg": "<path d=\"M0,0 C0,50 100,50 100,87.5\" fill=\"none\" stroke=\"#E0661F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"100,100 95,87.5 105,87.5\" fill=\"#E0661F\" stroke=\"#E0661F\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
+    "svg": "<path d=\"M0,0 C0,50 100,50 100,87.5\" fill=\"none\" stroke=\"#A34A00\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"100,100 95,87.5 105,87.5\" fill=\"#A34A00\" stroke=\"#A34A00\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
   },
   {
     "piece": "messageArrow",
@@ -1759,7 +1759,7 @@
           "attrs": {
             "d": "M0,0 L100,0",
             "fill": "none",
-            "stroke": "#E0661F",
+            "stroke": "#A34A00",
             "stroke-width": 2.5,
             "stroke-linecap": "round",
             "stroke-dasharray": "6 8"
@@ -1769,7 +1769,7 @@
       ],
       "text": []
     },
-    "svg": "<path d=\"M0,0 L100,0\" fill=\"none\" stroke=\"#E0661F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/>"
+    "svg": "<path d=\"M0,0 L100,0\" fill=\"none\" stroke=\"#A34A00\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/>"
   },
   {
     "piece": "messageArrow",
@@ -1793,7 +1793,7 @@
           "attrs": {
             "d": "M0,0 C100,0 100,100 187.5,100",
             "fill": "none",
-            "stroke": "#E0661F",
+            "stroke": "#FFA366",
             "stroke-width": 2.5,
             "stroke-linecap": "round",
             "stroke-dasharray": "6 8"
@@ -1804,8 +1804,8 @@
           "tag": "polygon",
           "attrs": {
             "points": "200,100 187.5,105 187.5,95",
-            "fill": "#E0661F",
-            "stroke": "#E0661F",
+            "fill": "#FFA366",
+            "stroke": "#FFA366",
             "stroke-width": 1,
             "stroke-linejoin": "round"
           },
@@ -1844,7 +1844,7 @@
         }
       ]
     },
-    "svg": "<path d=\"M0,0 C100,0 100,100 187.5,100\" fill=\"none\" stroke=\"#E0661F\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"200,100 187.5,105 187.5,95\" fill=\"#E0661F\" stroke=\"#E0661F\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"88.8\" y=\"41\" width=\"22.4\" height=\"18\" rx=\"9\" fill=\"#121110\" stroke=\"#F1EEE8\" stroke-width=\"1.5\"/><text x=\"100\" y=\"54\" font-family=\"'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#F1EEE8\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">x</text>"
+    "svg": "<path d=\"M0,0 C100,0 100,100 187.5,100\" fill=\"none\" stroke=\"#FFA366\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 8\"/><polygon points=\"200,100 187.5,105 187.5,95\" fill=\"#FFA366\" stroke=\"#FFA366\" stroke-width=\"1\" stroke-linejoin=\"round\"/><rect x=\"88.8\" y=\"41\" width=\"22.4\" height=\"18\" rx=\"9\" fill=\"#121110\" stroke=\"#F1EEE8\" stroke-width=\"1.5\"/><text x=\"100\" y=\"54\" font-family=\"'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif\" fill=\"#F1EEE8\" font-size=\"11\" font-weight=\"400\" text-anchor=\"middle\">x</text>"
   },
   {
     "piece": "messageArrow",

@@ -69,8 +69,12 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 - **THEN** each is the value of `color.ink`, `color.white`, `color.state.healthy`, `color.state.transitional` or `illustration.iconLine`
 
 #### Scenario: Roles are white
-- **WHEN** `channel-adapter`, `dead-letter-channel`, `message-history`, `transactional-client` and `canonical-data-model` are drawn
-- **THEN** the adapter plate, the octagon, the last small square and the transaction's ellipse are `#FFFFFF` with their outlines unchanged, and the three bars of the canonical model are `#D7D1C5`
+- **WHEN** `channel-adapter`, `message-history`, `transactional-client` and `canonical-data-model` are drawn
+- **THEN** the adapter plate, the last small square and the transaction's ellipse are `#FFFFFF` with their outlines unchanged, and the three bars of the canonical model are `#D7D1C5`
+
+#### Scenario: The stop sign is blocked
+- **WHEN** `dead-letter-channel` is drawn
+- **THEN** its octagon is `#FF8A3D` with its outline unchanged, its description says "an orange stop sign", and no other EIP icon holds `#FF8A3D`
 
 #### Scenario: Unknown icon
 - **WHEN** `eipIcon` is called with `name: "message-bus"`
@@ -89,7 +93,7 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 - **THEN** it draws that icon, as with any EIP icon name
 
 ### Requirement: EIP icons without offset shadows
-No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node or group with a `translate(…)` transform, or an ink-filled node without a stroke that repeats the shape of a later node of the same icon moved right and down by the same amount, more than 0 and at most 3, compared at 2 decimals. Every other node of each 0.14.1 icon stays, in its order, unchanged but for the fills of "Roles are white", with the icon's name, title and description.
+No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node or group with a `translate(…)` transform, or an ink-filled node without a stroke that repeats the shape of a later node of the same icon moved right and down by the same amount, more than 0 and at most 3, compared at 2 decimals. Every other node of each 0.14.1 icon stays, in its order, unchanged but for the fills of "Roles are white" and "The stop sign is blocked", with the icon's name, title and description (the `dead-letter-channel` one says "an orange stop sign", no longer "a red stop sign").
 
 #### Scenario: No offset shadow
 - **WHEN** the shadow rule of `flat-eip-icons-and-empty-queue` design §1 is applied to each of the 34 icons
@@ -98,7 +102,7 @@ No EIP icon SHALL draw an offset shadow (ADR 0009). An offset shadow is a node o
 #### Scenario: Every face kept
 - **GIVEN** `test/fixtures/eip-icons-0.14.1.json`, written by `scripts/freeze-eip-book-pieces.ts` from `d26f254` before any code
 - **WHEN** each icon that has a frozen entry (the 26 of 0.14.1) is compared with it
-- **THEN** the frozen names appear in the frozen order, each icon's name, title and description equal the frozen ones, and its nodes deep-equal the frozen nodes without the 46 nodes listed in `flat-eip-icons-and-empty-queue` design §1, except the fills that were `#8FB2FF` or `#FF6B6B`, now those of "Roles are white"
+- **THEN** the frozen names appear in the frozen order, each icon's name, title and description equal the frozen ones but for the stop sign's word above, and its nodes deep-equal the frozen nodes without the 46 nodes listed in `flat-eip-icons-and-empty-queue` design §1, except the fills that were `#8FB2FF` or `#FF6B6B`, now those of "Roles are white" and "The stop sign is blocked"
 
 #### Scenario: A shadow is caught
 - **WHEN** the shadow rule is applied to the frozen 0.14.1 icons, and then to the frozen `splitter` without its node 0 and with a copy of its face rect, filled `#121212`, without a stroke and moved by (2.5, 2.5), put before the face
@@ -284,7 +288,7 @@ Without a colour from the caller, `serverStack`, `gear`, `parcel`, `steps`, `spe
 - **THEN** that unit's light is `#E04848` and every other unit is white
 
 ### Requirement: Ink defaults on pale backgrounds
-`arcArrow` and `magnifier` SHALL default their `color`, and `blockArrow` its `fill`, to `color.ink`, because white vanishes on the pale backgrounds, and `priceTag` SHALL draw its string in `color.ink`. A colour the caller passes is drawn as given.
+`arcArrow` SHALL default its `color`, and `blockArrow` its `fill`, to `color.ink`, because a white line vanishes on the pale backgrounds, and `priceTag` SHALL draw its string in `color.ink`. `magnifier` SHALL default its `color` to `color.white`: its ink outlines hold it on a pale background, and it stays visible over a `codePanel`. A colour the caller passes is drawn as given.
 
 #### Scenario: Default arc arrow and price tag string
 - **WHEN** `arcArrow` is drawn with only its points, and `priceTag` with a `stringFrom`
@@ -292,7 +296,7 @@ Without a colour from the caller, `serverStack`, `gear`, `parcel`, `steps`, `spe
 
 #### Scenario: Default block arrow and magnifier
 - **WHEN** `blockArrow` and `magnifier` are drawn with only their required parameters
-- **THEN** the arrow is filled `#121212`, and the magnifier's ring and handle are `#121212`
+- **THEN** the arrow is filled `#121212`, and the magnifier's ring and handle are `#FFFFFF` between ink outlines
 
 #### Scenario: White arc arrow on request
 - **WHEN** `arcArrow` gets `color: "color.white"`

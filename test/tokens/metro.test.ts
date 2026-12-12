@@ -96,8 +96,8 @@ describe("Site palette tokens", () => {
   });
 
   test("Measured site palette", () => {
-    expect(json.site.light).toEqual({ primary: "#121212", body: "#F6F3EC", border: "#D7D1C5", light: "#FFFFFF", dark: "#121212", text: "#121212", textDark: "#121212", textLight: "#5C5852", link: "#B83A0C" });
-    expect(json.site.dark).toEqual({ primary: "#F1EEE8", body: "#121110", border: "#3B3834", light: "#1D1C1A", dark: "#F1EEE8", text: "#F1EEE8", textDark: "#F1EEE8", textLight: "#ADA79D", link: "#FF7A45" });
+    expect(json.site.light).toEqual({ primary: "#121212", body: "#F6F3EC", border: "#D7D1C5", light: "#FFFFFF", dark: "#121212", text: "#121212", textDark: "#121212", textLight: "#5C5852", link: "#121212" });
+    expect(json.site.dark).toEqual({ primary: "#F1EEE8", body: "#121110", border: "#3B3834", light: "#1D1C1A", dark: "#F1EEE8", text: "#F1EEE8", textDark: "#F1EEE8", textLight: "#ADA79D", link: "#F1EEE8" });
     expect(json.site.font).toEqual({
       primary: "'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif",
       secondary: "'IBM Plex Serif', Georgia, 'Times New Roman', serif",
@@ -106,7 +106,7 @@ describe("Site palette tokens", () => {
     expect(json.site.fontSize).toEqual({ base: 16, baseSmall: 12.8 });
     expect(json.site.heading).toEqual({ h1: 2.985984, h2: 2.48832, h3: 2.0736, h4: 1.728, h5: 1.44, h6: 1.2, h1Small: 2.6873856, h2Small: 2.239488, h3Small: 1.86624, h4Small: 1.5552, h5Small: 1.296, h6Small: 1.08 });
     const css = readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8");
-    expect(css).toContain("--ds-site-light-link: #B83A0C;");
+    expect(css).toContain("--ds-site-light-link: #121212;");
     expect(css).toContain("--ds-site-font-primary: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;");
     expect(css).toContain("--ds-site-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;");
   });
@@ -125,7 +125,7 @@ describe("Brand colour roles", () => {
 });
 
 // The brand role each site colour stands for (design.md Decision 1, change site-palette-and-category-badges).
-const SITE_ROLES = { primary: "text", body: "bg", border: "border", light: "cardBg", dark: "text", text: "text", textDark: "text", textLight: "textMuted", link: "accentText" } as const;
+const SITE_ROLES = { primary: "text", body: "bg", border: "border", light: "cardBg", dark: "text", text: "text", textDark: "text", textLight: "textMuted", link: "text" } as const;
 type SourceTree = Record<string, Record<string, Record<string, { $value?: unknown }>>>;
 /** A colour of the source; a missing or non-hex value throws, so no check skips a pair silently. */
 const valueAt = (source: SourceTree, group: string, theme: string, name: string): string => {
@@ -184,6 +184,22 @@ const productAccentContrastBelow = (source: SourceTree, floor: number): string[]
   );
 
 /**
+ * Every state's text colour on `brand.<theme>.bg` or `cardBg`, and every ink on a state's fill, under `floor`, compared
+ * unrounded, reported with two decimals (requirement "State colour contrast", change colour-roles, task 1.1).
+ */
+const stateContrastBelow = (source: SourceTree, floor: number): string[] => {
+  const below = (what: string, a: string, b: string): string[] => (contrast(a, b) < floor ? [`${what} at ${contrast(a, b).toFixed(2)}`] : []);
+  return [
+    ...["light", "dark"].flatMap((theme) =>
+      ["success", "warning", "blocked", "failure"].flatMap((role) =>
+        ["bg", "cardBg"].flatMap((bg) => below(`brand.${theme}.${role} on brand.${theme}.${bg}`, valueAt(source, "brand", theme, role), valueAt(source, "brand", theme, bg))),
+      ),
+    ),
+    ...["healthy", "transitional", "blocked", "failure"].flatMap((state) => below(`color.ink on color.state.${state}`, tokens.color.ink, valueAt(source, "color", "state", state))),
+  ];
+};
+
+/**
  * Every backdrop credit that differs from the muted text role, as
  * `<surface path> ≠ <brand path>` (requirement "Backdrop credit is the muted
  * text role", change stackledger-product-layer, task 1.4): the credit keeps the
@@ -223,6 +239,18 @@ describe("Site palette contrast", () => {
     const source = repoSource();
     source.site.light.link = { $value: "#E04E17" };
     expect(siteContrastBelow(source, 4.5)).toEqual(["site.light.link on site.light.body at 3.59", "site.light.link on site.light.light at 3.98"]);
+  });
+});
+
+describe("State colour contrast", () => {
+  test("State pairs above the floor", () => {
+    expect(stateContrastBelow(repoSource(), 4.5)).toEqual([]);
+  });
+
+  test("A fill used as a text colour", () => {
+    const source = repoSource();
+    source.brand.light.blocked = { $value: "#FF8A3D" };
+    expect(stateContrastBelow(source, 4.5)).toEqual(["brand.light.blocked on brand.light.bg at 2.12", "brand.light.blocked on brand.light.cardBg at 2.35"]);
   });
 });
 

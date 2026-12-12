@@ -37,11 +37,11 @@ const courier = (s: Skin): SvgNode =>
     el("path", { d: "M-42 -40 L-60 -14 H-34 L-18 -40 Z", fill: s.outline }),
     el("rect", { x: -72, y: -84, width: 14, height: 28, rx: 4, fill: s.outline }),
     el("path", { d: "M-50 -102 H18 C58 -102 80 -84 80 -70 C80 -56 58 -38 18 -38 H-50 A32 32 0 0 1 -50 -102 Z", ...outlined(s) }),
-    el("rect", { x: -40, y: -82, width: 24, height: 24, rx: 5, fill: s.accent }),
+    el("rect", { x: -40, y: -82, width: 24, height: 24, rx: 5, fill: s.outline }),
     screen(-2, -90, 56, 38, s));
 
 const lume = (s: Skin): SvgNode => {
-  const rays = [0, 1, 2].map((i) => el("path", { d: `M${50 + i * 4} ${-104 + i * 22} L${78 + i * 8} ${-112 + i * 26}`, stroke: s.accent, "stroke-width": 7, "stroke-linecap": "round" }));
+  const rays = [0, 1, 2].map((i) => el("path", { d: `M${50 + i * 4} ${-104 + i * 22} L${78 + i * 8} ${-112 + i * 26}`, stroke: s.outline, "stroke-width": 7, "stroke-linecap": "round" }));
   return g({},
     el("path", { d: "M-20 -138 A20 20 0 0 1 20 -138", stroke: s.outline, "stroke-width": 6, fill: "none" }),
     el("path", { d: "M-30 -138 H30 L38 -124 H-38 Z", fill: s.outline }),
@@ -54,7 +54,7 @@ const lume = (s: Skin): SvgNode => {
 
 const carga = (s: Skin): SvgNode =>
   g({},
-    el("rect", { x: -44, y: -152, width: 60, height: 28, rx: 4, fill: s.accent }),
+    el("rect", { x: -44, y: -152, width: 60, height: 28, rx: 4, fill: s.outline }),
     el("path", { d: "M-30 -152 V-124 M-14 -152 V-124 M2 -152 V-124", stroke: s.body, "stroke-width": 3 }),
     el("path", { d: "M-24 -60 L-38 -32 L-24 -6 M24 -60 L12 -32 L26 -6", stroke: s.outline, "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }),
     el("rect", { x: -40, y: -8, width: 30, height: 9, rx: 4.5, fill: s.outline }),
@@ -66,10 +66,10 @@ const carga = (s: Skin): SvgNode =>
 
 const anel = (s: Skin): SvgNode =>
   g({},
-    el("path", { d: "M-82 -78 A84 20 -12 0 1 82 -98", stroke: s.accent, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }),
+    el("path", { d: "M-82 -78 A84 20 -12 0 1 82 -98", stroke: s.outline, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }),
     el("circle", { cx: 0, cy: -88, r: 46, ...outlined(s) }),
     screen(-31, -112, 62, 32, s),
-    el("path", { d: "M82 -98 A84 20 -12 0 1 -82 -78", stroke: s.accent, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }),
+    el("path", { d: "M82 -98 A84 20 -12 0 1 -82 -78", stroke: s.outline, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }),
     el("rect", { x: -66, y: -74, width: 14, height: 14, rx: 3, fill: s.outline }),
     el("rect", { x: 58, y: -92, width: 14, height: 14, rx: 3, fill: s.outline }));
 
@@ -78,7 +78,7 @@ const modulo = (s: Skin): SvgNode =>
     el("path", { d: "M-44 -50 L-74 -2 M44 -50 L74 -2", stroke: s.outline, "stroke-width": 7, "stroke-linecap": "round" }),
     el("rect", { x: -88, y: -6, width: 28, height: 7, rx: 3.5, fill: s.outline }),
     el("rect", { x: 60, y: -6, width: 28, height: 7, rx: 3.5, fill: s.outline }),
-    el("rect", { x: -46, y: -62, width: 92, height: 24, rx: 5, fill: s.accent }),
+    el("rect", { x: -46, y: -62, width: 92, height: 24, rx: 5, fill: s.outline }),
     el("path", { d: "M22 -134 L34 -154", stroke: s.outline, "stroke-width": 5, "stroke-linecap": "round" }),
     el("path", { d: "M26 -160 A10 10 0 0 0 44 -150 Z", fill: s.outline }),
     el("path", { d: "M-36 -136 H36 L52 -114 V-80 L36 -62 H-36 L-52 -80 V-114 Z", ...outlined(s) }),
@@ -91,7 +91,7 @@ const hub = (s: Skin): SvgNode => {
   ];
   for (const [x1, y1, cx, cy, x2, y2] of spokes) {
     arms.push(el("path", { d: `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`, stroke: s.outline, "stroke-width": 7, fill: "none", "stroke-linecap": "round" }));
-    arms.push(el("rect", { x: x2 - 8, y: y2 - 4, width: 16, height: 12, rx: 3, fill: s.accent }));
+    arms.push(el("rect", { x: x2 - 8, y: y2 - 4, width: 16, height: 12, rx: 3, fill: s.outline }));
   }
   return g({}, ...arms,
     el("path", { d: "M-50 -76 V-104 A50 50 0 0 1 50 -104 V-76 Q0 -60 -50 -76 Z", ...outlined(s) }),

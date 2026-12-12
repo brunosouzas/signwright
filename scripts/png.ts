@@ -90,11 +90,11 @@ export const svgSize = (text: string): { width: number; height: number } | undef
 
 export type Page = { html: string; width: number; height: number; image: { x: number; y: number; width: number; height: number } };
 
-/** The zones overlay: each zone's photo circle (dashed ink) and safe circle (dashed accent), named, in banner units. */
+/** The zones overlay: each zone's photo circle (dashed ink) and safe circle (dashed orange), named, in banner units. */
 const zonesOverlay = (x: number, y: number, width: number, height: number): string => {
   const circles = LINKEDIN_PHOTO_ZONES.flatMap((zone) => [
     `<circle cx="${zone.cx}" cy="${zone.cy}" r="${zone.r}" fill="none" stroke="${tokens.color.ink}" stroke-width="3" stroke-dasharray="12 8"/>`,
-    `<circle cx="${zone.cx}" cy="${zone.cy}" r="${zone.safeRadius}" fill="none" stroke="${tokens.illustration.accent}" stroke-width="3" stroke-dasharray="12 8"/>`,
+    `<circle cx="${zone.cx}" cy="${zone.cy}" r="${zone.safeRadius}" fill="none" stroke="${tokens.color.state.blocked}" stroke-width="3" stroke-dasharray="12 8"/>`,
   ]);
   // Each name above its safe circle, the second one line lower so the two do not overlap.
   const names = LINKEDIN_PHOTO_ZONES.map(
