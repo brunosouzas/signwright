@@ -1107,5 +1107,12 @@
         "$description": "The capacitors, the resistors and the mounting holes of the Integration Circuit board's background: a second step (ADR 0018)."
       }
     }
+  },
+  "scroll": {
+    "step": {
+      "$value": 360,
+      "$type": "dimension",
+      "$description": "The scroll one step of a pinned scene takes, in CSS px: the calm pace the owner chose (ADR 0019)."
+    }
   }
 }

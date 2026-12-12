@@ -234,6 +234,9 @@ export const tokens = {
     "ringStep": 34,
     "ringWidth": 2.5
   },
+  "scroll": {
+    "step": 360
+  },
   "shadow": {
     "block": 0,
     "pill": 0,

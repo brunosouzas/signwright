@@ -67,6 +67,8 @@ npm install @brunosouzas/signwright
 | `@brunosouzas/signwright/react` | `toReact`, for React and Remotion (needs `react` 19) |
 | `@brunosouzas/signwright/fonts` | `embedFonts`, for Node: embeds the IBM Plex faces a tree's text uses (reads `fonts/`, loads WebAssembly) |
 | `@brunosouzas/signwright/motion` | the circuit board of the EIP videos: its parts (`Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory`, `Wait`), its mechanisms (`Switch`, `Door`), `BoardShell`, `StatusLine`, `Trace`, the camera and the `Builder` timeline engine (needs `react` 19, not Remotion; [grammar](docs/circuit-board.md)) |
+| `@brunosouzas/signwright/scroll` | `scrollStories()`, for the browser: a drawing that tells its story as the reader scrolls, in three behaviours (no React; [guide](docs/scroll-stories.md)) |
+| `@brunosouzas/signwright/scroll.css` | its layout, with the `--ds-*` properties of `tokens.css` |
 | `@brunosouzas/signwright/tokens` | the typed `tokens` object |
 | `@brunosouzas/signwright/tokens.css` | the `--ds-*` custom properties |
 | `@brunosouzas/signwright/tokens.json` | the plain values |
@@ -371,7 +373,7 @@ Two patterns have no published icon, so theirs is drawn from the pattern's sketc
 
 ## Upgrading to 0.24.0
 
-0.24.0 is a breaking release. The colour roles change (SW-409, change `colour-roles`, [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)): orange means blocked and nothing else, and only a state has a colour. The marks change (SW-416, change `marks-in-two-forms`, [ADR 0021](docs/adr/0021-marks-in-two-forms.md)) and the first cast leaves ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)): every mark, avatar, favicon and signed image is drawn again. The type changes (SW-406, change `one-type-family`, [ADR 0022](docs/adr/0022-one-type-family-ibm-plex.md)): every image with words is set in IBM Plex, at the same sizes. The circuit board changes (SW-411, change `motherboard-parts`, [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)): `./motion` draws parts of a motherboard instead of boxes, so a scene of the board is written again; see [The circuit board in 0.24.0](#the-circuit-board-in-0240).
+0.24.0 is a breaking release. The colour roles change (SW-409, change `colour-roles`, [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)): orange means blocked and nothing else, and only a state has a colour. The marks change (SW-416, change `marks-in-two-forms`, [ADR 0021](docs/adr/0021-marks-in-two-forms.md)) and the first cast leaves ([ADR 0023](docs/adr/0023-the-first-cast-retires.md)): every mark, avatar, favicon and signed image is drawn again. The type changes (SW-406, change `one-type-family`, [ADR 0022](docs/adr/0022-one-type-family-ibm-plex.md)): every image with words is set in IBM Plex, at the same sizes. The circuit board changes (SW-411, change `motherboard-parts`, [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)): `./motion` draws parts of a motherboard instead of boxes, so a scene of the board is written again; see [The circuit board in 0.24.0](#the-circuit-board-in-0240). New, and nothing to change for it: `./scroll`, `./scroll.css` and the token `scroll.step` (SW-414, change `scroll-behaviours`, [ADR 0019](docs/adr/0019-scroll-behaviours.md)).
 
 **Mandatory for a site that draws text with the files of `fonts/`** (a share image made with a renderer that takes font files): the Source files are gone, so a cover still set in Source is written without its words. In one change, move the list of font files, the default family and every cover to IBM Plex; or keep your own copy of the Source files, listed next to the new ones, until every cover is drawn again.
 
@@ -574,6 +576,7 @@ Project-wide decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md)
 - **One piece grammar.** No hard shadow, white bodies, colour only where it means a state, ink muted on dark; a test checks every piece. [ADR 0009](docs/adr/0009-one-piece-grammar.md)
 - **Orange is a state.** Four states, each with a fill, a text colour and a sign; the part that holds the state takes the colour; a role is told by shape. [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)
 - **A board of parts.** On the circuit board what exists is a part (a plug, a chip, a memory stick, a port) and what happens is on the trace. [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)
+- **The scroll is the reader's.** Three behaviours play a drawing with the page's own scroll, for the pages that earn them; a story that cannot play is its final drawing and its text. [ADR 0019](docs/adr/0019-scroll-behaviours.md)
 - **Videos in their own repository.** This library keeps the pieces, the tokens, the fonts, the cover command and the motion components; the scenes live in the private repository `brunosouzas/brunosouzas-videos`, where the scene rules of ADRs 0001, 0004 and 0005 apply. [ADR 0012](docs/adr/0012-videos-in-their-own-repository.md)
 
 ## How this project is built

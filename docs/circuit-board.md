@@ -4,7 +4,7 @@ The Integration Circuit board is the stage of the EIP videos: a motherboard of 9
 
 **What exists is a part; what happens is on the trace** ([ADR 0018](adr/0018-motherboard-parts-and-patterns.md)). A reader tells a caller from a queue by its shape, and a pattern by what it does to the message.
 
-This page is the board's grammar. Every scene follows it, and a change to it is a visual change the owner approves from renders. [ADR 0019](adr/0019-scroll-behaviours.md) lets the camera follow the message across the board on a web page on a phone; a video keeps behaviour rule 4.
+This page is the board's grammar. Every scene follows it, and a change to it is a visual change the owner approves from renders. [ADR 0019](adr/0019-scroll-behaviours.md) lets the camera follow the message across the board on a web page on a phone; a video keeps behaviour rule 4. How a page plays a story on the board with the scroll is [Scroll stories](scroll-stories.md).
 
 ## What the module gives a scene
 
