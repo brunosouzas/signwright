@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/brunosouzas/signwright/compare/v0.22.0...v0.23.0) (2026-12-12)
+
+
+### Features
+
+* flow diagram format, wide and standing (SW-413) ([#84](https://github.com/brunosouzas/signwright/issues/84)) ([c028582](https://github.com/brunosouzas/signwright/commit/c02858249dd48e748d65b1267813c1820a97de85))
+
 ## [0.22.0](https://github.com/brunosouzas/signwright/compare/v0.21.0...v0.22.0) (2026-12-10)
 
 
