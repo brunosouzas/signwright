@@ -1,0 +1,68 @@
+# Design: colour-roles
+
+The roles and their values are ADR 0017's. This page holds the choices it leaves open and the inventory it asks for.
+
+## Decisions
+
+**D1. The board's layer keys leave `COLORS`; they do not turn grey.** A scene that still reads `COLORS.application`
+then fails to compile, where a grey value would pass unseen. `ice` becomes `lit`, the name of what it does. Every scene
+that uses the board is redone after this release (SW-407), so no alias is kept.
+
+**D2. A fail-fast arrow takes the text orange, `brand.<surface>.blocked`, not the fill `color.state.blocked`.** ADR 0017
+says "blocked" and has both. The fill is made to sit inside an ink outline; alone, as a line on the light panel, it
+measures 2.12:1, under the 3:1 of WCAG 1.4.11. The text orange measures 5.36:1 there and 9.59:1 on dark. The failure
+arrow keeps `color.state.failure` (3.65:1 and 4.66:1): it passes, and stays apart from the dark orange.
+
+**D3. A `focus` node is told by a thicker outline, 1.5 times `map.outline` (4.5).** Without the caller blue, a white
+focus node would equal a normal one on the light surface. Alternatives: an ink body with light words (reads as another
+kind of part), or a state colour (focus is not a state). The flow format already marks its main path by weight
+(ADR 0020). On dark the face is white too, so it differs from a normal node twice. `roomFor` keeps its limit: at the
+smallest height it allows, 12, the thicker outline still leaves 7.5 of face.
+
+**D4. One source for the signs.** The paths move from `src/pieces/flow/draw.ts` to `src/pieces/state-sign.ts`, with ↩
+added in the same 26-unit box; the flow format imports them, and its goldens prove that nothing moved. The piece's disc
+is always white: a state's fill belongs to the part that holds it (ADR 0017, rule 3). The kind is `nack`, the word of
+ADR 0017: it is a movement, not a fifth state.
+
+**D5. The parts of a bank object that were orange take the object's outline colour.** `skin.accent` stays for the
+characters until SW-416.
+
+**D6. The LinkedIn face needs no token.** ADR 0017 gives it one, but `linkIcon` draws every face white since 0.7.0: the
+`face` field is data nothing reads. It leaves, and the ADR gets a note.
+
+## Inventory
+
+| User | Was | Becomes |
+|---|---|---|
+| `color.state.caller`, `backend`, `failFast` | `#8FB2FF`, `#FF6B6B`, `#E0661F` | removed |
+| `brand.light.failure`, `brand.dark.failure` | `#A1124B`, `#FF6696` | `#B3261E`, `#FF8080` |
+| `brand.light.blocked`, `brand.dark.blocked` | absent | `#A34A00`, `#FFA366` |
+| `brand.*.onAccent` | `#FFFFFF`, `#121110` | removed (no user in the package) |
+| `site.*.link` | `brand.*.accentText` | `brand.*.text` |
+| `blockArrow.fill`, `magnifier.color` defaults | `illustration.accent` | `color.ink` |
+| `robot` antenna tip | `brand.light.accent` | `color.ink` |
+| `codePanel` tall line | `brand.dark.accent` | `brand.dark.text`, told by its height |
+| `bank-objects.ts`, seven uses of `s.accent` | `skin.accent` | `skin.outline` (D5) |
+| `category-icon.ts`: the bolt ring, the `mulesoft` and `contributions` dots | `brand.light.accent` | `brand.light.text` |
+| `brand-notation-icons.ts`: `a` (router, filter, gate, guardrail) | `brand.*.accent` | `brand.*.text` |
+| `brand-notation-icons.ts`: `f` (`deadLetterChannel`) | `brand.*.failure` | `brand.*.blocked` |
+| `eip-icons.ts`: adapter plate, octagon, last history square, transaction ellipse | `caller`, `backend` | `color.white` |
+| `eip-icons.ts`: three bars of the canonical data model | `caller` | `illustration.iconLine` |
+| `metro.ts`: focus face | `caller` | `color.white` and D3 |
+| `metro.ts`: `failFast` arrow | `failFast` | `brand.<surface>.blocked` (D2) |
+| `link-icons.ts`: `face` | `color.state.*`, `color.white` | removed (D6) |
+| `circuit/tokens.ts`, `Trace.tsx`, `chrome.tsx` | layer, brand and caller colours | `lit`, `border`, `text` (D1) |
+| `circuit/chrome.tsx`: the `b` square | `illustration.accent` | `text`, with the `b` in `ink`; SW-416 redraws the mark |
+| `scripts/pieces-sheet.ts` | `caller`, `illustration.accent` samples | `color.white`, `color.ink` or a state |
+| `scripts/png.ts`: the photo zone's safe circle | `illustration.accent` | `color.state.blocked` (a blocked area; never in an image) |
+| `home-banner.json`, `linkedin-banner.json`: pipes | `illustration.accent` | `color.ink` |
+| `frozen` fixtures: the `failFast` arrows of `pieces-0.5.0.json` | `#E0661F` | regenerated, nothing else changes |
+
+**Stays until SW-416:** `symbol.ts`, `cover.ts` (the avatar's ground), `ledgerMark`, the three family link icons,
+`skin.accent` for `brand-cast.ts` and `supporting-cast.ts`, the emote `liked`, and the tokens `illustration.accent`,
+`brand.*.accent`, `brand.*.accentText`. `stamp-0.12.0.json` passes `illustration.accent`, so it stays valid until then.
+
+**Consumers on 2026-12-12,** for the release notes: brunosouzas-content (24 specs name a colour that leaves or the parent
+accent), stackledger (`src/map/themes.ts`, the home banner, the how-it-works diagram), brunosouzas-videos (seven scenes
+pass `caller` or `backend`, and `circuit-breaker-board` uses the board), brunosouzas.com (its generated copy of
+`site.*.link`). None breaks before it moves its pinned version.
