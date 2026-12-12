@@ -1,5 +1,5 @@
-// The circuit board module (spec circuit-motion; change circuit-motion, tasks
-// 2.1, 2.2 and 2.4). Pure geometry is checked by value; the components are
+// The circuit board module (spec circuit-motion; changes circuit-motion and
+// motherboard-parts); its parts are in circuit-parts.test.ts. Pure geometry is checked by value; the components are
 // rendered to static markup with react-dom/server, without Remotion or fonts.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -10,25 +10,20 @@ import { describe, expect, test } from "vitest";
 import {
   BOARD,
   BoardShell,
+  Caller,
   COLORS,
+  ExternalSystem,
   FPS,
-  PIECE,
-  Pad,
+  PART,
+  PLACE,
   STROKE,
-  StatusAndLegend,
+  StatusLine,
   Trace,
-  appFrame,
-  appRow,
-  baseLegend,
-  boardLayers,
   cameraFor,
-  edgeCard,
-  messagingCards,
   mixCamera,
   pointOnPath,
   revealedPath,
   viewBoxOf,
-  type Box,
   type CameraRect,
 } from "../../src/brand/circuit/index.ts";
 import type { SvgNode } from "../../src/pieces/node.ts";
@@ -50,19 +45,26 @@ const inside = (r: CameraRect) => r.x >= -1e-9 && r.y >= -1e-9 && r.x + r.w <= B
 
 describe("Board palette and frame rate", () => {
   test("Colours come from the tokens", () => {
-    const dark = tokens.brand.dark;
-    const state = tokens.color.state;
-    expect(Object.keys(COLORS).sort()).toEqual(
-      ["board", "cardIdle", "cardActive", "border", "zoneBorder", "chipBorder", "chipBg", "text", "muted", "traceIdle", "lit", "ok", "warn", "blocked", "err", "screw", "pageBoard", "ink", "grid"].sort(),
-    );
-    expect(COLORS).toMatchObject({
-      traceIdle: tokens.surface.dark.grid,
-      lit: tokens.surface.dark.text,
-      screw: dark.border,
-      ok: state.healthy,
-      warn: state.transitional,
-      blocked: state.blocked,
-      err: state.failure,
+    const { background, panel, muted, grid, text } = tokens.surface.dark;
+    const { healthy, transitional, blocked, failure } = tokens.color.state;
+    // Exactly these keys: `toEqual` refuses one more and one less.
+    expect(COLORS).toEqual({
+      board: background,
+      body: panel,
+      line: muted,
+      soft: grid,
+      text,
+      muted,
+      traceIdle: grid,
+      lit: text,
+      copper: tokens.circuit.board.copper,
+      fitting: tokens.circuit.board.fitting,
+      white: tokens.color.white,
+      ink: tokens.color.ink,
+      ok: healthy,
+      warn: transitional,
+      blocked,
+      err: failure,
     });
     const literal = /#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_])|\b(?:rgba?|hsla?)\(/;
     for (const name of readdirSync(circuitDir)) expect(readFileSync(join(circuitDir, name), "utf8"), name).not.toMatch(literal);
@@ -86,7 +88,7 @@ describe("Board palette and frame rate", () => {
 describe("Trace weights", () => {
   test("Weights from the tokens", () => {
     expect(STROKE).toEqual(tokens.circuit.trace);
-    expect(STROKE).toEqual({ idle: 1.75, ingress: 2.5, flow: 4.5, branch: 2.5 });
+    expect(STROKE).toEqual({ idle: 4, flow: 7, branch: 4 });
   });
 
   test("No hand-written trace width", () => {
@@ -135,113 +137,64 @@ describe("Trace by role", () => {
 
   test("A flow trace half lit", () => {
     const [idle, lit] = paths(html(Trace, { points: line, role: "flow", progress: 0.5 }));
-    expect(idle).toMatchObject({ d: "M 0 0 L 100 0", stroke: COLORS.traceIdle, "stroke-width": "1.75", fill: "none" });
-    expect(lit).toMatchObject({ d: "M 0 0 L 50 0", stroke: COLORS.lit, "stroke-width": "4.5", fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" });
+    expect(idle).toMatchObject({ d: "M 0 0 L 100 0", stroke: COLORS.traceIdle, "stroke-width": "4", fill: "none" });
+    expect(lit).toMatchObject({ d: "M 0 0 L 50 0", stroke: COLORS.lit, "stroke-width": "7", fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" });
   });
 
   test("Not lit yet", () => {
-    const drawn = paths(html(Trace, { points: line, role: "ingress", progress: 0 }));
+    const drawn = paths(html(Trace, { points: line, role: "branch", progress: 0 }));
     expect(drawn).toHaveLength(1);
-    expect(drawn[0]).toMatchObject({ "stroke-width": "1.75", stroke: COLORS.traceIdle });
+    expect(drawn[0]).toMatchObject({ "stroke-width": "4", stroke: COLORS.traceIdle });
   });
 
   test("Colour and track overridden", () => {
     const drawn = paths(html(Trace, { points: line, role: "flow", progress: 1, color: COLORS.err, idle: false }));
     expect(drawn).toHaveLength(1);
-    expect(drawn[0]).toMatchObject({ stroke: COLORS.err, "stroke-width": "4.5" });
+    expect(drawn[0]).toMatchObject({ stroke: COLORS.err, "stroke-width": "7" });
   });
 
-  test("Ingress is lit in ink", () => {
-    const [, lit] = paths(html(Trace, { points: line, role: "ingress", progress: 1 }));
-    expect(lit).toMatchObject({ stroke: COLORS.lit, "stroke-width": "2.5" });
-  });
-});
-
-describe("Board layers", () => {
-  test("Without messaging", () => {
-    const layers = boardLayers(false);
-    for (const layer of [layers.ingress, layers.application, layers.systems]) expect(layer.h).toBe(358);
-    expect(layers.messaging).toBeNull();
-    expect(layers.statusY).toBe(418);
-    expect(BOARD).toEqual({ w: 960, h: 500 });
-  });
-
-  test("With messaging", () => {
-    const layers = boardLayers(true);
-    for (const layer of [layers.ingress, layers.application, layers.systems]) expect(layer.h).toBe(250);
-    expect(layers.messaging).toEqual({ x: 36, y: layers.application.y + 250 + 14, w: 888, h: 96 });
-  });
-});
-
-describe("Application frame and messaging cards", () => {
-  test("One application", () => {
-    expect(appFrame(boardLayers(false).application)).toEqual({ x: 180, y: 72, w: 600, h: 320 });
-  });
-
-  test("Messaging cards", () => {
-    const msg = boardLayers(true).messaging!;
-    const cards = messagingCards(msg, 3);
-    for (const card of cards) expect([card.w, card.h]).toEqual([200, 36]);
-    const left = msg.x + 16;
-    const right = msg.x + msg.w - 16;
-    const gaps = [cards[0]!.x - left, cards[1]!.x - (cards[0]!.x + 200), cards[2]!.x - (cards[1]!.x + 200), right - (cards[2]!.x + 200)];
-    for (const gap of gaps) expect(gap).toBeCloseTo(64, 9);
-  });
-
-  test("Out of range", () => {
-    const msg = boardLayers(true).messaging!;
-    expect(() => messagingCards(msg, 0)).toThrow(RangeError);
-    expect(() => messagingCards(msg, 0)).toThrow(/count/);
-    expect(() => messagingCards(msg, 5)).toThrow(RangeError);
-    expect(() => messagingCards(msg, 5)).toThrow(/count 5/);
-  });
-});
-
-describe("Application row and piece sizes", () => {
-  const app = appFrame(boardLayers(false).application);
-
-  test("Equal gaps", () => {
-    const row = appRow(app, 1, 1);
-    const [before] = row.beforeCards;
-    const [after] = row.afterCards;
-    const gaps = [before!.x - app.x, row.pattern.x - (before!.x + before!.w), after!.x - (row.pattern.x + row.pattern.w), app.x + app.w - (after!.x + after!.w)];
-    for (const gap of gaps) expect(gap).toBeCloseTo(gaps[0]!, 9);
-    for (const card of [before!, after!]) expect(card.y + card.h / 2).toBe(row.flowY);
-  });
-
-  test("Too many cards", () => {
-    expect(appRow(app, 4, 3).pattern.w).toBe(120);
-  });
-
-  test("Pattern sizes", () => {
-    expect([appRow(app, 1, 1, "standard"), appRow(app, 1, 1, "tall"), appRow(app, 1, 1, "compact")].map((row) => row.pattern.h)).toEqual([160, 220, 64]);
-    expect(appRow(app, 1, 1, true).pattern.h).toBe(PIECE.patternHCompact);
-  });
-
-  test("Edge card", () => {
-    const column = boardLayers(false).ingress;
-    const card = edgeCard(column, 200);
-    expect([card.w, card.h]).toEqual([96, 44]);
-    expect(card.x + card.w / 2).toBe(column.x + column.w / 2);
-    expect(card.y + card.h / 2).toBe(200);
+  test("A side trip", () => {
+    const [, lit] = paths(html(Trace, { points: line, role: "branch", progress: 1 }));
+    expect(lit).toMatchObject({ stroke: COLORS.lit, "stroke-width": String(STROKE.branch) });
+    expect(STROKE.branch).toBeLessThan(STROKE.flow);
   });
 });
 
 describe("Camera framing", () => {
-  const app: Box = appFrame(boardLayers(false).application);
-  const { pattern } = appRow(app, 1, 1);
   const a: CameraRect = { x: 0, y: 0, w: 10, h: 10 };
   const b: CameraRect = { x: 10, y: 10, w: 20, h: 20 };
+  const pattern = { x: 292, y: 122, w: 340, h: 260 };
 
   test("Levels keep aspect and stay on the board", () => {
-    expect(viewBoxOf(cameraFor("l1", app, pattern))).toBe("0 0 960 500");
-    for (const level of ["l1", "l2", "l3"] as const) {
-      const rect = cameraFor(level, app, pattern);
-      expect(rect.w / rect.h).toBeCloseTo(1.92, 3);
+    expect(viewBoxOf(cameraFor("l1", pattern))).toBe("0 0 960 540");
+    for (const level of ["l1", "l3"] as const) {
+      const rect = cameraFor(level, pattern);
+      expect(rect.w / rect.h).toBeCloseTo(16 / 9, 3);
       expect(inside(rect)).toBe(true);
     }
-    expect(cameraFor("l2", app, pattern)).toMatchObject({ x: 150, w: 660 });
-    expect(cameraFor("l3", app, pattern)).toMatchObject({ x: 156, w: 640 });
+    const l3 = cameraFor("l3", pattern);
+    expect(l3).toEqual({ x: 164, y: 81, w: 608, h: 342 });
+    expect([pattern.x >= l3.x, pattern.y >= l3.y, pattern.x + pattern.w <= l3.x + l3.w, pattern.y + pattern.h <= l3.y + l3.h]).toEqual([true, true, true, true]);
+    // Clamped: a pattern near an edge of the board keeps the frame on it.
+    expect(cameraFor("l3", { ...pattern, y: 4, h: 100 }).y).toBe(0);
+    expect(cameraFor("l3", { ...pattern, y: 436, h: 100 }).y).toBe(198);
+  });
+
+  test("No edge part is cut", () => {
+    const l3 = cameraFor("l3", pattern);
+    const outline = 2;
+    expect(PLACE.callerX + PART.caller.w / 2 + outline).toBeLessThan(l3.x);
+    expect(PLACE.externalX - PART.external.w / 2 - outline).toBeGreaterThan(l3.x + l3.w);
+  });
+
+  test("A pattern that does not fit", () => {
+    for (const bad of [{ ...pattern, h: 343 }, { ...pattern, x: 163 }, { ...pattern, h: Number.NaN }, { ...pattern, x: 433 }, { ...pattern, w: Infinity }, { ...pattern, w: -1 }]) {
+      expect(() => cameraFor("l3", bad), JSON.stringify(bad)).toThrow(RangeError);
+      expect(() => cameraFor("l3", bad)).toThrow(/pattern/);
+    }
+    expect(() => cameraFor("l3")).toThrow(RangeError);
+    expect(() => cameraFor("l3")).toThrow(/pattern/);
+    expect(cameraFor("l3", { x: 164, y: 81, w: 608, h: 342 })).toEqual({ x: 164, y: 81, w: 608, h: 342 });
   });
 
   test("Mixing", () => {
@@ -254,19 +207,14 @@ describe("Camera framing", () => {
     expect(mixCamera(a, b, -1)).toEqual(a);
     expect(mixCamera(a, b, Number.NaN)).toEqual(a);
     expect(mixCamera(a, b, 2)).toEqual(b);
-    expect(viewBoxOf()).toBe("0 0 960 500");
+    expect(viewBoxOf()).toBe("0 0 960 540");
   });
 });
-
-/** `StatusAndLegend` in an `svg`, and its last group: the corner that signs the board. */
-const boardMarkup = (centerColor: string) =>
-  renderToStaticMarkup(createElement("svg", null, createElement(StatusAndLegend, { layers: boardLayers(false), left: "L", center: "C", centerColor })));
-const cornerOf = (markup: string) => markup.slice(markup.lastIndexOf('<g transform="translate('));
 
 // Change marks-in-two-forms (SW-416), task 3.2.
 describe("Signature on the board", () => {
   test("The corner holds the Signature", () => {
-    const corner = cornerOf(boardMarkup(COLORS.ok));
+    const board = html(BoardShell, {});
     const [mark] = symbol({ x: 0, y: 0, surface: "dark", scale: 0.875 }).body;
     const shapes = mark.children.map((node) => {
       const { tag, attrs } = node as SvgNode;
@@ -274,8 +222,9 @@ describe("Signature on the board", () => {
     });
     expect(mark.attrs.transform).toBe("translate(0 0) scale(0.875)");
     // The same two shapes, in `text`, and nothing else: no square and no text node.
-    expect(corner).toBe(`<g transform="translate(892, 458)"><g transform="scale(0.875)">${shapes.join("")}</g></g></g></svg>`);
-    expect([...corner.matchAll(/fill="([^"]+)"/g)].map((m) => m[1])).toEqual([COLORS.text, COLORS.text]);
+    expect(board).toContain(`<g transform="translate(52, 498)"><g transform="scale(0.875)">${shapes.join("")}</g></g>`);
+    expect(board.match(/<text/g)).toBeNull();
+    expect(shapes.map((shape) => /fill="([^"]+)"/.exec(shape)![1])).toEqual([COLORS.text, COLORS.text]);
   });
 
   test("No other mark on the board", () => {
@@ -292,44 +241,74 @@ describe("Signature on the board", () => {
   });
 });
 
-describe("Board chrome and legend", () => {
-  test("Legend starts with the trace weights", () => {
-    const legend = baseLegend();
-    expect(legend.slice(0, 2).map((item) => [item.kind, item.label])).toEqual([
-      ["line", "ingress"],
-      ["bar", "flow"],
-    ]);
-    const markup = renderToStaticMarkup(
-      createElement("svg", null, createElement(StatusAndLegend, { layers: boardLayers(false), left: "L", center: "C", centerColor: COLORS.ok })),
-    );
-    const lines = [...markup.matchAll(/<line [^>]*stroke-width="([^"]+)"/g)].map((m) => Number(m[1]));
-    expect(lines.slice(0, 2)).toEqual([STROKE.ingress, STROKE.flow]);
-  });
-
-  test("Colours of the legend and the mark", () => {
-    expect(baseLegend().map(({ kind, label, color }) => [kind, label, color])).toEqual([
-      ["line", "ingress", COLORS.lit],
-      ["bar", "flow", COLORS.lit],
-      ["dot", "message", COLORS.lit],
-      ["square", "success", COLORS.ok],
-    ]);
-    expect([...cornerOf(boardMarkup(COLORS.text)).matchAll(/fill="([^"]+)"/g)].map((m) => m[1])).toEqual([COLORS.text, COLORS.text]);
-  });
-
-  test("A lit pad", () => {
-    expect(html(Pad, { x: 10, y: 10, tone: "lit" })).toContain(`stroke="${COLORS.lit}"`);
-  });
-
-  test("Omitted items", () => {
-    expect(baseLegend(["message"]).map((item) => item.label)).toEqual(["ingress", "flow", "success"]);
+describe("Board and standard places", () => {
+  test("Board and places", () => {
+    expect(BOARD).toEqual({ w: 960, h: 540 });
+    expect(PLACE).toEqual({ flowY: 236, callerX: 110, externalX: 836, statusX: 480, statusY: 504 });
+    expect(PLACE.callerX - PART.caller.w / 2).toBeGreaterThan(0);
+    expect(PLACE.externalX + PART.external.w / 2).toBeLessThan(BOARD.w);
+    for (const part of [Caller, ExternalSystem]) expect(html(part, { x: PLACE.callerX, y: PLACE.flowY })).toContain(`translate(110 236)`);
   });
 
   test("Shell framed by a camera", () => {
-    const app = appFrame(boardLayers(false).application);
-    const camera = cameraFor("l3", app, appRow(app, 1, 1).pattern);
-    const markup = html(BoardShell, { gridId: "g", camera });
-    expect(markup).toContain(`viewBox="${viewBoxOf(camera)}"`);
-    expect(markup).toMatch(/<div style="[^"]*padding:3.5%/);
+    const camera = cameraFor("l3", { x: 292, y: 122, w: 340, h: 260 });
+    const framed = html(BoardShell, { camera });
+    expect(framed).toContain(`viewBox="${viewBoxOf(camera)}"`);
+    expect(html(BoardShell, {})).toContain('viewBox="0 0 960 540"');
+    expect(framed).not.toMatch(/padding|border|<pattern/);
+  });
+});
+
+const ground = (markup: string, kind: string) => [...markup.matchAll(new RegExp(`data-ground="${kind}"`, "g"))].length;
+const placed = (markup: string, kind: string) => [...markup.matchAll(new RegExp(`data-ground="${kind}" transform="translate\\(([\\d.]+) ([\\d.]+)\\)"`, "g"))].map((m) => [Number(m[1]), Number(m[2])]);
+
+describe("Board background", () => {
+  test("Background by default", () => {
+    const markup = html(BoardShell, { children: createElement("g", { id: "scene" }) });
+    expect(["copper", "hole", "capacitor", "resistor"].map((kind) => ground(markup, kind))).toEqual([10, 4, 0, 0]);
+    const behind = markup.slice(markup.indexOf('data-element="ground"'), markup.indexOf('translate(52, 498)'));
+    expect(new Set([...behind.matchAll(/(?:stroke|fill)="(#[^"]+)"/g)].map((m) => m[1]))).toEqual(new Set([COLORS.copper, COLORS.fitting]));
+    expect(markup.lastIndexOf("data-ground")).toBeLessThan(markup.indexOf('id="scene"'));
+  });
+
+  test("One bundle turned off", () => {
+    const top = html(BoardShell, { ground: { copper: ["top"] } });
+    expect(ground(top, "copper")).toBe(5);
+    expect(top).not.toContain("rotate(180");
+    const none = html(BoardShell, { ground: { copper: [] } });
+    expect([ground(none, "copper"), ground(none, "hole")]).toEqual([0, 4]);
+  });
+});
+
+describe("Groups of the background", () => {
+  test("A scene's groups", () => {
+    const markup = html(BoardShell, { ground: { capacitors: [{ x: 700, y: 60, count: 4 }], resistors: [{ x: 700, y: 420, count: 4 }] } });
+    expect(placed(markup, "capacitor")).toEqual([[700, 60], [744, 60], [788, 60], [832, 60]]);
+    expect(placed(markup, "resistor")).toEqual([[700, 420], [700, 440], [748, 420], [748, 440]]);
+  });
+
+  test("Every count a group takes", () => {
+    for (const count of [2, 3, 4, 5, 6]) expect(ground(html(BoardShell, { ground: { capacitors: [{ x: 0, y: 0, count }] } }), "capacitor")).toBe(count);
+    for (const count of [2, 4, 6]) expect(ground(html(BoardShell, { ground: { resistors: [{ x: 0, y: 0, count }] } }), "resistor")).toBe(count);
+  });
+
+  test("A group out of range", () => {
+    for (const count of [1, 7, 2.5]) {
+      const draw = () => html(BoardShell, { ground: { capacitors: [{ x: 0, y: 0, count }] } });
+      expect(draw).toThrow(RangeError);
+      expect(draw).toThrow(new RegExp(`capacitors.*found ${count}`));
+    }
+    expect(() => html(BoardShell, { ground: { resistors: [{ x: 0, y: 0, count: 3 }] } })).toThrow(/resistors.*found 3/);
+  });
+});
+
+describe("Status line", () => {
+  test("A status", () => {
+    const markup = html(StatusLine, { text: "FAIL FAST", color: COLORS.blocked });
+    expect(markup).toMatch(/^<text x="480" y="504" text-anchor="middle"[^>]*font-size="30" font-weight="700"[^>]*>FAIL FAST<\/text>$/);
+    expect(markup).toContain(`fill="${COLORS.blocked}"`);
+    expect(html(StatusLine, { text: "READY" })).toContain(`fill="${COLORS.text}"`);
+    expect(html(StatusLine, { text: "" })).toBe("");
   });
 });
 

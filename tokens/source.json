@@ -1080,24 +1080,31 @@
   "circuit": {
     "trace": {
       "idle": {
-        "$value": 1.75,
+        "$value": 4,
         "$type": "dimension",
-        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): a track not yet lit."
-      },
-      "ingress": {
-        "$value": 2.5,
-        "$type": "dimension",
-        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): the caller to the application, or to the first queue it publishes to."
+        "$description": "Integration Circuit trace width, in units of the 960 x 540 board (ADR 0015, ADR 0018): a track not yet lit."
       },
       "flow": {
-        "$value": 4.5,
+        "$value": 7,
         "$type": "dimension",
-        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): the message's main path: into the application, through the pattern, to messaging and to systems."
+        "$description": "Integration Circuit trace width, in units of the 960 x 540 board (ADR 0015, ADR 0018): the message's path, from the caller to the last system."
       },
       "branch": {
-        "$value": 2.5,
+        "$value": 4,
         "$type": "dimension",
-        "$description": "Integration Circuit trace width, in units of the 960 x 500 board (ADR 0015): a side trip that returns to the main line: a store lookup, a state read."
+        "$description": "Integration Circuit trace width, in units of the 960 x 540 board (ADR 0015, ADR 0018): a side trip that returns to the path: a store lookup, a count."
+      }
+    },
+    "board": {
+      "copper": {
+        "$value": "#1A1917",
+        "$type": "color",
+        "$description": "The etched copper of the Integration Circuit board's background: one step from surface.dark.background (ADR 0018)."
+      },
+      "fitting": {
+        "$value": "#2A2825",
+        "$type": "color",
+        "$description": "The capacitors, the resistors and the mounting holes of the Integration Circuit board's background: a second step (ADR 0018)."
       }
     }
   }

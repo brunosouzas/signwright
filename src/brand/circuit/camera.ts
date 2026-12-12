@@ -1,30 +1,30 @@
-// Camera on the 960 x 500 board: L1 the whole board, L2 the application,
-// L3 the pattern. Every frame keeps the board's aspect, so the SVG never stretches.
+// Camera on the 960 x 540 board: L1 the whole board, L3 the space between the
+// caller and the external system. Every frame keeps the board's aspect, so the
+// SVG never stretches.
 import { BOARD, type Box } from "./layout.ts";
 
-export type CameraLevel = "l1" | "l2" | "l3";
+export type CameraLevel = "l1" | "l3";
 export type CameraRect = { x: number; y: number; w: number; h: number };
-
-const ASPECT = BOARD.w / BOARD.h;
 
 export const L1_CAMERA: CameraRect = { x: 0, y: 0, w: BOARD.w, h: BOARD.h };
 
-function frameAround(box: Box, x: number, w: number): CameraRect {
-  const h = w / ASPECT;
-  const cy = box.y + box.h / 2;
-  const y = Math.max(0, Math.min(cy - h / 2, BOARD.h - h));
-  return { x, y, w, h };
-}
+/** The L3 frame: it ends 7 units clear of the caller and 8 of the system at their standard places. */
+const L3 = { x: 164, w: 608, h: 342 } as const;
 
 /**
- * The frame of a level. L2 keeps the Ingress and Systems cards out of frame so they are not
- * sliced (x 150, width 660); L3 keeps the pattern and the cards beside it whole (x 156,
- * width 640). y centres on the application (L2) or the pattern (L3), clamped to the board.
+ * The frame of a level. L3 centres on the pattern's height, clamped to the board, and
+ * throws a RangeError without a pattern, or with one that does not fit in it whole.
  */
-export function cameraFor(level: CameraLevel, app: Box, pattern: Box): CameraRect {
-  if (level === "l2") return frameAround(app, 150, 660);
-  if (level === "l3") return frameAround(pattern, 156, 640);
-  return { ...L1_CAMERA };
+export function cameraFor(level: CameraLevel, pattern?: Box): CameraRect {
+  if (level === "l1") return { ...L1_CAMERA };
+  if (!pattern) throw new RangeError("cameraFor: the l3 frame needs the pattern's box, found none");
+  const y = Math.max(0, Math.min(pattern.y + pattern.h / 2 - L3.h / 2, BOARD.h - L3.h));
+  const held = pattern.x >= L3.x && pattern.x + pattern.w <= L3.x + L3.w && pattern.y >= y && pattern.y + pattern.h <= y + L3.h;
+  // `held` is false for a NaN too, since every comparison with it is.
+  if (!held || !(pattern.w >= 0) || !(pattern.h >= 0)) {
+    throw new RangeError(`cameraFor: the pattern ${JSON.stringify(pattern)} does not fit in the l3 frame, x ${L3.x} to ${L3.x + L3.w} and ${L3.h} high`);
+  }
+  return { x: L3.x, y, w: L3.w, h: L3.h };
 }
 
 /** Ease from `a` to `b` (smoothstep); `t` is clamped to 0..1, and not a number counts as 0. */

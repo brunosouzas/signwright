@@ -68,7 +68,7 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `src/pieces/` | Illustration pieces, node tree, parameter schemas, SVG and React renderers, `pose`, cover specs |
 | `src/pieces/flow/` | The `flow` format (ADR 0020): `spec.ts` the keys and references, `measure.ts` the width of words and their rows, `layout.ts` the wide and standing places, `route.ts` the ways of the links, `check.ts` the words of the links and what they touch, `draw.ts` the drawing. `advances.ts` is a generated table |
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
-| `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, layout, camera, traces, chrome and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016) |
+| `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, camera, traces, the board (`chrome.tsx`), the parts (`parts.tsx`), the mechanisms on the trace (`mechanisms.tsx`), the signs (`signs.tsx`) and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016, ADR 0018) |
 | `src/brand/` (the rest) | Remotion components and their frame logic; not in the package yet |
 | `scripts/cover.ts`, `pieces-sheet.ts`, `png.ts` | Image commands |
 | `scripts/advances.ts` | Writes the flow format's table of letter widths from `fonts/`; a test fails when the two differ |
@@ -95,3 +95,4 @@ Status and amendments are in the [ADR index](adr/README.md).
 - [ADR 0016](adr/0016-motion-subpath-starts-with-the-board.md): `./motion` starts with the circuit board, without Remotion.
 - [ADR 0022](adr/0022-one-type-family-ibm-plex.md): one type family, IBM Plex, in the site, the images and the videos (SW-406).
 - [ADR 0023](adr/0023-the-first-cast-retires.md): the first cast leaves the package; the next characters are the board's parts (SW-416).
+- [ADR 0024](adr/0024-how-a-part-enters-the-board.md): a part enters the board with a second video or an approved sheet (SW-411).
