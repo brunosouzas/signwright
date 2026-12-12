@@ -111,6 +111,7 @@ export type CoverSpec =
       description?: string;
       background?: never;
       rings?: never;
+      traces?: never;
       custom?: never;
       customAt?: never;
       height?: never;
@@ -125,6 +126,7 @@ export type CoverSpec =
       description?: string;
       background?: never;
       rings?: never;
+      traces?: never;
       custom?: never;
       customAt?: never;
       height?: never;
@@ -141,6 +143,7 @@ export type CoverSpec =
       /** A `coverBackground` name: the square takes its fill (spec cover-cli, "Avatar is the Part on a square"). */
       background?: string;
       rings?: never;
+      traces?: never;
       custom?: never;
       customAt?: never;
       height?: never;
@@ -385,8 +388,8 @@ const checkRings = (spec: Record<string, unknown>, out: Problem[]): void => {
 
 const MAX_TRACES = 60;
 const MAX_POINTS = 40;
-/** How far a step may be from 45 degrees: a pin's place has two decimals. */
-const STEP_SLACK = 0.01;
+/** How far a step may be from straight or 45 degrees, a pin's place having two decimals; the rest is the rounding of a subtraction. */
+const STEP_SLACK = 0.01 + 1e-9;
 const isCoordinate = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= MAX_SIZE;
 const isPoint = (value: unknown): value is [number, number] => Array.isArray(value) && value.length === 2 && value.every(isCoordinate);
 const onGrid = ([x0, y0]: [number, number], [x1, y1]: [number, number]): boolean => {

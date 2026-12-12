@@ -43,7 +43,7 @@ Every format that takes `pieces` but `icon` SHALL accept `questionToken` and `ke
 A `cover`, `banner`, `linkedin-card`, `og`, `linkedin-banner` or `social` spec SHALL take `traces` in place of `rings`: the copper of a board, drawn in the rings' layer and clipped like them. Each trace is a line through its `points`, in the background's ring colour at `cover.traceWidth`, with round caps and joins. With `pad: true` it ends in a circle of `cover.tracePadRadius` at its last point, stroked like the line and filled with the background. Pads are drawn after every line.
 
 #### Scenario: Traces drawn
-- **WHEN** an `og` spec with `background: "trackIntegration"` has `traces` `[{ "points": [[0, 100], [100, 100], [150, 150]], "pad": true }, { "points": [[300, 0], [300, 80]] }]`
+- **WHEN** a spec of each of the six formats with `background: "trackIntegration"` has `traces` `[{ "points": [[0, 100], [100, 100], [150, 150]], "pad": true }, { "points": [[300, 0], [300, 80]] }]`
 - **THEN** the frame's clipped group holds the paths `M0 100 L100 100 L150 150` and `M300 0 L300 80`, stroked `#E3AB84` at 5, then one circle at (150, 150) of radius 8 filled `#F7C6A1`, and no ring
 
 #### Scenario: Traces under the pieces
@@ -69,8 +69,12 @@ A spec of those formats SHALL have `rings` or `traces`, not both: with both, `tr
 `traces` SHALL be an array of 1 to 60 objects with `points`, 2 to 40 pairs of numbers within ±10000, and an optional boolean `pad`. Each step between two points is horizontal, vertical or at 45°, within 0.01, and has a length. Every problem is reported at its JSON path, and a `color` as "unknown parameter: the trace colour comes from the background".
 
 #### Scenario: Traces that are not traces
-- **WHEN** a cover spec has `traces: []`, then `traces: [1, { "points": [[0, 0]] }, { "points": [[0, 0], [1, "a"]], "pad": 1, "color": "color.ink" }]`
-- **THEN** the first run reports `traces` as "expected 1 to 60 traces", and the second reports `traces[0]` as "expected an object with points and an optional pad", `traces[1].points` as "expected 2 to 40 points", `traces[2].color`, `traces[2].pad` as "expected true or false" and `traces[2].points[1]` as "expected [x, y], two numbers from -10000 to 10000"
+- **WHEN** a cover spec has `traces: []`, then `traces: [1, { "points": [[0, 0]] }, { "points": [[0, 0], [1, "a"]], "pad": 1, "color": "color.ink", "width": 3 }]`
+- **THEN** the first run reports `traces` as "expected 1 to 60 traces", and the second reports `traces[0]` as "expected an object with points and an optional pad", `traces[1].points` as "expected 2 to 40 points", `traces[2].color`, `traces[2].pad` as "expected true or false", `traces[2].points[1]` as "expected [x, y], two numbers from -10000 to 10000" and `traces[2].width` as "unknown parameter (expected points, pad)"
+
+#### Scenario: A pin rounded to two decimals
+- **WHEN** a trace has `points` `[[100, 0], [100.01, 100]]`, then `[[100, 0], [100.02, 100]]`
+- **THEN** the first is drawn, and the second is reported at `points[1]`
 
 #### Scenario: A bend off the grid
 - **WHEN** a trace has `points` `[[0, 0], [100, 0], [150, 20], [150, 20]]`
@@ -194,6 +198,47 @@ An `avatar` spec with `brand: "tenavu"` SHALL accept `sign` (`log`, `errors`, `a
 #### Scenario: Removed background refused
 - **WHEN** a cover spec has `background: "peach"`, or a banner spec `background: "navy"`
 - **THEN** the command prints `background: expected one of aiLilac, aiSky, deliveryMint, deliveryOlive, integrationClay, integrationSand, neutral, neutralDark, personalRose, trackAi, trackDelivery, trackIntegration, trackPersonal, found "peach"` (or `"navy"`), exits 1 and writes nothing
+
+### Requirement: Cover output
+When `format` is `cover` or absent, the output SHALL be an 800x420 `svg` with `role="img"`, `aria-labelledby` naming `<id>-title` and `<id>-desc`, the sans font, then `title`, `desc`, the font `<style>` when there is text, a clip-path `<id>-frame`, the background fill, the clipped rings (14) or traces in the background's ring colour, one outlined group with every piece body in paint order and `custom` where "Free-form object's place" puts it, and one label group with every text, ending in LF.
+
+#### Scenario: Layer order
+- **WHEN** a spec has a `pill` before a `sheet`
+- **THEN** the pill's rect comes before the sheet's shapes in the outlined group, and the pill's label is in the label group after all shapes
+
+#### Scenario: Ring colour from the pair
+- **WHEN** a spec has `background: "trackIntegration"` and `rings.radius` 100
+- **THEN** the background is `#F7C6A1`, the 14 rings are stroked `#E3AB84`, width 2, radii 100 to 464 in steps of 28
+
+#### Scenario: Default format is the cover
+- **WHEN** each proof cover fixture is built once as it is and once with `format: "cover"` added
+- **THEN** both outputs equal its golden SVG byte for byte
+
+### Requirement: Banner output
+When `format` is `banner`, the output SHALL be a `banner.width` x `banner.height` (1200x420) `svg` with the attributes, `title`, `desc` and LF ending of a cover. The clip-path `<id>-frame` and the background rect both have `rx` `banner.radius` (20). After the background come the clipped rings or traces, then one group clipped by `<id>-frame` holding the outlined group and the label group.
+
+#### Scenario: Banner frame
+- **WHEN** a spec with `format: "banner"`, `background: "trackDelivery"` and one `pill` is built
+- **THEN** the root has `width="1200" height="420" viewBox="0 0 1200 420"`, the clip rect and the background rect have `rx="20"`, the background is `#B9DEC3`, and the pill's rect and label sit inside the clipped group
+
+#### Scenario: Piece past a corner
+- **WHEN** a banner spec places a `cloud` at `cx` -20, `cy` 10
+- **THEN** the command writes the banner, and the cloud's path is inside the group clipped by `<id>-frame`
+
+#### Scenario: Same command for both formats
+- **WHEN** the owner runs `npm run cover -- banner.json --out out/banner.svg` on a valid banner spec
+- **THEN** it prints `wrote out/banner.svg`, exits 0, and a second run leaves the file byte-identical
+
+### Requirement: LinkedIn banner output
+When `format` is `linkedin-banner`, the output SHALL be a 1584x396 `svg` (`viewBox="0 0 1584 396"`, LinkedIn's personal profile background) with a cover's attributes, `title`, `desc`, LF ending and layers: the clip-path `<id>-frame` and the background rect, both without `rx`, the clipped rings or traces, then the outlined group and the label group, unclipped as on a cover.
+
+#### Scenario: LinkedIn banner frame
+- **WHEN** a spec with `format: "linkedin-banner"`, `background: "trackDelivery"`, `rings` (1188, 198, radius 60) and one `headline` with `lines: ["Integration"]` and `size: 64` at (900, 120) is built
+- **THEN** the root has `width="1584" height="396" viewBox="0 0 1584 396"`, the clip rect and the background rect have no `rx`, the background is `#B9DEC3`, and the `headline` group is in the label group
+
+#### Scenario: Same command, same bytes
+- **WHEN** the owner runs `npm run cover -- linkedin.json --out out/linkedin.svg` twice on a valid LinkedIn banner spec
+- **THEN** each run prints `wrote out/linkedin.svg` and exits 0, and the file is byte-identical after both
 
 ### Requirement: LinkedIn banner keys
 A `linkedin-banner` spec SHALL need `background` (a `coverBackground` name), `rings` or `traces`, and `pieces`, and accept `custom` and `customAt` as a cover does. It SHALL accept `text` with one table, `en`, because the words in the image are English (STY-8); any other language is reported at `text.<lang>` as "a LinkedIn banner's words are English". It SHALL refuse `height` with "only a diagram takes a height" and `signature` with "not used by the linkedin-banner format".

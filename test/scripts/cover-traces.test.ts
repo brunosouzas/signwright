@@ -20,15 +20,17 @@ const svgOf = async (value: unknown): Promise<string> => {
 
 describe("Traces behind a mark", () => {
   test("Traces drawn", async () => {
-    const svg = await svgOf(spec({ format: "og" }));
-    const ground = svg.slice(svg.indexOf('<g clip-path="url(#t-frame)">'), svg.indexOf('stroke="#121212"'));
-    expect(ground).toMatch(/<g fill="none" stroke="#E3AB84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">/);
-    expect([...ground.matchAll(/<(path|circle) ([^>]*?)\s*\/>/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual([
-      'path d="M0 100 L100 100 L150 150"',
-      'path d="M300 0 L300 80"',
-      'circle cx="150" cy="150" r="8" fill="#F7C6A1"',
-    ]);
-    expect(svg.match(/<circle/g)).toHaveLength(1);
+    for (const format of ["cover", "banner", "linkedin-card", "og", "linkedin-banner", "social"]) {
+      const svg = await svgOf(spec({ format }));
+      const ground = svg.slice(svg.indexOf('<g clip-path="url(#t-frame)">'), svg.indexOf('stroke="#121212"'));
+      expect(ground).toMatch(/<g fill="none" stroke="#E3AB84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">/);
+      expect([...ground.matchAll(/<(path|circle) ([^>]*?)\s*\/>/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual([
+        'path d="M0 100 L100 100 L150 150"',
+        'path d="M300 0 L300 80"',
+        'circle cx="150" cy="150" r="8" fill="#F7C6A1"',
+      ]);
+      expect(svg.match(/<circle/g)).toHaveLength(1);
+    }
   });
 
   test("Traces under the pieces", async () => {
@@ -66,12 +68,13 @@ describe("Rings or traces", () => {
 describe("Trace keys", () => {
   test("Traces that are not traces", async () => {
     expect(await problems(spec({ traces: [] }))).toEqual(["traces: expected 1 to 60 traces"]);
-    expect(await problems(spec({ traces: [1, { points: [[0, 0]] }, { points: [[0, 0], [1, "a"]], pad: 1, color: "color.ink" }] }))).toEqual([
+    expect(await problems(spec({ traces: [1, { points: [[0, 0]] }, { points: [[0, 0], [1, "a"]], pad: 1, color: "color.ink", width: 3 }] }))).toEqual([
       "traces[0]: expected an object with points and an optional pad",
       "traces[1].points: expected 2 to 40 points",
       "traces[2].color: unknown parameter: the trace colour comes from the background",
       "traces[2].pad: expected true or false",
       "traces[2].points[1]: expected [x, y], two numbers from -10000 to 10000",
+      "traces[2].width: unknown parameter (expected points, pad)",
     ]);
     const line = { points: [[0, 0], [10, 0]] };
     expect(await problems(spec({ traces: Array(60).fill(line) }))).toEqual([]);
@@ -80,6 +83,11 @@ describe("Trace keys", () => {
     const steps = (count: number) => [{ points: Array.from({ length: count }, (_, i) => [i, 0]) }];
     expect(await problems(spec({ traces: steps(40) }))).toEqual([]);
     expect(await problems(spec({ traces: steps(41) }))).toEqual(["traces[0].points: expected 2 to 40 points"]);
+  });
+
+  test("A pin rounded to two decimals", async () => {
+    expect(await problems(spec({ traces: [{ points: [[100, 0], [100.01, 100]] }] }))).toEqual([]);
+    expect(await problems(spec({ traces: [{ points: [[100, 0], [100.02, 100]] }] }))).toEqual(["traces[0].points[1]: a trace runs straight or at 45 degrees from the point before"]);
   });
 
   test("A bend off the grid", async () => {

@@ -3,7 +3,7 @@
 - Status: accepted by the owner's approval of the pull request that adds it (SW-415); implemented by the change `marks-in-two-forms` (SW-416, roadmap 13r)
 - Date: 2026-12-12
 - Amended by [ADR 0023](0023-the-first-cast-retires.md): the cast leaves the package instead of going to ink, and an image is signed by the Signature alone, without Mira
-- Amended on 2026-12-12 (SW-416): the moon is the end of the letter's line ([below](#amendment-2026-12-12-sw-416))
+- Amended on 2026-12-12 (SW-416): the moon is the end of the letter's line, and a Part stands on traces, not on rings ([below](#amendment-2026-12-12-sw-416))
 - Amends: [ADR 0013](0013-one-brand-family.md) (the construction and colours of the marks), [ADR 0017](0017-colour-roles-orange-is-a-state.md) (its exception for the marks and the cast ends), [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (`stackledgerAccent`, and the parent accent leaves), [ADR 0007](0007-mira-and-the-pillar-cast.md) (the cast's orange, and where new characters come from) and [ADR 0009](0009-one-piece-grammar.md) (a mark's Part is a solid body with no outline; the one accent of a piece is ink)
 
 ## Context
@@ -95,7 +95,7 @@ Before the build, the owner took the three marks to an image generator (Recraft)
 
 On the renders of SW-416 the owner found that a chip does not suit the rings behind it, and he is right: rings read as radio waves, and a part belongs on a board. He chose from four drawings of the share image: the chip on rings, the chip on traces, the Signature on rings, and the chip with no ground.
 
-- **An image whose subject is a Part stands it on traces:** one line from the end of each pin, straight or at 45 degrees, some ending in a pad, in the background's ring colour. It is the ground of [ADR 0018](0018-motherboard-parts-and-patterns.md), copper in a tone close to the board's. It is never a message's trace: it has no state and no packet.
+- **An image whose subject is a Part stands it on traces:** one line from the end of each pin of the chip, or from the contact edge of the plug or the stick, straight or at 45 degrees, some ending in a pad, in the background's ring colour. It is the ground of [ADR 0018](0018-motherboard-parts-and-patterns.md), copper in a tone close to the board's. It is never a message's trace: it has no state and no packet.
 - **Covers keep their rings**, with the Signature in the corner, and so do diagrams. An avatar keeps its plain tile.
 
 Nothing generated ships: the marks are our own drawing. The trademark search is still not done.
