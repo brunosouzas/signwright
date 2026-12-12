@@ -1,0 +1,8 @@
+# Symbol studio (SW-415), exploration
+
+Nothing here ships. It closes the exception of [ADR 0017](../../adr/0017-colour-roles-orange-is-a-state.md): the marks and the cast still use orange, which now means blocked.
+
+- `studio-board.html`: today's marks and three directions (A the moon says whose it is, B the letter is a trace, C the mark is a board part), each in light and dark, at 16 and 32 px, in the round crop and with the tenavu signs; then three character families as quick sketches. Written by `build.py`.
+- `briefing-personagens.md`: the brief the owner takes to other models and to Recraft for the video characters.
+
+Characters in use on 2026-12-12: of the 170 image specs in `brunosouzas-content`, 7 use a robot or a hub with a face and 1 shows the cast (the design-system project page).
