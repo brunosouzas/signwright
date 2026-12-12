@@ -57,7 +57,7 @@ A flow spec SHALL be checked in three steps: its keys and limits, then its refer
 - **THEN** only the link's problem is printed
 
 ### Requirement: Wide drawing
-The wide drawing SHALL put columns left to right, lanes top to bottom and a lane's rows top to bottom inside it. Every box fills its column, whose width is that of its widest node, and its row, whose height is that of its tallest. A lane with a `name` is drawn as a panel filled `color.ring`, as wide as the drawing, with the name at its top left; a lane without one has no panel. The frame is as wide as the drawing, never under `bodyDiagram.width` (800), with the drawing centred.
+The wide drawing SHALL put columns left to right, lanes top to bottom and a lane's rows top to bottom inside it. Every box fills its column, whose width is that of its widest node, and its row, whose height is that of its tallest. A lane with a `name` is drawn as a panel filled `color.ring`, as wide as the drawing, with the name at its top; a lane without one has no panel. The frame is as wide as the drawing, never under `bodyDiagram.width` (800), with the drawing centred.
 
 #### Scenario: Columns line up
 - **WHEN** the `orders-api-delivery` fixture is drawn wide
@@ -168,7 +168,7 @@ A link of the wide drawing SHALL cross no box but the two it joins, pass at leas
 
 #### Scenario: Around a box
 - **WHEN** three nodes A, B and C are in one lane, in columns 0, 1 and 2, with links A to B, B to C and A to C
-- **THEN** the link from A to C goes under B, and no stretch of it is inside B's box
+- **THEN** the link from A to C goes under B, no stretch of it is inside B's box, and all of it is inside the frame
 
 #### Scenario: Three links into one box
 - **WHEN** the `invalid-message-channel` fixture is drawn wide
@@ -183,7 +183,7 @@ A link of the wide drawing SHALL cross no box but the two it joins, pass at leas
 - **THEN** at least one link is reported with that problem, the command exits 1 and writes nothing
 
 ### Requirement: Way of a link in the standing drawing
-In the standing drawing a link to the next node SHALL run straight down when both are in one lane or neither lane has a name. Any other runs on a rail: at the left when it is part of the main path, at the right otherwise. Two links share a rail only where they leave the same node, enter the same node or do not overlap. Over six rails is a problem at `links`: "the standing drawing needs <n> rails, at most 6".
+In the standing drawing a link to the next node SHALL run straight down when both are in one lane or neither lane has a name. Any other runs on a rail: at the left when it is part of the main path, at the right otherwise. Two links share a rail only when they leave the same node, enter the same node or have no box in common from the first box of each to its last. Over six rails is a problem at `links`: "the standing drawing needs <n> rails, at most 6".
 
 #### Scenario: Straight links and a shared rail
 - **WHEN** the `invalid-message-channel` fixture is drawn standing
@@ -196,6 +196,17 @@ In the standing drawing a link to the next node SHALL run straight down when bot
 #### Scenario: Too many rails
 - **WHEN** a spec has fourteen nodes and links that join the first to the eighth, the second to the ninth and so on to the fourteenth
 - **THEN** `links` is reported as "the standing drawing needs 7 rails, at most 6", the command exits 1 and writes nothing
+
+### Requirement: Name of a lane
+The name of a lane SHALL be in one row at the top left of its panel, and no link runs over it. In the wide drawing it starts after a link that passes there, and the panels are widened until the widest name fits. In the standing drawing a name wider than the boxes is a problem at `lanes[<i>].name`: "does not fit the standing drawing".
+
+#### Scenario: A link over the name
+- **WHEN** two boxes are in column 0, the lower one in a lane named `branch de release`, and a link joins them
+- **THEN** in the wide drawing the link is one straight stretch, the name starts at its right, and the name is inside the panel
+
+#### Scenario: A name wider than a phone
+- **WHEN** a lane has a name of 49 letters `m`
+- **THEN** `lanes[<i>].name` is reported as not fitting the standing drawing, the command exits 1 and writes nothing
 
 ### Requirement: Words on a drawing
 Words of a link SHALL take the first place of the list in design.md D6 where they stay inside the frame and touch no box, no lane name, no other words and no other link. With no such place the problem is at `links[<i>].words`: "touch <what> in the <layout> drawing", where <what> is `the frame`, `the box <id>`, `the lane <id>`, `the words of <from>-<to>` or `a link`, the first found in that order at the first place. Two links whose words touch give one problem, at the later one.

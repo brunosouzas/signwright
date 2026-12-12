@@ -81,11 +81,11 @@ def wide(spec):
         a,b=N[e["from"]],N[e["to"]]
         if e.get("words") and abs(C[a["col"]]-C[b["col"]])==1 and P(a)==P(b):
             i=min(C[a["col"]],C[b["col"]]); space[i]=max(space[i],34+max(wid(chars(s),NOTE,j==0) for j,s in enumerate(e["words"])))
-        if e.get("back") and a["col"]!=b["col"]: back_out=True
+        if e.get("back") and a["col"]!=b["col"] and P(a)!=P(b): back_out=True
     side=38 if back_out else 4
     while True:
         cw=[max(need(n) for n in spec["nodes"] if C[n["col"]]==c) for c in range(len(cols))]
-        right=4+44+sum(cw)+sum(space[:-1]); W=right+side
+        right=max([4+44+sum(cw)+sum(space[:-1])]+[48+wid(chars(l["name"]),15,True) for l in lanes if l.get("name")]); W=right+side
         if W<=933: break
         done=False
         for c in sorted(range(len(cols)),key=lambda c:-cw[c]):
@@ -95,7 +95,7 @@ def wide(spec):
             if all(k[n["id"]]<=3 and names(n) for n in t) and max(need(n) for n in t)<cw[c]-1: done=True; break
             k.update(was)
         if not done: out.append(f"nodes: the wide drawing is {W:.0f} wide, at most 933"); break
-    y=4+(34 if back_out else 0); top0=y; ys={}; bands=""; tags=[]; panel={}
+    y=4+(34 if back_out else 0 if lanes[0].get("name") else 18); ys={}; bands=""; tags=[]; panel={}
     for l in lanes:
         rows=sorted({n.get("row",0) for n in spec["nodes"] if n["lane"]==l["id"]})
         if not rows: continue
@@ -104,10 +104,10 @@ def wide(spec):
             h=max(box_h(60,n,names(n),[1] if n.get("note") else []) for n in spec["nodes"] if P(n)==(l["id"],r)); ys[(l["id"],r)]=(y,h); y+=h+52
         y-=52
         if l.get("name"):
-            y+=22; bands+=f'<rect x="4" y="{top}" width="{right-4:.1f}" height="{y-top}" rx="18" fill="{LANE}"/>'+put(26,top+30,chars(l["name"]),15,True,MUTED)
-            tags.append((l["id"],(24,top+17,wid(chars(l["name"]),15,True)+4,17))); panel[l["id"]]=(4,top,right-4,y-top)
+            y+=22; 
+            tags.append((l,top)); panel[l["id"]]=(4,top,right-4,y-top)
         y+=60
-    H=y-60+4; xs=[26+sum(cw[:c])+sum(space[:c]) for c in range(len(cols))]
+    H=y-60+(4 if lanes[-1].get("name") else 22); xs=[26+sum(cw[:c])+sum(space[:c]) for c in range(len(cols))]
     B={i:(xs[C[n["col"]]],ys[P(n)][0],cw[C[n["col"]]],ys[P(n)][1]) for i,n in N.items()}
     used=[]; pairs={(e["from"],e["to"]) for e in spec["links"]}
     def bad(p,e):
@@ -116,8 +116,6 @@ def wide(spec):
             for i,b in B.items():
                 m=-2 if i in (e["from"],e["to"]) else 8
                 if cross((b[0]-m,b[1]-m,b[2]+2*m,b[3]+2*m),s): return True
-            for _,t in tags:
-                if cross(t,s): return True
             for (u1,v1),(u2,v2) in used:
                 if x1==x2 and u1==u2 and abs(x1-u1)<12 and min(max(y1,y2),max(v1,v2))-max(min(y1,y2),min(v1,v2))>2: return True
                 if y1==y2 and v1==v2 and abs(y1-v1)<12 and min(max(x1,x2),max(u1,u2))-max(min(x1,x2),min(u1,u2))>2: return True
@@ -134,16 +132,30 @@ def wide(spec):
             c+=[[(A,am),(Bx-sx*d,am),(Bx-sx*d,bm),(Bx,bm)] for d in (30,42,18)]
             c+=[[(ac+d,Ay),(ac+d,bm),(Bx,bm)] for d in (0,-24,24)]
             c+=[[(ac+a,Ay),(ac+a,By-sy*26),(bc+d,By-sy*26),(bc+d,By)] for a in (0,-24,24) for d in (0,-24,24)]
-        if row: c+=[[(ac+d,ay+ah),(ac+d,ay+ah+g),(bc+q,by+bh+g),(bc+q,by+bh)] for g in (24,36) for d in (0,-24,24) for q in (0,-24,24)]
+        if row: c+=[[(ac+d,ay+ah),(ac+d,ay+ah+g),(bc+q,by+bh+g),(bc+q,by+bh)] for g in (34,44) for d in (0,-24,24) for q in (0,-24,24)]
         c+=[[(ax+aw,am),(right+d,am),(right+d,bm),(bx+bw,bm)] for d in (18,32)]
         return c
     al=lambda e:B[e["from"]][0]==B[e["to"]][0] or B[e["from"]][1]==B[e["to"]][1]
-    way={}
-    for e in sorted(spec["links"],key=lambda e:not al(e)):
-        p=next((p for p in ways(e) if not bad(p,e)),None)
-        if not p: out.append(f'links[{spec["links"].index(e)}]: no free way from {e["from"]} to {e["to"]}'); continue
-        way[id(e)]=p; used+=segs(p)
-    W=max([W]+[x+20 for p in way.values() for x,_ in p]); said=[]; text=links=""
+    strips=tags
+    while True:  # a name that has to move may need a wider panel, and the ways outside the panels move with it
+        way={}; used[:]=[]; lost=[]
+        for e in sorted(spec["links"],key=lambda e:not al(e)):
+            p=next((p for p in ways(e) if not bad(p,e)),None)
+            if not p: lost.append(f'links[{spec["links"].index(e)}]: no free way from {e["from"]} to {e["to"]}'); continue
+            way[id(e)]=p; used+=segs(p)
+        tags=[]; wants=right
+        for l,top in strips:
+            n=wid(chars(l["name"]),15,True); x=26
+            while over:=[max(a[0],b[0]) for p in way.values() for a,b in segs(p) if cross((x-12,top+17,n+24,17),(a,b)) and max(a[0],b[0])<right]: x=max(over)+12.5
+            tags.append((l["id"],(x-2,top+17,n+4,17),l["name"],x,top)); wants=max(wants,x+n+22)
+        if wants<=right+.1: break
+        right=wants
+    out+=lost
+    for i,(_,t,nm,x,top) in enumerate(tags): bands+=f'<rect x="4" y="{top}" width="{right-4:.1f}" height="{panel[tags[i][0]][3]}" rx="18" fill="{LANE}"/>'+put(x,top+30,chars(nm),15,True,MUTED)
+    tags=[t[:2] for t in tags]
+    W=max([right+side]+[x+20 for p in way.values() for x,_ in p]); H=max([H]+[y_+20 for p in way.values() for _,y_ in p])
+    if W>933 and not out: out.append(f"nodes: the wide drawing is {W:.0f} wide, at most 933")
+    said=[]; text=links=""
     for e in spec["links"]:
         p=way.get(id(e))
         if not p: continue
@@ -209,7 +221,7 @@ def standing(spec,W=343):
         r=way[id(e)]
         la,lb=N[e["from"]]["lane"],N[e["to"]]["lane"]; enter=first[lb] if la!=lb and name[lb] and rank[e["from"]]<rank[first[lb]] else e["to"]
         (above[enter] if r is None or r[0]=="left" or many(e["from"]) else under[e["from"]]).append(e)
-    y=4; B={}; bands=heads=text=links=""; last=None; top=None; said=[]
+    y=4 if name[lanes[0]] else 22; B={}; bands=heads=text=links=""; last=None; top=None; said=[]
     def close(y):
         nonlocal bands
         bands+=f'<rect x="{gl-2}" y="{top}" width="{W-gl-gr+4}" height="{y-top}" rx="16" fill="{LANE}"/>'
@@ -231,13 +243,15 @@ def standing(spec,W=343):
                 for q in t: text+=put(q[2],q[3],q[0],NOTE,q[1],INK if q[1] else MUTED,"end"); said.append((e,q[5]))
                 yr=t[-1][3]+18
             y=max(y+30,yl-6 if L else 0,yr-6 if R else 0)
-        if new and name[n["lane"]]: top=y; heads+=put(x,y+27,chars(name[n["lane"]]),15,True,MUTED); y+=42
+        if new and name[n["lane"]]:
+            if wid(chars(name[n["lane"]]),15,True)>w: out.append(f'lanes[{lanes.index(n["lane"])}].name: does not fit the standing drawing')
+            top=y; heads+=put(x,y+27,chars(name[n["lane"]]),15,True,MUTED); y+=42
         last=n["lane"]; rs=split(n["name"],w-ROOM(n),NAME,True); ns=split(n["note"],w-ROOM(n),NOTE,False,after=" ") if n.get("note") else []
         if rs is None or ns is None: out.append(f'{n["id"]}: does not fit'); rs=rs or [chars(n["name"])]; ns=ns or []
         h=box_h(56,n,rs,ns); B[n["id"]]=(x,y,w,h); n["_"]=(rs,ns); y+=h
     last_under=under[order[-1]["id"]]
     if top is not None: y+=16; close(y)
-    yr=y+20
+    yr=y+20; end=4 if top is not None or last_under else 22
     for e in last_under:
         t=words_at(e,x+w,yr,"end",w)
         for q in t: text+=put(q[2],q[3],q[0],NOTE,q[1],INK if q[1] else MUTED,"end"); said.append((e,q[5]))
@@ -259,7 +273,7 @@ def standing(spec,W=343):
         for j,b in B.items():
             if touch(z,b): out.append(f'words {o["from"]}-{o["to"]} touch box {j}')
     body="".join(node(n,B[i],*n["_"],i in main) for i,n in N.items())
-    return out,f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {y+4:.0f}" width="{W}" height="{y+4:.0f}"><rect width="{W}" height="{y+4}" fill="{BG}"/>{bands}{heads}{links}{body}{text}</svg>',W,y+4
+    return out,f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {y+end:.0f}" width="{W}" height="{y+end:.0f}"><rect width="{W}" height="{y+end}" fill="{BG}"/>{bands}{heads}{links}{body}{text}</svg>',W,y+end
 
 
 def table(v, t):

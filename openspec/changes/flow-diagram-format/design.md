@@ -2,8 +2,8 @@
 
 The test ([spike](../../../docs/spikes/2026-12-12-flow-diagrams/)) proved the two layouts on two diagrams. D4 to D6 were
 then proved on the four specs of `fixtures/` in this change, in both languages and both layouts, by
-`docs/spikes/2026-12-12-flow-diagrams/rules.py`: no problem in any of the sixteen drawings. Where this text leaves a
-number out, the one in that file holds; where the two differ, the requirements win, then this text.
+`docs/spikes/2026-12-12-flow-diagrams/rules.py`: no problem in any of the sixteen drawings. Where this text leaves
+a number or a rule out, the one in that file holds; where the two differ, the requirements win, then this text.
 
 ## D1. Where the format lives
 
@@ -37,18 +37,20 @@ top, centre and bottom each break one fixture); a row (chosen: like `col`, it is
 
 | | Wide | Standing |
 |---|---|---|
-| Margin of the frame | 4; 38 at the right and at the top when a link goes back to another column | 4 |
+| Margin of the frame | 4, and 22 over a first lane or under a last one without a name; 38 at the top and the right when a link goes back to another column and another row; then at least 20 beyond every link, at the right and the bottom, which counts for the 933 | 4, and 22 as in the wide one |
 | Box | least height 60; rows of a name 20, of a note 18 | least height 56; the same |
 | Room of a name | the box less 59 with an icon, 28 without | the same |
 | Between columns | 44, or the words of a link between two boxes side by side plus 34 | none |
-| Between rows of a lane | 52 | 30, or the words in it, 18 a row, plus 24 |
+| Between rows of a lane | 52 | 30, or the words in it, 18 a row, plus 14 |
 | Between lanes | 60 | the same 30 or words |
-| Panel | padding 22, 46 over its first row, corner 18 | 8 outside the boxes, 42 over the first, 16 under the last, corner 16 |
-| Rails | none | 14 at each side plus 16 a rail |
+| Panel | padding 22, 46 over its first row, corner 18 | 12 outside the boxes, 42 over the first, 16 under the last, corner 16 |
+| Rails | none | 14 at each side plus 16 a rail; a box is 343 wide less both sides less 20 |
 
 Box corner 12; icon centred 25 from the box's left edge, 24 x 24; words from 45; badge of radius 13 centred 6 left of
 and 4 under the top right corner, of radius 7.8 on a queue; back links dashed 7 and 6; bends of radius 10; arrow head 11
-long and 12 wide. The lane's name is bold, `surface.light.muted`, size 15.
+long and 12 wide. The lane's name is bold, `surface.light.muted`, size 15; in the wide drawing it starts at the panel's left or,
+when a link passes there, 12 after that link, and every panel is widened to hold the widest name with its padding
+(rejected: a link that goes around the name, a long detour over a common layout).
 
 ## D5. The way of a link
 
@@ -66,10 +68,13 @@ Wide, in this order (c is the centre of the side, and c-24, c+24 are tried after
 5. Neither: side to side, with the bend 30, 42 or 18 before the box it enters.
 6. Neither: out by the top or bottom, in by the side.
 7. Neither: out by the top or bottom, along 26 before the box it enters, in by the top or bottom.
-8. Same row: out by the bottom, along 24 or 36 under the boxes, in by the bottom.
+8. Same row: out by the bottom, along 34 or 44 under the boxes, in by the bottom.
 9. Any: out by the right side, down or up at 18 or 32 outside the panels, in by the right side.
 
-Standing: the rule is the requirement. A rail meets the middle of a box's side; where one rail leaves and another enters
+Where both ends of a way can move, the end it enters moves first.
+
+Standing: the rule is the requirement. Links take their rails from the shortest to the longest, each the innermost rail
+it may use; the length is the number of boxes between its two. A rail meets the middle of a box's side; where one rail leaves and another enters
 the same side of a box, the one that leaves is 10 lower and the one that enters 10 higher.
 
 ## D6. The place of a link's words

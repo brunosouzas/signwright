@@ -51,6 +51,7 @@ and the program draws. This change builds that format in the image command.
 
 - ADR 0020 rule 2 says a name breaks into two rows. Three are allowed here, because a flow name such as
   `sf-route-order-to-international-fulfilment` needs three on a phone.
+- ADR 0020 rule 1 places a node by lane and column. A lane can also have rows (`row`), for a decision under a decision.
 - ADR 0020 rule 7 says steps are an optional part of the spec. This change refuses the key until SW-414 reads it.
 - Both drawings must be good for either to be written: a spec whose names do not fit a phone is refused even when the
   author asks for the wide one.
