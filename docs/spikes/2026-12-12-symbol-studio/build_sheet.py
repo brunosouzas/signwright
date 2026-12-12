@@ -15,7 +15,7 @@ grey = "".join(f'<span style="filter:grayscale(1);margin-right:18px">{r.svg(f("l
 chars = "".join(f for f in [q.fam(False)])
 html = f'''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Folha dos símbolos</title><style>{m.CSS}.row{{row-gap:30px}}</style><main>
 <span class="tag">Folha de estúdio: o desenho final é refeito com as peças</span><h1>Folha dos símbolos</h1><p>A mesma marca em duas formas. Embaixo de cada uma, os tamanhos em que ela é usada.</p>
-<section><h2>Assinatura</h2><p>Ao lado do nome, em qualquer tamanho, e sozinha abaixo de 24 px. A 48, 32, 24 e 16 px.</p><div class="row">{sigs}</div></section>
-<section><h2>Peça</h2><p>Sozinha, de 24 px para cima. A 48, 32 e 24 px, e no avatar redondo.</p><div class="row">{parts}</div><h3>Em cinza, a 48 px</h3><div>{grey}</div></section>
+<section><h2>Assinatura</h2><p>Assina: na linha do nome, na aba do navegador, nas imagens e em tudo abaixo de 24 px. A 48, 32, 24 e 16 px.</p><div class="row">{sigs}</div></section>
+<section><h2>Peça</h2><p>É o assunto: avatar, imagem de compartilhamento, página do produto e conectores, de 24 px para cima. A 48, 32 e 24 px, e no avatar redondo.</p><div class="row">{parts}</div><h3>Em cinza, a 48 px</h3><div>{grey}</div></section>
 <section><h2>Personagens, para um vídeo futuro</h2><p>As peças da placa, só com os olhos. São esboços: cada personagem ganha a sua folha quando um vídeo pedir.</p><div class="row">{chars}</div></section></main></html>'''
 open(os.path.join(HERE, "piece-sheet.html"), "w").write(html)

@@ -2,7 +2,7 @@
 
 - Status: accepted by the owner's approval of the pull request that adds it (SW-415); the pieces change in their own change (SW-416, roadmap 13r)
 - Date: 2026-12-12
-- Amends: [ADR 0013](0013-one-brand-family.md) (the construction and colours of the marks), [ADR 0017](0017-colour-roles-orange-is-a-state.md) (its exception for the marks and the cast ends), [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (`stackledgerAccent`, and the parent accent leaves) and [ADR 0007](0007-mira-and-the-pillar-cast.md) (the cast's orange, and where new characters come from)
+- Amends: [ADR 0013](0013-one-brand-family.md) (the construction and colours of the marks), [ADR 0017](0017-colour-roles-orange-is-a-state.md) (its exception for the marks and the cast ends), [ADR 0006](0006-three-layer-tokens-and-brand-colour.md) (`stackledgerAccent`, and the parent accent leaves), [ADR 0007](0007-mira-and-the-pillar-cast.md) (the cast's orange, and where new characters come from) and [ADR 0009](0009-one-piece-grammar.md) (a mark's Part is a solid body with no outline; the one accent of a piece is ink)
 
 ## Context
 
@@ -17,7 +17,7 @@ The symbol studio (SW-415, [spike](../spikes/2026-12-12-symbol-studio/)) ran thr
 3. **C: the mark is a part** of the motherboard, with the letter cut out. Its own silhouette per product; its contacts are lost at 16 px.
 4. **A and C as one system.** Chosen by the owner.
 
-For stackledger's colour the owner asked for the colour of a famous metro. Four were drawn beside the state colours, and the smallest distance to any state colour or to tenavu was measured (CIEDE2000, normal vision and simulated protanopia, deuteranopia and tritanopia; Machado et al. 2009, severity 1; [script](../spikes/2026-12-12-symbol-studio/measure-ciede2000.py)):
+For stackledger's colour the owner asked for the colour of a famous metro. Three metro colours and today's indigo were drawn beside the state colours, and the smallest distance to tenavu or to the text colour of any state was measured (CIEDE2000, normal vision and simulated protanopia, deuteranopia and tritanopia; Machado et al. 2009, severity 1; [script](../spikes/2026-12-12-symbol-studio/measure-ciede2000.py)):
 
 | Colour | Light | Smallest distance | Dark | Smallest distance |
 |---|---|---|---|---|
@@ -26,16 +26,18 @@ For stackledger's colour the owner asked for the colour of a famous metro. Four 
 | London, the Metropolitan line | `#9B0056` | 6.5, blocked | `#F07DB8` | 3.9, failure |
 | New York, line 7 | `#9A38A1` | 9.9, tenavu | `#D98AE0` | 6.2, tenavu |
 
+The London blue also keeps its distance from the state fills (`color.state.*`): 20.0 in light and 17.9 in dark. Its weak point is ink: `#0019A8` on `#121212` is 1.52:1, so at 16 px the moon of stackledger may read as black. The hue still separates them (22.3 at worst), and the letter tells the product; SW-416 renders `s` beside `b` at 16 px so the owner sees it. The line 7 value comes from the MTA's open data; the Metropolitan one is the value most often published and was not confirmed in TfL's current standard. Both were set aside.
+
 ## Decision
 
 Option 4, in six rules. The geometry, the colours and what each mark must never do are in the [piece sheet](../spikes/2026-12-12-symbol-studio/piece-sheet.md).
 
 1. **Two forms of one mark.** The **Signature** is the letter and the moon; the **Part** is a piece of the motherboard with the same letter and moon cut out, the moon in the same place beside the letter. brunosouzas is a chip, tenavu a network plug, stackledger a memory stick.
-2. **The place chooses the form.** Beside the brand's name, inside a link icon, or alone below 24 px: the Signature. Alone, from 24 px up: the Part.
+2. **The job chooses the form.** The Signature signs: in a line with the brand's name (a site's header, footer or list), in the signature of an image beside Mira, in a link icon, in a favicon, and anywhere below 24 px. The Part is the subject: an avatar, a share image, the head of a product's page, from 24 px up, with or without the name in the same image. The size is the one shown to the reader. The sheet has the form of every output of the package.
 3. **The colour says whose it is.** In the Signature the letter is ink (the text colour on dark) and only a product's moon takes the product's colour; the parent's moon is ink. In the Part the body takes the colour: ink for brunosouzas, the accent for a product. The parent brand has no colour of its own.
-4. **A tenavu product is the plug with its own sign inside**, in place of the letter and the moon: the plug says tenavu, the sign says which product. It is used from 24 px up, beside the name too; below that the product shows tenavu's Signature. The `log` sign becomes three lines, the last one shorter: two bars read as an equals sign.
+4. **A tenavu product is the plug with its own sign inside**, in place of the letter and the moon: the plug says tenavu, the sign says which product. It is used from 24 px up, in a line with the name too; below that the product shows tenavu's Signature. The `log` sign becomes three lines, the last one shorter: two bars read as an equals sign.
 5. **stackledger is London's metro blue**, `#0019A8` in light and `#5B7BFF` in dark. The dark one is ours: the official blue is too dark for a dark page. Only the colour is borrowed, never the roundel, the name or the typeface. The `s` stays plain: stations drawn on it are noise at 16 px.
-6. **The old orange leaves the package.** With the exception of ADR 0017 over, nothing draws `#E04E17`, `#FF7A45` or `#B83A0C`. The accent of the existing cast and emotes (the hood tip, a cursor, a heart) is drawn in ink; their shapes do not change. `ledgerMark` stays for maps and diagrams, with its line in stackledger's accent.
+6. **The old orange leaves the package.** With the exception of ADR 0017 over, nothing draws `#E04E17`, `#FF7A45` or `#B83A0C`. The accent of the existing cast and the emotes (the hood tip, a cursor, a heart) becomes ink, or the text colour where it sits straight on a dark page; their shapes do not change. The robot and the bank objects already go to ink in SW-409 (ADR 0017). `ledgerMark` stays for maps and diagrams, with its line in stackledger's light accent on both surfaces, since its page is always white.
 
 ### The cast
 
@@ -43,7 +45,15 @@ The existing cast stays as it is, apart from rule 6. New characters are for vide
 
 ### Who decided what
 
-The owner chose the two forms together, the signs inside the tenavu part, the London blue, the corrected set of round 3 (the longer stick, the moon in every part, the plug, the new `log`), and the board's parts as characters, with eyes only. Approving this record also confirms what the agent proposed: 24 px as the limit between the forms, a tenavu product keeping its Part beside its name, the existing cast and emotes in ink (on 2026-12-11 the owner had said they would be replaced, not repainted; nothing replaces them now, and they would be the only orange left), and the line of `ledgerMark`.
+The owner chose the two forms together, the signs inside the tenavu part, the London blue, the corrected set of round 3 (the longer stick, the moon in every part, the plug, the new `log`), and the board's parts as characters, with eyes only. The boards also showed the uses he approved: the Signature in the site's header, the browser tab and the signature of images; the Part in avatars, connector icons, share images and product pages; 24 px between them.
+
+Approving this record also confirms what the agent proposed:
+
+- the existing cast and emotes in ink (on 2026-12-11 the owner had said the cast would be replaced, not repainted; nothing replaces it now, and it would be the only decorative orange left);
+- the Signature inside a link icon, at any size;
+- a tenavu product below 24 px showing tenavu's Signature, with no sign;
+- the avatar of brunosouzas on the cream tile, where it is orange today, and one margin for every avatar;
+- the line of `ledgerMark`.
 
 ## Not decided here
 
@@ -55,7 +65,9 @@ The owner chose the two forms together, the signs inside the tenavu part, the Lo
 
 - Until SW-416 ships, the published marks keep ADR 0013's drawing, and the README describes what is published.
 - SW-416 is an OpenSpec change, built after or together with SW-409 (the colours). It is breaking: the `symbol` piece and the `favicon`, `avatar`, `social`, banner and signature outputs change. The owner approves the renders at 16, 24, 32 and 48 px in both themes.
-- **The avatar of brunosouzas** leaves its orange ground for the cream tile the products already use. An avatar on a cover background stays possible. The parent's favicon keeps its two themes; a product's favicon and avatar keep the cream tile in both (ADR 0013).
-- **A mark is not a board part.** The chip, the stick and a plug also exist on the circuit board, where they are an application, a queue and a caller (ADR 0018). There they are neutral and carry no letter, so a mark never appears on the board as a part.
+- **The avatar of brunosouzas** leaves its orange ground for the cream tile the products already use. An avatar on a cover background stays possible. The parent's favicon keeps its two themes; a product's favicon and avatar keep the cream tile in both (ADR 0013). A tenavu avatar may carry its sign in a round crop, which ADR 0013 advised against: the sign is now inside the plug.
+- **No mark takes the outline of a frame.** ADR 0013 let the parent's symbol inherit the ink outline of a cover, because the orange moon stayed apart. With an ink moon that outline all but closes the gap to the letter, so it ends.
+- **The site changes the file its header shows.** It loads `avatar.svg` at 28 px beside the name; the avatar becomes the Part, so the header takes the Signature (the parent's `favicon` output is that drawing). Icons of 180 px and up (`apple-touch-icon`, a web app's icon) come from the avatar, no longer from the favicon.
+- **A mark is not a board part.** A chip, a stick, a USB plug and a network port also exist on the circuit board, where they are an application, a queue, a caller and an external system (ADR 0018). There they are neutral and carry no letter, so a mark never appears on the board as a part.
 - The owner wants one release for everything still open in the design system: SW-409, SW-416, SW-406, SW-411 with SW-402, and SW-414. The release pull request waits until they are all merged; then each consumer (stackledger, tenavu, the videos, the site, the published images) changes once.
 - A new product needs a letter in the same construction, a part that no other mark uses, and an accent measured like the table above.
