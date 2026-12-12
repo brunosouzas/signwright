@@ -1,0 +1,1406 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Estúdio da fonte</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Serif:wght@600;700&display=block"><style>@font-face{font-family:'Source Sans 3';font-weight:100 549;src:url('../../../fonts/SourceSans3-Regular.ttf')}@font-face{font-family:'Source Sans 3';font-weight:550 799;src:url('../../../fonts/SourceSans3-Bold.ttf')}@font-face{font-family:'Source Sans 3';font-weight:800 900;src:url('../../../fonts/SourceSans3-Black.ttf')}@font-face{font-family:'Source Code Pro';font-weight:100 549;src:url('../../../fonts/SourceCodePro-Regular.ttf')}@font-face{font-family:'Source Code Pro';font-weight:550 900;src:url('../../../fonts/SourceCodePro-Bold.ttf')}@font-face{font-family:'Source Serif 4';font-weight:100 900;src:url('../../../fonts/SourceSerif4-Bold.ttf')}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#121212;font:17px/1.55 'IBM Plex Sans',sans-serif}main{width:1360px;margin:0 auto;padding:36px 30px 60px}
+h1{font:700 38px/1.15 'IBM Plex Serif';margin:12px 0 6px}h2{font:700 25px/1.2 'IBM Plex Serif';margin:0 0 4px}p{margin:6px 0 14px;max-width:76ch}section{border-top:2px solid #121212;margin-top:40px;padding-top:22px}
+.tag{border:2px solid #121212;border-radius:6px;padding:3px 10px;font-weight:700;font-size:14px}.row{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}.c>b{display:block;margin:0 0 8px}.page{background:#F6F3EC;border:1px solid #D7D1C5;border-radius:12px;padding:22px 24px;width:637px}.page h3{font:700 29px/1.2 'IBM Plex Serif';margin:0 0 10px}.page p{font-size:16px;margin:0 0 14px}.page li{font-size:16px}.page ul{margin:0 0 14px;padding-left:20px}
+svg{display:block;max-width:100%;height:auto}code{font-family:'IBM Plex Mono'}</style><main>
+<span class="tag">Exploração: nada daqui é publicado</span><h1>A fonte das imagens</h1><p>O site já usa IBM Plex. As imagens e os vídeos ainda usam Source. São imagens reais do blog, com as mesmas medidas; só a fonte muda.</p>
+<section><h2>1. Na página, junto do texto do site</h2><div class="row"><div class="c"><b>Hoje: Source</b><div class="page"><h3>O padrão: três estados</h3><ul><li><strong>CLOSED</strong>: chamadas passam normalmente; o circuito observa os resultados.</li><li><strong>OPEN</strong>: chamadas são bloqueadas na hora, sem tocar o backend, depois que a taxa de falha ultrapassa um limite.</li><li><strong>HALF_OPEN</strong>: depois de um tempo de espera, um número limitado de chamadas de teste decide se o circuito fecha de novo ou volta a abrir.</li></ul><svg xmlns="http://www.w3.org/2000/svg" width="587" viewBox="0 0 560 322" role="img" aria-labelledby="circuit-breaker-states-pt-title-1 circuit-breaker-states-pt-desc-1" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="circuit-breaker-states-pt-title-1">Estados do circuit breaker</title>
+  <desc id="circuit-breaker-states-pt-desc-1">Diagrama de estados. O circuito começa em CLOSED. CLOSED vai para OPEN quando a taxa de falha na janela passa do limite, com um mínimo de chamadas. OPEN vai para HALF_OPEN quando o tempo de espera (resetTimeout) expira. HALF_OPEN volta para CLOSED quando há chamadas de teste com sucesso suficiente, e volta para OPEN com qualquer falha durante o teste.</desc>
+  <defs>
+    <clipPath id="circuit-breaker-states-pt-frame-1">
+      <rect width="560" height="322" rx="9.8"/>
+    </clipPath>
+  </defs>
+  <rect width="560" height="322" rx="9.8" fill="#F6F3EC"/>
+  <g clip-path="url(#circuit-breaker-states-pt-frame-1)">
+    <g fill="none" stroke="#EDE8DE" stroke-width="1.4">
+      <circle cx="280" cy="161" r="49"/>
+      <circle cx="280" cy="161" r="68.6"/>
+      <circle cx="280" cy="161" r="88.2"/>
+      <circle cx="280" cy="161" r="107.8"/>
+      <circle cx="280" cy="161" r="127.4"/>
+      <circle cx="280" cy="161" r="147"/>
+      <circle cx="280" cy="161" r="166.6"/>
+      <circle cx="280" cy="161" r="186.2"/>
+      <circle cx="280" cy="161" r="205.8"/>
+      <circle cx="280" cy="161" r="225.4"/>
+      <circle cx="280" cy="161" r="245"/>
+      <circle cx="280" cy="161" r="264.6"/>
+      <circle cx="280" cy="161" r="284.2"/>
+      <circle cx="280" cy="161" r="303.8"/>
+      <circle cx="280" cy="161" r="323.4"/>
+    </g>
+  </g>
+  <g clip-path="url(#circuit-breaker-states-pt-frame-1)">
+    <g stroke="#121212" stroke-width="3" stroke-linejoin="round">
+      <circle cx="30.8" cy="84" r="7.7" fill="#121212" stroke="none"/>
+      <path d="M40,84 L56.5,84" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="67,84 56.5,88.2 56.5,79.8" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M203,84 L362.5,84" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="373,84 362.5,88.2 362.5,79.8" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M464.8,116.2 C464.8,196 437.5,243.6 377.27,248.37" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="366.8,249.2 376.94,244.18 377.6,252.56" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M329,224 C350,189 392,154 409.9,127.68" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="415.8,119 413.37,130.04 406.42,125.32" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M210,249.2 C126,246.4 105,196 129.41,128.87" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="133,119 133.36,130.3 125.46,127.43" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <rect x="70" y="56" width="130" height="56" rx="10" fill="#3DDC84" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="375.2" y="56" width="130" height="56" rx="10" fill="#FF8A3D" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="212.8" y="221.2" width="147" height="56" rx="10" fill="#FFD25A" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#121212" text-anchor="middle">
+      <text x="135" y="89.33" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="15.4" font-weight="700" text-anchor="middle">CLOSED</text>
+      <text x="440.2" y="89.33" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="15.4" font-weight="700" text-anchor="middle">OPEN</text>
+      <text x="286.3" y="254.53" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="15.4" font-weight="700" text-anchor="middle">HALF_OPEN</text>
+      <text x="288" y="62" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">taxa de falha na janela</text>
+      <text x="288" y="74.41" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">&gt; limite</text>
+      <text x="288" y="101.5" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="9.8" font-weight="700" text-anchor="middle">(com mínimo de chamadas)</text>
+      <text x="473.2" y="165.2" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="start">tempo de espera</text>
+      <text x="473.2" y="177.61" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="start">(<tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">resetTimeout</tspan>)</text>
+      <text x="473.2" y="190.02" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="start">expira</text>
+      <text x="354.2" y="165.2" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="end">qualquer falha</text>
+      <text x="354.2" y="177.61" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="end">durante o teste</text>
+      <text x="66.5" y="176.4" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">chamadas de</text>
+      <text x="66.5" y="188.81" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">teste com sucesso</text>
+      <text x="66.5" y="201.22" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">suficiente</text>
+    </g>
+  </g>
+</svg></div></div><div class="c"><b>A. IBM Plex Sans</b><div class="page"><h3>O padrão: três estados</h3><ul><li><strong>CLOSED</strong>: chamadas passam normalmente; o circuito observa os resultados.</li><li><strong>OPEN</strong>: chamadas são bloqueadas na hora, sem tocar o backend, depois que a taxa de falha ultrapassa um limite.</li><li><strong>HALF_OPEN</strong>: depois de um tempo de espera, um número limitado de chamadas de teste decide se o circuito fecha de novo ou volta a abrir.</li></ul><svg xmlns="http://www.w3.org/2000/svg" width="587" viewBox="0 0 560 322" role="img" aria-labelledby="circuit-breaker-states-pt-title-2 circuit-breaker-states-pt-desc-2" font-family="'IBM Plex Sans'">
+  <title id="circuit-breaker-states-pt-title-2">Estados do circuit breaker</title>
+  <desc id="circuit-breaker-states-pt-desc-2">Diagrama de estados. O circuito começa em CLOSED. CLOSED vai para OPEN quando a taxa de falha na janela passa do limite, com um mínimo de chamadas. OPEN vai para HALF_OPEN quando o tempo de espera (resetTimeout) expira. HALF_OPEN volta para CLOSED quando há chamadas de teste com sucesso suficiente, e volta para OPEN com qualquer falha durante o teste.</desc>
+  <defs>
+    <clipPath id="circuit-breaker-states-pt-frame-2">
+      <rect width="560" height="322" rx="9.8"/>
+    </clipPath>
+  </defs>
+  <rect width="560" height="322" rx="9.8" fill="#F6F3EC"/>
+  <g clip-path="url(#circuit-breaker-states-pt-frame-2)">
+    <g fill="none" stroke="#EDE8DE" stroke-width="1.4">
+      <circle cx="280" cy="161" r="49"/>
+      <circle cx="280" cy="161" r="68.6"/>
+      <circle cx="280" cy="161" r="88.2"/>
+      <circle cx="280" cy="161" r="107.8"/>
+      <circle cx="280" cy="161" r="127.4"/>
+      <circle cx="280" cy="161" r="147"/>
+      <circle cx="280" cy="161" r="166.6"/>
+      <circle cx="280" cy="161" r="186.2"/>
+      <circle cx="280" cy="161" r="205.8"/>
+      <circle cx="280" cy="161" r="225.4"/>
+      <circle cx="280" cy="161" r="245"/>
+      <circle cx="280" cy="161" r="264.6"/>
+      <circle cx="280" cy="161" r="284.2"/>
+      <circle cx="280" cy="161" r="303.8"/>
+      <circle cx="280" cy="161" r="323.4"/>
+    </g>
+  </g>
+  <g clip-path="url(#circuit-breaker-states-pt-frame-2)">
+    <g stroke="#121212" stroke-width="3" stroke-linejoin="round">
+      <circle cx="30.8" cy="84" r="7.7" fill="#121212" stroke="none"/>
+      <path d="M40,84 L56.5,84" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="67,84 56.5,88.2 56.5,79.8" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M203,84 L362.5,84" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="373,84 362.5,88.2 362.5,79.8" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M464.8,116.2 C464.8,196 437.5,243.6 377.27,248.37" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="366.8,249.2 376.94,244.18 377.6,252.56" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M329,224 C350,189 392,154 409.9,127.68" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="415.8,119 413.37,130.04 406.42,125.32" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M210,249.2 C126,246.4 105,196 129.41,128.87" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="133,119 133.36,130.3 125.46,127.43" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <rect x="70" y="56" width="130" height="56" rx="10" fill="#3DDC84" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="375.2" y="56" width="130" height="56" rx="10" fill="#FF8A3D" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="212.8" y="221.2" width="147" height="56" rx="10" fill="#FFD25A" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#121212" text-anchor="middle">
+      <text x="135" y="89.33" font-family="'IBM Plex Sans'" fill="#121212" font-size="15.4" font-weight="700" text-anchor="middle">CLOSED</text>
+      <text x="440.2" y="89.33" font-family="'IBM Plex Sans'" fill="#121212" font-size="15.4" font-weight="700" text-anchor="middle">OPEN</text>
+      <text x="286.3" y="254.53" font-family="'IBM Plex Sans'" fill="#121212" font-size="15.4" font-weight="700" text-anchor="middle">HALF_OPEN</text>
+      <text x="288" y="62" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">taxa de falha na janela</text>
+      <text x="288" y="74.41" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">&gt; limite</text>
+      <text x="288" y="101.5" font-family="'IBM Plex Sans'" fill="#121212" font-size="9.8" font-weight="700" text-anchor="middle">(com mínimo de chamadas)</text>
+      <text x="473.2" y="165.2" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="start">tempo de espera</text>
+      <text x="473.2" y="177.61" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="start">(<tspan font-family="'IBM Plex Mono'">resetTimeout</tspan>)</text>
+      <text x="473.2" y="190.02" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="start">expira</text>
+      <text x="354.2" y="165.2" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="end">qualquer falha</text>
+      <text x="354.2" y="177.61" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="end">durante o teste</text>
+      <text x="66.5" y="176.4" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">chamadas de</text>
+      <text x="66.5" y="188.81" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">teste com sucesso</text>
+      <text x="66.5" y="201.22" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">suficiente</text>
+    </g>
+  </g>
+</svg></div></div></div></section>
+<section><h2>2. Capa</h2><div class="row"><div class="c" style="width:416px"><b>Hoje: Source</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 800 420" role="img" aria-labelledby="cbc-title-3 cbc-desc-3" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="cbc-title-3">An open circuit breaker between a Mule app and a degraded backend</title>
+  <desc id="cbc-desc-3">Illustration. On the left, a Mule app pushes a pile of retried requests down a pipe. In the middle, an electrical circuit breaker sits open, so nothing reaches the backend and the requests bounce back to the app as fast failures. On the right, a backend server stack with warning lights recovers with no traffic.</desc>
+  <defs>
+    <clipPath id="cbc-frame-3">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F7C6A1"/>
+  <g clip-path="url(#cbc-frame-3)">
+    <g fill="none" stroke="#E3AB84" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M470,214 H594" fill="none" stroke="#5C5852" stroke-width="40" stroke-linecap="round"/>
+    <path d="M470,214 H594" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 12"/>
+    <rect x="200" y="192" width="160" height="44" rx="22" fill="#FFFFFF"/>
+    <path d="M230,214 H330" fill="none" stroke="#D7D1C5" stroke-width="3"/>
+    <rect x="230" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="250" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="270" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="290" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="40" y="146" width="190" height="136" rx="22" fill="#F6F3EC"/>
+    <path d="M58,214 H58 M126,214 H140 M208,214 H214" stroke-linecap="round"/>
+    <path d="M132,207 L141,214 L132,221 Z" fill="#121212" stroke-width="2"/>
+    <path d="M206,207 L215,214 L206,221 Z" fill="#121212" stroke-width="2"/>
+    <rect x="64" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <rect x="146" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <path fill="none" stroke-linecap="round" d="M113.2,203.5 A21,21 0 1 1 80.2,199.2"/>
+    <path d="M86.5,192.8 L85.1,204.1 L75.2,194.2 Z" fill="#121212" stroke-width="2"/>
+    <rect x="87" y="206" width="16" height="16" fill="#FFFFFF" stroke-width="3"/>
+    <path fill="none" stroke-linecap="round" d="M150,214 H160 M174,200 L188,214 L174,228 L160,214 Z M188,214 L204,200 M188,214 L204,228"/>
+    <path d="M338,262 C300,316 262,316 226,290" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M229.43,303.57 L226,290 L239.96,288.98" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="596" y="148" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="163" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="168" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="596" y="198" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="213" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="218" r="6" fill="#E04848" stroke-width="3"/>
+    <rect x="596" y="248" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="263" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="268" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <g>
+      <rect x="336" y="150" width="128" height="134" rx="14" fill="#FF8A3D"/>
+      <circle cx="364" cy="226" r="12" fill="#FFFFFF"/>
+      <circle cx="436" cy="226" r="12" fill="#FFFFFF"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke-width="18" stroke-linecap="round"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="364" cy="226" r="7" fill="#121212"/>
+    </g>
+    <rect x="76" y="114" width="118" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="360" y="266" width="80" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="622" y="118" width="112" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="135" y="139">Mule app</text>
+    <text x="400" y="291">OPEN</text>
+    <text x="678" y="143">Backend</text>
+  </g>
+</svg></div><div class="c" style="width:416px"><b>A. IBM Plex Sans</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 800 420" role="img" aria-labelledby="cbc-title-4 cbc-desc-4" font-family="'IBM Plex Sans'">
+  <title id="cbc-title-4">An open circuit breaker between a Mule app and a degraded backend</title>
+  <desc id="cbc-desc-4">Illustration. On the left, a Mule app pushes a pile of retried requests down a pipe. In the middle, an electrical circuit breaker sits open, so nothing reaches the backend and the requests bounce back to the app as fast failures. On the right, a backend server stack with warning lights recovers with no traffic.</desc>
+  <defs>
+    <clipPath id="cbc-frame-4">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F7C6A1"/>
+  <g clip-path="url(#cbc-frame-4)">
+    <g fill="none" stroke="#E3AB84" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M470,214 H594" fill="none" stroke="#5C5852" stroke-width="40" stroke-linecap="round"/>
+    <path d="M470,214 H594" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 12"/>
+    <rect x="200" y="192" width="160" height="44" rx="22" fill="#FFFFFF"/>
+    <path d="M230,214 H330" fill="none" stroke="#D7D1C5" stroke-width="3"/>
+    <rect x="230" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="250" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="270" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="290" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="40" y="146" width="190" height="136" rx="22" fill="#F6F3EC"/>
+    <path d="M58,214 H58 M126,214 H140 M208,214 H214" stroke-linecap="round"/>
+    <path d="M132,207 L141,214 L132,221 Z" fill="#121212" stroke-width="2"/>
+    <path d="M206,207 L215,214 L206,221 Z" fill="#121212" stroke-width="2"/>
+    <rect x="64" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <rect x="146" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <path fill="none" stroke-linecap="round" d="M113.2,203.5 A21,21 0 1 1 80.2,199.2"/>
+    <path d="M86.5,192.8 L85.1,204.1 L75.2,194.2 Z" fill="#121212" stroke-width="2"/>
+    <rect x="87" y="206" width="16" height="16" fill="#FFFFFF" stroke-width="3"/>
+    <path fill="none" stroke-linecap="round" d="M150,214 H160 M174,200 L188,214 L174,228 L160,214 Z M188,214 L204,200 M188,214 L204,228"/>
+    <path d="M338,262 C300,316 262,316 226,290" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M229.43,303.57 L226,290 L239.96,288.98" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="596" y="148" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="163" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="168" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="596" y="198" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="213" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="218" r="6" fill="#E04848" stroke-width="3"/>
+    <rect x="596" y="248" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="263" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="268" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <g>
+      <rect x="336" y="150" width="128" height="134" rx="14" fill="#FF8A3D"/>
+      <circle cx="364" cy="226" r="12" fill="#FFFFFF"/>
+      <circle cx="436" cy="226" r="12" fill="#FFFFFF"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke-width="18" stroke-linecap="round"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="364" cy="226" r="7" fill="#121212"/>
+    </g>
+    <rect x="76" y="114" width="118" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="360" y="266" width="80" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="622" y="118" width="112" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="135" y="139">Mule app</text>
+    <text x="400" y="291">OPEN</text>
+    <text x="678" y="143">Backend</text>
+  </g>
+</svg></div><div class="c" style="width:416px"><b>B. IBM Plex Sans Condensed</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 800 420" role="img" aria-labelledby="cbc-title-5 cbc-desc-5" font-family="'IBM Plex Sans Condensed'">
+  <title id="cbc-title-5">An open circuit breaker between a Mule app and a degraded backend</title>
+  <desc id="cbc-desc-5">Illustration. On the left, a Mule app pushes a pile of retried requests down a pipe. In the middle, an electrical circuit breaker sits open, so nothing reaches the backend and the requests bounce back to the app as fast failures. On the right, a backend server stack with warning lights recovers with no traffic.</desc>
+  <defs>
+    <clipPath id="cbc-frame-5">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#F7C6A1"/>
+  <g clip-path="url(#cbc-frame-5)">
+    <g fill="none" stroke="#E3AB84" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M470,214 H594" fill="none" stroke="#5C5852" stroke-width="40" stroke-linecap="round"/>
+    <path d="M470,214 H594" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 12"/>
+    <rect x="200" y="192" width="160" height="44" rx="22" fill="#FFFFFF"/>
+    <path d="M230,214 H330" fill="none" stroke="#D7D1C5" stroke-width="3"/>
+    <rect x="230" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="250" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="270" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="290" y="204" width="20" height="20" rx="4" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="40" y="146" width="190" height="136" rx="22" fill="#F6F3EC"/>
+    <path d="M58,214 H58 M126,214 H140 M208,214 H214" stroke-linecap="round"/>
+    <path d="M132,207 L141,214 L132,221 Z" fill="#121212" stroke-width="2"/>
+    <path d="M206,207 L215,214 L206,221 Z" fill="#121212" stroke-width="2"/>
+    <rect x="64" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <rect x="146" y="160" width="62" height="108" rx="14" fill="#FFFFFF"/>
+    <path fill="none" stroke-linecap="round" d="M113.2,203.5 A21,21 0 1 1 80.2,199.2"/>
+    <path d="M86.5,192.8 L85.1,204.1 L75.2,194.2 Z" fill="#121212" stroke-width="2"/>
+    <rect x="87" y="206" width="16" height="16" fill="#FFFFFF" stroke-width="3"/>
+    <path fill="none" stroke-linecap="round" d="M150,214 H160 M174,200 L188,214 L174,228 L160,214 Z M188,214 L204,200 M188,214 L204,228"/>
+    <path d="M338,262 C300,316 262,316 226,290" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M229.43,303.57 L226,290 L239.96,288.98" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="596" y="148" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="163" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="168" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <rect x="596" y="198" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="213" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="218" r="6" fill="#E04848" stroke-width="3"/>
+    <rect x="596" y="248" width="164" height="40" rx="8" fill="#FFFFFF"/>
+    <rect x="612" y="263" width="82" height="10" rx="5" fill="#D7D1C5" stroke="none"/>
+    <circle cx="736" cy="268" r="6" fill="#FFFFFF" stroke-width="3"/>
+    <g>
+      <rect x="336" y="150" width="128" height="134" rx="14" fill="#FF8A3D"/>
+      <circle cx="364" cy="226" r="12" fill="#FFFFFF"/>
+      <circle cx="436" cy="226" r="12" fill="#FFFFFF"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke-width="18" stroke-linecap="round"/>
+      <line x1="364" y1="226" x2="424" y2="172" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="364" cy="226" r="7" fill="#121212"/>
+    </g>
+    <rect x="76" y="114" width="118" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="360" y="266" width="80" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="622" y="118" width="112" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="135" y="139">Mule app</text>
+    <text x="400" y="291">OPEN</text>
+    <text x="678" y="143">Backend</text>
+  </g>
+</svg></div></div><div style="height:22px"></div><div class="row"><div class="c" style="width:416px"><b>Hoje: Source</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 800 420" role="img" aria-labelledby="psol-title-6 psol-desc-6" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="psol-title-6">The SOLID path: an introduction and five principles, one stop each</title>
+  <desc id="psol-desc-6">Illustration. A winding road leaves a class box at the lower left. Six milestone markers stand along it: 1 for the introduction, then S, O, L, I and D; the O is yellow because it fits Mule only in part.</desc>
+  <defs>
+    <clipPath id="psol-frame-6">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#EED7A8"/>
+  <g clip-path="url(#psol-frame-6)">
+    <g fill="none" stroke="#D8BF8C" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M180,300 C250,300 260,250 325,250 C390,250 400,300 475,290 C550,280 560,200 640,190" fill="none" stroke="#5C5852" stroke-width="40" stroke-linecap="round"/>
+    <path d="M180,300 C250,300 260,250 325,250 C390,250 400,300 475,290 C550,280 560,200 640,190" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 12"/>
+    <rect x="96" y="244" width="84" height="72" rx="14" fill="#1D1C1A"/>
+    <g stroke="none">
+      <rect x="116" y="266" width="40" height="10" rx="5" fill="#ADA79D"/>
+      <rect x="116" y="286" width="28" height="10" rx="5" fill="#F1EEE8"/>
+    </g>
+    <line x1="224" y1="292" x2="224" y2="248"/>
+    <circle cx="224" cy="227.78" r="26" fill="#FFFFFF" stroke-width="4.33"/>
+    <line x1="306" y1="252" x2="306" y2="208"/>
+    <circle cx="306" cy="187.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="388" y1="269" x2="388" y2="225"/>
+    <circle cx="388" cy="204.78" r="26" fill="#FFD25A" stroke-width="4.33"/>
+    <line x1="470" y1="291" x2="470" y2="247"/>
+    <circle cx="470" cy="226.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="552" y1="244" x2="552" y2="200"/>
+    <circle cx="552" cy="179.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="622" y1="194" x2="622" y2="150"/>
+    <circle cx="622" cy="129.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <rect x="606" y="214" width="100" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="224" y="237.89" font-size="26" font-weight="900">1</text>
+    <text x="306" y="197.89" font-size="26" font-weight="900">S</text>
+    <text x="388" y="214.89" font-size="26" font-weight="900">O</text>
+    <text x="470" y="236.89" font-size="26" font-weight="900">L</text>
+    <text x="552" y="189.89" font-size="26" font-weight="900">I</text>
+    <text x="622" y="139.89" font-size="26" font-weight="900">D</text>
+    <text x="656" y="239">Mule 4</text>
+  </g>
+</svg></div><div class="c" style="width:416px"><b>A. IBM Plex Sans</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 800 420" role="img" aria-labelledby="psol-title-7 psol-desc-7" font-family="'IBM Plex Sans'">
+  <title id="psol-title-7">The SOLID path: an introduction and five principles, one stop each</title>
+  <desc id="psol-desc-7">Illustration. A winding road leaves a class box at the lower left. Six milestone markers stand along it: 1 for the introduction, then S, O, L, I and D; the O is yellow because it fits Mule only in part.</desc>
+  <defs>
+    <clipPath id="psol-frame-7">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#EED7A8"/>
+  <g clip-path="url(#psol-frame-7)">
+    <g fill="none" stroke="#D8BF8C" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M180,300 C250,300 260,250 325,250 C390,250 400,300 475,290 C550,280 560,200 640,190" fill="none" stroke="#5C5852" stroke-width="40" stroke-linecap="round"/>
+    <path d="M180,300 C250,300 260,250 325,250 C390,250 400,300 475,290 C550,280 560,200 640,190" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 12"/>
+    <rect x="96" y="244" width="84" height="72" rx="14" fill="#1D1C1A"/>
+    <g stroke="none">
+      <rect x="116" y="266" width="40" height="10" rx="5" fill="#ADA79D"/>
+      <rect x="116" y="286" width="28" height="10" rx="5" fill="#F1EEE8"/>
+    </g>
+    <line x1="224" y1="292" x2="224" y2="248"/>
+    <circle cx="224" cy="227.78" r="26" fill="#FFFFFF" stroke-width="4.33"/>
+    <line x1="306" y1="252" x2="306" y2="208"/>
+    <circle cx="306" cy="187.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="388" y1="269" x2="388" y2="225"/>
+    <circle cx="388" cy="204.78" r="26" fill="#FFD25A" stroke-width="4.33"/>
+    <line x1="470" y1="291" x2="470" y2="247"/>
+    <circle cx="470" cy="226.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="552" y1="244" x2="552" y2="200"/>
+    <circle cx="552" cy="179.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="622" y1="194" x2="622" y2="150"/>
+    <circle cx="622" cy="129.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <rect x="606" y="214" width="100" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="224" y="237.89" font-size="26" font-weight="900">1</text>
+    <text x="306" y="197.89" font-size="26" font-weight="900">S</text>
+    <text x="388" y="214.89" font-size="26" font-weight="900">O</text>
+    <text x="470" y="236.89" font-size="26" font-weight="900">L</text>
+    <text x="552" y="189.89" font-size="26" font-weight="900">I</text>
+    <text x="622" y="139.89" font-size="26" font-weight="900">D</text>
+    <text x="656" y="239">Mule 4</text>
+  </g>
+</svg></div><div class="c" style="width:416px"><b>B. IBM Plex Sans Condensed</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 800 420" role="img" aria-labelledby="psol-title-8 psol-desc-8" font-family="'IBM Plex Sans Condensed'">
+  <title id="psol-title-8">The SOLID path: an introduction and five principles, one stop each</title>
+  <desc id="psol-desc-8">Illustration. A winding road leaves a class box at the lower left. Six milestone markers stand along it: 1 for the introduction, then S, O, L, I and D; the O is yellow because it fits Mule only in part.</desc>
+  <defs>
+    <clipPath id="psol-frame-8">
+      <rect width="800" height="420"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="420" fill="#EED7A8"/>
+  <g clip-path="url(#psol-frame-8)">
+    <g fill="none" stroke="#D8BF8C" stroke-width="2">
+      <circle cx="400" cy="215" r="90"/>
+      <circle cx="400" cy="215" r="118"/>
+      <circle cx="400" cy="215" r="146"/>
+      <circle cx="400" cy="215" r="174"/>
+      <circle cx="400" cy="215" r="202"/>
+      <circle cx="400" cy="215" r="230"/>
+      <circle cx="400" cy="215" r="258"/>
+      <circle cx="400" cy="215" r="286"/>
+      <circle cx="400" cy="215" r="314"/>
+      <circle cx="400" cy="215" r="342"/>
+      <circle cx="400" cy="215" r="370"/>
+      <circle cx="400" cy="215" r="398"/>
+      <circle cx="400" cy="215" r="426"/>
+      <circle cx="400" cy="215" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <path d="M180,300 C250,300 260,250 325,250 C390,250 400,300 475,290 C550,280 560,200 640,190" fill="none" stroke="#5C5852" stroke-width="40" stroke-linecap="round"/>
+    <path d="M180,300 C250,300 260,250 325,250 C390,250 400,300 475,290 C550,280 560,200 640,190" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="14 12"/>
+    <rect x="96" y="244" width="84" height="72" rx="14" fill="#1D1C1A"/>
+    <g stroke="none">
+      <rect x="116" y="266" width="40" height="10" rx="5" fill="#ADA79D"/>
+      <rect x="116" y="286" width="28" height="10" rx="5" fill="#F1EEE8"/>
+    </g>
+    <line x1="224" y1="292" x2="224" y2="248"/>
+    <circle cx="224" cy="227.78" r="26" fill="#FFFFFF" stroke-width="4.33"/>
+    <line x1="306" y1="252" x2="306" y2="208"/>
+    <circle cx="306" cy="187.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="388" y1="269" x2="388" y2="225"/>
+    <circle cx="388" cy="204.78" r="26" fill="#FFD25A" stroke-width="4.33"/>
+    <line x1="470" y1="291" x2="470" y2="247"/>
+    <circle cx="470" cy="226.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="552" y1="244" x2="552" y2="200"/>
+    <circle cx="552" cy="179.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <line x1="622" y1="194" x2="622" y2="150"/>
+    <circle cx="622" cy="129.78" r="26" fill="#3DDC84" stroke-width="4.33"/>
+    <rect x="606" y="214" width="100" height="36" rx="18" fill="#FFFFFF"/>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(718.5 396) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(752 362.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <text x="224" y="237.89" font-size="26" font-weight="900">1</text>
+    <text x="306" y="197.89" font-size="26" font-weight="900">S</text>
+    <text x="388" y="214.89" font-size="26" font-weight="900">O</text>
+    <text x="470" y="236.89" font-size="26" font-weight="900">L</text>
+    <text x="552" y="189.89" font-size="26" font-weight="900">I</text>
+    <text x="622" y="139.89" font-size="26" font-weight="900">D</text>
+    <text x="656" y="239">Mule 4</text>
+  </g>
+</svg></div></div></section>
+<section><h2>3. Diagrama com código</h2><div class="row"><div class="c" style="width:416px"><b>Hoje: Source</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 560 518" role="img" aria-labelledby="circuit-breaker-sequence-pt-title-9 circuit-breaker-sequence-pt-desc-9" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="circuit-breaker-sequence-pt-title-9">Checkout chamando o serviço de pagamento pelo circuit breaker</title>
+  <desc id="circuit-breaker-sequence-pt-desc-9">Diagrama de sequência com três participantes: Checkout, circuit-breaker:execute e Serviço de pagamento. Circuito CLOSED, tráfego normal: o checkout pede para autorizar o cartão, o breaker envia o HTTP request, o serviço de pagamento responde 200 OK e o checkout recebe 200 OK. Backend degrada, falhas se acumulam na janela: a mesma chamada termina em HTTP:TIMEOUT e o checkout recebe um erro que conta como falha. Circuito OPEN, backend não é mais chamado: o checkout pede para autorizar o cartão e o breaker responde CIRCUIT-BREAKER:OPEN na hora, sem chamar o serviço de pagamento.</desc>
+  <defs>
+    <clipPath id="circuit-breaker-sequence-pt-frame-9">
+      <rect width="560" height="518" rx="9.8"/>
+    </clipPath>
+  </defs>
+  <rect width="560" height="518" rx="9.8" fill="#F6F3EC"/>
+  <g clip-path="url(#circuit-breaker-sequence-pt-frame-9)">
+    <g fill="none" stroke="#EDE8DE" stroke-width="1.4">
+      <circle cx="280" cy="259" r="49"/>
+      <circle cx="280" cy="259" r="68.6"/>
+      <circle cx="280" cy="259" r="88.2"/>
+      <circle cx="280" cy="259" r="107.8"/>
+      <circle cx="280" cy="259" r="127.4"/>
+      <circle cx="280" cy="259" r="147"/>
+      <circle cx="280" cy="259" r="166.6"/>
+      <circle cx="280" cy="259" r="186.2"/>
+      <circle cx="280" cy="259" r="205.8"/>
+      <circle cx="280" cy="259" r="225.4"/>
+      <circle cx="280" cy="259" r="245"/>
+      <circle cx="280" cy="259" r="264.6"/>
+      <circle cx="280" cy="259" r="284.2"/>
+      <circle cx="280" cy="259" r="303.8"/>
+      <circle cx="280" cy="259" r="323.4"/>
+      <circle cx="280" cy="259" r="343"/>
+      <circle cx="280" cy="259" r="362.6"/>
+      <circle cx="280" cy="259" r="382.2"/>
+    </g>
+  </g>
+  <g clip-path="url(#circuit-breaker-sequence-pt-frame-9)">
+    <g stroke="#121212" stroke-width="3" stroke-linejoin="round">
+      <line x1="98" y1="62" x2="98" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="280" y1="62" x2="280" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="462" y1="62" x2="462" y2="385" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="462" y1="385" x2="462" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="1 6" stroke-linecap="round"/>
+      <rect x="31.5" y="77" width="492" height="25" rx="12.5" fill="#3DDC84" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="31.5" y="238" width="492" height="25" rx="12.5" fill="#FFD25A" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="31.5" y="399" width="492" height="25" rx="12.5" fill="#FF8A3D" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M102,133.7 L265.5,133.7" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,133.7 265.5,137.9 265.5,129.5" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M284,163.1 L447.5,163.1" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="458,163.1 447.5,167.3 447.5,158.9" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M458,192.5 L294.5,192.5" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="284,192.5 294.5,188.3 294.5,196.7" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,221.9 L112.5,221.9" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,221.9 112.5,217.7 112.5,226.1" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M102,294.7 L265.5,294.7" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,294.7 265.5,298.9 265.5,290.5" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M284,324.1 L447.5,324.1" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="458,324.1 447.5,328.3 447.5,319.9" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M458,353.5 L294.5,353.5" fill="none" stroke="#E04848" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="284,353.5 294.5,349.3 294.5,357.7" fill="#E04848" stroke="#E04848" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,382.9 L112.5,382.9" fill="none" stroke="#E04848" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,382.9 112.5,378.7 112.5,387.1" fill="#E04848" stroke="#E04848" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M102,451.5 L265.5,451.5" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,451.5 265.5,455.7 265.5,447.3" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,483 L112.5,483" fill="none" stroke="#E0661F" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,483 112.5,478.8 112.5,487.2" fill="#E0661F" stroke="#E0661F" stroke-width="1" stroke-linejoin="round"/>
+      <rect x="14" y="17.5" width="168" height="44" rx="10" fill="#8FB2FF" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="196" y="17.5" width="168" height="44" rx="10" fill="#FFFFFF" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="378" y="17.5" width="168" height="44" rx="10" fill="#FF6B6B" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#121212" text-anchor="middle">
+      <text x="277.5" y="93.13" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Circuito CLOSED — tráfego normal</text>
+      <text x="277.5" y="254.13" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Backend degrada — falhas se acumulam na janela</text>
+      <text x="277.5" y="415.13" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Circuito OPEN — backend não é mais chamado</text>
+      <text x="98" y="44.1" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="13.3" font-weight="700" text-anchor="middle">Checkout</text>
+      <text x="280" y="43.13" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">circuit-breaker:execute</tspan></text>
+      <text x="462" y="44.1" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="13.3" font-weight="700" text-anchor="middle">Serviço de pagamento</text>
+      <text x="189" y="124.7" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="371" y="154.1" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">HTTP request</tspan></text>
+      <text x="371" y="183.5" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">200 OK</tspan></text>
+      <text x="189" y="212.9" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">200 OK</tspan></text>
+      <text x="189" y="285.7" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="371" y="315.1" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">HTTP request</tspan></text>
+      <text x="371" y="344.5" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">HTTP:TIMEOUT</tspan></text>
+      <text x="189" y="373.9" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">erro (conta como falha)</text>
+      <text x="189" y="442.5" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="189" y="474" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">CIRCUIT-BREAKER:OPEN</tspan></text>
+      <text x="189" y="500" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#121212" font-size="9.8" font-weight="700" text-anchor="middle">(imediato)</text>
+    </g>
+  </g>
+</svg></div><div class="c" style="width:416px"><b>A. IBM Plex Sans</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 560 518" role="img" aria-labelledby="circuit-breaker-sequence-pt-title-10 circuit-breaker-sequence-pt-desc-10" font-family="'IBM Plex Sans'">
+  <title id="circuit-breaker-sequence-pt-title-10">Checkout chamando o serviço de pagamento pelo circuit breaker</title>
+  <desc id="circuit-breaker-sequence-pt-desc-10">Diagrama de sequência com três participantes: Checkout, circuit-breaker:execute e Serviço de pagamento. Circuito CLOSED, tráfego normal: o checkout pede para autorizar o cartão, o breaker envia o HTTP request, o serviço de pagamento responde 200 OK e o checkout recebe 200 OK. Backend degrada, falhas se acumulam na janela: a mesma chamada termina em HTTP:TIMEOUT e o checkout recebe um erro que conta como falha. Circuito OPEN, backend não é mais chamado: o checkout pede para autorizar o cartão e o breaker responde CIRCUIT-BREAKER:OPEN na hora, sem chamar o serviço de pagamento.</desc>
+  <defs>
+    <clipPath id="circuit-breaker-sequence-pt-frame-10">
+      <rect width="560" height="518" rx="9.8"/>
+    </clipPath>
+  </defs>
+  <rect width="560" height="518" rx="9.8" fill="#F6F3EC"/>
+  <g clip-path="url(#circuit-breaker-sequence-pt-frame-10)">
+    <g fill="none" stroke="#EDE8DE" stroke-width="1.4">
+      <circle cx="280" cy="259" r="49"/>
+      <circle cx="280" cy="259" r="68.6"/>
+      <circle cx="280" cy="259" r="88.2"/>
+      <circle cx="280" cy="259" r="107.8"/>
+      <circle cx="280" cy="259" r="127.4"/>
+      <circle cx="280" cy="259" r="147"/>
+      <circle cx="280" cy="259" r="166.6"/>
+      <circle cx="280" cy="259" r="186.2"/>
+      <circle cx="280" cy="259" r="205.8"/>
+      <circle cx="280" cy="259" r="225.4"/>
+      <circle cx="280" cy="259" r="245"/>
+      <circle cx="280" cy="259" r="264.6"/>
+      <circle cx="280" cy="259" r="284.2"/>
+      <circle cx="280" cy="259" r="303.8"/>
+      <circle cx="280" cy="259" r="323.4"/>
+      <circle cx="280" cy="259" r="343"/>
+      <circle cx="280" cy="259" r="362.6"/>
+      <circle cx="280" cy="259" r="382.2"/>
+    </g>
+  </g>
+  <g clip-path="url(#circuit-breaker-sequence-pt-frame-10)">
+    <g stroke="#121212" stroke-width="3" stroke-linejoin="round">
+      <line x1="98" y1="62" x2="98" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="280" y1="62" x2="280" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="462" y1="62" x2="462" y2="385" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="462" y1="385" x2="462" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="1 6" stroke-linecap="round"/>
+      <rect x="31.5" y="77" width="492" height="25" rx="12.5" fill="#3DDC84" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="31.5" y="238" width="492" height="25" rx="12.5" fill="#FFD25A" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="31.5" y="399" width="492" height="25" rx="12.5" fill="#FF8A3D" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M102,133.7 L265.5,133.7" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,133.7 265.5,137.9 265.5,129.5" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M284,163.1 L447.5,163.1" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="458,163.1 447.5,167.3 447.5,158.9" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M458,192.5 L294.5,192.5" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="284,192.5 294.5,188.3 294.5,196.7" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,221.9 L112.5,221.9" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,221.9 112.5,217.7 112.5,226.1" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M102,294.7 L265.5,294.7" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,294.7 265.5,298.9 265.5,290.5" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M284,324.1 L447.5,324.1" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="458,324.1 447.5,328.3 447.5,319.9" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M458,353.5 L294.5,353.5" fill="none" stroke="#E04848" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="284,353.5 294.5,349.3 294.5,357.7" fill="#E04848" stroke="#E04848" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,382.9 L112.5,382.9" fill="none" stroke="#E04848" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,382.9 112.5,378.7 112.5,387.1" fill="#E04848" stroke="#E04848" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M102,451.5 L265.5,451.5" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,451.5 265.5,455.7 265.5,447.3" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,483 L112.5,483" fill="none" stroke="#E0661F" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,483 112.5,478.8 112.5,487.2" fill="#E0661F" stroke="#E0661F" stroke-width="1" stroke-linejoin="round"/>
+      <rect x="14" y="17.5" width="168" height="44" rx="10" fill="#8FB2FF" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="196" y="17.5" width="168" height="44" rx="10" fill="#FFFFFF" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="378" y="17.5" width="168" height="44" rx="10" fill="#FF6B6B" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#121212" text-anchor="middle">
+      <text x="277.5" y="93.13" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Circuito CLOSED — tráfego normal</text>
+      <text x="277.5" y="254.13" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Backend degrada — falhas se acumulam na janela</text>
+      <text x="277.5" y="415.13" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Circuito OPEN — backend não é mais chamado</text>
+      <text x="98" y="44.1" font-family="'IBM Plex Sans'" fill="#121212" font-size="13.3" font-weight="700" text-anchor="middle">Checkout</text>
+      <text x="280" y="43.13" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">circuit-breaker:execute</tspan></text>
+      <text x="462" y="44.1" font-family="'IBM Plex Sans'" fill="#121212" font-size="13.3" font-weight="700" text-anchor="middle">Serviço de pagamento</text>
+      <text x="189" y="124.7" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="371" y="154.1" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">HTTP request</tspan></text>
+      <text x="371" y="183.5" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">200 OK</tspan></text>
+      <text x="189" y="212.9" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">200 OK</tspan></text>
+      <text x="189" y="285.7" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="371" y="315.1" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">HTTP request</tspan></text>
+      <text x="371" y="344.5" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">HTTP:TIMEOUT</tspan></text>
+      <text x="189" y="373.9" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">erro (conta como falha)</text>
+      <text x="189" y="442.5" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="189" y="474" font-family="'IBM Plex Sans'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">CIRCUIT-BREAKER:OPEN</tspan></text>
+      <text x="189" y="500" font-family="'IBM Plex Sans'" fill="#121212" font-size="9.8" font-weight="700" text-anchor="middle">(imediato)</text>
+    </g>
+  </g>
+</svg></div><div class="c" style="width:416px"><b>B. IBM Plex Sans Condensed</b><svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="0 0 560 518" role="img" aria-labelledby="circuit-breaker-sequence-pt-title-11 circuit-breaker-sequence-pt-desc-11" font-family="'IBM Plex Sans Condensed'">
+  <title id="circuit-breaker-sequence-pt-title-11">Checkout chamando o serviço de pagamento pelo circuit breaker</title>
+  <desc id="circuit-breaker-sequence-pt-desc-11">Diagrama de sequência com três participantes: Checkout, circuit-breaker:execute e Serviço de pagamento. Circuito CLOSED, tráfego normal: o checkout pede para autorizar o cartão, o breaker envia o HTTP request, o serviço de pagamento responde 200 OK e o checkout recebe 200 OK. Backend degrada, falhas se acumulam na janela: a mesma chamada termina em HTTP:TIMEOUT e o checkout recebe um erro que conta como falha. Circuito OPEN, backend não é mais chamado: o checkout pede para autorizar o cartão e o breaker responde CIRCUIT-BREAKER:OPEN na hora, sem chamar o serviço de pagamento.</desc>
+  <defs>
+    <clipPath id="circuit-breaker-sequence-pt-frame-11">
+      <rect width="560" height="518" rx="9.8"/>
+    </clipPath>
+  </defs>
+  <rect width="560" height="518" rx="9.8" fill="#F6F3EC"/>
+  <g clip-path="url(#circuit-breaker-sequence-pt-frame-11)">
+    <g fill="none" stroke="#EDE8DE" stroke-width="1.4">
+      <circle cx="280" cy="259" r="49"/>
+      <circle cx="280" cy="259" r="68.6"/>
+      <circle cx="280" cy="259" r="88.2"/>
+      <circle cx="280" cy="259" r="107.8"/>
+      <circle cx="280" cy="259" r="127.4"/>
+      <circle cx="280" cy="259" r="147"/>
+      <circle cx="280" cy="259" r="166.6"/>
+      <circle cx="280" cy="259" r="186.2"/>
+      <circle cx="280" cy="259" r="205.8"/>
+      <circle cx="280" cy="259" r="225.4"/>
+      <circle cx="280" cy="259" r="245"/>
+      <circle cx="280" cy="259" r="264.6"/>
+      <circle cx="280" cy="259" r="284.2"/>
+      <circle cx="280" cy="259" r="303.8"/>
+      <circle cx="280" cy="259" r="323.4"/>
+      <circle cx="280" cy="259" r="343"/>
+      <circle cx="280" cy="259" r="362.6"/>
+      <circle cx="280" cy="259" r="382.2"/>
+    </g>
+  </g>
+  <g clip-path="url(#circuit-breaker-sequence-pt-frame-11)">
+    <g stroke="#121212" stroke-width="3" stroke-linejoin="round">
+      <line x1="98" y1="62" x2="98" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="280" y1="62" x2="280" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="462" y1="62" x2="462" y2="385" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="5 5" stroke-linecap="butt"/>
+      <line x1="462" y1="385" x2="462" y2="495" stroke="#5C5852" stroke-width="1.75" stroke-dasharray="1 6" stroke-linecap="round"/>
+      <rect x="31.5" y="77" width="492" height="25" rx="12.5" fill="#3DDC84" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="31.5" y="238" width="492" height="25" rx="12.5" fill="#FFD25A" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="31.5" y="399" width="492" height="25" rx="12.5" fill="#FF8A3D" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M102,133.7 L265.5,133.7" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,133.7 265.5,137.9 265.5,129.5" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M284,163.1 L447.5,163.1" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="458,163.1 447.5,167.3 447.5,158.9" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M458,192.5 L294.5,192.5" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="284,192.5 294.5,188.3 294.5,196.7" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,221.9 L112.5,221.9" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,221.9 112.5,217.7 112.5,226.1" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M102,294.7 L265.5,294.7" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,294.7 265.5,298.9 265.5,290.5" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M284,324.1 L447.5,324.1" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="458,324.1 447.5,328.3 447.5,319.9" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M458,353.5 L294.5,353.5" fill="none" stroke="#E04848" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="284,353.5 294.5,349.3 294.5,357.7" fill="#E04848" stroke="#E04848" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,382.9 L112.5,382.9" fill="none" stroke="#E04848" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,382.9 112.5,378.7 112.5,387.1" fill="#E04848" stroke="#E04848" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M102,451.5 L265.5,451.5" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="276,451.5 265.5,455.7 265.5,447.3" fill="#121212" stroke="#121212" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M276,483 L112.5,483" fill="none" stroke="#E0661F" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="5.04 6.72"/>
+      <polygon points="102,483 112.5,478.8 112.5,487.2" fill="#E0661F" stroke="#E0661F" stroke-width="1" stroke-linejoin="round"/>
+      <rect x="14" y="17.5" width="168" height="44" rx="10" fill="#8FB2FF" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="196" y="17.5" width="168" height="44" rx="10" fill="#FFFFFF" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="378" y="17.5" width="168" height="44" rx="10" fill="#FF6B6B" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#121212" text-anchor="middle">
+      <text x="277.5" y="93.13" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Circuito CLOSED — tráfego normal</text>
+      <text x="277.5" y="254.13" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Backend degrada — falhas se acumulam na janela</text>
+      <text x="277.5" y="415.13" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">Circuito OPEN — backend não é mais chamado</text>
+      <text x="98" y="44.1" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="13.3" font-weight="700" text-anchor="middle">Checkout</text>
+      <text x="280" y="43.13" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">circuit-breaker:execute</tspan></text>
+      <text x="462" y="44.1" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="13.3" font-weight="700" text-anchor="middle">Serviço de pagamento</text>
+      <text x="189" y="124.7" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="371" y="154.1" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">HTTP request</tspan></text>
+      <text x="371" y="183.5" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">200 OK</tspan></text>
+      <text x="189" y="212.9" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">200 OK</tspan></text>
+      <text x="189" y="285.7" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="371" y="315.1" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">HTTP request</tspan></text>
+      <text x="371" y="344.5" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">HTTP:TIMEOUT</tspan></text>
+      <text x="189" y="373.9" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">erro (conta como falha)</text>
+      <text x="189" y="442.5" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle">autorizar cartão</text>
+      <text x="189" y="474" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="10.5" font-weight="700" text-anchor="middle"><tspan font-family="'IBM Plex Mono'">CIRCUIT-BREAKER:OPEN</tspan></text>
+      <text x="189" y="500" font-family="'IBM Plex Sans Condensed'" fill="#121212" font-size="9.8" font-weight="700" text-anchor="middle">(imediato)</text>
+    </g>
+  </g>
+</svg></div></div></section>
+<section><h2>4. Diagrama de fluxo no celular, no tamanho real</h2><div class="row"><div class="c" style="width:343px"><b>Hoje: Source</b><svg xmlns="http://www.w3.org/2000/svg" width="343" viewBox="0 0 343 670" role="img" aria-labelledby="dead-letter-path-pt-standing-title-12 dead-letter-path-pt-standing-desc-12" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="dead-letter-path-pt-standing-title-12">O caminho da mensagem com a DLQ</title>
+  <desc id="dead-letter-path-pt-standing-desc-12">Fluxograma. Dentro do Anypoint MQ ficam a fila order-created-invoice (fila de nota fiscal) e a fila order-created-invoice-dlq (DLQ). A fila faz a entrega ao Consumidor de nota fiscal, um flow Mule. Com ACK, quando o flow terminou sem erro, a mensagem é removida da fila. Com NACK, ou nenhuma resposta no acknowledgementTimeout, a mensagem volta para a fila (linha tracejada). Quando esgotou as tentativas de entrega, 10 por padrão, a fila move a mensagem para a DLQ (linha tracejada). Quem cuida da DLQ analisa e reprocessa.</desc>
+  <rect width="343" height="670" rx="14" fill="#F6F3EC"/>
+  <g>
+    <rect x="44" y="4" width="255" height="282" rx="16" fill="#EDE8DE"/>
+    <g>
+      <path d="M56 85L44 85Q34 85 34 95L34 337Q34 347 44 347L47 347" fill="none" stroke="#121212" stroke-width="3"/>
+      <path d="M55 347L45 341L45 353Z" fill="#121212"/>
+    </g>
+    <g>
+      <path d="M287 357L299 357Q309 357 309 347L309 95Q309 85 299 85L296 85" fill="none" stroke="#5C5852" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M288 85L298 91L298 79Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M81 124L81 183" fill="none" stroke="#5C5852" stroke-width="2"/>
+      <path d="M81 191L75 181L87 181Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M287 231L315 231Q325 231 325 241L325 483Q325 493 315 493L296 493" fill="none" stroke="#5C5852" stroke-width="2"/>
+      <path d="M288 493L298 499L298 487Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M56 367L28 367Q18 367 18 377L18 600Q18 610 28 610L47 610" fill="none" stroke="#121212" stroke-width="3"/>
+      <path d="M55 610L45 604L45 616Z" fill="#121212"/>
+    </g>
+    <g>
+      <rect x="56" y="46" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 85)">
+        <path d="M-10 -7h20v14h-20zM-3.5 -7v14M3.5 -7v14" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="71.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">order-created-</tspan></text>
+      <text x="101" y="91.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">invoice</tspan></text>
+      <text x="101" y="109" font-size="14" font-weight="400" fill="#5C5852">fila de nota fiscal</text>
+    </g>
+    <g>
+      <rect x="56" y="192" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="1.8"/>
+      <path transform="translate(81 231)" d="M3.5 -7h6.5v14h-6.5z" fill="#FF8A3D"/>
+      <g transform="translate(81 231)">
+        <path d="M-10 -7h20v14h-20zM-3.5 -7v14M3.5 -7v14" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="217.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">order-created-</tspan></text>
+      <text x="101" y="237.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">invoice-dlq</tspan></text>
+      <text x="101" y="255" font-size="14" font-weight="400" fill="#5C5852">DLQ</text>
+      <g transform="translate(88 217) scale(0.6)">
+        <circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2"/>
+        <path d="M-3 -5v10M3 -5v10" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g>
+      <rect x="56" y="318" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 357)">
+        <path d="M-7 -7h14v14h-14zM-3 -7v-3M3 -7v-3M-3 7v3M3 7v3M-7 -3h-3M-7 3h-3M7 -3h3M7 3h3" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="343.5" font-size="16" font-weight="700" fill="#121212">Consumidor</text>
+      <text x="101" y="363.5" font-size="16" font-weight="700" fill="#121212">de nota fiscal</text>
+      <text x="101" y="381" font-size="14" font-weight="400" fill="#5C5852">flow Mule</text>
+    </g>
+    <g>
+      <rect x="56" y="464" width="231" height="58" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="1.8"/>
+      <g transform="translate(81 493)">
+        <path d="M-4 -5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-8 9c0 -9 16 -9 16 0" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="489.5" font-size="16" font-weight="700" fill="#121212">Quem cuida da DLQ</text>
+      <text x="101" y="507" font-size="14" font-weight="400" fill="#5C5852">analisa e reprocessa</text>
+    </g>
+    <g>
+      <rect x="56" y="572" width="231" height="76" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 610)">
+        <path d="M-9 0l6 6l12 -13" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="605.5" font-size="16" font-weight="700" fill="#121212">Mensagem</text>
+      <text x="101" y="625.5" font-size="16" font-weight="700" fill="#121212">removida da fila</text>
+      <g transform="translate(281 576)">
+        <circle r="13" fill="#3DDC84" stroke="#121212" stroke-width="2"/>
+        <path d="M-5 0l4 4l7 -8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <text x="56" y="31" font-size="15" font-weight="700" fill="#5C5852">Anypoint MQ</text>
+    <text x="56" y="306" font-size="14" font-weight="700" fill="#121212">entrega</text>
+    <text x="287" y="416" font-size="14" font-weight="700" fill="#121212" text-anchor="end">NACK</text>
+    <text x="287" y="434" font-size="14" font-weight="400" fill="#5C5852" text-anchor="end">ou nenhuma resposta no</text>
+    <text x="287" y="452" font-size="14" font-weight="400" fill="#5C5852" text-anchor="end"><tspan font-family="'Source Code Pro', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">acknowledgementTimeout</tspan></text>
+    <text x="101" y="144" font-size="14" font-weight="700" fill="#121212">esgotou as tentativas</text>
+    <text x="101" y="162" font-size="14" font-weight="700" fill="#121212">de entrega</text>
+    <text x="101" y="180" font-size="14" font-weight="400" fill="#5C5852">10 por padrão</text>
+    <text x="56" y="542" font-size="14" font-weight="700" fill="#121212">ACK</text>
+    <text x="56" y="560" font-size="14" font-weight="400" fill="#5C5852">flow terminou sem erro</text>
+  </g>
+</svg></div><div class="c" style="width:343px"><b>A. IBM Plex Sans</b><svg xmlns="http://www.w3.org/2000/svg" width="343" viewBox="0 0 343 670" role="img" aria-labelledby="dead-letter-path-pt-standing-title-13 dead-letter-path-pt-standing-desc-13" font-family="'IBM Plex Sans'">
+  <title id="dead-letter-path-pt-standing-title-13">O caminho da mensagem com a DLQ</title>
+  <desc id="dead-letter-path-pt-standing-desc-13">Fluxograma. Dentro do Anypoint MQ ficam a fila order-created-invoice (fila de nota fiscal) e a fila order-created-invoice-dlq (DLQ). A fila faz a entrega ao Consumidor de nota fiscal, um flow Mule. Com ACK, quando o flow terminou sem erro, a mensagem é removida da fila. Com NACK, ou nenhuma resposta no acknowledgementTimeout, a mensagem volta para a fila (linha tracejada). Quando esgotou as tentativas de entrega, 10 por padrão, a fila move a mensagem para a DLQ (linha tracejada). Quem cuida da DLQ analisa e reprocessa.</desc>
+  <rect width="343" height="670" rx="14" fill="#F6F3EC"/>
+  <g>
+    <rect x="44" y="4" width="255" height="282" rx="16" fill="#EDE8DE"/>
+    <g>
+      <path d="M56 85L44 85Q34 85 34 95L34 337Q34 347 44 347L47 347" fill="none" stroke="#121212" stroke-width="3"/>
+      <path d="M55 347L45 341L45 353Z" fill="#121212"/>
+    </g>
+    <g>
+      <path d="M287 357L299 357Q309 357 309 347L309 95Q309 85 299 85L296 85" fill="none" stroke="#5C5852" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M288 85L298 91L298 79Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M81 124L81 183" fill="none" stroke="#5C5852" stroke-width="2"/>
+      <path d="M81 191L75 181L87 181Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M287 231L315 231Q325 231 325 241L325 483Q325 493 315 493L296 493" fill="none" stroke="#5C5852" stroke-width="2"/>
+      <path d="M288 493L298 499L298 487Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M56 367L28 367Q18 367 18 377L18 600Q18 610 28 610L47 610" fill="none" stroke="#121212" stroke-width="3"/>
+      <path d="M55 610L45 604L45 616Z" fill="#121212"/>
+    </g>
+    <g>
+      <rect x="56" y="46" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 85)">
+        <path d="M-10 -7h20v14h-20zM-3.5 -7v14M3.5 -7v14" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="71.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">order-created-</tspan></text>
+      <text x="101" y="91.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">invoice</tspan></text>
+      <text x="101" y="109" font-size="14" font-weight="400" fill="#5C5852">fila de nota fiscal</text>
+    </g>
+    <g>
+      <rect x="56" y="192" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="1.8"/>
+      <path transform="translate(81 231)" d="M3.5 -7h6.5v14h-6.5z" fill="#FF8A3D"/>
+      <g transform="translate(81 231)">
+        <path d="M-10 -7h20v14h-20zM-3.5 -7v14M3.5 -7v14" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="217.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">order-created-</tspan></text>
+      <text x="101" y="237.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">invoice-dlq</tspan></text>
+      <text x="101" y="255" font-size="14" font-weight="400" fill="#5C5852">DLQ</text>
+      <g transform="translate(88 217) scale(0.6)">
+        <circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2"/>
+        <path d="M-3 -5v10M3 -5v10" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g>
+      <rect x="56" y="318" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 357)">
+        <path d="M-7 -7h14v14h-14zM-3 -7v-3M3 -7v-3M-3 7v3M3 7v3M-7 -3h-3M-7 3h-3M7 -3h3M7 3h3" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="343.5" font-size="16" font-weight="700" fill="#121212">Consumidor</text>
+      <text x="101" y="363.5" font-size="16" font-weight="700" fill="#121212">de nota fiscal</text>
+      <text x="101" y="381" font-size="14" font-weight="400" fill="#5C5852">flow Mule</text>
+    </g>
+    <g>
+      <rect x="56" y="464" width="231" height="58" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="1.8"/>
+      <g transform="translate(81 493)">
+        <path d="M-4 -5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-8 9c0 -9 16 -9 16 0" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="489.5" font-size="16" font-weight="700" fill="#121212">Quem cuida da DLQ</text>
+      <text x="101" y="507" font-size="14" font-weight="400" fill="#5C5852">analisa e reprocessa</text>
+    </g>
+    <g>
+      <rect x="56" y="572" width="231" height="76" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 610)">
+        <path d="M-9 0l6 6l12 -13" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="605.5" font-size="16" font-weight="700" fill="#121212">Mensagem</text>
+      <text x="101" y="625.5" font-size="16" font-weight="700" fill="#121212">removida da fila</text>
+      <g transform="translate(281 576)">
+        <circle r="13" fill="#3DDC84" stroke="#121212" stroke-width="2"/>
+        <path d="M-5 0l4 4l7 -8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <text x="56" y="31" font-size="15" font-weight="700" fill="#5C5852">Anypoint MQ</text>
+    <text x="56" y="306" font-size="14" font-weight="700" fill="#121212">entrega</text>
+    <text x="287" y="416" font-size="14" font-weight="700" fill="#121212" text-anchor="end">NACK</text>
+    <text x="287" y="434" font-size="14" font-weight="400" fill="#5C5852" text-anchor="end">ou nenhuma resposta no</text>
+    <text x="287" y="452" font-size="14" font-weight="400" fill="#5C5852" text-anchor="end"><tspan font-family="'IBM Plex Mono'">acknowledgementTimeout</tspan></text>
+    <text x="101" y="144" font-size="14" font-weight="700" fill="#121212">esgotou as tentativas</text>
+    <text x="101" y="162" font-size="14" font-weight="700" fill="#121212">de entrega</text>
+    <text x="101" y="180" font-size="14" font-weight="400" fill="#5C5852">10 por padrão</text>
+    <text x="56" y="542" font-size="14" font-weight="700" fill="#121212">ACK</text>
+    <text x="56" y="560" font-size="14" font-weight="400" fill="#5C5852">flow terminou sem erro</text>
+  </g>
+</svg></div><div class="c" style="width:343px"><b>B. IBM Plex Sans Condensed</b><svg xmlns="http://www.w3.org/2000/svg" width="343" viewBox="0 0 343 670" role="img" aria-labelledby="dead-letter-path-pt-standing-title-14 dead-letter-path-pt-standing-desc-14" font-family="'IBM Plex Sans Condensed'">
+  <title id="dead-letter-path-pt-standing-title-14">O caminho da mensagem com a DLQ</title>
+  <desc id="dead-letter-path-pt-standing-desc-14">Fluxograma. Dentro do Anypoint MQ ficam a fila order-created-invoice (fila de nota fiscal) e a fila order-created-invoice-dlq (DLQ). A fila faz a entrega ao Consumidor de nota fiscal, um flow Mule. Com ACK, quando o flow terminou sem erro, a mensagem é removida da fila. Com NACK, ou nenhuma resposta no acknowledgementTimeout, a mensagem volta para a fila (linha tracejada). Quando esgotou as tentativas de entrega, 10 por padrão, a fila move a mensagem para a DLQ (linha tracejada). Quem cuida da DLQ analisa e reprocessa.</desc>
+  <rect width="343" height="670" rx="14" fill="#F6F3EC"/>
+  <g>
+    <rect x="44" y="4" width="255" height="282" rx="16" fill="#EDE8DE"/>
+    <g>
+      <path d="M56 85L44 85Q34 85 34 95L34 337Q34 347 44 347L47 347" fill="none" stroke="#121212" stroke-width="3"/>
+      <path d="M55 347L45 341L45 353Z" fill="#121212"/>
+    </g>
+    <g>
+      <path d="M287 357L299 357Q309 357 309 347L309 95Q309 85 299 85L296 85" fill="none" stroke="#5C5852" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M288 85L298 91L298 79Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M81 124L81 183" fill="none" stroke="#5C5852" stroke-width="2"/>
+      <path d="M81 191L75 181L87 181Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M287 231L315 231Q325 231 325 241L325 483Q325 493 315 493L296 493" fill="none" stroke="#5C5852" stroke-width="2"/>
+      <path d="M288 493L298 499L298 487Z" fill="#5C5852"/>
+    </g>
+    <g>
+      <path d="M56 367L28 367Q18 367 18 377L18 600Q18 610 28 610L47 610" fill="none" stroke="#121212" stroke-width="3"/>
+      <path d="M55 610L45 604L45 616Z" fill="#121212"/>
+    </g>
+    <g>
+      <rect x="56" y="46" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 85)">
+        <path d="M-10 -7h20v14h-20zM-3.5 -7v14M3.5 -7v14" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="71.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">order-created-</tspan></text>
+      <text x="101" y="91.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">invoice</tspan></text>
+      <text x="101" y="109" font-size="14" font-weight="400" fill="#5C5852">fila de nota fiscal</text>
+    </g>
+    <g>
+      <rect x="56" y="192" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="1.8"/>
+      <path transform="translate(81 231)" d="M3.5 -7h6.5v14h-6.5z" fill="#FF8A3D"/>
+      <g transform="translate(81 231)">
+        <path d="M-10 -7h20v14h-20zM-3.5 -7v14M3.5 -7v14" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="217.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">order-created-</tspan></text>
+      <text x="101" y="237.5" font-size="16" font-weight="700" fill="#121212"><tspan font-family="'IBM Plex Mono'">invoice-dlq</tspan></text>
+      <text x="101" y="255" font-size="14" font-weight="400" fill="#5C5852">DLQ</text>
+      <g transform="translate(88 217) scale(0.6)">
+        <circle r="13" fill="#FFFFFF" stroke="#121212" stroke-width="2"/>
+        <path d="M-3 -5v10M3 -5v10" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g>
+      <rect x="56" y="318" width="231" height="78" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 357)">
+        <path d="M-7 -7h14v14h-14zM-3 -7v-3M3 -7v-3M-3 7v3M3 7v3M-7 -3h-3M-7 3h-3M7 -3h3M7 3h3" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="343.5" font-size="16" font-weight="700" fill="#121212">Consumidor</text>
+      <text x="101" y="363.5" font-size="16" font-weight="700" fill="#121212">de nota fiscal</text>
+      <text x="101" y="381" font-size="14" font-weight="400" fill="#5C5852">flow Mule</text>
+    </g>
+    <g>
+      <rect x="56" y="464" width="231" height="58" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="1.8"/>
+      <g transform="translate(81 493)">
+        <path d="M-4 -5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-8 9c0 -9 16 -9 16 0" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="489.5" font-size="16" font-weight="700" fill="#121212">Quem cuida da DLQ</text>
+      <text x="101" y="507" font-size="14" font-weight="400" fill="#5C5852">analisa e reprocessa</text>
+    </g>
+    <g>
+      <rect x="56" y="572" width="231" height="76" rx="12" fill="#FFFFFF" stroke="#121212" stroke-width="2.6"/>
+      <g transform="translate(81 610)">
+        <path d="M-9 0l6 6l12 -13" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="101" y="605.5" font-size="16" font-weight="700" fill="#121212">Mensagem</text>
+      <text x="101" y="625.5" font-size="16" font-weight="700" fill="#121212">removida da fila</text>
+      <g transform="translate(281 576)">
+        <circle r="13" fill="#3DDC84" stroke="#121212" stroke-width="2"/>
+        <path d="M-5 0l4 4l7 -8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <text x="56" y="31" font-size="15" font-weight="700" fill="#5C5852">Anypoint MQ</text>
+    <text x="56" y="306" font-size="14" font-weight="700" fill="#121212">entrega</text>
+    <text x="287" y="416" font-size="14" font-weight="700" fill="#121212" text-anchor="end">NACK</text>
+    <text x="287" y="434" font-size="14" font-weight="400" fill="#5C5852" text-anchor="end">ou nenhuma resposta no</text>
+    <text x="287" y="452" font-size="14" font-weight="400" fill="#5C5852" text-anchor="end"><tspan font-family="'IBM Plex Mono'">acknowledgementTimeout</tspan></text>
+    <text x="101" y="144" font-size="14" font-weight="700" fill="#121212">esgotou as tentativas</text>
+    <text x="101" y="162" font-size="14" font-weight="700" fill="#121212">de entrega</text>
+    <text x="101" y="180" font-size="14" font-weight="400" fill="#5C5852">10 por padrão</text>
+    <text x="56" y="542" font-size="14" font-weight="700" fill="#121212">ACK</text>
+    <text x="56" y="560" font-size="14" font-weight="400" fill="#5C5852">flow terminou sem erro</text>
+  </g>
+</svg></div></div></section>
+<section><h2>5. Imagem de compartilhamento</h2><div class="row"><div class="c" style="width:637px"><b>Hoje: Source</b><svg xmlns="http://www.w3.org/2000/svg" width="637" viewBox="0 0 1200 630" role="img" aria-labelledby="og-headline-title-15 og-headline-desc-15" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="og-headline-title-15">brunosouzas: Code that runs for the problem you have.</title>
+  <desc id="og-headline-desc-15">The slogan &quot;Code that runs for the problem you have.&quot; in three serif lines on the cream page, the brunosouzas symbol on the right, the badges of the four categories under the slogan, and the signature in the bottom-right corner.</desc>
+  <defs>
+    <clipPath id="og-headline-frame-15">
+      <rect width="1200" height="630"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#F6F3EC"/>
+  <g clip-path="url(#og-headline-frame-15)">
+    <g fill="none" stroke="#D8D6D0" stroke-width="2">
+      <circle cx="1010" cy="150" r="90"/>
+      <circle cx="1010" cy="150" r="118"/>
+      <circle cx="1010" cy="150" r="146"/>
+      <circle cx="1010" cy="150" r="174"/>
+      <circle cx="1010" cy="150" r="202"/>
+      <circle cx="1010" cy="150" r="230"/>
+      <circle cx="1010" cy="150" r="258"/>
+      <circle cx="1010" cy="150" r="286"/>
+      <circle cx="1010" cy="150" r="314"/>
+      <circle cx="1010" cy="150" r="342"/>
+      <circle cx="1010" cy="150" r="370"/>
+      <circle cx="1010" cy="150" r="398"/>
+      <circle cx="1010" cy="150" r="426"/>
+      <circle cx="1010" cy="150" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <g transform="translate(960 120) scale(2.6)">
+      <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+      <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+      <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+    </g>
+    <g data-piece="category-icon-integration" transform="translate(140 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#F7C6A1" stroke="#E3AB84" stroke-width="1"/>
+      <g data-piece="brand-icon-pointToPointChannel" transform="translate(9 9) scale(0.5)" stroke="none">
+        <path d="M6 24 H38" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="42" cy="24" r="5" fill="#F6F3EC" stroke="#121212" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g data-piece="category-icon-delivery" transform="translate(252 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#B9DEC3" stroke="#98C6A5" stroke-width="1"/>
+      <g data-piece="brand-icon-gateToProduction" transform="translate(9 9) scale(0.5)" stroke="none">
+        <path d="M4 24 H44" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="20" y="10" width="8" height="28" rx="3" fill="#E04E17"/>
+        <circle cx="10" cy="24" r="5" fill="#121212"/>
+        <circle cx="42" cy="24" r="5" fill="#F6F3EC" stroke="#121212" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g data-piece="category-icon-ai-engineering" transform="translate(364 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#C5CDF2" stroke="#A5AEDA" stroke-width="1"/>
+      <g data-piece="brand-icon-contextWindow" transform="translate(9 9) scale(0.5)" stroke="none">
+        <rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="#121212" stroke-width="3.5"/>
+        <circle cx="14" cy="24" r="3.5" fill="#121212"/>
+        <circle cx="22" cy="24" r="3.5" fill="#121212"/>
+        <circle cx="30" cy="24" r="3.5" fill="#121212"/>
+        <path d="M36 20 V28" stroke="#121212" stroke-width="3"/>
+      </g>
+    </g>
+    <g data-piece="category-icon-personal-tools" transform="translate(476 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#F4DD8E" stroke="#DDC46C" stroke-width="1"/>
+      <g transform="translate(9 9) scale(0.5)" stroke="none">
+        <path d="M12 36 L28 20 M24 12 L36 24" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="16" cy="32" r="6" fill="none" stroke="#E04E17" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(1118.5 606) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(1152 572.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <g data-piece="headline" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="96" font-weight="700" letter-spacing="-0.96" fill="#121212" text-anchor="start">
+      <text x="140" y="190">Code that runs</text>
+      <text x="140" y="295.6">for the problem</text>
+      <text x="140" y="401.2">you have.</text>
+    </g>
+  </g>
+</svg></div><div class="c" style="width:637px"><b>A. IBM Plex Sans</b><svg xmlns="http://www.w3.org/2000/svg" width="637" viewBox="0 0 1200 630" role="img" aria-labelledby="og-headline-title-16 og-headline-desc-16" font-family="'IBM Plex Sans'">
+  <title id="og-headline-title-16">brunosouzas: Code that runs for the problem you have.</title>
+  <desc id="og-headline-desc-16">The slogan &quot;Code that runs for the problem you have.&quot; in three serif lines on the cream page, the brunosouzas symbol on the right, the badges of the four categories under the slogan, and the signature in the bottom-right corner.</desc>
+  <defs>
+    <clipPath id="og-headline-frame-16">
+      <rect width="1200" height="630"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#F6F3EC"/>
+  <g clip-path="url(#og-headline-frame-16)">
+    <g fill="none" stroke="#D8D6D0" stroke-width="2">
+      <circle cx="1010" cy="150" r="90"/>
+      <circle cx="1010" cy="150" r="118"/>
+      <circle cx="1010" cy="150" r="146"/>
+      <circle cx="1010" cy="150" r="174"/>
+      <circle cx="1010" cy="150" r="202"/>
+      <circle cx="1010" cy="150" r="230"/>
+      <circle cx="1010" cy="150" r="258"/>
+      <circle cx="1010" cy="150" r="286"/>
+      <circle cx="1010" cy="150" r="314"/>
+      <circle cx="1010" cy="150" r="342"/>
+      <circle cx="1010" cy="150" r="370"/>
+      <circle cx="1010" cy="150" r="398"/>
+      <circle cx="1010" cy="150" r="426"/>
+      <circle cx="1010" cy="150" r="454"/>
+    </g>
+  </g>
+  <g stroke="#121212" stroke-width="4" stroke-linejoin="round">
+    <g transform="translate(960 120) scale(2.6)">
+      <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+      <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+      <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+    </g>
+    <g data-piece="category-icon-integration" transform="translate(140 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#F7C6A1" stroke="#E3AB84" stroke-width="1"/>
+      <g data-piece="brand-icon-pointToPointChannel" transform="translate(9 9) scale(0.5)" stroke="none">
+        <path d="M6 24 H38" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="42" cy="24" r="5" fill="#F6F3EC" stroke="#121212" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g data-piece="category-icon-delivery" transform="translate(252 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#B9DEC3" stroke="#98C6A5" stroke-width="1"/>
+      <g data-piece="brand-icon-gateToProduction" transform="translate(9 9) scale(0.5)" stroke="none">
+        <path d="M4 24 H44" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="20" y="10" width="8" height="28" rx="3" fill="#E04E17"/>
+        <circle cx="10" cy="24" r="5" fill="#121212"/>
+        <circle cx="42" cy="24" r="5" fill="#F6F3EC" stroke="#121212" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g data-piece="category-icon-ai-engineering" transform="translate(364 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#C5CDF2" stroke="#A5AEDA" stroke-width="1"/>
+      <g data-piece="brand-icon-contextWindow" transform="translate(9 9) scale(0.5)" stroke="none">
+        <rect x="6" y="12" width="36" height="24" rx="5" fill="none" stroke="#121212" stroke-width="3.5"/>
+        <circle cx="14" cy="24" r="3.5" fill="#121212"/>
+        <circle cx="22" cy="24" r="3.5" fill="#121212"/>
+        <circle cx="30" cy="24" r="3.5" fill="#121212"/>
+        <path d="M36 20 V28" stroke="#121212" stroke-width="3"/>
+      </g>
+    </g>
+    <g data-piece="category-icon-personal-tools" transform="translate(476 470) scale(2)">
+      <circle cx="21" cy="21" r="19.5" fill="#F4DD8E" stroke="#DDC46C" stroke-width="1"/>
+      <g transform="translate(9 9) scale(0.5)" stroke="none">
+        <path d="M12 36 L28 20 M24 12 L36 24" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="16" cy="32" r="6" fill="none" stroke="#E04E17" stroke-width="3.5"/>
+      </g>
+    </g>
+    <g data-piece="signature">
+      <g data-piece="mira" transform="translate(1118.5 606) scale(0.25)" stroke="none">
+        <g>
+          <path d="M-16 -44 L-34 0 M16 -44 L34 0" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-44" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <rect x="24" y="-6" width="20" height="7" rx="3.5" fill="#121212"/>
+          <g transform="translate(0,-90) rotate(-40)">
+            <rect x="-74" y="-3.5" width="74" height="7" rx="3.5" fill="#121212"/>
+            <circle cx="-74" cy="0" r="8" fill="#121212"/>
+            <path d="M14 -7 L96 0 L14 7 Z" fill="#E04E17"/>
+          </g>
+          <circle cx="0" cy="-90" r="50" fill="#FFFFFF" stroke="#121212" stroke-width="8" stroke-linejoin="round"/>
+          <g>
+            <rect x="-30" y="-104" width="60" height="32" rx="13.333333333333334" fill="#121212"/>
+            <rect x="-15.3" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+            <rect x="8.7" y="-94.72" width="6.6" height="13.44" rx="3.3" fill="#FFC98A"/>
+          </g>
+          <path d="M-28 -137 Q0 -146 28 -137 Q11.200000000000001 -132 0 -114 Q-11.200000000000001 -132 -28 -137 Z" fill="#E04E17" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(1152 572.13) scale(0.75)">
+        <rect x="5" y="3" width="5.5" height="26" rx="2.75" fill="#121212"/>
+        <circle cx="17.5" cy="20.5" r="7.3" fill="none" stroke="#121212" stroke-width="4.6"/>
+        <circle cx="27.5" cy="9" r="2.8" fill="#E04E17"/>
+      </g>
+    </g>
+  </g>
+  <g font-size="19" font-weight="700" fill="#121212" text-anchor="middle">
+    <g data-piece="headline" font-family="'IBM Plex Serif'" font-size="96" font-weight="700" letter-spacing="-0.96" fill="#121212" text-anchor="start">
+      <text x="140" y="190">Code that runs</text>
+      <text x="140" y="295.6">for the problem</text>
+      <text x="140" y="401.2">you have.</text>
+    </g>
+  </g>
+</svg></div></div></section></main></html>
