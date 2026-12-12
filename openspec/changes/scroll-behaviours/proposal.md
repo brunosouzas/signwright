@@ -18,7 +18,7 @@ tenavu site and the wiki of brunosouzas.com), so the code has to be in one place
 - **The calm pace**, 360 px of scroll per step of a pinned scene (the owner's choice, 2026-12-12), as the token `scroll.step`.
 - **One still layout** for whoever cannot play it: no JavaScript, a window too low, the index on a narrow page.
 - **The reader keeps their place.** A pinned story is about four times as high when it plays; when that happens above the window, the page
-  scrolls by the difference.
+  scrolls by the difference. A phone turned in the middle of a story stays at that story.
 - A development dependency, `jsdom`, so the tests can read a page. Nothing of it reaches the package.
 
 A trial of the three, with the board's parts: [calm scroll](../../../docs/spikes/2026-12-12-calm-scroll/).
@@ -38,7 +38,8 @@ A trial of the three, with the board's parts: [calm scroll](../../../docs/spikes
 
 - **The steps of a flow diagram.** ADR 0020 (rule 7) and roadmap row 13q said they come with this card. They light a box
   instead of showing a part, in two drawings (wide and standing), and no page asks for them yet. They can come later and break
-  nothing. *Question for the owner at G1; recommended: later, with the first page that wants one.* ADR 0020 and row 13q say so.
+  nothing, but the owner wanted everything in one release, and later means another one after 0.24.0. *Question for the owner at G1;
+  recommended: later, with the first page that wants one.* If the owner agrees, ADR 0020 and row 13q will say so.
 - Any page: the sites adopt it after the release (SW-405 for brunosouzas.com).
 - A story here: no scene enters this repository (ADR 0012). The trial is exploration.
 - A helper that writes the markup from a list of steps, and a video that reads the same list (ADR 0019, "Not decided here"): no second story has asked for it.
@@ -52,13 +53,13 @@ A trial of the three, with the board's parts: [calm scroll](../../../docs/spikes
 - **Limits:** nine steps were tried; the module sets no maximum. A window 520 px high or lower gets the still layout ("Window with no room").
 - **Repetition and idempotency:** a second call leaves a box the first one took alone; stopping puts the markup back ("Stories of a page").
 - **Concurrency:** one animation frame for all the stories of a call, and one more per camera; nothing else runs at the same time.
-- **A script that arrives late:** what is being read below a story does not move ("Reader's place"). A reader already inside the still story sees it turn into the pinned one from its top; the page loads the script early to avoid it.
+- **A script that arrives late:** what is being read below a story does not move ("Reader's place"). A reader already inside the still story sees it turn into the pinned one, some steps in; the page loads the script early to avoid it.
 - **Security:** it reads attributes, writes no HTML from text and makes no request.
 - **Logs and observability:** the console error above; nothing else.
 
 ## Documentation
 
 - New `docs/scroll-stories.md`: the markup, when to use each behaviour, what the page still has to do.
-- [ADR 0019](../../../docs/adr/0019-scroll-behaviours.md): the pace and what this change settles of "Not decided here"; [ADR 0020](../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md): its steps wait for a page.
+- [ADR 0019](../../../docs/adr/0019-scroll-behaviours.md): the pace and what this change settles of "Not decided here"; [ADR 0020](../../../docs/adr/0020-flow-diagrams-from-lanes-and-links.md): its steps wait for a page, if the owner agrees.
 - `README.md` (the two subpaths, 0.24.0), `docs/architecture.md`, `docs/roadmap.md` (13o, 13p, 13q), `AGENTS.md` (layout), `docs/circuit-board.md` (a link).
 - After the merge: the vault notes of the project.

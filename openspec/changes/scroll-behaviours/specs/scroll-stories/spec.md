@@ -35,7 +35,7 @@ A story's drawing SHALL be one inline `svg` with a `viewBox`, 16:9, inside a `.d
 - **THEN** the story plays it
 
 ### Requirement: Markup of the stories
-A `pinned` box SHALL hold an optional `.ds-scroll-skip` link and a `.ds-scroll-stage` with the scene and an `ol.ds-scroll-steps`, one `li` per step. A `walk` box holds the scene and a `.ds-scroll-text` whose children have `data-steps`, the number of steps of each. An `index` box is a list, each `li` a block of text and then a `figure`. An `li` or a paragraph may have `data-look`, an x of the drawing.
+A `pinned` box SHALL hold an optional `.ds-scroll-skip` link and a `.ds-scroll-stage` with the scene and an `ol.ds-scroll-steps`, one `li` per step. A `walk` box holds the scene and a `.ds-scroll-text` whose children have `data-steps`, the number of steps of each. An `index` box is a list, each `li` a block of text and then a `figure` with any picture. An `li` or a paragraph may have `data-look`, an x of the drawing.
 
 #### Scenario: The example of each behaviour
 - **WHEN** the three examples of `docs/scroll-stories.md` are played
@@ -71,7 +71,7 @@ An element with `data-along`, the `d` of a path, SHALL travel that path in the s
 - **THEN** it is at x 300
 
 ### Requirement: Pinned scene
-In a `pinned` story the `.ds-scroll-stage` SHALL stay in the window while the page scrolls `scroll.step` px per step, the same distance for each, and leave with the page after the last one. Scrolling back plays it back. Above the window the story is at the beginning of step 1, below it at the end of the last.
+In a `pinned` story the `.ds-scroll-stage` SHALL stay in the window while the page scrolls `scroll.step` px per step, the same distance for each, and leave with the page after the last one. Scrolling back plays it back. While the box is still below the window the story is at the beginning of step 1; once it is above the window, at the end of the last.
 
 #### Scenario: The distance of nine steps
 - **WHEN** a story with nine steps is live
@@ -137,7 +137,7 @@ A story that is not live SHALL be an ordinary block: the final drawing (no eleme
 - **THEN** the elements with `data-to` and the skip link have `display: none`, and every step is shown
 
 ### Requirement: Window with no room
-A story SHALL be still, and play again when there is room, in these windows: 520 px high or lower, for `pinned` and `walk`; 1000 px wide or narrower and at least as wide as high, for `walk`; 1000 px wide or narrower, for `index`. A box with no height, as in a closed section, is also still until it has one.
+A story SHALL be still, and play again when there is room, in these windows: 520 px high or lower, for `pinned` and `walk`; 1000 px wide or narrower and at least as wide as high, for `walk`; 1000 px wide or narrower, for `index`. A box with no height, as in a closed section, is also still until the first scroll or resize after it has one.
 
 #### Scenario: A phone turned on its side
 - **WHEN** a 390 x 844 window with a live pinned story becomes 844 x 390, then 390 x 844 again
@@ -148,11 +148,15 @@ A story SHALL be still, and play again when there is room, in these windows: 520
 - **THEN** the pinned story is still, then live
 
 ### Requirement: Reader's place
-When a story wholly above the window changes between still and live, the page SHALL scroll by the difference of its height, so what is being read does not move. A story in the window or below it changes without moving the page.
+When a story wholly above the window changes between still and live, the page SHALL scroll at once by the difference of its height, so what is being read does not move. When a live story in the window goes still, the page scrolls at once to the story's top. Any other change moves nothing.
 
 #### Scenario: The script arrives late
 - **WHEN** the reader is below a pinned story 970 px high, at scroll 2000, and it becomes live and 4040 px high
 - **THEN** the page is at scroll 5070
+
+#### Scenario: Turned in the middle of a story
+- **WHEN** the reader is at step 5 of a pinned story in a 390 x 844 window, which becomes 844 x 390, then 390 x 844 again
+- **THEN** the still story's top is at the window's top, and then the story is live at step 1, in the window
 
 #### Scenario: A story still to come
 - **WHEN** the same story is below the window
@@ -185,14 +189,14 @@ When the reader asks for reduced motion each step SHALL show its end at once, th
 - **THEN** the message is at the end of its path and the trace has no dash
 
 ### Requirement: Story that cannot play
-A story whose markup is not the one above SHALL stay still, with one console error that names the element and the reason; the others play. That includes an unknown `data-scroll`, a step that is not a whole number inside the story's or ends before it begins, `data-to`, `data-draw` or `data-along` with no `data-from`, `data-along` with no `data-to` or no length, and a `data-look` that is not a number.
+A story SHALL stay still, with one console error that names the element and the reason, while the others play, for: an unknown `data-scroll`; no scene, steps, `svg` or `viewBox`; an index item with no `figure`; a step that is not a whole number inside the story's or ends before it begins; `data-to`, `data-draw` or `data-along` with no `data-from`; `data-along` with no `data-to` or no length; a `data-look` that is not a number.
 
 #### Scenario: A step past the end
 - **WHEN** a story with three steps has a part with `data-from="4"`, and another story follows it
 - **THEN** the first has no `data-live`, one error names it and says 4 is not inside 1 to 3, and the second is live
 
 #### Scenario: Markup that is not a story
-- **WHEN** a page has one story per case named above, or without its scene, its steps or its `viewBox`, or with `data-steps="0"`
+- **WHEN** a page has one story per case named above, and one with `data-steps="0"`
 - **THEN** each is still and has its own error
 
 ### Requirement: Stylesheet not loaded
@@ -203,7 +207,7 @@ When a pinned box has a height and, once live, no distance to scroll, the story 
 - **THEN** it has no `data-live` and that error is written
 
 ### Requirement: The reader's own scroll
-The module SHALL only read the page's scroll: it listens to no wheel, touch or key event, cancels none, and the stylesheet sets no snap. It scrolls the page in two cases: the reader presses a step, or a story above the window changes ("Reader's place"). It imports no package and touches the page only when called.
+The module SHALL only read the page's scroll: it listens to no wheel, touch or key event, cancels none, and the stylesheet sets no snap. It scrolls the page only when the reader presses a step or a story changes ("Reader's place"). It imports no package and touches the page only when called.
 
 #### Scenario: Nothing held back
 - **WHEN** the sources of the module and the stylesheet are read
