@@ -2,14 +2,16 @@
 
 Nothing here ships. The question: do the images and the videos take IBM Plex, the site's type since [ADR 0014](../../adr/0014-site-chrome-ibm-plex.md)?
 
-- `studio-board.html` (written by `build.py`): five published images in today's type (Source), in IBM Plex Sans and in IBM Plex Sans Condensed, at the same sizes. It takes Plex from Google Fonts, so it needs the network.
-- `render.ts` draws every image spec of `brunosouzas-content` (237 images, 202 with words; 8 old specs are refused by the current package) and `measure.py` checks each word in Chrome: the shape that holds it in Source must still hold it in the candidate.
+- `studio-board.html` (written by `build.py`): six images in today's type (Source) and in IBM Plex Sans, four of them in IBM Plex Sans Condensed too, at the same sizes. Five are published; the flow diagram is a fixture of this repository. It takes Plex from Google Fonts, so it needs the network.
+- `render.ts` draws every image spec of `brunosouzas-content` and five fixtures of this repository (237 images, 202 with words, 17 of them from the fixtures; 8 old specs are refused by the current package) and `measure.py` checks each word in Chrome: the shape that holds it in Source must still hold it in the candidate.
 
 | Type, same sizes | Mean width | Words that no longer fit, of 2,457 |
 |---|---|---|
 | IBM Plex Sans | x1.059 | 20, in 14 images |
 | IBM Plex Sans at 94% | x0.996 | 0 |
 | IBM Plex Sans Condensed | x0.980 | 0 |
+
+One of the 20 is in a fixture, so 19, in 13 images, are in the images of the blog.
 
 The check sees a word that leaves its shape, leaves the image or runs into another word, not one that only comes close to an edge. IBM Plex has no weight above 700, so the words at 900 today are drawn at 700.
 
