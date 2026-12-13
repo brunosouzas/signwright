@@ -14,6 +14,8 @@ const METRO = new Set([
   "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel",
   // The sizes of a word and of a symbol need what they measure (change board-covers).
   "boardChip", "boardPad",
+  // A label's words need their room, and an arrow's last step its head (change board-diagrams).
+  "boardLabel",
 ]);
 const ink = (extra: Record<string, unknown>) => [{ ...extra, inkScale: 0.25 }, { ...extra, inkScale: 8 }];
 export const METRO_BOUNDARY: Record<string, Record<string, unknown>[]> = {
@@ -111,6 +113,10 @@ export const METRO_BOUNDARY: Record<string, Record<string, unknown>[]> = {
     { cx: 0, cy: 0, r: 20, text: "a", textSize: 16, state: "blocked" },
     { cx: 0, cy: 0, r: 10000, text: "a", textSize: 200, state: "healthy" },
   ],
+  boardLabel: [
+    { x: 0, y: 0, lines: ["a"], room: 16, size: 16, backdrop: true },
+    { x: 0, y: 0, lines: ["a", "b", "c", "d", "e", "f"], room: 10000, size: 200, bold: true, anchor: "end", turn: "up", backdrop: true },
+  ],
 };
 
 const call = (name: P.PieceName, params: Record<string, unknown>) => (P.PIECES[name] as unknown as (p: Record<string, unknown>) => ReturnType<typeof P.pill>)(params);
@@ -128,11 +134,11 @@ const TOKEN_COLOURS = new Set(COLOUR_TOKENS.values());
 describe("Pieces of the package", () => {
   test("Every piece draws with its defaults", () => {
     expect(P.PIECE_NAMES).toEqual(Object.keys(REQUIRED_ONLY));
-    expect(P.PIECE_NAMES).toHaveLength(72);
+    expect(P.PIECE_NAMES).toHaveLength(75);
     for (const name of P.PIECE_NAMES) {
       const drawn = call(name, REQUIRED_ONLY[name]);
-      // edgeLabel without a backdrop (change body-diagram-pieces) and headline (change headline-piece) draw words only.
-      if (name === "edgeLabel" || name === "headline") {
+      // edgeLabel and boardLabel without a backdrop (changes body-diagram-pieces, board-diagrams) and headline (change headline-piece) draw words only.
+      if (name === "edgeLabel" || name === "headline" || name === "boardLabel") {
         expect(drawn.body, name).toHaveLength(0);
         expect(drawn.text.length, name).toBeGreaterThan(0);
       } else expect(drawn.body.length, name).toBeGreaterThan(0);
@@ -160,8 +166,8 @@ describe("Pieces of the package", () => {
   // Change sdd-scene-pieces (AB#333), task 4.2.
   test("Question token in the catalogue", async () => {
     const root: Record<string, unknown> = await import("../../src/pieces/index");
-    expect(root.PIECE_NAMES).toHaveLength(72);
-    // The 59th of the 72 names, after headline (change marks-in-two-forms, task 2.4).
+    expect(root.PIECE_NAMES).toHaveLength(75);
+    // The 59th of the 75 names, after headline (change marks-in-two-forms, task 2.4).
     expect((root.PIECE_NAMES as string[]).indexOf("questionToken")).toBe(58);
     expect((root.PIECE_NAMES as string[])[57]).toBe("headline");
     expect((root.PIECES as Record<string, unknown>).questionToken).toBe(root.questionToken);
@@ -172,7 +178,7 @@ describe("Pieces of the package", () => {
   test("First cast gone", async () => {
     const root: Record<string, unknown> = await import("../../src/pieces/index");
     // Written out, so a reorder of the catalogue fails here.
-    expect(root.PIECE_NAMES).toEqual(["pill", "rings", "sheet", "blockArrow", "arcArrow", "rail", "checkBadge", "priceTag", "nameTag", "codePanel", "serverStack", "cloud", "stamp", "robot", "magnifier", "gear", "parcel", "road", "milestonePin", "browserWindow", "speechBubble", "steps", "folder", "book", "muleFlow", "eipIcon", "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone", "uiIcon", "linkIcon", "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel", "stateStart", "emote", "bankObject", "symbol", "brandNotationIcon", "categoryIcon", "headline", "questionToken", "keyboard", "stateSign", "boardChip", "boardTrace", "boardPad", "boardDoor", "boardSwitch", "boardCard", "boardPlug", "boardPort", "boardSocket", "boardStick", "boardMemory"]);
+    expect(root.PIECE_NAMES).toEqual(["pill", "rings", "sheet", "blockArrow", "arcArrow", "rail", "checkBadge", "priceTag", "nameTag", "codePanel", "serverStack", "cloud", "stamp", "robot", "magnifier", "gear", "parcel", "road", "milestonePin", "browserWindow", "speechBubble", "steps", "folder", "book", "muleFlow", "eipIcon", "lineBadge", "stationMarker", "pipe", "countBadge", "nodeBlock", "pillNode", "hexNode", "messageArrow", "ledgerMark", "renewalRing", "suggestedHalo", "licenceMark", "zone", "uiIcon", "linkIcon", "diagramBox", "decisionNode", "storeNode", "queueNode", "exchangeNode", "taggedContainer", "lifeline", "phaseBand", "altFrame", "edgeLabel", "stateStart", "emote", "bankObject", "symbol", "brandNotationIcon", "categoryIcon", "headline", "questionToken", "keyboard", "stateSign", "boardChip", "boardTrace", "boardPad", "boardDoor", "boardSwitch", "boardCard", "boardPlug", "boardPort", "boardSocket", "boardStick", "boardMemory", "boardPanel", "boardArrow", "boardLabel"]);
     for (const name of ["mira", "visor", "drone", "kiu", "sinal", "balao", "chaves"]) {
       expect(name in root, name).toBe(false);
       expect(root.PIECE_NAMES, name).not.toContain(name);

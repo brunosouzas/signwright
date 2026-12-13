@@ -52,13 +52,13 @@ export const CHIP_PIN = 22;
 const PIN_STEP = 52;
 const PIN_INSET = 34;
 /** Places of the pins along a side of `length`, from its centre. */
-export const chipPins = (length: number): number[] => {
+export const chipPins = (length: number, pinStep: number = PIN_STEP): number[] => {
   const room = length - 2 * PIN_INSET;
-  const gaps = Math.max(1, Math.round(room / PIN_STEP));
+  const gaps = Math.max(1, Math.round(room / pinStep));
   return Array.from({ length: gaps + 1 }, (_, i) => r2(-room / 2 + (i * room) / gaps));
 };
 
-export type BoardChipParams = { cx: number; cy: number; width: number; height: number; pins?: ChipSide[]; word?: string; wordSize?: number; symbol?: BoardSymbolName; symbolSize?: number };
+export type BoardChipParams = { cx: number; cy: number; width: number; height: number; pins?: ChipSide[]; pinStep?: number; word?: string; wordSize?: number; symbol?: BoardSymbolName; symbolSize?: number };
 /** An application: a chip with its pins, and a word or a symbol on it. */
 export const boardChip = definePiece<BoardChipParams>(
   "boardChip",
@@ -68,18 +68,19 @@ export const boardChip = definePiece<BoardChipParams>(
     width: size(true, 120),
     height: size(true, 120),
     pins: { kind: "array", of: { kind: "enum", values: CHIP_SIDES }, maxItems: CHIP_SIDES.length },
+    pinStep: num({ min: 40, max: 400 }),
     word: label(false),
     wordSize: num({ min: 16, max: 200 }),
     symbol: { kind: "enum", values: BOARD_SYMBOL_NAMES },
     symbolSize: size(false, 60),
   },
-  ({ cx, cy, width: w, height: h, pins = [...CHIP_SIDES], word: value, wordSize = 60, symbol, symbolSize = BOARD_SYMBOL_SIZE }) => {
+  ({ cx, cy, width: w, height: h, pins = [...CHIP_SIDES], pinStep, word: value, wordSize = 60, symbol, symbolSize = BOARD_SYMBOL_SIZE }) => {
     const reach = CHIP_PIN - OUTLINE / 2;
     const side: Record<ChipSide, () => string[]> = {
-      top: () => chipPins(w).map((at) => `M${r2(cx + at)} ${r2(cy - h / 2)}v${-reach}`),
-      right: () => chipPins(h).map((at) => `M${r2(cx + w / 2)} ${r2(cy + at)}h${reach}`),
-      bottom: () => chipPins(w).map((at) => `M${r2(cx + at)} ${r2(cy + h / 2)}v${reach}`),
-      left: () => chipPins(h).map((at) => `M${r2(cx - w / 2)} ${r2(cy + at)}h${-reach}`),
+      top: () => chipPins(w, pinStep).map((at) => `M${r2(cx + at)} ${r2(cy - h / 2)}v${-reach}`),
+      right: () => chipPins(h, pinStep).map((at) => `M${r2(cx + w / 2)} ${r2(cy + at)}h${reach}`),
+      bottom: () => chipPins(w, pinStep).map((at) => `M${r2(cx + at)} ${r2(cy + h / 2)}v${reach}`),
+      left: () => chipPins(h, pinStep).map((at) => `M${r2(cx - w / 2)} ${r2(cy + at)}h${-reach}`),
     };
     const legs = CHIP_SIDES.filter((name) => pins.includes(name)).flatMap((name) => side[name]());
     const scale = symbolSize / BOARD_SYMBOL_SIZE;
@@ -103,30 +104,36 @@ export const boardChip = definePiece<BoardChipParams>(
 
 // ---------- what happens on the trace ----------
 
-export type BoardTraceParams = { points: Point[]; state?: BoardState };
+export type BoardTraceParams = { points: Point[]; state?: BoardState; idle?: boolean };
 /** The path of a message, each step straight or at 45 degrees. A state's trace ends in the pad that shows its sign. */
 export const boardTrace = definePiece<BoardTraceParams>(
   "boardTrace",
-  { points: { kind: "array", required: true, minItems: 2, maxItems: 40, of: { kind: "point", required: true } }, state: stateParam },
-  ({ points, state }) =>
+  { points: { kind: "array", required: true, minItems: 2, maxItems: 40, of: { kind: "point", required: true } }, state: stateParam, idle: { kind: "boolean" } },
+  ({ points, state, idle = false }) =>
     drawn([
       el("path", {
         d: points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${r2(x)} ${r2(y)}`).join(""),
         fill: "none",
         ...OUTLINED,
-        stroke: state === undefined ? ink : fillOf(state),
+        stroke: idle ? soft : state === undefined ? ink : fillOf(state),
         "stroke-width": TRACE,
       }),
     ]),
-  ({ points }) => points.flatMap((point, i): Problem[] => (i > 0 && !onGrid(points[i - 1], point) ? [{ path: `points[${i}]`, message: STEP_MESSAGE }] : [])),
+  ({ points, state, idle }) => [
+    ...limits(idle === true && state !== undefined && { path: "idle", message: "a way nothing takes has no state" }),
+    ...points.flatMap((point, i): Problem[] => (i > 0 && !onGrid(points[i - 1], point) ? [{ path: `points[${i}]`, message: STEP_MESSAGE }] : [])),
+  ],
 );
 
+export const PAD_RADIUS = 36;
+/** The size of a pad's text when `textSize` is not given, per unit of its radius. */
+export const PAD_TEXT = 1.05;
 export type BoardPadParams = { cx: number; cy: number; r?: number; text?: string; textSize?: number; state?: BoardState };
 /** A stop on a trace: empty, or with a short text. In a state it takes the fill, with the sign inside, or on a disc when a text is there. */
 export const boardPad = definePiece<BoardPadParams>(
   "boardPad",
   { cx: pos(), cy: pos(), r: size(false, 20), text: label(false), textSize: num({ min: 16, max: 200 }), state: stateParam },
-  ({ cx, cy, r = 36, text, textSize = r * 1.05, state }) =>
+  ({ cx, cy, r = PAD_RADIUS, text, textSize = r * PAD_TEXT, state }) =>
     drawn(
       [
         el("circle", { cx: r2(cx), cy: r2(cy), r: r2(r), fill: fillOf(state), ...OUTLINED }),
@@ -161,40 +168,55 @@ export const boardDoor = definePiece<BoardDoorParams>(
   },
 );
 
-export type BoardSwitchParams = { x: number; y: number };
-/** The contacts of an open circuit breaker are this far apart. */
+export const SWITCH_POSITIONS = ["open", "closed", "test"] as const;
+export type BoardSwitchParams = { x: number; y: number; position?: (typeof SWITCH_POSITIONS)[number]; length?: number; state?: "healthy" };
+/** The contacts of a circuit breaker are this far apart, unless `length` says otherwise. */
 export const SWITCH_LENGTH = 360;
-/** An open circuit breaker on a trace: `x`, `y` is the contact the bar turns on, the other is `SWITCH_LENGTH` to the right. */
-export const boardSwitch = definePiece<BoardSwitchParams>("boardSwitch", { x: pos(), y: pos() }, ({ x, y }) => {
-  const [ex, ey] = [x + 321, y - 164];
-  const blocked = fillOf("blocked");
-  const bar = `M${r2(x)} ${r2(y)}L${r2(ex)} ${r2(ey)}`;
-  return drawn([
-    line(bar, 50 + 2 * OUTLINE),
-    el("path", { d: bar, fill: "none", stroke: blocked, "stroke-width": 50, "stroke-linecap": "round" }),
-    el("circle", { cx: r2(x), cy: r2(y), r: 55, fill: blocked, ...OUTLINED }),
-    el("circle", { cx: r2(x + SWITCH_LENGTH), cy: r2(y), r: 55, fill: white, ...OUTLINED }),
-    ...signDisc("blocked", ex, ey, 40),
-  ]);
-});
+/** The free space between a bar that is down and the sign over it. */
+const SIGN_GAP = 14;
+/** A circuit breaker on a trace: `x`, `y` is the contact the bar turns on, the other is `length` to the right. Open is blocked, under test is transitional, closed is neutral or healthy. */
+export const boardSwitch = definePiece<BoardSwitchParams>(
+  "boardSwitch",
+  { x: pos(), y: pos(), position: { kind: "enum", values: SWITCH_POSITIONS }, length: num({ min: 120, max: SWITCH_LENGTH }), state: { kind: "enum", values: ["healthy"] } },
+  ({ x, y, position = "open", length = SWITCH_LENGTH, state: given }) => {
+    const k = length / SWITCH_LENGTH;
+    const [thick, contact, sign] = [50 * k, 55 * k, Math.max(38, 40 * k)];
+    const state: BoardState | undefined = position === "open" ? "blocked" : position === "test" ? "transitional" : given;
+    const open = position === "open";
+    const [ex, ey] = open ? [x + 321 * k, y - 164 * k] : [x + length, y];
+    const bar = `M${r2(x)} ${r2(y)}L${r2(ex)} ${r2(ey)}`;
+    return drawn([
+      line(bar, r2(thick + 2 * OUTLINE)),
+      ...(state === undefined ? [] : [el("path", { d: bar, fill: "none", stroke: fillOf(state), "stroke-width": r2(thick), "stroke-linecap": "round" })]),
+      el("circle", { cx: r2(x), cy: r2(y), r: r2(contact), fill: open ? fillOf("blocked") : white, ...OUTLINED }),
+      el("circle", { cx: r2(x + length), cy: r2(y), r: r2(contact), fill: white, ...OUTLINED }),
+      ...(state === undefined ? [] : open ? signDisc(state, ex, ey, sign) : signDisc(state, x + length / 2, y - thick / 2 - OUTLINE - SIGN_GAP - sign, sign)),
+    ]);
+  },
+  ({ position = "open", state }) => limits(state !== undefined && position !== "closed" && { path: "state", message: "only a closed switch takes a state" }),
+);
 
-export type BoardCardParams = { cx: number; cy: number; height?: number; text?: string; state?: BoardState };
+/** The size of a card's text, per unit of its height. */
+export const CARD_TEXT = 0.62;
+export type BoardCardParams = { cx: number; cy: number; height?: number; text?: string; state?: BoardState; returning?: boolean };
 /** A message: a card with two lines, or with a number or a short word. */
 export const boardCard = definePiece<BoardCardParams>(
   "boardCard",
-  { cx: pos(), cy: pos(), height: size(false, 60), text: label(false), state: stateParam },
-  ({ cx, cy, height: h = 100, text, state }) => {
-    const fontSize = h * 0.62;
+  { cx: pos(), cy: pos(), height: size(false, 60), text: label(false), state: stateParam, returning: { kind: "boolean" } },
+  ({ cx, cy, height: h = 100, text, state, returning = false }) => {
+    const fontSize = h * CARD_TEXT;
     const w = text === undefined ? h * 1.28 : Math.max(h * 1.2, text.length * fontSize * MONO_ADVANCE + h * 0.4);
     return drawn(
       [
         box(cx - w / 2, cy - h / 2, w, h, h * 0.18, fillOf(state)),
         ...(text === undefined ? [line(`M${r2(cx - w * 0.28)} ${r2(cy - h * 0.18)}h${r2(w * 0.56)}M${r2(cx - w * 0.28)} ${r2(cy + h * 0.18)}h${r2(w * 0.32)}`)] : []),
         ...(state === undefined ? [] : signDisc(state, cx + w / 2, cy - h / 2, Math.max(18, h * 0.22))),
+        ...(returning ? stateSign({ kind: "nack", cx: cx + w / 2, cy: cy - h / 2, r: Math.min(200, h * 0.4) }).body : []),
       ],
       text === undefined ? [] : [word(cx, cy, text, fontSize, mono)],
     );
   },
+  ({ state, returning }) => limits(returning === true && state !== undefined && { path: "returning", message: "a message on its way back has no state" }),
 );
 
 // ---------- connectors ----------
@@ -225,18 +247,19 @@ export const boardPlug = definePiece<BoardPlugParams>(
   },
 );
 
-export type BoardPortParams = { cx: number; cy: number; height?: number };
+export type BoardPortParams = { cx: number; cy: number; height?: number; state?: BoardState };
 /** A system outside: a network port, its cable leaving the frame to the right. */
-export const boardPort = definePiece<BoardPortParams>("boardPort", { cx: pos(), cy: pos(), height: size(false, 160) }, ({ cx, cy, height = 240 }) => {
+export const boardPort = definePiece<BoardPortParams>("boardPort", { cx: pos(), cy: pos(), height: size(false, 160), state: stateParam }, ({ cx, cy, height = 240, state }) => {
   const s = height / 96;
   const x = (value: number) => r2(cx + value * s);
   const y = (value: number) => r2(cy + value * s);
   return drawn([
     el("path", { d: `M${x(54)} ${r2(cy)}H${r2(cx + MAX_SIZE)}`, fill: "none", stroke: ink, "stroke-width": 36 }),
     el("path", { d: `M${x(54)} ${r2(cy)}H${r2(cx + MAX_SIZE)}`, fill: "none", stroke: white, "stroke-width": 36 - 2 * OUTLINE }),
-    box(cx - 54 * s, cy - height / 2, 108 * s, height, 10 * s),
-    el("path", { d: `M${x(-34)} ${y(-28)}H${x(34)}V${y(16)}H${x(18)}V${y(30)}H${x(-18)}V${y(16)}H${x(-34)}Z`, fill: soft, ...OUTLINED }),
+    box(cx - 54 * s, cy - height / 2, 108 * s, height, 10 * s, fillOf(state)),
+    el("path", { d: `M${x(-34)} ${y(-28)}H${x(34)}V${y(16)}H${x(18)}V${y(30)}H${x(-18)}V${y(16)}H${x(-34)}Z`, fill: state === undefined ? soft : white, ...OUTLINED }),
     line([-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map((i) => `M${x(i * 8.4)} ${y(-20)}V${y(-9)}`).join(""), r2(OUTLINE * 0.7)),
+    ...(state === undefined ? [] : signDisc(state, cx + 54 * s, cy - height / 2, height / 6)),
   ]);
 });
 

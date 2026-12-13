@@ -10,7 +10,7 @@ ADR 0026 compares the options. The spec of a `board` diagram:
   "title": "@title", "description": "@description",
   "drawings": {
     "wide": { "height": 1000, "pieces": [{ "piece": "boardPanel", "x": 53, "y": 113, "width": 700, "height": 500 }] },
-    "standing": { "height": 2133, "pieces": [] }
+    "standing": { "height": 2090, "pieces": [] }
   },
   "text": { "pt": {}, "en": {} }
 }
@@ -36,7 +36,7 @@ The output has `width` and `height` in shown units and the `viewBox` in board un
 
 ## D5. Where the files go
 
-`src/pieces/board.ts` (340 lines) keeps the parts. The three new pieces and the format go in `src/pieces/board-diagram.ts`: validation of `drawings`, the checks, the tree. `cover.ts` dispatches to it as it does to `flow/`.
+`src/pieces/board.ts` (340 lines) keeps the parts. The three new pieces go in `src/pieces/board-diagram.ts`, and the format (validation of `drawings`, the checks, the tree) in `src/pieces/board-format.ts`, because the library holds the pieces and the format reads the library. `cover.ts` dispatches to the format as it does to `flow/`. The check and the drawing of one entry of `pieces` move from `cover.ts` to `src/pieces/entry.ts`, unchanged, so both use them.
 
 ## D6. What was tried
 

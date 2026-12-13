@@ -3,6 +3,9 @@
   --ds-banner-height: 420px;
   --ds-banner-radius: 20px;
   --ds-banner-width: 1200px;
+  --ds-body-diagram-board-scale: 0.3;
+  --ds-body-diagram-board-standing-width: 1140px;
+  --ds-body-diagram-board-wide-width: 3100px;
   --ds-body-diagram-flow-lane-size: 15px;
   --ds-body-diagram-flow-link: 2px;
   --ds-body-diagram-flow-link-main: 3px;

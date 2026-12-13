@@ -1,6 +1,6 @@
 # ADR 0026: States and sequences are drawn with the parts of the circuit board
 
-- Status: proposed; the owner chose the direction from the study on 2026-12-13 ("Sim, versão A"), and the rest is accepted with the approval of this change's proposal (SW-418)
+- Status: accepted; the owner chose the direction from the study on 2026-12-13 ("Sim, versão A") and approved the proposal, with its eight drawings, the same day (SW-418)
 - Date: 2026-12-13
 - Amends: [ADR 0020](0020-flow-diagrams-from-lanes-and-links.md), the row "Who calls whom over time; which states a thing goes through" of its table; [ADR 0025](0025-covers-on-the-board.md), whose parts now draw a body diagram too
 

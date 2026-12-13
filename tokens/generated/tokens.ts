@@ -7,6 +7,11 @@ export const tokens = {
     "width": 1200
   },
   "bodyDiagram": {
+    "board": {
+      "scale": 0.3,
+      "standingWidth": 1140,
+      "wideWidth": 3100
+    },
     "flow": {
       "laneSize": 15,
       "link": 2,

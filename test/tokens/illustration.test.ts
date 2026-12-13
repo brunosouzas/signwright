@@ -268,6 +268,21 @@ describe("Flow diagram tokens", () => {
   });
 });
 
+// Change board-diagrams (SW-418), design-tokens "Board diagram tokens".
+const BOARD = { scale: 0.3, wideWidth: 3100, standingWidth: 1140 };
+describe("Board diagram tokens", () => {
+  test("Board diagram token missing", () => {
+    expect(problemsOf(sourceWith(remove("bodyDiagram.board.scale")))).toEqual(["bodyDiagram.board.scale: missing required token (type number)"]);
+    for (const name of ["wideWidth", "standingWidth"]) {
+      expect(problemsOf(sourceWith(remove(`bodyDiagram.board.${name}`)))).toEqual([`bodyDiagram.board.${name}: missing required token (type dimension)`]);
+      expect(problemsOf(sourceWith(set(`bodyDiagram.board.${name}`, token(1, "number"))))).toEqual([`bodyDiagram.board.${name}: expected type dimension, found number`]);
+    }
+  });
+  test("Board diagram values", () => {
+    expect(tokens.bodyDiagram.board).toEqual(BOARD);
+  });
+});
+
 // Change designer-formats (AB#173), design-tokens "Required body diagram tokens".
 describe("Required body diagram tokens", () => {
   test("Body diagram token missing", () => {
@@ -277,7 +292,7 @@ describe("Required body diagram tokens", () => {
     expect(problemsOf(sourceWith(set("bodyDiagram.radius", token(14, "number"))))).toEqual(["bodyDiagram.radius: expected type dimension, found number"]);
   });
   test("Measured body diagram values", () => {
-    expect(tokens.bodyDiagram).toEqual({ width: 800, layoutWidth: 560, radius: 14, ringRadius: 70, startRadius: 11, flow: FLOW });
+    expect(tokens.bodyDiagram).toEqual({ width: 800, layoutWidth: 560, radius: 14, ringRadius: 70, startRadius: 11, flow: FLOW, board: BOARD });
     expect(readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8")).toContain("--ds-body-diagram-layout-width: 560px;");
   });
 });

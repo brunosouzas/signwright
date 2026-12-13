@@ -77,4 +77,7 @@ export const REQUIRED_ONLY: Record<P.PieceName, Record<string, unknown>> = {
   boardSocket: { cx: 0, cy: 0, width: 100, height: 50 },
   boardStick: { cx: 0, cy: 0, cells: Array.from({ length: 5 }, () => ({ kind: "message" })) },
   boardMemory: { cx: 0, cy: 0, cells: ["1", "0"] },
+  boardPanel: { x: 0, y: 0, width: 120, height: 120 },
+  boardArrow: { points: [[0, 0], [100, 0]] },
+  boardLabel: { x: 0, y: 0, lines: ["a"], room: 100 },
 };

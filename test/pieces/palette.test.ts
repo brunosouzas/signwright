@@ -7,7 +7,7 @@
 // decorative colour through another path with the same value would still pass,
 // which is what the reader sees.
 import { describe, expect, test } from "vitest";
-import { BOARD_SYMBOL_NAMES, BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LINK_ICON_NAMES, MARK_FORMS, STATE_SIGN_KINDS } from "../../src/pieces/index";
+import { BOARD_SYMBOL_NAMES, BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LABEL_TONES, LINK_ICON_NAMES, MARK_FORMS, STATE_SIGN_KINDS } from "../../src/pieces/index";
 import * as P from "../../src/pieces/library";
 import type { Drawn, SvgNode } from "../../src/pieces/node";
 import { BRANDS, SIGNS } from "../../src/pieces/symbol";
@@ -80,6 +80,12 @@ const STATE_PARTS: Record<string, readonly StatePart[]> = {
   "boardTrace:state": [{ part: "line (blocked)", at: "0", attr: "stroke", values: [S.blocked] }],
   "boardPad:state": [{ part: "pad (done)", at: "0", attr: "fill", values: [S.healthy] }],
   "boardCard:state": [{ part: "card (blocked)", at: "0", attr: "fill", values: [S.blocked] }],
+  "boardSwitch:test": [{ part: "bar (transitional)", at: "1", attr: "stroke", values: [S.transitional] }],
+  "boardSwitch:healthy": [{ part: "bar (healthy)", at: "1", attr: "stroke", values: [S.healthy] }],
+  "boardPort:state": [{ part: "body (failure)", at: "2", attr: "fill", values: [S.failure] }],
+  // Words that name a state take its text colour, and the part that holds it draws the sign (change board-diagrams).
+  "boardLabel:blocked": [{ part: "words (blocked)", at: "1", attr: "fill", values: [tokens.brand.light.blocked] }],
+  "boardLabel:failure": [{ part: "words (failure)", at: "1", attr: "fill", values: [tokens.brand.light.failure] }],
   "boardStick:state": [{ part: "cell (transitional)", at: "2", attr: "fill", values: [S.transitional] }],
   "boardChip:breaker": [{ part: "bar (blocked)", at: "3/2", attr: "stroke", values: [S.blocked] }, { part: "contact (blocked)", at: "3/3", attr: "fill", values: [S.blocked] }],
   "boardChip:calls": [...[0, 2, 4, 6, 8].map((i) => ({ part: `call ${i / 2 + 1} (failure)`, at: `3/${i}`, attr: "fill" as const, values: [S.failure] })), { part: "call 6 (blocked)", at: "3/10", attr: "fill", values: [S.blocked] }],
@@ -155,6 +161,9 @@ const STATE_CALLS: Partial<Record<P.PieceName, { label: string; params: Record<s
   boardTrace: [{ label: "boardTrace:state", params: { state: "blocked" } }],
   boardPad: [{ label: "boardPad:state", params: { state: "healthy" } }],
   boardCard: [{ label: "boardCard:state", params: { state: "blocked" } }],
+  boardSwitch: [{ label: "boardSwitch:test", params: { position: "test" } }, { label: "boardSwitch:closed", params: { position: "closed" } }, { label: "boardSwitch:healthy", params: { position: "closed", state: "healthy" } }],
+  boardPort: [{ label: "boardPort:state", params: { state: "failure" } }],
+  boardLabel: LABEL_TONES.map((tone) => ({ label: `boardLabel:${tone}`, params: { tone, backdrop: true } })),
   boardStick: [{ label: "boardStick:state", params: { cells: [{ kind: "letter", text: "O", state: "transitional" }, { kind: "empty" }, { kind: "gap", text: "?" }, { kind: "message" }, { kind: "message" }] } }],
   brandNotationIcon: BRAND_NOTATION_ICON_NAMES.map((name) => ({ label: `brandNotationIcon:${name}`, params: { name } })),
 };
@@ -268,6 +277,15 @@ describe("State colours only on a state", () => {
     expect(nodesOf(P.stamp({ cx: 0, cy: 0, word: "GO" }).body).find((node) => node.tag === "circle")!.attrs.fill).toBe("#3DDC84");
     expect(P.licenceMark({ cx: 0, cy: 0 }).body[0].attrs.fill).toBe("#3DDC84");
     expect(P.renewalRing({ cx: 0, cy: 0, r: 18 }).body.at(-1)!.attrs.stroke).toBe("#FF8A3D");
+  });
+
+  test("Words that name a state", () => {
+    const fillOf = (tone: (typeof LABEL_TONES)[number]) => P.boardLabel({ x: 0, y: 0, lines: ["a"], room: 100, tone }).text[0].attrs.fill;
+    expect(LABEL_TONES.map(fillOf)).toEqual([tokens.color.ink, tokens.surface.light.muted, tokens.brand.light.blocked, tokens.brand.light.failure]);
+    for (const tone of LABEL_TONES) {
+      expect(valuesOf(S), tone).not.toContain(fillOf(tone));
+      expect(P.boardLabel({ x: 0, y: 0, lines: ["a"], room: 100, tone }).body, tone).toEqual([]);
+    }
   });
 
   test("A sheet's check", () => {

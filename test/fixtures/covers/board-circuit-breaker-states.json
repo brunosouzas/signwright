@@ -1,0 +1,99 @@
+{
+  "id": "board-circuit-breaker-states",
+  "format": "board",
+  "title": "@title",
+  "description": "@description",
+  "text": {
+    "en": {
+      "title": "Circuit breaker states",
+      "description": "State diagram. The circuit starts CLOSED. CLOSED moves to OPEN when the failure rate in the window exceeds the threshold, with a minimum call count. OPEN moves to HALF_OPEN when the wait period (resetTimeout) elapses. HALF_OPEN moves back to CLOSED after enough successful test calls, and back to OPEN on any failure during the test.",
+      "closed": "calls pass through",
+      "open": "blocked immediately",
+      "test": "test calls",
+      "trip": ["failure rate", "in the window", "> threshold"],
+      "min": ["(with a minimum", "call count)"],
+      "tripTall": ["failure rate in the", "window > threshold (with", "a minimum call count)"],
+      "wait": ["wait period", "(`resetTimeout`)", "elapses"],
+      "fail": ["any failure", "during the test"],
+      "pass": "enough successful test calls"
+    },
+    "pt": {
+      "title": "Estados do circuit breaker",
+      "description": "Diagrama de estados. O circuito começa em CLOSED. CLOSED vai para OPEN quando a taxa de falha na janela passa do limite, com um mínimo de chamadas. OPEN vai para HALF_OPEN quando o tempo de espera (resetTimeout) expira. HALF_OPEN volta para CLOSED quando há chamadas de teste com sucesso suficiente, e volta para OPEN com qualquer falha durante o teste.",
+      "closed": "chamadas passam",
+      "open": "bloqueadas na hora",
+      "test": "chamadas de teste",
+      "trip": ["taxa de falha", "na janela", "> limite"],
+      "min": ["(com mínimo", "de chamadas)"],
+      "tripTall": ["taxa de falha na", "janela > limite (com", "mínimo de chamadas)"],
+      "wait": ["tempo de espera", "(`resetTimeout`)", "expira"],
+      "fail": ["qualquer falha", "durante o teste"],
+      "pass": "chamadas de teste com sucesso suficiente"
+    }
+  },
+  "drawings": {
+    "wide": {
+      "height": 1000,
+      "pieces": [
+        { "piece": "boardPanel", "x": 53, "y": 113, "width": 700, "height": 500 },
+        { "piece": "boardTrace", "points": [[59, 420], [280, 420]] },
+        { "piece": "boardTrace", "points": [[526, 420], [747, 420]] },
+        { "piece": "boardSwitch", "x": 280, "y": 420, "length": 246, "position": "closed", "state": "healthy" },
+        { "piece": "boardLabel", "x": 100, "y": 213, "lines": ["`CLOSED`"], "room": 606, "size": 57, "bold": true },
+        { "piece": "boardLabel", "x": 403, "y": 556, "lines": ["@closed"], "room": 640, "anchor": "middle", "tone": "muted" },
+        { "piece": "boardPanel", "x": 1200, "y": 113, "width": 700, "height": 500 },
+        { "piece": "boardTrace", "points": [[1206, 420], [1427, 420]] },
+        { "piece": "boardTrace", "points": [[1673, 420], [1894, 420]], "idle": true },
+        { "piece": "boardSwitch", "x": 1427, "y": 420, "length": 246, "position": "open" },
+        { "piece": "boardLabel", "x": 1247, "y": 213, "lines": ["`OPEN`"], "room": 606, "size": 57, "bold": true },
+        { "piece": "boardLabel", "x": 1550, "y": 556, "lines": ["@open"], "room": 640, "anchor": "middle", "tone": "muted" },
+        { "piece": "boardPanel", "x": 2347, "y": 113, "width": 700, "height": 500 },
+        { "piece": "boardTrace", "points": [[2353, 420], [2574, 420]] },
+        { "piece": "boardTrace", "points": [[2820, 420], [3041, 420]] },
+        { "piece": "boardSwitch", "x": 2574, "y": 420, "length": 246, "position": "test" },
+        { "piece": "boardLabel", "x": 2394, "y": 213, "lines": ["`HALF_OPEN`"], "room": 606, "size": 57, "bold": true },
+        { "piece": "boardLabel", "x": 2697, "y": 556, "lines": ["@test"], "room": 640, "anchor": "middle", "tone": "muted" },
+        { "piece": "boardArrow", "points": [[753, 363], [1200, 363]] },
+        { "piece": "boardLabel", "x": 968.5, "y": 173, "lines": "@trip", "room": 400, "anchor": "middle" },
+        { "piece": "boardLabel", "x": 968.5, "y": 448, "lines": "@min", "room": 400, "anchor": "middle", "tone": "muted" },
+        { "piece": "boardArrow", "points": [[1900, 276], [2347, 276]] },
+        { "piece": "boardLabel", "x": 2115.5, "y": 113, "lines": "@wait", "room": 410, "anchor": "middle" },
+        { "piece": "boardArrow", "points": [[2347, 450], [1900, 450]] },
+        { "piece": "boardLabel", "x": 2131.5, "y": 528, "lines": "@fail", "room": 400, "anchor": "middle" },
+        { "piece": "boardArrow", "points": [[2697, 613], [2697, 853], [403, 853], [403, 613]] },
+        { "piece": "boardLabel", "x": 1550, "y": 869, "lines": ["@pass"], "room": 1600, "anchor": "middle", "backdrop": true }
+      ]
+    },
+    "standing": {
+      "height": 2090,
+      "pieces": [
+        { "piece": "boardPanel", "x": 307, "y": 47, "width": 667, "height": 500 },
+        { "piece": "boardTrace", "points": [[313, 354], [517.5, 354]] },
+        { "piece": "boardTrace", "points": [[763.5, 354], [968, 354]] },
+        { "piece": "boardSwitch", "x": 517.5, "y": 354, "length": 246, "position": "closed", "state": "healthy" },
+        { "piece": "boardLabel", "x": 354, "y": 147, "lines": ["`CLOSED`"], "room": 573, "size": 57, "bold": true },
+        { "piece": "boardLabel", "x": 640.5, "y": 490, "lines": ["@closed"], "room": 607, "anchor": "middle", "tone": "muted" },
+        { "piece": "boardPanel", "x": 307, "y": 793, "width": 667, "height": 500 },
+        { "piece": "boardTrace", "points": [[313, 1100], [517.5, 1100]] },
+        { "piece": "boardTrace", "points": [[763.5, 1100], [968, 1100]], "idle": true },
+        { "piece": "boardSwitch", "x": 517.5, "y": 1100, "length": 246, "position": "open" },
+        { "piece": "boardLabel", "x": 354, "y": 893, "lines": ["`OPEN`"], "room": 573, "size": 57, "bold": true },
+        { "piece": "boardLabel", "x": 640.5, "y": 1236, "lines": ["@open"], "room": 607, "anchor": "middle", "tone": "muted" },
+        { "piece": "boardPanel", "x": 307, "y": 1540, "width": 667, "height": 500 },
+        { "piece": "boardTrace", "points": [[313, 1847], [517.5, 1847]] },
+        { "piece": "boardTrace", "points": [[763.5, 1847], [968, 1847]] },
+        { "piece": "boardSwitch", "x": 517.5, "y": 1847, "length": 246, "position": "test" },
+        { "piece": "boardLabel", "x": 354, "y": 1640, "lines": ["`HALF_OPEN`"], "room": 573, "size": 57, "bold": true },
+        { "piece": "boardLabel", "x": 640.5, "y": 1983, "lines": ["@test"], "room": 607, "anchor": "middle", "tone": "muted" },
+        { "piece": "boardArrow", "points": [[540.5, 547], [540.5, 793]] },
+        { "piece": "boardLabel", "x": 580.5, "y": 622, "lines": "@tripTall", "room": 540, "size": 42 },
+        { "piece": "boardArrow", "points": [[540.5, 1293], [540.5, 1540]] },
+        { "piece": "boardLabel", "x": 500.5, "y": 1380, "lines": "@wait", "room": 400, "size": 42, "anchor": "end" },
+        { "piece": "boardArrow", "points": [[740.5, 1540], [740.5, 1293]] },
+        { "piece": "boardLabel", "x": 780.5, "y": 1400, "lines": "@fail", "room": 340, "size": 42 },
+        { "piece": "boardArrow", "points": [[307, 1707], [120, 1707], [120, 214], [307, 214]] },
+        { "piece": "boardLabel", "x": 80, "y": 1030, "lines": ["@pass"], "room": 1300, "size": 42, "anchor": "middle", "turn": "up" }
+      ]
+    }
+  }
+}

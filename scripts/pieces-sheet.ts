@@ -157,13 +157,17 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
   boardTrace: (x, y) => shrunk(x, y, 0.6, P.boardTrace({ points: [[-170, 60], [-60, 60], [60, -60], [170, -60]] })),
   boardPad: (x, y) => shrunk(x, y, 0.6, P.boardPad({ cx: -120, cy: 0, text: "1" }), P.boardPad({ cx: 0, cy: 0, state: "healthy" }), P.boardPad({ cx: 120, cy: 0, text: "O", state: "transitional" })),
   boardDoor: (x, y) => shrunk(x, y, 0.6, P.boardDoor({ x: -60, top: -150, bottom: 150, gaps: [0] }), P.boardDoor({ x: 60, top: -150, bottom: 150 })),
-  boardSwitch: (x, y) => shrunk(x, y, 0.42, P.boardSwitch({ x: -180, y: 80 })),
+  // Open, under test, and closed in a healthy state (change board-diagrams).
+  boardSwitch: (x, y) => shrunk(x, y, 0.28, P.boardSwitch({ x: -180, y: -100 }), P.boardSwitch({ x: -180, y: 110, position: "test" }), P.boardSwitch({ x: -180, y: 290, position: "closed", state: "healthy" })),
   boardCard: (x, y) => shrunk(x, y, 0.6, P.boardCard({ cx: 0, cy: -70 }), P.boardCard({ cx: 0, cy: 70, text: "400", state: "blocked" })),
   boardPlug: (x, y) => shrunk(x, y, 0.6, body(P.boardPlug({ cx: 20, cy: 0 }), 1)),
   boardPort: (x, y) => shrunk(x, y, 0.6, body(P.boardPort({ cx: 0, cy: 0 }), 0)),
   boardSocket: (x, y) => shrunk(x, y, 0.6, P.boardSocket({ cx: 0, cy: 0, width: 110, height: 56 })),
   boardStick: (x, y) => shrunk(x, y, 0.32, P.boardStick({ cx: 0, cy: 0, cells: [{ kind: "letter", text: "S" }, { kind: "letter", text: "O", state: "transitional" }, { kind: "message" }, { kind: "gap", text: "?" }, { kind: "empty" }] })),
   boardMemory: (x, y) => shrunk(x, y, 0.34, P.boardMemory({ cx: 0, cy: 0, cells: ["1", "0", "0"] })),
+  boardPanel: (x, y) => shrunk(x, y, 0.28, P.boardPanel({ x: -350, y: -250, width: 700, height: 500 })),
+  boardArrow: (x, y) => shrunk(x, y, 0.3, P.boardArrow({ points: [[-300, -100], [-300, 120], [300, 120], [300, -100]] })),
+  boardLabel: (x, y) => shrunk(x, y, 0.4, P.boardLabel({ x: 0, y: -30, lines: ["wait period", "(`resetTimeout`)"], room: 500, anchor: "middle" }), P.boardLabel({ x: 0, y: 130, lines: ["`HTTP:TIMEOUT`"], room: 500, anchor: "middle", bold: true, tone: "failure" })),
 });
 
 /** The light sheet's samples. */
