@@ -64,6 +64,9 @@ describe("Board arrow", () => {
   test("A step back", () => {
     expect(() => P.boardArrow({ points: [[0, 0], [200, 0], [100, 0]] })).toThrow(/^boardArrow: points\[2\]: a step turns back/);
     expect(() => P.boardArrow({ points: [[0, 0], [0, 200], [0, 100], [100, 100]] })).toThrow(/^boardArrow: points\[2\]: a step turns back/);
+    const stairs = (count: number): [number, number][] => Array.from({ length: count }, (_, i) => [Math.ceil(i / 2) * 100, Math.floor(i / 2) * 100]);
+    expect(() => P.boardArrow({ points: stairs(20) })).not.toThrow();
+    expect(() => P.boardArrow({ points: stairs(21) })).toThrow(/^boardArrow: points: expected at most 20/);
     // Two steps the same way are one longer step.
     expect(() => P.boardArrow({ points: [[0, 0], [100, 0], [200, 0]] })).not.toThrow();
   });
@@ -107,6 +110,8 @@ describe("Board label", () => {
     expect(() => label({ lines: [] })).toThrow(/^boardLabel: lines: /);
     expect(() => label({ lines: ["1", "2", "3", "4", "5", "6", "7"] })).toThrow(/^boardLabel: lines: /);
     expect(() => label({ lines: [""] })).toThrow(/^boardLabel: lines\[0\]: /);
+    expect(() => label({ size: 15 })).toThrow(/^boardLabel: size: expected a number at least 16/);
+    expect(() => label({ size: 201 })).toThrow(/^boardLabel: size: expected a number at most 200/);
   });
 
   test("Words on an arrow", () => {
@@ -130,6 +135,9 @@ describe("Board label", () => {
     const size = (400.7 / widthOf(lettersOf("any failure"), { size: 1000, bold: false })) * 1000;
     expect(() => label({ lines: ["any failure"], size, room: 400.2 })).toThrow(new RangeError("boardLabel: lines[0]: needs 401, has 400"));
     expect(() => label({ lines: ["any failure"], size, room: 400.8 })).not.toThrow();
+    // Up for what it needs, down for what it has, however near the next unit.
+    const near = (400.3 / 400.7) * size;
+    expect(() => label({ lines: ["any failure"], size: near, room: 399.8 })).toThrow(new RangeError("boardLabel: lines[0]: needs 401, has 399"));
     // A bold line is wider.
     expect(() => label({ lines: ["any failure"], size, room: 400.8, bold: true })).toThrow(/^boardLabel: lines\[0\]: needs /);
   });
@@ -226,7 +234,13 @@ describe("Board checks in order", () => {
     expect(problems(at(words()))).toEqual(["drawings.standing.pieces[1].size: shows under 12 px: at least 40"]);
     // A colour literal or an unknown text key is a problem of the first step.
     expect(paths({ ...at(words()), title: "#fff" })).toEqual(["title"]);
+    expect(problems({ ...at(words()), title: "@gone", text: { pt: { a: "b" } } }, { lang: "pt" })).toEqual(["title: unknown text key gone"]);
     expect(problems({ ...at(words({ lines: "@gone" })), text: { pt: { a: "b" } } }, { lang: "pt" })).toEqual(["drawings.standing.pieces[0].lines: unknown text key gone"]);
+  });
+
+  test("A refused parameter is one problem", () => {
+    const entries = [{ piece: "boardSwitch", x: 0, y: 0, position: "close", state: "healthy" }, words({ lines: ["any failure"], room: 400, size: 470 }), words({ lines: ["any failure"], room: 400, size: "470" })];
+    expect(paths(spec({ wide: drawing(words()), standing: drawing(...entries) }))).toEqual(["drawings.standing.pieces[0].position", "drawings.standing.pieces[1].size", "drawings.standing.pieces[2].size"]);
   });
 
   test("The phone drawing fails", () => {
@@ -279,6 +293,8 @@ describe("Words of a board diagram", () => {
     expect(out(words({ y: 10 }))).toEqual(leaves);
     expect(out(words({ y: 990 }))).toEqual(leaves);
     expect(out(words({ lines: ["a", "b", "c"], y: 890 }))).toEqual(["drawings.standing.pieces[0].lines[2]: leaves the frame"]);
+    // Both problems of one label are printed.
+    expect(out(words({ y: 10, size: 39 }))).toEqual([...leaves, "drawings.standing.pieces[0].size: shows under 12 px: at least 40"]);
     // The anchor moves the line.
     expect(out(words({ lines: [wide], x: 1140 - width - 1 }))).toEqual([]);
     expect(out(words({ lines: [wide], x: width - 1, anchor: "end" }))).toEqual(leaves);

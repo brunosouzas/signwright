@@ -101,6 +101,7 @@ describe("Board chip", () => {
       expect([pins[0], pins.at(-1)]).toEqual([-899.5, 899.5]);
     }
     expect(() => chip({ pinStep: 39 })).toThrow(/^boardChip: pinStep: expected a number at least 40/);
+    expect(() => chip({ pinStep: 401 })).toThrow(/^boardChip: pinStep: expected a number at most 400/);
   });
 
   test("Word and symbol together", () => {

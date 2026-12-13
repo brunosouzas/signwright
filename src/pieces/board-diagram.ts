@@ -70,6 +70,7 @@ const LEADING = 1.28;
 const RISE = 0.8;
 const FALL = 0.25;
 const BACKDROP = 48;
+const SIZES = { min: 16, max: 200 } as const;
 /** The size of a label's words when `size` is not given. */
 export const LABEL_SIZE = 47;
 export type BoardLabelParams = { x: number; y: number; lines: string[]; room: number; size?: number; bold?: boolean; anchor?: (typeof ANCHORS)[number]; tone?: (typeof LABEL_TONES)[number]; turn?: "up"; backdrop?: boolean };
@@ -97,7 +98,7 @@ export const boardLabel = definePiece<BoardLabelParams>(
   {
     x: pos(), y: pos(),
     lines: { kind: "array", required: true, minItems: 1, maxItems: 6, of: label() },
-    room: size(true), size: num({ min: 16, max: 200 }), bold: { kind: "boolean" },
+    room: size(true), size: num(SIZES), bold: { kind: "boolean" },
     anchor: { kind: "enum", values: ANCHORS }, tone: { kind: "enum", values: LABEL_TONES }, turn: { kind: "enum", values: ["up"] }, backdrop: { kind: "boolean" },
   },
   (params) => {
@@ -116,11 +117,14 @@ export const boardLabel = definePiece<BoardLabelParams>(
       ],
     );
   },
-  ({ lines, room, size: fontSize = LABEL_SIZE, bold = false }) =>
-    lines.flatMap((text, i): Problem[] => {
+  ({ lines, room, size: fontSize = LABEL_SIZE, bold = false }) => {
+    // A refused size is one problem: the width it would give says nothing about the line.
+    if (typeof fontSize !== "number" || fontSize < SIZES.min || fontSize > SIZES.max) return [];
+    return lines.flatMap((text, i): Problem[] => {
       const width = widthOf(lettersOf(text), { size: fontSize, bold });
       return width > room ? [{ path: `lines[${i}]`, message: `needs ${Math.ceil(width)}, has ${Math.floor(room)}` }] : [];
-    }),
+    });
+  },
 );
 
 export const BOARD_DIAGRAM_PIECES = { boardPanel, boardArrow, boardLabel } as const;

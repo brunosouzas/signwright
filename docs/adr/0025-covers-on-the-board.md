@@ -3,6 +3,7 @@
 - Status: the owner chose the direction (rules 1 to 3) and approved the 42 drawn covers on 2026-12-12; rules 4 to 7 follow from them and are accepted with the approval of the pull request of SW-417
 - Date: 2026-12-12
 - Amends, for the covers only: [ADR 0009](0009-one-piece-grammar.md), a board part has an outline of 10, not 4; and [ADR 0017](0017-colour-roles-orange-is-a-state.md), rule 3, the way to a pad that holds a state may take its colour
+- Amended by [ADR 0026](0026-states-and-sequences-on-the-board.md): the parts draw a body diagram too
 
 ## Context
 

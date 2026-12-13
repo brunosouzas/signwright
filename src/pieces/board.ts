@@ -1,11 +1,12 @@
-// The parts of the circuit board on a cover (spec illustration-pieces, "Board
-// parts on a cover"; ADR 0025). They are the parts of ADR 0018 in the light
+// The parts of the circuit board on a cover and in a board diagram (spec
+// illustration-pieces, "Board parts on a cover"; ADR 0025, ADR 0026). They are the parts of ADR 0018 in the light
 // grammar of ADR 0009, as large as a cover needs: white bodies, ink lines and one
 // outline (`cover.boardOutline`) whatever the part's size, so the frame reads as
 // one drawing. A position is the part's centre unless its parameter says otherwise.
 //
-// Colour: a part is neutral. A state's fill goes to the trace, the pad, the cell or
-// the card that holds it, and always with its sign (ADR 0017).
+// Colour: a part is neutral. A state's fill goes to the trace, the pad, the cell,
+// the card, the port or the switch that holds it, and always with its sign, but for
+// a trace, which ends in the pad that draws it (ADR 0017).
 //
 // What can go wrong: a size outside a part's range, a trace off the 45 degree
 // grid, a door whose gaps leave no plate, a letter cell without its letter or a
@@ -193,7 +194,7 @@ export const boardSwitch = definePiece<BoardSwitchParams>(
       ...(state === undefined ? [] : open ? signDisc(state, ex, ey, sign) : signDisc(state, x + length / 2, y - thick / 2 - OUTLINE - SIGN_GAP - sign, sign)),
     ]);
   },
-  ({ position = "open", state }) => limits(state !== undefined && position !== "closed" && { path: "state", message: "only a closed switch takes a state" }),
+  ({ position = "open", state }) => limits(state !== undefined && (position === "open" || position === "test") && { path: "state", message: "only a closed switch takes a state" }),
 );
 
 /** The size of a card's text, per unit of its height. */

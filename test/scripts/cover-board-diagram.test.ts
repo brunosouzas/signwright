@@ -64,7 +64,7 @@ describe("Board diagram examples", () => {
     const uses = (nodes: readonly SvgNode[], value: string): number => nodesOf(nodes).flatMap(({ attrs }) => [attrs.fill, attrs.stroke]).filter((found) => found === value).length;
     for (const name of EXAMPLES) {
       for (const layout of FLOW_LAYOUTS) {
-        const golden = read(`${name}-pt-${layout}.svg`);
+        const goldens = LANGUAGES.map((lang) => read(`${name}-${lang}-${layout}.svg`));
         // Labels hold text references here, and draw no state's fill ("Words that name a state").
         const parts = specOf(name).drawings[layout].pieces.filter(({ piece }) => piece !== "boardLabel").map((entry) => ({ piece: entry.piece, body: drawEntry(entry as CoverPiece).body }));
         for (const [state, value] of states) {
@@ -76,9 +76,9 @@ describe("Board diagram examples", () => {
           }
           // Nothing else in the file has the colour.
           const total = coloured.reduce((sum, { body }) => sum + uses(body, value), 0);
-          expect([...golden.matchAll(new RegExp(`(?:fill|stroke)="${value}"`, "g"))], `${name} ${layout} ${state}`).toHaveLength(total);
+          for (const golden of goldens) expect([...golden.matchAll(new RegExp(`(?:fill|stroke)="${value}"`, "g"))], `${name} ${layout} ${state}`).toHaveLength(total);
         }
-        const seen = states.filter(([, value]) => golden.includes(value)).map(([state]) => state);
+        const seen = states.filter(([, value]) => goldens[0].includes(value)).map(([state]) => state);
         expect(seen.sort(), name).toEqual(name.endsWith("states") ? ["blocked", "healthy", "transitional"] : ["blocked", "failure", "healthy"]);
       }
     }
