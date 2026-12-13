@@ -2,7 +2,7 @@
 
 The Integration Circuit board is the stage of the EIP videos: a motherboard of 960 x 540 units, the shape of a video frame, where a message travels on traces between parts. The module `src/brand/circuit/` draws it and is published as `@brunosouzas/signwright/motion` ([ADR 0015](adr/0015-circuit-board-module.md), [ADR 0016](adr/0016-motion-subpath-starts-with-the-board.md)). A scene in `brunosouzas-videos` writes only its story: which parts it places, its beats and words, and its timing.
 
-**What exists is a part; what happens is on the trace** ([ADR 0018](adr/0018-motherboard-parts-and-patterns.md)). A reader tells a caller from a queue by its shape, and a pattern by what it does to the message.
+**What exists is a part; what happens is on the trace** ([ADR 0018](adr/0018-motherboard-parts-and-patterns.md)). A reader tells a caller from a queue by its shape, and a pattern by what it does to the message. A story about people and documents adds a third family, the [objects of a story](#the-objects-of-a-story) ([ADR 0027](adr/0027-objects-of-a-story-on-the-board.md)).
 
 This page is the board's grammar. Every scene follows it, and a change to it is a visual change the owner approves from renders. [ADR 0019](adr/0019-scroll-behaviours.md) lets the camera follow the message across the board on a web page on a phone; a video keeps behaviour rule 4. How a page plays a story on the board with the scroll is [Scroll stories](scroll-stories.md).
 
@@ -11,9 +11,10 @@ This page is the board's grammar. Every scene follows it, and a change to it is 
 | Group | Names |
 |---|---|
 | Palette, weights, frame rate | `COLORS`, `STROKE`, `FPS` (30) |
-| Sizes and places | `BOARD`, `PLACE`, `PART` |
-| Parts | `Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory`, `Wait` |
+| Sizes and places | `BOARD`, `PLACE`, `LANES`, `PART` |
+| Parts | `Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory`, `Wait`, `CompactChip`, `ExpansionSlot` |
 | Mechanisms | `Switch`, `Door` |
+| Objects of a story | `RequestBubble`, `QuestionSheet`, `QuestionMark`, `CodeScreen`, `Folder`, `Lens`, `GoStamp` |
 | Signs | `StateSign` |
 | Board | `BoardShell`, `StatusLine` |
 | Camera | `L1_CAMERA`, `cameraFor` (`l1` the board, `l3` the pattern), `mixCamera`, `viewBoxOf` |
@@ -33,11 +34,11 @@ The module imports neither Remotion nor a font loader. `BoardShell` is a `div` t
 </BoardShell>
 ```
 
-Draw in that order: the application, the traces over it, the mechanisms, the other parts, and the message last.
+Draw in that order: the application, the traces over it, the mechanisms, the other parts, and the message last. A story with objects [draws them after the message](#the-objects-of-a-story).
 
 ## The parts
 
-`x`, `y` is the centre of a part's body, and of a `Door`, the point where its plates meet on the trace; of a `Switch`, the contact it turns on. Each size is in `PART`. A value outside a part's range throws a `RangeError` that names it.
+`x`, `y` is the centre of a part's body (an `ExpansionSlot` takes `x` alone: it stands on the path), and of a `Door`, the point where its plates meet on the trace; of a `Switch`, the contact it turns on. Each size is in `PART`. A value outside a part's range throws a `RangeError` that names it.
 
 | Part | What it is | States | Limits |
 |---|---|---|---|
@@ -49,6 +50,8 @@ Draw in that order: the application, the traces over it, the mechanisms, the oth
 | `DeadLetterQueue` | the same stick, latched | every message it holds is blocked | the same |
 | `Memory` | a small chip: cells empty (`false`), counted (`true`) or with a kept text | none | 2 or 3 cells; 112 to 260 wide |
 | `Wait` | the clock battery; `turn` turns its hand | none | |
+| `CompactChip` | an application low enough for three, one on each of `LANES`; with `kept`, the messages it received | `healthy`, `failure` | 140 x 104, or 176 x 104 with cells; 1 to 3 cells, a number of 1 or 2 characters |
+| `ExpansionSlot` | a channel that copies: one contact in on the path, one out on each of `LANES` | none | 42 x 352 |
 | `Switch` | the trace that lifts | `closed`, `open`, `test` | `lift` 0 to 1 |
 | `Door` | two plates that slide apart; `wide` for a numbered message on a vertical trace | none: the colour is on the message it stops | `open` 0 to 1 |
 
@@ -62,9 +65,30 @@ Draw in that order: the application, the traces over it, the mechanisms, the oth
 - A numbered message stops at least 66 units from a door and a plain one at least 60 from a contact, centre to centre: closer, its sign touches them.
 - A named memory stands at least 90 above the bottom edge of its chip.
 - The status line holds 39 characters, and 15 over a latched stick at y 440; a stick at y 420 leaves it free.
+- The name of an expansion slot is on its left, under the path, so nothing else stands there.
 - A queue that starts a story goes near the left edge; its name is above it, and the name of a dead letter queue to its right.
 
 The part a scene needs and the module does not have is drawn by that scene. It enters the module when a second video reuses it, or in a piece sheet the owner approved ([ADR 0024](adr/0024-how-a-part-enters-the-board.md)).
+
+## The objects of a story
+
+What people write, read and approve: a request, a file, a review. They tell a story about a process on the same ground, with the same traces, door, message and status line. An object never stands for a system, and a part never stands for a person or a document.
+
+`RequestBubble`, `QuestionSheet` and `CodeScreen` are placed as a `Box`, by their top left corner, and `Folder` by its top left corner; `QuestionMark`, `Lens` and `GoStamp` by their centre.
+
+| Object | What it is | What moves it | Limits |
+|---|---|---|---|
+| `RequestBubble` | what someone asks for, and who; with no words, the person | `small`, 0 to 1: from the box `read`, with its words, to the box `asked`, with one bar | |
+| `QuestionSheet` | a file with one question per row | `written` and `answered` count rows from the top; a fraction fades in the next | the middle of the first row is 40 below the top and the next 46 further: six rows need a sheet 310 high; one of `bars` per row, or none |
+| `QuestionMark` | a question nobody answered, also outside a sheet | none | |
+| `CodeScreen` | the code; its children are written on it | `lines`, 0 to 6 | six lines need a screen 236 high |
+| `Folder` | a change, with its files inside | none | 118 x 86 |
+| `Lens` | a review; it reads over a sheet and over the board | its place | |
+| `GoStamp` | the approval | `size`, its scale: 1 when it is down | its `word` is not empty |
+
+- **An object is neutral, and a stamp is the exception.** `GoStamp` is green because it is the approval, and its word is its sign: it has no ✓. A check on a sheet is ink: an answer is not a state.
+- **A message comes out from behind an object and goes in behind one**, so objects are drawn after the message, and it starts and ends where the body hides it. The stamp and the lens are drawn last.
+- **Names** are 26 units, outside the object: a file's in the mono face, the others in the sans face. The words on a sheet are 24, and a request that is read is 34.
 
 ## Trace weights
 
@@ -93,7 +117,7 @@ Colour means a state and nothing else ([ADR 0017](adr/0017-colour-roles-orange-i
 | Failure | red | `color.state.failure` | `err` |
 | The background | two tones near the board's | `circuit.board.copper`, `circuit.board.fitting` | `copper`, `fitting` |
 
-The state's colour goes to whoever holds it, the part or the message: a system that fails turns red, a message in a dead letter queue turns its cell orange, not the stick. A NACK is a movement: neutral, with the ↩ sign. Each state also has its sign, so it reads without colour. The signs are copies of the piece `stateSign`, and a test compares them.
+The state's colour goes to whoever holds it, the part or the message: a system that fails turns red, a message in a dead letter queue turns its cell orange, not the stick. A NACK is a movement: neutral, with the ↩ sign. Each state also has its sign, so it reads without colour. The signs are copies of the piece `stateSign`, and a test compares them. A stamp is the one thing with a state's colour and no sign: its word says it ([ADR 0027](adr/0027-objects-of-a-story-on-the-board.md)).
 
 ## The background
 
@@ -124,4 +148,4 @@ The words on the board, the status line's included, come from the article the vi
 
 The grammar was proved by the Integration Circuit spike (SW-384): its [reuse report](spikes/2026-12-09-integration-circuit/reuse-report.md), the [component colours](spikes/2026-12-09-integration-circuit/component-colors.md) and the [pattern behaviour](spikes/2026-12-09-integration-circuit/pattern-behaviour.md) of the Circuit Breaker and Idempotent Receiver test scenes. The spike's code is at commit `29827dd`.
 
-The parts come from the motherboard studio (SW-410): its [piece sheet](spikes/2026-12-11-motherboard-studio/piece-sheet.md) says what each part must never be. The [board trial](spikes/2026-12-12-motherboard-board/) compared the board with and without zones and legend, and the trace weights. Until 0.23.0 the board was 960 x 500, with boxes in four layers.
+The parts come from the motherboard studio (SW-410): its [piece sheet](spikes/2026-12-11-motherboard-studio/piece-sheet.md) says what each part must never be. The [board trial](spikes/2026-12-12-motherboard-board/) compared the board with and without zones and legend, and the trace weights. Until 0.23.0 the board was 960 x 500, with boxes in four layers. The compact chip and the expansion slot come from the two Publish-Subscribe videos, and the objects of a story from the three of the article on spec-driven development, drawn as there (SW-438).

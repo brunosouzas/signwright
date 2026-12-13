@@ -6,6 +6,7 @@
 - Amended by [ADR 0021](0021-marks-in-two-forms.md): the symbol studio is closed, so the exception for the marks and the cast (rule 1) ended with the change `marks-in-two-forms` (SW-416): the accent tokens are gone
 - Amended by [ADR 0025](0025-covers-on-the-board.md): on a cover, the trace that ends in a pad with a state may take the state's colour
 - Amended by [ADR 0026](0026-states-and-sequences-on-the-board.md): on a board diagram, the words that name a blocked call or a failure take that state's text colour, beside the part that has the sign
+- Amended by [ADR 0027](0027-objects-of-a-story-on-the-board.md): on the circuit board, a stamp's word is its sign
 
 ## Context
 

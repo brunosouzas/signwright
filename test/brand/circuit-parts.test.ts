@@ -9,18 +9,23 @@ import {
   BoardShell,
   Caller,
   COLORS,
+  CompactChip,
   DeadLetterQueue,
   Door,
+  ExpansionSlot,
   ExternalSystem,
+  LANES,
   Memory,
   Message,
   PART,
+  PLACE,
   Queue,
   StateSign,
   StatusLine,
   Switch,
   Wait,
   type ApplicationProps,
+  type CompactChipProps,
   type PartState,
 } from "../../src/brand/circuit/index.ts";
 import type { SvgNode } from "../../src/pieces/node.ts";
@@ -36,7 +41,7 @@ const shapes = (markup: string): Shape[] =>
 const role = (markup: string, name: string) => shapes(markup).filter((shape) => shape.attrs["data-role"] === name);
 const colours = (markup: string) => new Set([...markup.matchAll(/(?:fill|stroke)="(#[^"]+)"/g)].map((m) => m[1]!));
 const words = (markup: string) => [...markup.matchAll(/<text ([^>]*)>([^<]*)<\/text>/g)].map((m) => ({ text: m[2]!, ...Object.fromEntries([...m[1]!.matchAll(/([a-z-]+)="([^"]*)"/gi)].map((a) => [a[1]!, a[2]!])) }) as Record<string, string> & { text: string });
-const cells = (markup: string) => [...markup.matchAll(/data-cell="(\w+)"><rect [^>]*?fill="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+const cells = (markup: string) => [...markup.matchAll(/data-cell="(\w+)"[^>]*><rect [^>]*?fill="([^"]+)"/g)].map((m) => [m[1], m[2]]);
 /** Centre and scale of each sign drawn inside a part, and which sign it is. */
 const signs = (markup: string) => {
   const inner = (kind: (typeof STATE_SIGN_KINDS)[number]) => /scale\([^)]*\)"[^>]*>(.*)<\/g>$/.exec(html(StateSign, { kind, x: 0, y: 0 }))![1]!;
@@ -87,6 +92,11 @@ describe("Sizes of the parts", () => {
       wait: { w: 112, h: 84 },
       switch: { length: 128, bar: 15, contact: 17, angle: 36 },
       door: { length: 105, plate: 17, slide: 26, wideSlide: 34 },
+      compactChip: { w: 176, narrow: 140, h: 104, pin: 11 },
+      slot: { w: 42, h: 352 },
+      questionSheet: { top: 40, step: 46 },
+      codeScreen: { lines: 6 },
+      folder: { w: 118, h: 86 },
     });
   });
 
@@ -103,6 +113,8 @@ describe("Sizes of the parts", () => {
     ["narrow memory", html(Memory, { ...at, cells: [false, false], w: 112 }), 112, 68],
     ["wide memory", html(Memory, { ...at, cells: [false, false, false], w: 260 }), 260, 68],
     ["wait", html(Wait, at), 112, 84],
+    ["compact chip", html(CompactChip, at), 140, 104],
+    ["compact chip with cells", html(CompactChip, { ...at, kept: [null] }), 176, 104],
   ])("Each part at its size: %s", (_, markup, w, h) => {
     const box = boxOf(role(markup, "body"));
     expect(box.w).toBeCloseTo(w, 6);
@@ -110,6 +122,12 @@ describe("Sizes of the parts", () => {
     expect(box.x + box.w / 2).toBeCloseTo(0, 6);
     expect(box.y + box.h / 2).toBeCloseTo(0, 6);
     expect(markup).toMatch(/data-part="[\w-]+" transform="translate\(400 200\)"/);
+  });
+
+  test("Each part at its size: expansion slot", () => {
+    const markup = html(ExpansionSlot, { x: 400 });
+    expect(boxOf(role(markup, "body"))).toEqual({ x: -21, y: -176, w: 42, h: 352 });
+    expect(markup).toContain(`data-part="expansion-slot" transform="translate(400 ${PLACE.flowY})"`);
   });
 
   test("Each mechanism at its size", () => {
@@ -136,6 +154,8 @@ describe("How a part is drawn", () => {
       html(DeadLetterQueue, at),
       html(Memory, { ...at, cells: [true, "42", false] }),
       html(Wait, at),
+      html(CompactChip, { ...at, name: "Payment", kept: ["1", null] }),
+      html(ExpansionSlot, { x: 400, name: "order-created" }),
       html(Switch, { ...at, state: "closed" }),
       html(Door, { ...at, open: 0.5 }),
     ];
@@ -178,6 +198,13 @@ describe("How a part is drawn", () => {
     "memory, counting": html(Memory, { ...origin, cells: [true, false] }),
     "memory, keeping": html(Memory, { ...origin, cells: ["42", false, false], name: "Processed IDs" }),
     wait: html(Wait, origin),
+    "compact chip": html(CompactChip, { ...origin, name: "Payment" }),
+    "compact chip, keeping": html(CompactChip, { ...origin, name: "Subscriber A", kept: ["1", "2", null] }),
+    "compact chip, healthy event": html(CompactChip, { ...origin, name: "Payment", state: "healthy", event: true }),
+    "compact chip, after a success": html(CompactChip, { ...origin, name: "Payment", state: "healthy" }),
+    "compact chip, failure event": html(CompactChip, { ...origin, name: "Payment", state: "failure", event: true }),
+    "compact chip, after a failure": html(CompactChip, { ...origin, name: "Payment", state: "failure" }),
+    "expansion slot": html(ExpansionSlot, { x: 286, name: ["Publish-Subscribe", "Channel"] }),
     "switch, closed": html(Switch, { ...origin, state: "closed" }),
     "switch, open": html(Switch, { ...origin, state: "open" }),
     "switch, test": html(Switch, { ...origin, state: "test" }),
@@ -380,6 +407,67 @@ describe("Queue and dead letter queue", () => {
     expect([cells(draw(0)), signs(draw(0))]).toEqual([[empty, empty, empty, empty, empty], []]);
     expect([cells(draw(1)), signs(draw(1))]).toEqual([[empty, empty, empty, empty, held], [{ x: 125, y: -38, kind: "blocked" }]]);
     expect([cells(draw(7)), signs(draw(7)).length]).toEqual([[held, held, held, held, held], 1]);
+  });
+});
+
+describe("Lanes of the board", () => {
+  test("Three parts on the lanes", () => {
+    expect(LANES).toEqual([92, 236, 380]);
+    expect(LANES[1]).toBe(PLACE.flowY);
+    const half = PART.compactChip.h / 2;
+    expect(LANES[0] - half).toBeGreaterThan(0);
+    expect(LANES[2] + half).toBeLessThan(540);
+    for (const i of [0, 1] as const) expect(LANES[i + 1]! - half - (LANES[i] + half)).toBeGreaterThanOrEqual(40);
+  });
+});
+
+describe("Compact chip", () => {
+  const draw = (props: Partial<CompactChipProps>) => html(CompactChip, { ...at, name: "Invoicing", ...props });
+  const body = (markup: string) => role(markup, "body")[0]!.attrs;
+
+  test("A name alone, and with cells", () => {
+    const alone = draw({});
+    expect([body(alone).width, cells(alone), words(alone).map((w) => [w.text, w.y, w["font-size"]])]).toEqual(["140", [], [["Invoicing", "9", "26"]]]);
+    expect(role(alone, "pins")[0]!.attrs.d!.match(/M /g)).toHaveLength(10);
+    const kept = draw({ kept: ["1", null, null] });
+    expect(body(kept).width).toBe("176");
+    expect(cells(kept)).toEqual([["kept", COLORS.white], ["empty", "none"], ["empty", "none"]]);
+    expect(words(kept).map((w) => [w.text, w.y, w["font-size"], w.fill])).toEqual([["Invoicing", "-14", "26", COLORS.text], ["1", "8", "24", COLORS.ink]]);
+  });
+
+  test("State of a compact chip", () => {
+    const sign = [{ x: 70, y: -52, kind: "failure" }];
+    const now = draw({ state: "failure", event: true });
+    expect([body(now).fill, body(now).stroke, words(now)[0]!.fill, signs(now)]).toEqual([COLORS.err, COLORS.line, COLORS.ink, sign]);
+    const after = draw({ state: "failure" });
+    expect([body(after).fill, words(after)[0]!.fill, signs(after)]).toEqual([COLORS.body, COLORS.text, sign]);
+    expect(draw({ event: true })).toBe(draw({}));
+    expect(body(draw({ state: "healthy", event: true })).fill).toBe(COLORS.ok);
+  });
+
+  test("Cells that do not fit", () => {
+    for (const [kept, found] of [[[], "0"], [["1", "2", "3", "4"], "4"], [[""], '""'], [[null, "123"], '"123"']] as const) {
+      expect(() => draw({ kept })).toThrow(RangeError);
+      expect(() => draw({ kept })).toThrow(new RegExp(`kept.*found ${found}$`));
+    }
+    expect(words(draw({ kept: ["42"] }))).toHaveLength(2);
+  });
+});
+
+describe("Expansion slot", () => {
+  test("One contact in and three out", () => {
+    const markup = html(ExpansionSlot, { x: 286 });
+    const on = (name: string) => role(markup, name).map(({ attrs }) => [286 + Number(attrs.cx), PLACE.flowY + Number(attrs.cy)]);
+    expect(on("input")).toEqual([[265, 236]]);
+    expect(on("output")).toEqual([[307, 92], [307, 236], [307, 380]]);
+  });
+
+  test("Name of the slot", () => {
+    expect(words(html(ExpansionSlot, { x: 286, name: ["Publish-Subscribe", "Channel"] })).map((w) => [w.x, w.y, w["text-anchor"]])).toEqual([["250", "372", "end"], ["250", "400", "end"]]);
+  });
+
+  test("No name on the slot", () => {
+    expect(words(html(ExpansionSlot, { x: 286 }))).toEqual([]);
   });
 });
 

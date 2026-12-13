@@ -17,6 +17,14 @@ export const PART = {
   switch: { length: 128, bar: 15, contact: 17, angle: 36 },
   /** `length` of the two plates when closed; each slides `slide`, or `wideSlide` for a numbered message on a vertical trace. */
   door: { length: 105, plate: 17, slide: 26, wideSlide: 34 },
+  /** `narrow` with a name alone, `w` with cells under it. */
+  compactChip: { w: 176, narrow: 140, h: 104, pin: 11 },
+  slot: { w: 42, h: 352 },
+  /** The middle of the first row, from the sheet's top, and the step between two rows. */
+  questionSheet: { top: 40, step: 46 },
+  /** How many lines of code it has. */
+  codeScreen: { lines: 6 },
+  folder: { w: 118, h: 86 },
 } as const;
 
 /** Throw a RangeError that names the prop and the value unless `min <= value <= max`. */

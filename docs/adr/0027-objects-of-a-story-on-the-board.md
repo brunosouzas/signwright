@@ -1,6 +1,6 @@
 # ADR 0027: The board also holds the objects of a story, and a stamp's word is its sign
 
-- Status: proposed with the change `shared-board-objects` (SW-438)
+- Status: accepted by the owner, who accepted it with the proposal of `shared-board-objects` (SW-438, pull request #99)
 - Date: 2026-12-13
 - Amends: [ADR 0017](0017-colour-roles-orange-is-a-state.md) (rule 2: the sign of a state) and [ADR 0018](0018-motherboard-parts-and-patterns.md) (rule 1: what is drawn on the board)
 

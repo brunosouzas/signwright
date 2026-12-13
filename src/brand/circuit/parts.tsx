@@ -4,7 +4,7 @@
 // body. A value outside the sheet's range throws a RangeError that names it.
 import type { ReactNode } from "react";
 import { tokens } from "../../../tokens/generated/tokens.ts";
-import { BOARD } from "./layout.ts";
+import { BOARD, LANES, PLACE } from "./layout.ts";
 import { checkCount, checkRange, PART } from "./pieces.ts";
 import { STATE_COLOR, StateSign, type PartState } from "./signs.tsx";
 import { COLORS } from "./tokens.ts";
@@ -25,7 +25,7 @@ const stroke = (color: string, width: number) => ({ stroke: color, strokeWidth: 
 const linesOf = (name: PartName | undefined): readonly string[] => (name === undefined ? [] : typeof name === "string" ? [name] : name);
 
 /** The lines of a name, the first with its baseline at `y`. */
-function Name({ name, x, y, color = c.text, anchor = "middle" }: At & { name?: PartName; color?: string; anchor?: "start" | "middle" }) {
+function Name({ name, x, y, color = c.text, anchor = "middle" }: At & { name?: PartName; color?: string; anchor?: "start" | "middle" | "end" }) {
   return linesOf(name).map((text, i) => (
     <text key={i} x={x} y={y + i * NAME.line} textAnchor={anchor} fill={color} fontSize={NAME.size} fontWeight={weightBold} style={{ fontFamily: sans }}>
       {text}
@@ -312,5 +312,70 @@ export function Wait({ x, y, turn = 0 }: WaitProps) {
       <path d="M 0 0 L 13 9" {...stroke(c.line, 5)} />
       <path data-role="minute" d="M 0 0 V -20" transform={`rotate(${turn * 360})`} {...stroke(c.line, 5)} />
     </Part>
+  );
+}
+
+export type CompactChipProps = At & {
+  /** One line. */
+  name?: string;
+  /** One to three cells: the number of a message it keeps, one or two characters, or `null` while the cell is empty. */
+  kept?: readonly (string | null)[];
+  state?: "healthy" | "failure";
+  /** The state is the current event: the body takes its colour. Afterwards only the sign stays. */
+  event?: boolean;
+};
+
+/** The cells of a compact chip: their size, the step between two, and their centre under the chip's. */
+const KEPT = { w: 40, h: 34, step: 50, y: 22 } as const;
+
+/** An application low enough for three of them to stand one above the other, on `LANES`. */
+export function CompactChip({ x, y, name, kept, state, event = false }: CompactChipProps) {
+  if (kept && (kept.length < 1 || kept.length > 3)) throw new RangeError(`CompactChip: kept must have 1 to 3 cells, found ${kept.length}`);
+  for (const number of kept ?? []) {
+    if (number !== null && (number.length < 1 || number.length > 2)) {
+      throw new RangeError(`CompactChip: a number of kept must have 1 or 2 characters, found ${JSON.stringify(number)}`);
+    }
+  }
+  const { h, pin, narrow } = PART.compactChip;
+  const w = kept ? PART.compactChip.w : narrow;
+  const reach = kept ? 34 : 26;
+  const p = paint(state, event);
+  return (
+    <Part kind="compact-chip" x={x} y={y}>
+      <path data-role="pins" d={[-2, -1, 0, 1, 2].map((i) => `M ${i * reach} ${-h / 2} v ${-pin} M ${i * reach} ${h / 2} v ${pin}`).join(" ")} {...stroke(c.line, 5)} />
+      <rect data-role="body" x={-w / 2} y={-h / 2} width={w} height={h} rx="12" fill={p.body} stroke={c.line} strokeWidth={OUTLINE} />
+      <Name name={name} x={0} y={kept ? -14 : 9} color={p.text} />
+      {kept?.map((number, i) => (
+        <g key={i} data-cell={number === null ? "empty" : "kept"} transform={`translate(${(i - (kept.length - 1) / 2) * KEPT.step} ${KEPT.y})`}>
+          <rect x={-KEPT.w / 2} y={-KEPT.h / 2} width={KEPT.w} height={KEPT.h} rx="4" fill={number === null ? "none" : c.white} stroke={number === null ? c.line : c.ink} strokeWidth="3" strokeOpacity={number === null ? 0.45 : undefined} />
+          {number === null ? null : <Written x={0} size={24}>{number}</Written>}
+        </g>
+      ))}
+      {state ? <StateSign kind={state} x={w / 2} y={-h / 2} /> : null}
+    </Part>
+  );
+}
+
+export type ExpansionSlotProps = { x: number; name?: PartName };
+
+/** A channel that copies each message to every output: one contact in on the path, one out on each of `LANES`. */
+export function ExpansionSlot({ x, name }: ExpansionSlotProps) {
+  const { w, h } = PART.slot;
+  const y = PLACE.flowY;
+  const teeth = Array.from({ length: Math.floor((h - 40) / 16) + 1 }, (_, i) => 20 - h / 2 + i * 16);
+  const contact = { r: 8, fill: c.body, stroke: c.line, strokeWidth: 3 };
+  return (
+    <>
+      <Part kind="expansion-slot" x={x} y={y}>
+        <rect data-role="body" x={-w / 2} y={-h / 2} width={w} height={h} rx="9" fill={c.body} stroke={c.line} strokeWidth={OUTLINE} />
+        <rect x="-7" y={14 - h / 2} width="14" height={h - 28} rx="5" fill={c.soft} stroke={c.line} strokeWidth="2.5" />
+        <path d={teeth.map((at) => `M -15 ${at} h 4 M 11 ${at} h 4`).join(" ")} {...stroke(c.line, 3)} strokeOpacity={0.6} />
+        <circle data-role="input" cx={-w / 2} cy="0" {...contact} />
+        {LANES.map((lane) => (
+          <circle key={lane} data-role="output" cx={w / 2} cy={lane - y} {...contact} />
+        ))}
+      </Part>
+      <Name name={name} x={x - w / 2 - 15} y={y + 136} anchor="end" />
+    </>
   );
 }

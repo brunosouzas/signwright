@@ -66,7 +66,7 @@ npm install @brunosouzas/signwright
 | `@brunosouzas/signwright` | the pieces, `toSvg`, `pose`, the cover spec helpers and `tokens` |
 | `@brunosouzas/signwright/react` | `toReact`, for React and Remotion (needs `react` 19) |
 | `@brunosouzas/signwright/fonts` | `embedFonts`, for Node: embeds the IBM Plex faces a tree's text uses (reads `fonts/`, loads WebAssembly) |
-| `@brunosouzas/signwright/motion` | the circuit board of the EIP videos: its parts (`Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory`, `Wait`), its mechanisms (`Switch`, `Door`), `BoardShell`, `StatusLine`, `Trace`, the camera and the `Builder` timeline engine (needs `react` 19, not Remotion; [grammar](docs/circuit-board.md)) |
+| `@brunosouzas/signwright/motion` | the circuit board of the EIP videos: its parts (`Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory`, `Wait`, `CompactChip`, `ExpansionSlot`), its mechanisms (`Switch`, `Door`), the objects of a story (`RequestBubble`, `QuestionSheet`, `QuestionMark`, `CodeScreen`, `Folder`, `Lens`, `GoStamp`), `BoardShell`, `StatusLine`, `Trace`, the camera and the `Builder` timeline engine (needs `react` 19, not Remotion; [grammar](docs/circuit-board.md)) |
 | `@brunosouzas/signwright/scroll` | `scrollStories()`, for the browser: a drawing that tells its story as the reader scrolls, in three behaviours (no React; [guide](docs/scroll-stories.md)) |
 | `@brunosouzas/signwright/scroll.css` | its layout, with the `--ds-*` properties of `tokens.css` |
 | `@brunosouzas/signwright/tokens` | the typed `tokens` object |
@@ -457,6 +457,16 @@ Their colours are neutral since 0.26.0: a component or an application is white, 
 
 Two patterns have no published icon, so theirs is drawn from the pattern's sketch: `canonical-data-model` and `message-history`.
 
+## Upgrading to 0.27.0
+
+0.27.0 (SW-438, change `shared-board-objects`, [ADR 0027](docs/adr/0027-objects-of-a-story-on-the-board.md)) adds to `./motion` the objects that more than one video draws ([grammar](docs/circuit-board.md)). Nothing is removed or renamed, and every 0.26.0 call draws the same.
+
+| New or changed in `./motion` | What it does |
+|---|---|
+| `CompactChip`, `ExpansionSlot`, `LANES` | an application low enough for three, a channel that copies to three, and the heights they share |
+| `RequestBubble`, `QuestionSheet`, `QuestionMark`, `CodeScreen`, `Folder`, `Lens`, `GoStamp` | the objects of a story: what people write, read and approve |
+| `PART` | five more keys: `compactChip`, `slot`, `questionSheet`, `codeScreen` and `folder`; a check of its exact keys must add them |
+
 ## Upgrading to 0.26.0
 
 0.26.0 (SW-418, change `board-diagrams`, [ADR 0026](docs/adr/0026-states-and-sequences-on-the-board.md)) adds the `board` format (see [Board diagrams](#board-diagrams)), and the pattern icons are neutral (SW-421, change `neutral-pattern-icons`). Nothing is removed or renamed, and every 0.25.0 call and spec without a pattern icon draws the same.
@@ -686,6 +696,7 @@ Project-wide decisions are recorded as ADRs in [`docs/adr/`](docs/adr/README.md)
 - **One piece grammar.** No hard shadow, white bodies, colour only where it means a state, ink muted on dark; a test checks every piece. [ADR 0009](docs/adr/0009-one-piece-grammar.md)
 - **Orange is a state.** Four states, each with a fill, a text colour and a sign; the part that holds the state takes the colour; a role is told by shape. [ADR 0017](docs/adr/0017-colour-roles-orange-is-a-state.md)
 - **A board of parts.** On the circuit board what exists is a part (a plug, a chip, a memory stick, a port) and what happens is on the trace. [ADR 0018](docs/adr/0018-motherboard-parts-and-patterns.md)
+- **Objects of a story.** A request, a file or an approval is drawn on the same board and never stands for a system. [ADR 0027](docs/adr/0027-objects-of-a-story-on-the-board.md)
 - **Covers on the board.** A cover is one part of the board, as large as the frame; a project is a chip with its symbol. [ADR 0025](docs/adr/0025-covers-on-the-board.md)
 - **States and sequences on the board.** A state is a panel with the mechanism inside, in that state; a sequence is a few scenes; one spec holds the wide and the phone drawing. [ADR 0026](docs/adr/0026-states-and-sequences-on-the-board.md)
 - **The scroll is the reader's.** Three behaviours play a drawing with the page's own scroll, for the pages that earn them; a story that cannot play is its final drawing and its text. [ADR 0019](docs/adr/0019-scroll-behaviours.md)
