@@ -29,6 +29,8 @@ come here in one change after the third video of the spec-driven development art
   `QuestionSheet`, `QuestionMark`, `CodeScreen`, `Folder`, `Lens` and `GoStamp`. They are what people write, read and
   approve, not components of a system.
 - **The drawing does not change.** Each object looks as it does in the published videos; only `Request` gets another name.
+- **A stamp's word is its sign.** The GO stamp is green with no ✓, as the owner approved in the three videos. It becomes a
+  rule of the board in ADR 0027, which the owner accepts with this proposal.
 - **`PART` gets the sizes** a scene lays out with: `compactChip`, `slot`, `questionSheet`, `codeScreen` and `folder`.
 - **A value an object cannot draw is refused** with a `RangeError`, as every part does. No published frame holds one.
 
@@ -69,5 +71,6 @@ none
 
 - `docs/circuit-board.md` (the two parts, the objects of a story and how they are layered), `docs/architecture.md` (module
   map), `docs/roadmap.md` (13w), `README.md` (the `./motion` row and "Upgrading to 0.27.0").
-- `AGENTS.md`: none; its rules on how a part enters and what has a colour already say this.
+- `docs/adr/0027` (new: the objects of a story, and the stamp whose word is its sign), `docs/adr/0017` and `docs/adr/0018`
+  (amended by it), the index, and the colour rule of `AGENTS.md`.
 - Vault, after the merge: `10-personal/projects/signwright/` (`changelog.md`, `roadmap.md`).

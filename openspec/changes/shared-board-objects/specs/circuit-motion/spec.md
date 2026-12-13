@@ -10,7 +10,7 @@ The module SHALL export `LANES`, the heights of three lanes one above the other:
 - **THEN** the three bodies lie whole on the board, at least 40 apart
 
 ### Requirement: Compact chip
-`CompactChip` SHALL draw an application with five pins above and five below its body, and its `name` in the middle, at 26 units in the sans face. With `kept`, one to three cells, the chip is wider and the name is above the cells: `null` is an empty cell, a text a white one with that number, one or two characters, in ink, 24 units, the mono face. It takes the states of `Application`, with the same sign and the same `event`; its outline and its cells do not change.
+`CompactChip` SHALL draw an application with five pins above and five below its body, and its `name`, one line, in the middle, at 26 units in the sans face. With `kept`, one to three cells, the chip is wider and the name is above the cells: `null` is an empty cell, a text a white one with that number, one or two characters, in ink, 24 units, the mono face. It takes the states of `Application`, with the same sign and the same `event`; its outline and its cells do not change.
 
 #### Scenario: A name alone, and with cells
 - **WHEN** it is rendered without `kept`, then with `kept={["1", null, null]}`
@@ -40,7 +40,7 @@ The module SHALL export `LANES`, the heights of three lanes one above the other:
 - **THEN** it draws no text
 
 ### Requirement: Objects of a story
-`RequestBubble`, `QuestionSheet`, `QuestionMark`, `CodeScreen`, `Folder`, `Lens` and `GoStamp` SHALL be drawn flat, every colour from `COLORS` or `illustration.textBar`: what is written on paper is ink on `white`, and what is outside it or on a screen is `text` on `body`. The bubble, the sheet, the screen and the folder have an outline of 5 in `line` and are placed by their top left corner, as a `Box`; the mark, the lens and the stamp by their centre. Only `GoStamp` has a state's colour.
+`RequestBubble`, `QuestionSheet`, `QuestionMark`, `CodeScreen`, `Folder`, `Lens` and `GoStamp` SHALL be flat. Words on paper are `ink` on `white`, and its bars `illustration.textBar`; a screen and a folder are `body`; names outside an object are `text`. The bubble, the sheet, the screen and the folder have an outline of 5 in `line` and are placed by their top left corner (the first three as a `Box`); the mark, the lens and the stamp by their centre. Only `GoStamp` has a state's colour.
 
 #### Scenario: Objects at rest
 - **WHEN** each object is rendered, the stamp aside
@@ -66,7 +66,7 @@ The module SHALL export `LANES`, the heights of three lanes one above the other:
 - **THEN** its box is half way between the two and it holds no word and no bar
 
 #### Scenario: Someone with no words
-- **WHEN** it is rendered with `small` 1 and no `whoLines`
+- **WHEN** it is rendered with `small` 1, `lines` and `whoLines` empty and `who` an empty text
 - **THEN** it is the small bubble with its bar and no text
 
 ### Requirement: Question sheet
@@ -80,12 +80,27 @@ The module SHALL export `LANES`, the heights of three lanes one above the other:
 - **WHEN** it is rendered with `written` 0 and no `bars`
 - **THEN** it is an empty sheet with its name
 
+### Requirement: A row being answered
+While the answer of a row fades in, its mark SHALL fade out and its check fade in with the answer; `settled` takes the place of `question` at once, at full opacity, as soon as the answer starts. A row that is not written is not drawn, whatever `answered` is.
+
+#### Scenario: Half answered
+- **WHEN** a sheet is rendered with `written` 2 and `answered` 0.5
+- **THEN** in the first row the mark, the check and the `answer` are at half their opacity, `settled` is whole and `question` is not there
+
+#### Scenario: Answered before it is written
+- **WHEN** it is rendered with `written` 1 and `answered` 2
+- **THEN** only the first row is drawn
+
 ### Requirement: Text before the questions
-With `bars`, one width per row, `QuestionSheet` SHALL draw a bar for the text a row has before its question is written. The bar fades out as the question fades in.
+With `bars`, one width for each of `rows`, `QuestionSheet` SHALL draw a bar for the text a row has before its question is written. The bar fades out as the question fades in. A list of `bars` of another length throws a `RangeError` naming `bars` and its length.
 
 #### Scenario: Before the questions
 - **WHEN** it is rendered with three `bars` and `written` 1.5
 - **THEN** the first bar is gone, the second is at half its opacity, as its row is, and the third is whole
+
+#### Scenario: A bar too many
+- **WHEN** a sheet of three rows is given four `bars`, or two
+- **THEN** it throws a `RangeError` naming `bars` and the count
 
 ### Requirement: Code screen
 `CodeScreen` SHALL draw a dark screen with its `name` above it and `lines` of its six lines of code, 0 by default, from the top, as bars in `line` whose widths follow the screen's; a fraction grows the next line from its left end. Its `children` are drawn on it, over the lines.
@@ -110,7 +125,7 @@ With `bars`, one width per row, `QuestionSheet` SHALL draw a bar for the text a 
 - **THEN** its glass has no fill, and each of its two strokes in `text` lies on a wider one in `ink`
 
 ### Requirement: GO stamp
-`GoStamp` SHALL draw a round stamp in `ok` with an ink outline and its `word` in ink, turned 9 degrees to the left. It is green because it is the approval, and its word is its sign (ADR 0017). `size` is its scale, from 0: 1 is the stamp on the board.
+`GoStamp` SHALL draw a round stamp in `ok` with an ink outline and its `word` in ink, turned 9 degrees to the left. It is green because it is the approval, and its word is its sign (ADR 0027), so an empty `word` is refused with a `RangeError`. `size` is its scale, from 0: 1 is the stamp on the board.
 
 #### Scenario: The approval
 - **WHEN** it is rendered with `size` 1 and the word `GO`
@@ -119,6 +134,10 @@ With `bars`, one width per row, `QuestionSheet` SHALL draw a bar for the text a 
 #### Scenario: Before it lands
 - **WHEN** it is rendered with `size` 0.5
 - **THEN** it is the same drawing at half the scale, centred on the same point
+
+#### Scenario: A stamp with no word
+- **WHEN** its `word` is empty
+- **THEN** it throws a `RangeError` naming `word`
 
 ### Requirement: Values an object refuses
 An object SHALL throw a `RangeError` naming the prop and the value for a `small` outside 0 to 1, a `written` or an `answered` outside 0 to the number of rows, `lines` of a code screen outside 0 to 6, and a `size` below 0. A value that is not a finite number is refused too.
