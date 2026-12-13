@@ -24,3 +24,7 @@ Option 1, proposed by the agent in SW-388 and approved by the owner at its G1 on
 - ADR 0015 step 3 reads: `brunosouzas-videos` moves to that release and uses the board from the package; it keeps its copy of the rest of `src/brand/` until a later `./motion` release publishes it.
 - The rule of `AGENTS.md` "a change to `src/brand/` is copied to `brunosouzas-videos`" holds for `src/brand/` outside `circuit/`; a change to `circuit/` reaches the videos through a release.
 - Publishing more of `src/brand/` with Remotion as a peer is a later change, with its own ADR.
+
+## Update, 2026-12-13
+
+`brunosouzas-videos` no longer has a copy of `src/brand/` (its SW-439): the two scenes that used it are gone, and every scene left draws on the board from the package. The consequences above about the copy, and the one of [ADR 0012](0012-videos-in-their-own-repository.md), no longer apply, and the rule left `AGENTS.md`. What the package publishes does not change: `./motion` holds only the circuit board.

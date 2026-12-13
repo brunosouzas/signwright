@@ -34,6 +34,5 @@ Layout: `tokens/source.json` (the only place token values are written) generates
 - The v2 piece grammar (ADR 0009): flat shapes, one rounded ink outline, no hard offset shadow, white bodies and neutrals, no accent inside a piece (ADR 0017), and on the dark surface ink strokes in `surface.dark.muted` (a `stateSign`'s disc keeps its ink outline); never blur or gradients. `test/pieces/palette.test.ts` checks every piece's colours. The board parts of a cover follow it with an outline of 10 at any size (`cover.boardOutline`, ADR 0025). Reason: the objects and the cover pieces read as one family.
 - No scene, Remotion root or video file in this repository (ADR 0012, ADR 0015); the video scenes live in `brunosouzas/brunosouzas-videos`.
 - The owner approves visual changes from renders; no model scores or chooses them.
-- A change to `src/brand/` outside `circuit/` must be copied to `brunosouzas-videos` until the package publishes it. Reason: that repository keeps its own copy of that part of the folder; `circuit/` reaches it through releases (ADR 0016).
 - A part enters `src/brand/circuit/` when a second video reuses it, or with a piece sheet the owner approved; until then the scene that needs it draws it (ADR 0024). Reason: the module changes through releases, so it holds only what is proved.
 - Public text (README, docs, specs, commit messages) is in English.

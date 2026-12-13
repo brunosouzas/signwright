@@ -20,7 +20,6 @@ flowchart LR
   npm --> site
   npm --> ledger
   npm --> videos
-  repo -.->|copy of src/brand outside circuit/| videos
 ```
 
 ## How the parts depend on each other
