@@ -26,12 +26,18 @@ The output has `width` and `height` in shown units and the `viewBox` in board un
 
 ## D3. The width of words
 
-`src/pieces/flow/measure.ts` has the widths of IBM Plex Sans and Mono, regular and bold, without reading a font. `boardLabel` uses it for `room`, for the frame and for `backdrop`. The module moves to `src/pieces/measure.ts` with its table; `flow/` imports it from there and draws the same bytes.
+`src/pieces/flow/measure.ts` has the widths of IBM Plex Sans and Mono, regular and bold, without reading a font. `boardLabel` imports `widthOf` and `lettersOf` from there, for `room`, the frame and `backdrop`; nothing moves. `room` is a relation of the piece, so it fails from code too, and it is required: the study's one defect was a phrase that fitted in Portuguese and touched a box in English.
+
+`edgeLabel`, the label of the `diagram` format, is not reused: it has one line, one size and no measure, and published specs fix its drawing.
 
 ## D4. The switch
 
-`boardSwitch` keeps its bar of 360 as the default. `length` scales the bar, its thickness and its contacts; the outline stays 10 and the sign keeps a radius of at least 38, or its strokes close up at 0.3. `position` is `open` (blocked, as today), `test` (transitional) or `closed` (ink). Only a closed switch takes `state: "healthy"`.
+`boardSwitch` keeps its bar of 360 as the default. `length` / 360 scales the bar's thickness (50), its contacts (55) and the place of its end (321, -164); the outline stays 10, and the sign keeps a radius of at least 38, or its strokes close up at 0.3. A bar that is down is drawn as the open one, outline and all, so a neutral one is ink, 70 thick at full length, and still thicker than the trace (22) at the shortest length a phone uses.
 
 ## D5. Where the files go
 
 `src/pieces/board.ts` (340 lines) keeps the parts. The three new pieces and the format go in `src/pieces/board-diagram.ts`: validation of `drawings`, the checks, the tree. `cover.ts` dispatches to it as it does to `flow/`.
+
+## D6. What was tried
+
+The pieces of D4 and the three new ones were written in a throwaway copy and drew the eight images of the study's page. What it settled: pins 108 apart on a chip, a sign of 0.4 of the height on a returning card, a backdrop of 48, and a trace that starts 6 inside the edge of its panel, so its round end meets the outline.

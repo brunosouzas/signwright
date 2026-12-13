@@ -12,7 +12,8 @@ ADR 0020 gave the flow diagrams a new drawing and left sequences and states to t
 
 1. **Plain boxes and lifelines in the look of the flow diagrams.** Coherent with the flow format, and it explains no more than the words do. Drawn in the study; the owner did not choose it.
 2. **Two formats that place the drawing themselves**, one for states and one for sequences, as `flow` does. The right way for many diagrams; here each would have two or three users, and its layout rules would be guessed from one example.
-3. **A hand-placed format on the board.** The author places the parts. Chosen: one mechanism for all eight, and its parts exist since ADR 0025.
+3. **The hand-placed `diagram` format, with the board parts added.** ADR 0020 keeps it for sequences and states. It has one frame 560 wide, always draws rings, and measures no word, and published specs fix all three: a phone drawing and the checks would be a second format under the same name.
+4. **A new hand-placed format on the board.** The author places the parts. Chosen: one mechanism for all eight, and its parts exist since ADR 0025.
 
 ## Decision
 
@@ -20,7 +21,7 @@ ADR 0020 gave the flow diagrams a new drawing and left sequences and states to t
 2. **A sequence is a few scenes on the board**, one per phase, each with its title: the application as a chip, the mechanism on the trace, the system outside as a port, and what travels written over the trace it takes.
 3. **One spec holds two drawings**, wide and standing, each placed by hand, with one table of words per language. The standing one keeps every word of the wide one.
 4. **The parts are those of the covers** (ADR 0025), shown at 0.3, so their outline of 10 shows at 3. Words show at 12 px or more at every width a page gives them.
-5. **Colour only for a state, with its sign** (ADR 0017). In a state diagram each state has its own. In a sequence the part that holds the state has it, and a closed switch is neutral.
+5. **Colour only for a state, with its sign** (ADR 0017). Words that name a blocked call or a failure take that state's text colour, beside the part that has the sign. In a state diagram each state has its own. In a sequence the part that holds the state has it, and a closed switch is neutral.
 6. **The command checks what a hand gets wrong:** words wider than the room the author gave them, words out of the frame, words too small.
 
 Which drawing for which question, replacing the third row of ADR 0020's table:
@@ -33,4 +34,4 @@ Which drawing for which question, replacing the third row of ADR 0020's table:
 
 - The format is an OpenSpec change of this package (`board-diagrams`, roadmap 13u).
 - The old pieces (`lifeline`, `phaseBand`, `altFrame`, `stateStart`) stay until no published spec uses them; taking them out is a breaking change of its own.
-- A diagram whose author must place more than about fifteen parts is probably a flow: use `flow`.
+- The author places every part, about 30 for three states and 40 for three scenes. A drawing whose boxes and links say it all is a flow: use `flow`, which places them itself.
