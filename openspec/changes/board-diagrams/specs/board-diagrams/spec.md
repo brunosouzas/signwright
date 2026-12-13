@@ -133,15 +133,15 @@ A `boardLabel` SHALL have `room`, the width its lines may take in units. A line 
 - **THEN** it is reported there as "missing required parameter"
 
 ### Requirement: Words of a board diagram
-In a board diagram every word SHALL show at 12 px or more: 47 units in the wide drawing, which a page shows at 800, and 40 in the standing one. Smaller words are reported as "shows under 12 px: at least <n>" at the parameter that sets them: a label's `size`, a chip's `wordSize`, a pad's `textSize`, a card's `height`. A line of a label that leaves the frame, with its anchor, its turn and the height of "Backdrop of a label", is reported at its path as "leaves the frame".
+In a board diagram every word SHALL show at 12 px or more: 47 units in the wide drawing, which a page shows at 800, and 40 in the standing one. Smaller ones are reported as "shows under 12 px: at least <n>" at the parameter that sets them: a label's `size`, a chip's `wordSize`, a pad's `textSize` (its `r` when that is not given), a card's `height`. A line of a label out of the frame, with its anchor, turn and the height of "Backdrop of a label", is reported at its path as "leaves the frame".
 
 #### Scenario: Small words in the wide drawing
 - **WHEN** a label with `size: 46` is in both drawings
 - **THEN** only `drawings.wide.pieces[<i>].size` is reported, as "shows under 12 px: at least 47"
 
 #### Scenario: Small words on a part
-- **WHEN** the standing drawing has a chip with a word at `wordSize: 39` and a card with a text and `height: 60`
-- **THEN** `wordSize` and `height` are reported, the second as "shows under 12 px: at least 65"
+- **WHEN** the standing drawing has a chip with a word at `wordSize: 39`, a card with a text and `height: 60`, and a pad with a text and neither `r` nor `textSize`
+- **THEN** `wordSize`, `height` ("shows under 12 px: at least 65") and the pad's `r` ("at least 39") are reported
 
 #### Scenario: Out of the frame
 - **WHEN** a label of the standing drawing starts at `x: 1000` with a line 200 wide, another has its baseline at `y: 10`, and a turned one is longer than the drawing is high

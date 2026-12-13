@@ -89,7 +89,7 @@ The library SHALL export 75 pieces with the parameters and defaults of their des
 - **THEN** the first is white with the `nack` sign on a disc of radius 32, and the second is refused at `returning`
 
 ### Requirement: State of a board part
-A pad, a card, a port and a filled cell of a stick SHALL take a `state`, one of the four of `color.state`: the body's fill is the state's and the part draws its sign, inside an empty pad and on a white disc at the top right corner of the others (a port's has a radius of a sixth of its height, and its opening turns white). A `boardTrace` with a `state` takes the colour alone, for the way to a pad that shows the sign. Nothing else on a part SHALL use one, but a switch's bar and three symbols.
+A pad, a card, a port and a filled cell of a stick SHALL take a `state`, one of the four of `color.state`: the body's fill is the state's and the part draws its sign, inside an empty pad and on a white disc at the top right corner of the others (a port's has a radius of a sixth of its height, and its opening turns white). A `boardTrace` with a `state` takes the colour alone, for the way to a pad that shows the sign. Nothing else on a part SHALL use one, but a switch and three symbols.
 
 #### Scenario: Colour with its sign
 - **WHEN** an empty pad, a pad with a text, a card, a port and a cell are drawn in each of the four states
@@ -149,7 +149,7 @@ A `color.state.*` value or a `brand.<theme>` state role SHALL appear in "V2 pale
 - **THEN** each is refused at `state`
 
 ### Requirement: State words of a label
-The `tone` `blocked` or `failure` of a `boardLabel` SHALL take the text colour of that state (`brand.light`), never its fill, and draw no sign: the part of the same drawing that holds the state draws it.
+The state roles of `brand.<theme>` are `success`, `warning`, `blocked` and `failure`. The `tone` `blocked` or `failure` of a `boardLabel` SHALL take the text colour of that state (`brand.light`), never its fill, and draw no sign: the part of the same drawing that holds the state draws it.
 
 #### Scenario: Words that name a state
 - **WHEN** the palette test walks a `boardLabel` in each tone

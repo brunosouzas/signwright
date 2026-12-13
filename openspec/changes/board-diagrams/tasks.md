@@ -16,7 +16,7 @@ Every test is a vitest unit test named after its scenario. A scenario that ends 
 ## 3. The format
 
 - [ ] 3.1 Keys, output and checks. Scenarios "A drawing missing", "A piece of another family", "No piece at all", "Cover keys", "Empty drawing", "The two frames", "Lowest frame", "Both drawings have a problem", "Room before size", "The phone drawing fails", "Out of the frame", "Small words in the wide drawing", "Small words on a part": `test/pieces/board-diagram.test.ts`.
-- [ ] 3.2 The command. Scenarios "Running twice", "Layout of a board diagram", "Layout on a cover", "Layout on an unknown format", "Layout option problems", "The two drawings", "Unknown format", "Unknown background and piece", "Mascot refused", "A character in a spec", and the unchanged scenarios of the four `cover-cli` requirements, whose tests exist: `test/scripts/cover.test.ts`, `test/scripts/cover-formats.test.ts`.
+- [ ] 3.2 The command. Scenarios "Running twice", "Steps of a board diagram", "Layout of a board diagram", "Layout on a cover", "Layout on an unknown format", "Layout option problems", "The two drawings", "Unknown format", "Unknown background and piece", "Mascot refused", "A character in a spec", and the unchanged scenarios of the five `cover-cli` requirements, whose tests exist: `test/scripts/cover.test.ts`, `test/scripts/cover-formats.test.ts`.
 - [ ] 3.3 The two examples and their eight goldens, and renders of the eight for the owner. Scenarios "Goldens", "Every word on a phone", "Colour only with its sign": `test/scripts/cover-board-diagram.test.ts`.
 
 ## 4. Documentation

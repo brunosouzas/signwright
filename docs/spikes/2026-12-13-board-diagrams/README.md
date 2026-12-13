@@ -11,6 +11,12 @@ The images below are the second drawing, made with the pieces the change `board-
 | Sequence, Portuguese | ![](sequence-wide-pt.png) | ![](sequence-standing-pt.png) |
 | Sequence, English | ![](sequence-wide-en.png) | ![](sequence-standing-en.png) |
 
+The first drawing, the one he chose from:
+
+![](first-states-wide-pt.png)
+
+![](first-sequence-wide-pt.png)
+
 What the study showed:
 
 - The same phrase is up to 40% longer in one language, so a place that is right in Portuguese can touch a box in English (`window > threshold` did). A label needs a room the command checks.

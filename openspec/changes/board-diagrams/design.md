@@ -28,7 +28,7 @@ The output has `width` and `height` in shown units and the `viewBox` in board un
 
 `src/pieces/flow/measure.ts` has the widths of IBM Plex Sans and Mono, regular and bold, without reading a font. `boardLabel` imports `widthOf` and `lettersOf` from there, for `room`, the frame and `backdrop`; nothing moves. `room` is a relation of the piece, so it fails from code too, and it is required: the study's one defect was a phrase that fitted in Portuguese and touched a box in English.
 
-`edgeLabel`, the label of the `diagram` format, is not reused: it has one line, one size and no measure, and published specs fix its drawing.
+`edgeLabel`, the label of the `diagram` format, is not reused: it is always bold, has no tone and no turn, estimates its width by counting characters, and published specs fix its drawing.
 
 ## D4. The switch
 

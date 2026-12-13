@@ -77,3 +77,34 @@ Every format that takes `pieces` at its top level but `icon` SHALL accept `quest
 #### Scenario: Layout of a board diagram
 - **WHEN** the `board-circuit-breaker-states` fixture is built with `--lang pt`, then with `--lang pt --layout wide`, then with `--lang pt --layout standing`
 - **THEN** the first two files are byte-identical and equal the wide golden, and the third equals the standing golden
+
+### Requirement: Every spec problem at once
+The command SHALL print every problem of a readable spec as `<json path>: <message>`, sorted by path (indexes as numbers, names by code point), then message, exit 1 and write nothing. But a wrong container (`pieces` not an array, an entry no object, an unknown `piece`) is one problem, children unchecked; a colour literal replaces any other problem at its path; text problems stop the check ("Language choice"); `flow` and `board` have steps ("Flow checks in order", "Board checks in order").
+
+#### Scenario: Problems sorted
+- **WHEN** a spec has a bad `title`, a bad `pieces[10]` and a bad `pieces[2]`
+- **THEN** the order is `pieces[2]`, `pieces[10]`, `title`
+
+#### Scenario: One problem per path
+- **WHEN** `pieces[0]` is a `pill` with `fill: "#fff"`
+- **THEN** exactly one problem is printed for `pieces[0].fill`: "colour literals are not allowed; use a token path"
+
+#### Scenario: Wrong container
+- **WHEN** `pieces` is an object holding `fill: "#fff"`, or an entry has an unknown `piece` and a colour literal
+- **THEN** one problem is printed for `pieces` (or for that entry's `piece`) and nothing inside it is reported
+
+#### Scenario: Paths in code-point order
+- **WHEN** two problem paths differ only in a character above U+FFFF and one in the private-use area U+E000
+- **THEN** the U+E000 path comes first
+
+#### Scenario: Colour literal in a refused key
+- **WHEN** a diagram spec has `background: "#fff"`
+- **THEN** exactly one problem is printed for `background`: "colour literals are not allowed; use a token path"
+
+#### Scenario: Table problems stop the check
+- **WHEN** a spec has `text.en.open: 5` and `title: ""`
+- **THEN** only `text.en.open` is reported; after the table is fixed, a second run reports `title`
+
+#### Scenario: Steps of a board diagram
+- **WHEN** a board spec has a label wider than its room and another with `size: 39`
+- **THEN** only the first is printed, because the size of the words is checked in the second step

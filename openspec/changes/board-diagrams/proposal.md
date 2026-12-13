@@ -23,7 +23,7 @@ No existing spec changes its drawing: the defaults of the five parts are what th
 
 ### Modified Capabilities
 
-- `cover-cli`: the list of formats, `--layout`, the count of piece names in three messages.
+- `cover-cli`: the list of formats, the steps of the checks, `--layout`, the count of piece names in three messages.
 - `illustration-pieces`: the five parts, the state on a part, the words that take a state's colour, the catalogue of 75.
 - `design-tokens`: the scale and the two widths.
 
@@ -52,7 +52,7 @@ For the owner's yes at the gate, each as drawn in the study's page. Recommended:
 3. Words that name a failure or a blocked call are red and orange, without a sign of their own: the part beside them has it. This widens "State colours only on a state".
 4. The second line of each state, and "(with a minimum call count)" in the wide drawing, are in the muted ink.
 5. The start dot of the old state diagram is gone: CLOSED comes first and is the green one.
-6. Against the study he chose from, the real pieces draw a thicker trace, shorter pins and a bar that opens a little less, the same as on the covers. The study's page shows the real ones.
+6. Against the drawing he chose from, the real pieces keep the sizes of the covers: a thicker trace and closed bar, larger contacts, shorter pins, a smaller dot on the chip, a bar that opens a little less, and a paler trace where nothing passes. HALF_OPEN says "test calls", not "test calls only", which the article does not say. The study's page has both drawings.
 
 ## Documentation
 
