@@ -5,6 +5,9 @@
 // `canonical-data-model` have no published icon and are drawn from the patterns'
 // sketches.
 //
+// Colour: a body is white, a channel gray and the rest ink. Only the stop sign of the
+// dead letter holds a state, blocked (ADR 0017).
+//
 // Credit: each icon is redrawn from the Enterprise Integration Patterns icons
 // by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com,
 // licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Each
@@ -28,7 +31,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Aggregator",
     description: "Icon of the Aggregator pattern: a component turning three messages into one. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("rect", { x: "16", y: "8", width: "6", height: "6", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("rect", { x: "16", y: "16.5", width: "6", height: "6", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("rect", { x: "16", y: "25", width: "6", height: "6", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
@@ -42,10 +45,10 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Canonical Data Model",
     description: "Icon of the Canonical Data Model pattern: two translators on both sides of one shared message format; the book has no icon for this pattern, so this is drawn from its sketch. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "2", y: "10", width: "14", height: "19", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "2", y: "10", width: "14", height: "19", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("polyline", { points: "5,13 13,26", fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "5,26 13,13", fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
-      n("rect", { x: "47", y: "10", width: "14", height: "19", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "47", y: "10", width: "14", height: "19", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("polyline", { points: "50,13 58,26", fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "50,26 58,13", fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "18.5,19.5 22.06,19.5", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
@@ -64,7 +67,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Channel Adapter",
     description: "Icon of the Channel Adapter pattern: an application with a wavy edge, an adapter plate, a two-way arrow and the end of a channel pipe. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("path", { d: "M4,4 H14 V35 H4 Q7.5,30 4,25 Q0.5,20 4,15 Q7.5,9.5 4,4 Z", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("path", { d: "M4,4 H14 V35 H4 Q7.5,30 4,25 Q0.5,20 4,15 Q7.5,9.5 4,4 Z", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("polygon", { points: "14.00,4.00 24.00,9.50 24.00,29.50 14.00,35.00", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("g", {  }, [
         n("path", { d: "M32,19.5 H39", fill: "none", stroke: C.ink, "stroke-width": "5.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
@@ -85,7 +88,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Claim Check",
     description: "Icon of the Claim Check pattern: a component turning a large message into a small one, with a key. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("rect", { x: "12", y: "9.5", width: "13", height: "13", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("polyline", { points: "28,16 36.5,16.0", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polygon", { points: "40.00,16.00 35.00,18.75 35.00,13.25", fill: C.ink }),
@@ -93,7 +96,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
       n("polyline", { points: "48.5,28 56,28", fill: "none", stroke: C.ink, "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "53,28 53,31", fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "55.6,28 55.6,30.5", fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
-      n("circle", { cx: "45.5", cy: "28", r: "3.4", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.6" }),
+      n("circle", { cx: "45.5", cy: "28", r: "3.4", fill: C.white, stroke: C.ink, "stroke-width": "1.6" }),
     ],
   },
   {
@@ -101,7 +104,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Competing Consumers",
     description: "Icon of the Competing Consumers pattern: a channel arrow entering a component that fans out to three consumers. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("g", {  }, [
         n("path", { d: "M2,19 H22", fill: "none", stroke: C.ink, "stroke-width": "6.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
         n("polygon", { points: "31.00,19.00 22.00,24.58 22.00,13.42", fill: C.ink, stroke: C.ink, "stroke-width": "3", "stroke-linejoin": "round" }),
@@ -126,7 +129,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Content-Based Router",
     description: "Icon of the Content-Based Router pattern: a component whose input switch connects to one of three outputs. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("polyline", { points: "6,20 17,20", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polygon", { points: "17.00,17.40 19.60,20.00 17.00,22.60 14.40,20.00", fill: C.ink }),
       n("polyline", { points: "17,20 39,11", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
@@ -143,7 +146,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Content Enricher",
     description: "Icon of the Content Enricher pattern: a component turning a small message into a large one. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("rect", { x: "14", y: "15.5", width: "7", height: "7", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("polyline", { points: "24,19 32.5,19.0", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polygon", { points: "36.00,19.00 31.00,21.75 31.00,16.25", fill: C.ink }),
@@ -155,7 +158,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Content Filter",
     description: "Icon of the Content Filter pattern: a component turning a large message into a small one. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("rect", { x: "13", y: "12", width: "14", height: "14", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("polyline", { points: "30,19 38.5,19.0", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polygon", { points: "42.00,19.00 37.00,21.75 37.00,16.25", fill: C.ink }),
@@ -169,7 +172,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     nodes: [
       n("rect", { x: "14", y: "5", width: "36", height: "29", rx: "4", fill: I.iconLine, stroke: C.ink, "stroke-width": "2", "stroke-linejoin": "round" }),
       n("rect", { x: "18", y: "9", width: "23", height: "21", rx: "2", fill: C.ink }),
-      n("polyline", { points: "20,23 23,23 26,13 29,26 32,16 34.5,23 39,23", fill: "none", stroke: C.state.healthy, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
+      n("polyline", { points: "20,23 23,23 26,13 29,26 32,16 34.5,23 39,23", fill: "none", stroke: C.white, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("circle", { cx: "45.5", cy: "23", r: "1.7", fill: C.ink }),
       n("circle", { cx: "45.5", cy: "29", r: "1.7", fill: C.ink }),
     ],
@@ -207,7 +210,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Event-Driven Consumer",
     description: "Icon of the Event-Driven Consumer pattern: a channel arrow entering a component that passes the message on at once. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "18", y: "4", width: "40", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "18", y: "4", width: "40", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("g", {  }, [
         n("path", { d: "M2,19 H27", fill: "none", stroke: C.ink, "stroke-width": "6.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
         n("polygon", { points: "36.00,19.00 27.00,24.58 27.00,13.42", fill: C.ink, stroke: C.ink, "stroke-width": "3", "stroke-linejoin": "round" }),
@@ -226,8 +229,8 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "File Transfer",
     description: "Icon of the File Transfer pattern: a file passing from one application to another. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "2", y: "6", width: "11", height: "28", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
-      n("rect", { x: "51", y: "6", width: "11", height: "28", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("rect", { x: "2", y: "6", width: "11", height: "28", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("rect", { x: "51", y: "6", width: "11", height: "28", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("g", {}, [
         n("path", { d: "M13,19.5 H17", fill: "none", stroke: C.ink, "stroke-width": "5.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
         n("polygon", { points: "22.50,19.50 17.00,22.91 17.00,16.09", fill: C.ink, stroke: C.ink, "stroke-width": "3", "stroke-linejoin": "round" }),
@@ -272,7 +275,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Idempotent Receiver",
     description: "Icon of the Idempotent Receiver pattern: a channel arrow delivering a message into a component, with a badge showing the number 1. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "16", y: "9", width: "42", height: "27", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "16", y: "9", width: "42", height: "27", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("g", {  }, [
         n("path", { d: "M3,23 H27", fill: "none", stroke: C.ink, "stroke-width": "6.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
         n("polygon", { points: "36.00,23.00 27.00,28.58 27.00,17.42", fill: C.ink, stroke: C.ink, "stroke-width": "3", "stroke-linejoin": "round" }),
@@ -290,11 +293,11 @@ export const EIP_ICONS: readonly EipIcon[] = [
   {
     name: "invalid-message-channel",
     title: "Invalid Message Channel",
-    description: "Icon of the Invalid Message Channel pattern: a channel pipe above a yellow warning sign. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
+    description: "Icon of the Invalid Message Channel pattern: a channel pipe above a warning sign. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
       n("path", { d: "M9,4.5 H53 A2.9250000000000003,6.5 0 0 1 53,17.5 H9 A2.9250000000000003,6.5 0 0 1 9,4.5 Z", fill: I.iconLine, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("ellipse", { cx: "53", cy: "11", rx: "2.9250000000000003", ry: "6.5", fill: C.white, stroke: C.ink, "stroke-width": "1.75" }),
-      n("polygon", { points: "32.00,20.50 41.50,36.00 22.50,36.00", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("polygon", { points: "32.00,20.50 41.50,36.00 22.50,36.00", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("polyline", { points: "32,25.5 32,30.5", fill: "none", stroke: C.ink, "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("circle", { cx: "32", cy: "33.2", r: "1.15", fill: C.ink }),
     ],
@@ -314,7 +317,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Message Filter",
     description: "Icon of the Message Filter pattern: a component with a funnel. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("polygon", { points: "21.00,8.50 43.00,8.50 35.00,18.00 35.00,30.00 29.00,30.00 29.00,18.00", fill: I.iconLine, stroke: C.ink, "stroke-width": "1.6", "stroke-linejoin": "round" }),
     ],
   },
@@ -328,9 +331,9 @@ export const EIP_ICONS: readonly EipIcon[] = [
       n("polyline", { points: "19.5,25 30.5,25", fill: "none", stroke: C.ink, "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "19.5,34.5 30.5,34.5", fill: "none", stroke: C.ink, "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("circle", { cx: "19.5", cy: "6", r: "4", fill: I.iconLine, stroke: C.ink, "stroke-width": "1.75" }),
-      n("rect", { x: "30.5", y: "8", width: "18", height: "11", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
+      n("rect", { x: "30.5", y: "8", width: "18", height: "11", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("polyline", { points: "30.5,8 39.5,14.5 48.5,8", fill: "none", stroke: C.ink, "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }),
-      n("rect", { x: "30.5", y: "21.5", width: "7", height: "7", fill: C.state.healthy, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
+      n("rect", { x: "30.5", y: "21.5", width: "7", height: "7", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("rect", { x: "30.5", y: "31", width: "7", height: "7", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
     ],
   },
@@ -339,7 +342,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Message Store",
     description: "Icon of the Message Store pattern: a component holding a database. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2", "stroke-linejoin": "round" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2", "stroke-linejoin": "round" }),
       n("path", { d: "M22,11 V27 A10,3.6 0 0 0 42,27 V11 Z", fill: I.iconLine, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("ellipse", { cx: "32", cy: "11", rx: "10", ry: "3.6", fill: C.white, stroke: C.ink, "stroke-width": "1.75" }),
     ],
@@ -349,7 +352,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Message Translator",
     description: "Icon of the Message Translator pattern: a component with two blocks crossed by an X. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("rect", { x: "11", y: "8", width: "17", height: "22", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("rect", { x: "36", y: "8", width: "17", height: "22", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("polyline", { points: "13.5,10.5 50.5,27.5", fill: "none", stroke: C.ink, "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
@@ -376,7 +379,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Polling Consumer",
     description: "Icon of the Polling Consumer pattern: a channel arrow entering a component with a polling loop. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "18", y: "4", width: "40", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "18", y: "4", width: "40", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("g", {  }, [
         n("path", { d: "M2,19 H22", fill: "none", stroke: C.ink, "stroke-width": "6.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
         n("polygon", { points: "31.00,19.00 22.00,24.58 22.00,13.42", fill: C.ink, stroke: C.ink, "stroke-width": "3", "stroke-linejoin": "round" }),
@@ -395,7 +398,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Process Manager",
     description: "Icon of the Process Manager pattern: a component with a small decision tree: a start point, a decision diamond and three steps. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("polyline", { points: "32,11.5 32,13", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "32,21.4 32,23.5", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "17.5,23.5 46.5,23.5", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
@@ -433,7 +436,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Recipient List",
     description: "Icon of the Recipient List pattern: a component whose list sends one message to several outputs. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("rect", { x: "11", y: "9", width: "15", height: "20", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("polyline", { points: "14,14 23,14", fill: "none", stroke: C.ink, "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "14,19 23,19", fill: "none", stroke: C.ink, "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }),
@@ -454,8 +457,8 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Remote Procedure Invocation",
     description: "Icon of the Remote Procedure Invocation pattern: one application calling another, with an arrow there and an arrow back. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "3", y: "6", width: "12", height: "28", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
-      n("rect", { x: "49", y: "6", width: "12", height: "28", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("rect", { x: "3", y: "6", width: "12", height: "28", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("rect", { x: "49", y: "6", width: "12", height: "28", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("g", {}, [
         n("path", { d: "M15,13 H40", fill: "none", stroke: C.ink, "stroke-width": "5.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
         n("polygon", { points: "48.00,13.00 40.00,17.80 40.00,8.20", fill: C.ink, stroke: C.ink, "stroke-width": "3", "stroke-linejoin": "round" }),
@@ -504,7 +507,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Return Address",
     description: "Icon of the Return Address pattern: an envelope with an address block and a stamp. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "4.5", y: "4", width: "54", height: "31", rx: "1.5", fill: C.state.transitional, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "4.5", y: "4", width: "54", height: "31", rx: "1.5", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("polyline", { points: "10,10 29,10", fill: "none", stroke: C.ink, "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "10,14.5 29,14.5", fill: "none", stroke: C.ink, "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "10,19 29,19", fill: "none", stroke: C.ink, "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" }),
@@ -519,7 +522,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Scatter-Gather",
     description: "Icon of the Scatter-Gather pattern: a component that fans one input out to three branches and joins them into one output. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("polyline", { points: "6,19 14,19", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "50,19 58,19", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polyline", { points: "14,19 32,9.5 50,19", fill: "none", stroke: C.ink, "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
@@ -541,9 +544,9 @@ export const EIP_ICONS: readonly EipIcon[] = [
       n("path", { d: "M32,13 V25", fill: "none", stroke: C.ink, "stroke-width": "4.6", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
       n("path", { d: "M11,13 V18 H53 V13", fill: "none", stroke: I.iconLine, "stroke-width": "2.4", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
       n("path", { d: "M32,13 V25", fill: "none", stroke: I.iconLine, "stroke-width": "2.4", "stroke-linecap": "butt", "stroke-linejoin": "round" }),
-      n("rect", { x: "3", y: "2", width: "16", height: "11", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
-      n("rect", { x: "24", y: "2", width: "16", height: "11", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
-      n("rect", { x: "45", y: "2", width: "16", height: "11", fill: C.state.transitional, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("rect", { x: "3", y: "2", width: "16", height: "11", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("rect", { x: "24", y: "2", width: "16", height: "11", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
+      n("rect", { x: "45", y: "2", width: "16", height: "11", fill: C.white, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("path", { d: "M24,26 V35 A8,2.8 0 0 0 40,35 V26 Z", fill: I.iconLine, stroke: C.ink, "stroke-width": "1.75", "stroke-linejoin": "round" }),
       n("ellipse", { cx: "32", cy: "26", rx: "8", ry: "2.8", fill: C.white, stroke: C.ink, "stroke-width": "1.75" }),
     ],
@@ -553,7 +556,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Splitter",
     description: "Icon of the Splitter pattern: a component turning one message into three. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("rect", { x: "16", y: "15.5", width: "8", height: "8", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("polyline", { points: "26.5,19.5 35.5,19.5", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("polygon", { points: "39.00,19.50 34.00,22.25 34.00,16.75", fill: C.ink }),
@@ -567,7 +570,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Transactional Client",
     description: "Icon of the Transactional Client pattern: a channel arrow entering a component where the message sits inside a transaction boundary. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2" }),
       n("ellipse", { cx: "37", cy: "19", rx: "17", ry: "11.5", fill: C.white, stroke: C.ink, "stroke-width": "1.6" }),
       n("rect", { x: "39", y: "13", width: "12", height: "12", fill: C.white, stroke: C.ink, "stroke-width": "1.5", "stroke-linejoin": "round" }),
       n("g", {  }, [
@@ -585,7 +588,7 @@ export const EIP_ICONS: readonly EipIcon[] = [
     title: "Wire Tap",
     description: "Icon of the Wire Tap pattern: a component whose line passes through, with a tap going down. Redrawn from the Enterprise Integration Patterns icon by Gregor Hohpe and Bobby Woolf, enterpriseintegrationpatterns.com, CC BY 4.0.",
     nodes: [
-      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.state.healthy, stroke: C.ink, "stroke-width": "2", "stroke-linejoin": "round" }),
+      n("rect", { x: "6", y: "4", width: "52", height: "30", rx: "3", fill: C.white, stroke: C.ink, "stroke-width": "2", "stroke-linejoin": "round" }),
       n("polyline", { points: "11,16 53,16", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),
       n("circle", { cx: "32", cy: "16", r: "2.6", fill: C.ink }),
       n("polyline", { points: "32,16 32,24", fill: "none", stroke: C.ink, "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round" }),

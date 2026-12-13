@@ -7,6 +7,7 @@
 - Amended by [ADR 0023](0023-the-first-cast-retires.md): the cast leaves the package instead
 - Amended by [ADR 0020](0020-flow-diagrams-from-lanes-and-links.md): the line weight, lanes and icons of a flow diagram, and no rings behind it
 - Amended by [ADR 0025](0025-covers-on-the-board.md): a board part on a cover has an outline of 10, at any size
+- Amended 2026-12-13 (SW-421): the EIP notation in `eipIcon` and `nameTag` is neutral, and keeps a state colour only on the stop sign of the dead letter
 - Date: 2026-11-06
 - Amended on 2026-11-06 by the category badge (see the last section)
 - Supersedes: the outline and shadow values of ADR 0003 and ADR 0006 ("keep their exact values", "nothing published changes appearance"), and the dark-surface rim of cards 167 and 187

@@ -7,7 +7,7 @@
 // decorative colour through another path with the same value would still pass,
 // which is what the reader sees.
 import { describe, expect, test } from "vitest";
-import { BOARD_SYMBOL_NAMES, BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EMOTE_KINDS, LABEL_TONES, LINK_ICON_NAMES, MARK_FORMS, STATE_SIGN_KINDS } from "../../src/pieces/index";
+import { BOARD_SYMBOL_NAMES, BRAND_NOTATION_ICON_NAMES, CATEGORY_ICON_NAMES, EIP_ICON_NAMES, EMOTE_KINDS, LABEL_TONES, LINK_ICON_NAMES, MARK_FORMS, STATE_SIGN_KINDS } from "../../src/pieces/index";
 import * as P from "../../src/pieces/library";
 import type { Drawn, SvgNode } from "../../src/pieces/node";
 import { BRANDS, SIGNS } from "../../src/pieces/symbol";
@@ -60,7 +60,6 @@ const S = tokens.color.state;
  * problem: the allowance is per part, not per piece.
  */
 type StatePart = { part: string; attr: "fill" | "stroke"; values: readonly string[] } & ({ at: string } | { within: string });
-const EIP_STATES = [S.healthy, S.transitional, S.blocked];
 const STATE_PARTS: Record<string, readonly StatePart[]> = {
   checkBadge: [{ part: "disc (done)", at: "0", attr: "fill", values: [S.healthy] }],
   "sheet:tail": [{ part: "tail check (done)", at: "1/1", attr: "fill", values: [S.healthy] }],
@@ -90,9 +89,9 @@ const STATE_PARTS: Record<string, readonly StatePart[]> = {
   "boardChip:breaker": [{ part: "bar (blocked)", at: "3/2", attr: "stroke", values: [S.blocked] }, { part: "contact (blocked)", at: "3/3", attr: "fill", values: [S.blocked] }],
   "boardChip:calls": [...[0, 2, 4, 6, 8].map((i) => ({ part: `call ${i / 2 + 1} (failure)`, at: `3/${i}`, attr: "fill" as const, values: [S.failure] })), { part: "call 6 (blocked)", at: "3/10", attr: "fill", values: [S.blocked] }],
   "boardChip:pipeline": [{ part: "last stage (done)", at: "3/3", attr: "fill", values: [S.healthy] }],
-  // The published EIP notation ("Icon colours"), alone or on a name tag: anywhere in the icon.
-  eipIcon: [{ part: "icon", within: "0", attr: "fill", values: EIP_STATES }, { part: "icon's signal line", within: "0", attr: "stroke", values: [S.healthy] }],
-  nameTag: [{ part: "icon", within: "1/2", attr: "fill", values: EIP_STATES }, { part: "icon's signal line", within: "1/2", attr: "stroke", values: [S.healthy] }],
+  // The one state of the EIP icons, alone or on a name tag (change neutral-pattern-icons).
+  "eipIcon:dead-letter-channel": [{ part: "stop sign (blocked)", at: "0/2", attr: "fill", values: [S.blocked] }],
+  "nameTag:dead-letter-channel": [{ part: "stop sign (blocked)", at: "1/2/2", attr: "fill", values: [S.blocked] }],
 };
 
 const nodesOf = (nodes: readonly (SvgNode | string)[]): SvgNode[] => nodes.flatMap((node) => (typeof node === "string" ? [] : [node, ...nodesOf(node.children)]));
@@ -157,6 +156,9 @@ const STATE_CALLS: Partial<Record<P.PieceName, { label: string; params: Record<s
   // A queue with words, for the same reason (change flat-eip-icons-and-empty-queue, task 2.4).
   queueNode: [{ label: "queueNode:words", params: { text: ["a"] } }],
   messageArrow: ["reply", "failure", "failFast"].map((kind) => ({ label: `messageArrow:${kind}`, params: { kind } })),
+  // Every icon: only the stop sign of the dead letter may hold a state colour.
+  eipIcon: EIP_ICON_NAMES.map((name) => ({ label: `eipIcon:${name}`, params: { name } })),
+  nameTag: [{ label: "nameTag:dead-letter-channel", params: { icon: "dead-letter-channel" } }],
   boardChip: BOARD_SYMBOL_NAMES.map((symbol) => ({ label: `boardChip:${symbol}`, params: { symbol } })),
   boardTrace: [{ label: "boardTrace:state", params: { state: "blocked" } }],
   boardPad: [{ label: "boardPad:state", params: { state: "healthy" } }],
@@ -294,6 +296,15 @@ describe("State colours only on a state", () => {
     expect(checked).toHaveLength(1);
     expect(checked[0]).toMatchObject({ tag: "rect", attrs: { width: 22, height: 22, fill: "#3DDC84" } });
     expect(states(P.sheet({ x: 0, y: 0, width: 150, height: 120, rows: [{ lead: "question", bar: 40 }] }))).toEqual([]);
+  });
+
+  test("An icon with no state", () => {
+    const states = (drawn: Drawn) => nodesOf(drawn.body).flatMap((node) => [node.attrs.fill, node.attrs.stroke].filter((value) => STATE.has(String(value))));
+    const tag = { hangX: 0, hangY: 0, cx: 0, top: 40 };
+    expect(EIP_ICON_NAMES.filter((name) => states(P.eipIcon({ name, x: 0, y: 0 })).length > 0)).toEqual(["dead-letter-channel"]);
+    expect(states(P.eipIcon({ name: "dead-letter-channel", x: 0, y: 0 }))).toEqual(["#FF8A3D"]);
+    expect(states(P.nameTag({ ...tag, icon: "splitter" }))).toEqual([]);
+    expect(states(P.nameTag({ ...tag, icon: "dead-letter-channel" }))).toEqual(["#FF8A3D"]);
   });
 
   test("Failing light only when failing", () => {

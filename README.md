@@ -453,11 +453,13 @@ const github = toSvg(el("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "
 
 `src/pieces/eip-icons.ts` holds 34 Enterprise Integration Patterns icons as data. They are redrawn from the icons by Gregor Hohpe and Bobby Woolf ([enterpriseintegrationpatterns.com](https://www.enterpriseintegrationpatterns.com/)), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); each icon keeps that credit in its description. Like every other piece, they draw no hard offset shadow (ADR 0009): the 46 ink copies the published notation drew under its faces were removed in change `flat-eip-icons-and-empty-queue`, so `eipIcon`, `nameTag` and any cover or scene that draws an icon look flat from the next release. The tests in `test/pieces/eip-icons.test.ts` and "Every cover piece is flat" in `test/pieces/node.test.ts` apply the rule in `test/pieces/eip-shadows.ts` and find any such copy again.
 
+Their colours are neutral since 0.26.0: a component or an application is white, a channel gray, and only the stop sign of `dead-letter-channel` has a colour, because a dead letter is blocked.
+
 Two patterns have no published icon, so theirs is drawn from the pattern's sketch: `canonical-data-model` and `message-history`.
 
 ## Upgrading to 0.26.0
 
-0.26.0 (SW-418, change `board-diagrams`, [ADR 0026](docs/adr/0026-states-and-sequences-on-the-board.md)) adds the `board` format (see [Board diagrams](#board-diagrams)). Nothing is removed or renamed, and every 0.25.0 call and spec draws the same.
+0.26.0 (SW-418, change `board-diagrams`, [ADR 0026](docs/adr/0026-states-and-sequences-on-the-board.md)) adds the `board` format (see [Board diagrams](#board-diagrams)), and the pattern icons are neutral (SW-421, change `neutral-pattern-icons`). Nothing is removed or renamed, and every 0.25.0 call and spec without a pattern icon draws the same.
 
 | New or changed | What it does |
 |---|---|
@@ -466,6 +468,7 @@ Two patterns have no published icon, so theirs is drawn from the pattern's sketc
 | `--layout` | also for a `board` spec; with another format its message names both |
 | `boardSwitch` | `position`, `length` and `state`; without them it is the open switch of before |
 | `boardChip` `pinStep`, `boardTrace` `idle`, `boardCard` `returning`, `boardPort` `state` | new, optional |
+| `eipIcon`, `nameTag` | the icon's green and yellow parts are white; the stop sign of `dead-letter-channel` stays `color.state.blocked`. Build the images that draw an icon again, and correct a description that names its green or yellow |
 | `bodyDiagram.board` (`--ds-body-diagram-board-scale`, `-wide-width`, `-standing-width`) | 0.3, 3100 and 1140; a check of the exact list of `bodyDiagram` tokens must add them |
 
 ## Upgrading to 0.25.0
