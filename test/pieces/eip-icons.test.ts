@@ -55,8 +55,7 @@ describe("EIP icons as data", () => {
 
   test("Icon colours", () => {
     const allowed = new Set<string>([
-      tokens.color.ink, tokens.color.white, tokens.color.state.healthy, tokens.color.state.transitional,
-      tokens.color.state.blocked, tokens.illustration.iconLine,
+      tokens.color.ink, tokens.color.white, tokens.color.state.blocked, tokens.illustration.iconLine,
     ]);
     const found = new Set<string>();
     const visit = (node: SvgNode) => {
@@ -76,6 +75,20 @@ describe("EIP icons as data", () => {
     expect(fillOf("message-history", (node) => node.tag === "rect" && node.attrs.y === "31")).toEqual(white);
     expect(fillOf("transactional-client", (node) => node.tag === "ellipse")).toEqual(white);
     expect(fillOf("canonical-data-model", (node) => node.attrs.width === "1.9")).toEqual(Array.from({ length: 3 }, () => ["#D7D1C5", undefined]));
+  });
+
+  // Change neutral-pattern-icons (SW-421): a pattern is not healthy or in transition.
+  test("Bodies are white", () => {
+    const at = (name: string, match: (node: SvgNode) => boolean) => EIP_ICONS.find((icon) => icon.name === name)!.nodes.filter(match).map((node) => [node.attrs.fill, node.attrs.stroke]);
+    const { white, ink, state } = tokens.color;
+    const faces = EIP_ICONS.filter((icon) => icon.nodes.some((node) => node.attrs.rx === "3"));
+    expect(faces).toHaveLength(19);
+    for (const { name } of faces) for (const fill of at(name, (node) => node.attrs.rx === "3")) expect(fill, name).toEqual([white, ink]);
+    expect(at("file-transfer", (node) => node.attrs.width === "11")).toEqual([[white, ink], [white, ink]]);
+    expect(at("invalid-message-channel", (node) => String(node.attrs.points).startsWith("32.00,20.50"))).toEqual([[white, ink]]);
+    expect(at("control-bus", (node) => node.tag === "polyline")).toEqual([["none", white]]);
+    expect(EIP_ICONS.find((icon) => icon.name === "invalid-message-channel")!.description).toContain("above a warning sign");
+    for (const value of [state.healthy, state.transitional, state.failure]) expect(JSON.stringify(EIP_ICONS)).not.toContain(value);
   });
 
   // A dead letter is blocked (ADR 0017), so its stop sign holds that state's colour, as in the notation.
@@ -112,7 +125,7 @@ describe("EIP icons as data", () => {
       ["polygon", "42.00,26.40 44.60,29.00 42.00,31.60 39.40,29.00"],
       ["polyline", "42,29 58,29"],
     ]);
-    expect(nodes[0].attrs).toMatchObject({ rx: "3", fill: tokens.color.state.healthy, stroke: tokens.color.ink, "stroke-width": "2" });
+    expect(nodes[0].attrs).toMatchObject({ rx: "3", fill: tokens.color.white, stroke: tokens.color.ink, "stroke-width": "2" });
     expect(nodes[1].attrs).toMatchObject({ fill: tokens.color.white, stroke: tokens.color.ink, "stroke-width": "1.5" });
     for (const node of nodes) expect(node.attrs.transform).toBeUndefined();
   });
@@ -120,14 +133,13 @@ describe("EIP icons as data", () => {
   // Change seven-eip-icons (SW-280): the rows of its design, written out independently of the data.
   test("Geometry of the seven new icons", () => {
     const { ink, white } = tokens.color;
-    const S = tokens.color.state;
     const iconLine = tokens.illustration.iconLine;
     type Shape = [string, Record<string, string>];
     const stroked = (width: string) => ({ stroke: ink, "stroke-width": width });
     const round = { "stroke-linejoin": "round" };
     const rect = (x: number, y: number, w: number, h: number, extra: Record<string, string>): Shape => ["rect", { x: `${x}`, y: `${y}`, width: `${w}`, height: `${h}`, ...extra }];
-    const face = rect(6, 4, 52, 30, { rx: "3", fill: S.healthy, ...stroked("2"), ...round });
-    const app = (x: number, y: number, w: number, h: number) => rect(x, y, w, h, { fill: S.transitional, ...stroked("1.75"), ...round });
+    const face = rect(6, 4, 52, 30, { rx: "3", fill: white, ...stroked("2"), ...round });
+    const app = (x: number, y: number, w: number, h: number) => rect(x, y, w, h, { fill: white, ...stroked("1.75"), ...round });
     const line = (points: string, width: string): Shape => ["polyline", { points, fill: "none", ...stroked(width), "stroke-linecap": "round", ...round }];
     const dot = (cx: string, cy: string, r: string): Shape => ["circle", { cx, cy, r, fill: ink }];
     const cylinder = (cx: number, top: number, bottom: number, rx: number, ry: number): Shape[] => [
@@ -150,7 +162,7 @@ describe("EIP icons as data", () => {
       "control-bus": [
         rect(14, 5, 36, 29, { rx: "4", fill: iconLine, ...stroked("2"), ...round }),
         rect(18, 9, 23, 21, { rx: "2", fill: ink }),
-        ["polyline", { points: "20,23 23,23 26,13 29,26 32,16 34.5,23 39,23", fill: "none", stroke: S.healthy, "stroke-width": "1.6", "stroke-linecap": "round", ...round }],
+        ["polyline", { points: "20,23 23,23 26,13 29,26 32,16 34.5,23 39,23", fill: "none", stroke: white, "stroke-width": "1.6", "stroke-linecap": "round", ...round }],
         dot("45.5", "23", "1.7"),
         dot("45.5", "29", "1.7"),
       ],
@@ -170,9 +182,9 @@ describe("EIP icons as data", () => {
         line("19.5,25 30.5,25", "1.5"),
         line("19.5,34.5 30.5,34.5", "1.5"),
         ["circle", { cx: "19.5", cy: "6", r: "4", fill: iconLine, ...stroked("1.75") }],
-        rect(30.5, 8, 18, 11, { fill: S.transitional, ...stroked("1.5"), ...round }),
+        rect(30.5, 8, 18, 11, { fill: white, ...stroked("1.5"), ...round }),
         line("30.5,8 39.5,14.5 48.5,8", "1.5"),
-        rect(30.5, 21.5, 7, 7, { fill: S.healthy, ...stroked("1.5"), ...round }),
+        rect(30.5, 21.5, 7, 7, { fill: white, ...stroked("1.5"), ...round }),
         rect(30.5, 31, 7, 7, { fill: white, ...stroked("1.5"), ...round }),
       ],
       "message-store": [face, ...cylinder(32, 11, 27, 10, 3.6)],
@@ -243,12 +255,12 @@ describe("EIP icons without offset shadows", () => {
     expect(kept.map(({ name }) => name)).toEqual(frozenIcons.map(({ name }) => name));
     kept.forEach((icon, index) => {
       const before = frozenIcons[index];
-      // The stop sign is orange since ADR 0017, and its description says so.
-      const description = before.description.replace("a red stop sign", "an orange stop sign");
+      // The stop sign is orange since ADR 0017, the warning sign white since SW-421, and the descriptions say so.
+      const description = before.description.replace("a red stop sign", "an orange stop sign").replace("a yellow warning sign", "a warning sign");
       expect({ title: icon.title, description: icon.description }, icon.name).toEqual({ title: before.title, description });
       const kept = before.nodes.filter((_node, i) => !SHADOWS_0_14_1[icon.name].includes(i));
-      // The fills ADR 0017 repainted are those of "Roles are white" and "The stop sign is blocked"; everything else is the frozen node.
-      const now = plain(icon.nodes).map((node, i) => (["#8FB2FF", "#FF6B6B"].includes(String(kept[i]?.attrs.fill)) ? { ...node, attrs: { ...node.attrs, fill: kept[i].attrs.fill } } : node));
+      // The fills repainted since are those of "Roles are white", "Bodies are white" and "The stop sign is blocked"; everything else is the frozen node.
+      const now = plain(icon.nodes).map((node, i) => (["#8FB2FF", "#FF6B6B", "#3DDC84", "#FFD25A"].includes(String(kept[i]?.attrs.fill)) ? { ...node, attrs: { ...node.attrs, fill: kept[i].attrs.fill } } : node));
       expect(now, icon.name).toEqual(kept);
     });
   });
