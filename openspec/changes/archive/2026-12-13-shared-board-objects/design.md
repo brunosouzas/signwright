@@ -20,7 +20,7 @@ would still exist and mean something else.
 **D4. A stamp's word is its sign.** ADR 0017 gives each state a colour and a sign, ✓ for healthy. The GO stamp is green
 because it is the approval, and has no ✓: the word on it says so without colour. The owner approved that in the three
 videos, whose proposals name it, but only there. In the module it is a rule of the board, so it is a record,
-[ADR 0027](../../../docs/adr/0027-objects-of-a-story-on-the-board.md), which also holds D1. The owner accepts it with this proposal.
+[ADR 0027](../../../../docs/adr/0027-objects-of-a-story-on-the-board.md), which also holds D1. The owner accepts it with this proposal.
 
 **D5. The helpers stay out.** `Words` draws any text at any size and colour; published, it would be a way around the
 grammar's faces and sizes. The objects use a private copy.

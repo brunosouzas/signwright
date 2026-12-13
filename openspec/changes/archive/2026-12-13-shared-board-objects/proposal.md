@@ -5,7 +5,7 @@
 Five videos published on the circuit board draw objects that `./motion` does not have. `brunosouzas-videos` draws them in
 two shared files, `src/scenes/spec-board.tsx` and `src/scenes/fan-out-board.tsx`, with the decision that the shared ones
 come here in one change after the third video of the spec-driven development article. That video is done (SW-436).
-[ADR 0024](../../../docs/adr/0024-how-a-part-enters-the-board.md) lets an object in when a second video reuses it.
+[ADR 0024](../../../../docs/adr/0024-how-a-part-enters-the-board.md) lets an object in when a second video reuses it.
 
 | Object there | Videos that draw it | Here |
 |---|---|---|

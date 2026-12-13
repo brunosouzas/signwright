@@ -321,8 +321,8 @@ export type CompactChipProps = At & {
   name?: string;
 } & (
     | { kept?: undefined; state?: "healthy" | "failure"; /** The state is the current event: the body takes its colour. Afterwards only the sign stays. */ event?: boolean }
-    /** One to three cells: the number of a message it keeps, one or two characters, or `null` while the cell is empty. A chip with cells stays neutral. */
-    | { kept: readonly (string | null)[]; state?: undefined; event?: undefined }
+    /** A chip with cells stays neutral. */
+    | { /** One to three cells: the number of a message it keeps, one or two characters, or `null` while the cell is empty. */ kept: readonly (string | null)[]; state?: undefined; event?: undefined }
   );
 
 /** The cells of a compact chip: their size, the step between two, and their centre under the chip's. */
