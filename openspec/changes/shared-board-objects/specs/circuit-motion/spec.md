@@ -10,7 +10,7 @@ The module SHALL export `LANES`, the heights of three lanes one above the other:
 - **THEN** the three bodies lie whole on the board, at least 40 apart
 
 ### Requirement: Compact chip
-`CompactChip` SHALL draw an application with five pins above and five below its body, and its `name`, one line, in the middle, at 26 units in the sans face. With `kept`, one to three cells, the chip is wider and the name is above the cells: `null` is an empty cell, a text a white one with that number, one or two characters, in ink, 24 units, the mono face. It takes the states of `Application`, with the same sign and the same `event`; its outline and its cells do not change.
+`CompactChip` SHALL draw an application with five pins above and five below its body, and its `name`, one line, in the middle, at 26 units in the sans face. With `kept`, one to three cells, the chip is wider and the name is above the cells: `null` is an empty cell, a text a white one with that number, one or two characters, in ink, 24 units, the mono face. Without cells it takes the states of `Application`, with the same sign and `event`; with them it stays neutral.
 
 #### Scenario: A name alone, and with cells
 - **WHEN** it is rendered without `kept`, then with `kept={["1", null, null]}`
@@ -19,6 +19,10 @@ The module SHALL export `LANES`, the heights of three lanes one above the other:
 #### Scenario: State of a compact chip
 - **WHEN** it is rendered with `state="failure"` and `event`, then with `state="failure"` alone, then with `event` alone
 - **THEN** its body is `err` with the name in `ink` and the ✕ sign at its top right corner; then its body is `body` with that sign; then it is drawn as at rest
+
+#### Scenario: A chip with cells has no state
+- **WHEN** a compact chip with `kept` is given a `state`
+- **THEN** the types refuse it, and it is drawn as a part at rest
 
 #### Scenario: Cells that do not fit
 - **WHEN** `kept` has no cell or four, or a number that is empty or `123`

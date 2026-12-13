@@ -26,5 +26,5 @@ For the stamp: a ✓ beside the word, or the word alone. The word is larger than
 ## Consequences
 
 - A story about a process is told on the same ground as a pattern, with the same traces, door and status line.
-- The sign of ADR 0017 stays required everywhere else on the board.
+- The sign of ADR 0017 stays required on every part, mechanism and message that takes a state's colour. The words of the status line take a tone as before.
 - The GO stamp is the only stamp in the module. The NO-GO stamp of one video follows the same rule there.

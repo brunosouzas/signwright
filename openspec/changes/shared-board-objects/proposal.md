@@ -59,7 +59,7 @@ none
 ## Implicit requirements
 
 - **Errors and invalid input:** a requirement: "Values an object refuses", and the cells of a compact chip.
-- **Limits:** a requirement: a compact chip keeps one to three messages with a number of one or two characters, and a code
+- **Limits:** a requirement: a compact chip keeps one to three messages with a number of one or two characters, and takes no state while it keeps them, because no video draws both, and a code
   screen has six lines. The length of words, and the room rows need in the box a scene gives, are not measured: the
   module has no font, and the owner sees the scene's stills.
 - **Repetition, idempotency, concurrency:** n/a: pure components.

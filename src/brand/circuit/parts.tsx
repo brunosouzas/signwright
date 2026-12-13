@@ -1,7 +1,8 @@
 // The parts of the board (ADR 0018): what exists is a part, told by its shape.
-// Each is drawn from the piece sheet of the board's studio: flat, one rounded
+// Each is drawn from the piece sheet of the board's studio, or as in the videos that
+// proved it (the compact chip and the expansion slot, SW-438): flat, one rounded
 // outline, neutral until it holds a state (ADR 0017). x, y is the centre of the
-// body. A value outside the sheet's range throws a RangeError that names it.
+// body; the slot takes x alone and stands on the path. A value outside the sheet's range throws a RangeError that names it.
 import type { ReactNode } from "react";
 import { tokens } from "../../../tokens/generated/tokens.ts";
 import { BOARD, LANES, PLACE } from "./layout.ts";
@@ -318,12 +319,11 @@ export function Wait({ x, y, turn = 0 }: WaitProps) {
 export type CompactChipProps = At & {
   /** One line. */
   name?: string;
-  /** One to three cells: the number of a message it keeps, one or two characters, or `null` while the cell is empty. */
-  kept?: readonly (string | null)[];
-  state?: "healthy" | "failure";
-  /** The state is the current event: the body takes its colour. Afterwards only the sign stays. */
-  event?: boolean;
-};
+} & (
+    | { kept?: undefined; state?: "healthy" | "failure"; /** The state is the current event: the body takes its colour. Afterwards only the sign stays. */ event?: boolean }
+    /** One to three cells: the number of a message it keeps, one or two characters, or `null` while the cell is empty. A chip with cells stays neutral. */
+    | { kept: readonly (string | null)[]; state?: undefined; event?: undefined }
+  );
 
 /** The cells of a compact chip: their size, the step between two, and their centre under the chip's. */
 const KEPT = { w: 40, h: 34, step: 50, y: 22 } as const;
@@ -339,7 +339,8 @@ export function CompactChip({ x, y, name, kept, state, event = false }: CompactC
   const { h, pin, narrow } = PART.compactChip;
   const w = kept ? PART.compactChip.w : narrow;
   const reach = kept ? 34 : 26;
-  const p = paint(state, event);
+  const shown = kept ? undefined : state;
+  const p = paint(shown, event);
   return (
     <Part kind="compact-chip" x={x} y={y}>
       <path data-role="pins" d={[-2, -1, 0, 1, 2].map((i) => `M ${i * reach} ${-h / 2} v ${-pin} M ${i * reach} ${h / 2} v ${pin}`).join(" ")} {...stroke(c.line, 5)} />
@@ -351,7 +352,7 @@ export function CompactChip({ x, y, name, kept, state, event = false }: CompactC
           {number === null ? null : <Written x={0} size={24}>{number}</Written>}
         </g>
       ))}
-      {state ? <StateSign kind={state} x={w / 2} y={-h / 2} /> : null}
+      {shown ? <StateSign kind={shown} x={w / 2} y={-h / 2} /> : null}
     </Part>
   );
 }

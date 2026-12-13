@@ -50,7 +50,7 @@ Draw in that order: the application, the traces over it, the mechanisms, the oth
 | `DeadLetterQueue` | the same stick, latched | every message it holds is blocked | the same |
 | `Memory` | a small chip: cells empty (`false`), counted (`true`) or with a kept text | none | 2 or 3 cells; 112 to 260 wide |
 | `Wait` | the clock battery; `turn` turns its hand | none | |
-| `CompactChip` | an application low enough for three, one on each of `LANES`; with `kept`, the messages it received | `healthy`, `failure` | 140 x 104, or 176 x 104 with cells; 1 to 3 cells, a number of 1 or 2 characters |
+| `CompactChip` | an application low enough for three, one on each of `LANES`; with `kept`, the messages it received | `healthy`, `failure`, without `kept` only | 140 x 104, or 176 x 104 with cells; 1 to 3 cells, a number of 1 or 2 characters |
 | `ExpansionSlot` | a channel that copies: one contact in on the path, one out on each of `LANES` | none | 42 x 352 |
 | `Switch` | the trace that lifts | `closed`, `open`, `test` | `lift` 0 to 1 |
 | `Door` | two plates that slide apart; `wide` for a numbered message on a vertical trace | none: the colour is on the message it stops | `open` 0 to 1 |
@@ -117,7 +117,7 @@ Colour means a state and nothing else ([ADR 0017](adr/0017-colour-roles-orange-i
 | Failure | red | `color.state.failure` | `err` |
 | The background | two tones near the board's | `circuit.board.copper`, `circuit.board.fitting` | `copper`, `fitting` |
 
-The state's colour goes to whoever holds it, the part or the message: a system that fails turns red, a message in a dead letter queue turns its cell orange, not the stick. A NACK is a movement: neutral, with the ↩ sign. Each state also has its sign, so it reads without colour. The signs are copies of the piece `stateSign`, and a test compares them. A stamp is the one thing with a state's colour and no sign: its word says it ([ADR 0027](adr/0027-objects-of-a-story-on-the-board.md)).
+The state's colour goes to whoever holds it, the part or the message: a system that fails turns red, a message in a dead letter queue turns its cell orange, not the stick. A NACK is a movement: neutral, with the ↩ sign. Each state also has its sign, so it reads without colour. The signs are copies of the piece `stateSign`, and a test compares them. A stamp is the one object filled with a state's colour and no sign: its word says it ([ADR 0027](adr/0027-objects-of-a-story-on-the-board.md)).
 
 ## The background
 

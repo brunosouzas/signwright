@@ -1,5 +1,6 @@
-// The sizes of the parts (ADR 0018, from the piece sheet of the board's studio)
-// and the check of the values a scene gives. Sizes are in board units, on the
+// The sizes of the parts (ADR 0018, from the piece sheet of the board's studio), and
+// from `compactChip` on those of the parts and the objects of a story that videos
+// proved (SW-438, ADR 0027); and the check of the values a scene gives. Sizes are in board units, on the
 // centre line of the outline; a part never shrinks below them, because they were
 // the smallest that read at 390 px wide.
 

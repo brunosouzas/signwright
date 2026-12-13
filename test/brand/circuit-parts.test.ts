@@ -445,6 +445,13 @@ describe("Compact chip", () => {
     expect(body(draw({ state: "healthy", event: true })).fill).toBe(COLORS.ok);
   });
 
+  test("A chip with cells has no state", () => {
+    const rest: CompactChipProps = { ...at, name: "Invoicing", kept: ["1", null] };
+    // @ts-expect-error a chip with cells takes no state
+    const held: CompactChipProps = { ...rest, kept: ["1", null], state: "failure", event: true };
+    expect(html(CompactChip, held)).toBe(html(CompactChip, rest));
+  });
+
   test("Cells that do not fit", () => {
     for (const [kept, found] of [[[], "0"], [["1", "2", "3", "4"], "4"], [[""], '""'], [[null, "123"], '"123"']] as const) {
       expect(() => draw({ kept })).toThrow(RangeError);

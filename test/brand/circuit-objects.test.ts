@@ -153,6 +153,8 @@ describe("Code screen", () => {
     const all = widths(6);
     expect(all).toHaveLength(6);
     expect(widths(2.5)).toEqual([all[0], all[1], all[2]! / 2]);
+    // It grows from its left end.
+    expect(role(screen({ lines: 2.5 }), "line")[2]!.x).toBe(role(screen({ lines: 6 }), "line")[2]!.x);
     expect(role(screen({ lines: 6 }), "line").every((line) => line.fill === COLORS.line)).toBe(true);
   });
 
