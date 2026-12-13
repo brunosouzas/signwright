@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.26.0](https://github.com/brunosouzas/signwright/compare/v0.25.0...v0.26.0) (2026-12-13)
+
+
+### Features
+
+* pattern icons in neutral colours (SW-421) ([#98](https://github.com/brunosouzas/signwright/issues/98)) ([cb5cd7d](https://github.com/brunosouzas/signwright/commit/cb5cd7d992f28e868c5142381a1e7dd5ac7ff052))
+* state diagrams and sequences drawn with the board parts (SW-418) ([#96](https://github.com/brunosouzas/signwright/issues/96)) ([afae1e8](https://github.com/brunosouzas/signwright/commit/afae1e8823cf0dd293cd118009625598df38c069))
+
 ## [0.25.0](https://github.com/brunosouzas/signwright/compare/v0.24.0...v0.25.0) (2026-12-12)
 
 
