@@ -10,7 +10,7 @@
 // and draws nothing. A free-form object is limited to drawing tags and safe
 // attributes, because the cover is published as SVG.
 import { tokens } from "../../tokens/generated/tokens.ts";
-import { PIECE_NAMES, PIECES, rings, type PieceName } from "./library.ts";
+import { PIECE_NAMES, rings, type PieceName } from "./library.ts";
 import { EIP_ICON_HEIGHT, EIP_ICON_WIDTH, EIP_ICONS } from "./eip-icons.ts";
 import { CATEGORY_ICON_SIZE } from "./category-icon.ts";
 import { LINK_ICON_SIZE } from "./link-icons.ts";
@@ -19,17 +19,20 @@ import { el, g, r2, type SvgNode, type SvgTag } from "./node.ts";
 import { onGrid, STEP_MESSAGE } from "./trace-steps.ts";
 import { UI_ICON_SIZE } from "./ui-icons.ts";
 import { describe, isPlainObject, SAFE_ID } from "./spec-values.ts";
+import { boardProblems, boardTree, type BoardSpec } from "./board-format.ts";
+import { checkEntry, drawEntry, type CoverPiece, type Drawing } from "./entry.ts";
 import { flowProblems, flowTree, type FlowLayoutName, type FlowSpec } from "./flow/index.ts";
-import { COLOUR_TOKENS, CURRENT_COLOUR, checkParams, isColourLiteral, MAX_SIZE, PATH_DATA, type Problem } from "./params.ts";
+import { COLOUR_TOKENS, checkParams, isColourLiteral, MAX_SIZE, PATH_DATA, type Problem } from "./params.ts";
 
-export { SAFE_ID };
+export { SAFE_ID, type CoverPiece };
 const TOP_LEVEL = ["id", "title", "description", "format", "background", "rings", "traces", "pieces", "custom", "customAt", "height", "text", "signature", "brand", "sign"] as const;
 /** Cover (800x420, the default), banner (1200x420, rounded corners), body diagram (560 laid out, 800 shown),
  * icon, favicon (the Signature, both themes, or a product's tile), linkedin-card (1080x1080), avatar (500x500, the Part only),
- * linkedin-banner (1584x396, a profile background), social (1280x640, a repository's social preview) or flow (a flow
- * diagram from lanes and links, its frame the size of the drawing: spec flow-diagrams): spec cover-cli, "Banner output", "Diagram output",
+ * linkedin-banner (1584x396, a profile background), social (1280x640, a repository's social preview), flow (a flow
+ * diagram from lanes and links, its frame the size of the drawing: spec flow-diagrams) or board (a state diagram or a
+ * sequence placed by hand with the board's parts: spec board-diagrams): spec cover-cli, "Banner output", "Diagram output",
  * "Icon output", "New icon formats", "LinkedIn banner output". */
-export const FORMATS = ["cover", "banner", "diagram", "icon", "favicon", "linkedin-card", "og", "avatar", "linkedin-banner", "social", "flow"] as const;
+export const FORMATS = ["cover", "banner", "diagram", "icon", "favicon", "linkedin-card", "og", "avatar", "linkedin-banner", "social", "flow", "board"] as const;
 export type CoverFormat = (typeof FORMATS)[number];
 /** Fixed frame sizes of the platform-shaped formats (not style, so not tokens — like EIP_ICON_WIDTH). */
 export const FAVICON_SIZE = 32;
@@ -78,7 +81,6 @@ const COLOUR_ATTRS = new Set(["fill", "stroke"]);
 const STRING_ONLY_ATTRS = new Set(["transform", "d", "points", "font-family", "text-anchor", "stroke-linecap", "stroke-linejoin"]);
 const TRANSFORM = /^\s*(?:(?:translate|rotate|scale)\(\s*-?[\d.]+(?:[\s,]+-?[\d.]+){0,2}\s*\)\s*)+$/;
 
-export type CoverPiece = { piece: PieceName } & Record<string, unknown>;
 export type CustomNode = { tag: string; attrs?: Record<string, unknown>; children?: (CustomNode | string)[] };
 export type CoverRings = { cx: number; cy: number; radius?: number };
 /** A trace behind a mark: a line through `points`, each step straight or at 45 degrees; `pad` ends it in a pad (spec cover-cli, "Traces behind a mark"). */
@@ -150,8 +152,8 @@ export type CoverSpec =
       height?: never;
       signature?: never;
     })
-  // The keys the other formats share stay readable on a CoverSpec, as they were before this format.
-  | (FlowSpec & { pieces?: never[]; background?: never; rings?: never; traces?: never; custom?: never; customAt?: never; height?: never; signature?: never });
+  // The keys the other formats share stay readable on a CoverSpec, as they were before these formats.
+  | ((FlowSpec | BoardSpec) & { pieces?: never[]; background?: never; rings?: never; traces?: never; custom?: never; customAt?: never; height?: never; signature?: never });
 
 export const backgroundNames = (): string[] => Object.keys(tokens.coverBackground);
 
@@ -253,7 +255,7 @@ export const LANGUAGE = /^[a-z]{2}(-[a-z]{2})?$/;
 const TEXT_KEY = /^[A-Za-z][A-Za-z0-9_-]*$/;
 const REFERENCE = /^@([A-Za-z][A-Za-z0-9_-]*)$/;
 type TextValue = string | string[];
-/** `layout` picks the drawing of a flow spec (default `wide`); no other format takes it. */
+/** `layout` picks the drawing of a flow or a board spec (default `wide`); no other format takes it. */
 export type CoverOptions = { lang?: string; layout?: FlowLayoutName };
 
 const isTextValue = (value: unknown): value is TextValue =>
@@ -337,41 +339,6 @@ const iconBox = (entry: CoverPiece): [number, number] => {
   return [side, side];
 };
 
-/** Problems of one `pieces` entry against its piece's parameters (spec cover-cli, "Piece parameters checked"). */
-const checkEntry = (piece: PieceName, params: Record<string, unknown>, at: string, out: Problem[]): void => {
-  const definition = PIECES[piece] as { schema: typeof rings.schema; relations?: (p: Record<string, unknown>) => Problem[] };
-  const own = checkParams(definition.schema, params, at);
-  // Every output is a standalone image: currentColor (accepted by uiIcon for inline page icons) is refused.
-  for (const [name, spec] of Object.entries(definition.schema)) {
-    if (spec.kind === "color" && spec.currentColor && params[name] === CURRENT_COLOUR) {
-      own.push({ path: `${at}.${name}`, message: "currentColor is for icons inline in a page; a cover uses a token path" });
-    }
-  }
-  out.push(...own);
-  // Limits between parameters are reported with the schema's problems, except on a parameter
-  // already reported; a relation that cannot read a broken parameter reports nothing.
-  let related: Problem[] = [];
-  if (definition.relations) {
-    try {
-      // A relation that reads a broken parameter may return anything: keep only real problems.
-      const found: unknown = definition.relations(params);
-      related = Array.isArray(found) ? found.filter((p): p is Problem => isPlainObject(p) && typeof p.path === "string" && typeof p.message === "string") : [];
-    } catch {
-      related = [];
-    }
-    const reported = new Set(own.map((problem) => problem.path));
-    out.push(...related.map((problem) => ({ path: `${at}.${problem.path}`, message: problem.message })).filter((problem) => !reported.has(problem.path)));
-  }
-  // A valid entry is drawn once: an overflow is a spec problem at the entry, not a crash.
-  if (own.length === 0 && related.length === 0) {
-    try {
-      (PIECES[piece] as (p: object) => unknown)(params);
-    } catch (error) {
-      if (error instanceof RangeError && error.message.endsWith(": the drawing overflows")) out.push({ path: at, message: "the drawing overflows" });
-    }
-  }
-};
-
 const checkRings = (spec: Record<string, unknown>, out: Problem[]): void => {
   if (!isPlainObject(spec.rings)) return void out.push({ path: "rings", message: "missing or not an object (expected cx, cy and an optional radius)" });
   const ringProblems = checkParams(rings.schema, spec.rings, "rings").filter((problem) => problem.path !== "rings.color" && problem.path !== "rings.count");
@@ -442,6 +409,11 @@ const validateResolved = (spec: Record<string, unknown>, unresolved: boolean): {
     // A colour literal is a problem of the keys: the references and the drawings wait for it ("Flow checks in order").
     const flow = flowProblems(spec, unresolved || out.length > 0);
     return { problems: [...out, ...flow.problems], blocked: flow.blocked };
+  }
+  if (spec.format === "board") {
+    // The same for the frame and the size of the words ("Board checks in order").
+    const board = boardProblems(spec, unresolved || out.length > 0);
+    return { problems: [...out, ...board.problems], blocked: board.blocked };
   }
   for (const key of Object.keys(spec)) {
     if (!(TOP_LEVEL as readonly string[]).includes(key)) out.push({ path: key, message: `unknown key (expected ${TOP_LEVEL.join(", ")})` });
@@ -605,7 +577,7 @@ export const validateCoverSpec = (spec: unknown, options: CoverOptions = {}): Pr
   const { problems, blocked } = validateResolved(resolved, unknown.length > 0);
   // An unknown format is reported as that alone ("Layout choice").
   const known = resolved.format === undefined || (FORMATS as readonly unknown[]).includes(resolved.format);
-  if (options.layout !== undefined && known && resolved.format !== "flow") problems.push({ path: "format", message: "--layout is for the flow format" });
+  if (options.layout !== undefined && known && resolved.format !== "flow" && resolved.format !== "board") problems.push({ path: "format", message: "--layout is for the flow and board formats" });
   // A container with the wrong shape is one problem: nothing inside it is reported (its `piece` problem stays).
   // An unknown text key replaces every other problem at its path.
   const insideBlocked = (path: string) => blocked.some((b) => under(path, b) && path !== b && path !== `${b}.piece`);
@@ -646,12 +618,6 @@ export const diagramRings = (cx: number, cy: number, height: number, radius: num
   return { count: Math.max(1, Math.ceil((far - radius) / step) + 1), step, width: tokens.cover.ringWidth * LAYOUT_SCALE, radius };
 };
 
-type Drawing = { body: readonly SvgNode[]; text: readonly SvgNode[] };
-const draw = (entry: CoverPiece): Drawing => {
-  const { piece, ...params } = entry;
-  return (PIECES[piece] as (p: object) => Drawing)(params);
-};
-
 /** The outlined group's children: every body in paint order, `custom` before `pieces[customAt]` (default: last). */
 const bodies = (spec: Pick<Framed, "custom" | "customAt">, drawnPieces: Drawing[]): (SvgNode | null)[] => {
   const custom = spec.custom ? resolveCustom(spec.custom) : null;
@@ -689,7 +655,7 @@ const iconTree = (spec: Extract<CoverSpec, { format: "icon" }>): SvgNode => {
     `0 0 ${width} ${height}`,
     el("title", { id: `${spec.id}-title` }, eip?.title ?? spec.title),
     el("desc", { id: `${spec.id}-desc` }, eip?.description ?? spec.description),
-    ...draw({ ...entry, x: 0, y: 0 }).body,
+    ...drawEntry({ ...entry, x: 0, y: 0 }).body,
   );
 };
 
@@ -700,7 +666,7 @@ const diagramTree = (spec: Extract<CoverSpec, { format: "diagram" }>): SvgNode =
   const rx = r2(tokens.bodyDiagram.radius * LAYOUT_SCALE);
   const frame = `url(#${spec.id}-frame)`;
   const ring = diagramRings(spec.rings.cx, spec.rings.cy, height, spec.rings.radius);
-  const drawnPieces = spec.pieces.map(draw);
+  const drawnPieces = spec.pieces.map(drawEntry);
   return root(
     spec.id,
     tokens.bodyDiagram.width,
@@ -784,10 +750,18 @@ const flowDiagramTree = (spec: FlowSpec, layout: FlowLayoutName): SvgNode => {
   return root(id, width, r2(height), `0 0 ${width} ${r2(height)}`, el("title", { id: `${id}-title` }, spec.title), el("desc", { id: `${id}-desc` }, spec.description), ...children);
 };
 
+/** A board diagram (spec board-diagrams, "Board diagram output"), with the ids of a flow diagram. */
+const boardDiagramTree = (spec: BoardSpec, layout: FlowLayoutName): SvgNode => {
+  const { width, height, viewBox, children } = boardTree(spec, layout);
+  const id = layout === "standing" ? `${spec.id}-standing` : spec.id;
+  return root(id, width, height, viewBox, el("title", { id: `${id}-title` }, spec.title), el("desc", { id: `${id}-desc` }, spec.description), ...children);
+};
+
 /** The cover's (banner's, diagram's, icon's, favicon's, avatar's) node tree. The spec must be valid for `lang` (validateCoverSpec returned no problem). */
 export const coverTree = (input: CoverSpec, options: CoverOptions = {}): SvgNode => {
   const spec = forLanguage(input, options.lang);
   if (spec.format === "flow") return flowDiagramTree(spec, options.layout ?? "wide");
+  if (spec.format === "board") return boardDiagramTree(spec, options.layout ?? "wide");
   if (spec.format === "icon") return iconTree(spec);
   if (spec.format === "diagram") return diagramTree(spec);
   if (spec.format === "favicon") return faviconTree(spec);
@@ -811,7 +785,7 @@ export const coverTree = (input: CoverSpec, options: CoverOptions = {}): SvgNode
   // A banner's corners are rounded; a cover, a LinkedIn card, an og image, a social image and a LinkedIn banner keep the square frame, attribute for attribute.
   const corner: Record<string, number> = banner ? { rx: tokens.banner.radius } : {};
   const pair = tokens.coverBackground[spec.background as keyof typeof tokens.coverBackground];
-  const drawnPieces = spec.pieces.map(draw);
+  const drawnPieces = spec.pieces.map(drawEntry);
   const ringPath = `coverBackground.${spec.background}.ring`;
   // A banner and a LinkedIn banner draw their rings out to the farthest corner; a cover keeps the default count.
   const ringsOf = ({ cx, cy, radius }: CoverRings): readonly SvgNode[] => {

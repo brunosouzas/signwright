@@ -884,7 +884,7 @@ describe("Layout choice", () => {
     const ws = workspace();
     ws.write("spec.json", cover());
     expect(await ws.run("spec.json", "--out", "c.svg", "--layout", "standing")).toBe(1);
-    expect(ws.err).toEqual(["format: --layout is for the flow format", "cover: 1 problem(s) in spec.json; no file written"]);
+    expect(ws.err).toEqual(["format: --layout is for the flow and board formats", "cover: 1 problem(s) in spec.json; no file written"]);
     expect(readdirSync(ws.root)).toEqual(["spec.json"]);
   });
 

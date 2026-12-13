@@ -3,7 +3,7 @@
 - Status: accepted (2026-12-12, by the owner's approval of its pull request, #83); built by the change `flow-diagram-format` (SW-413)
 - Date: 2026-12-12
 - Amends: [ADR 0009](0009-one-piece-grammar.md) for body diagrams of a flow (line weight, lanes, icons, no rings behind); keeps [ADR 0004](0004-scenes-illustrate-published-articles.md) and [ADR 0017](0017-colour-roles-orange-is-a-state.md)
-- Amended 2026-12-12 (SW-413; see the last section)
+- Amended 2026-12-12 (SW-413; see the last section), and 2026-12-13 by [ADR 0026](0026-states-and-sequences-on-the-board.md), which draws sequences and states
 
 ## Context
 
@@ -34,7 +34,7 @@ Which drawing for which question:
 |---|---|
 | Who does what, in which order | Flow diagram (this ADR) |
 | How a message pattern behaves, in a video or with the scroll | The circuit board (ADR 0018) |
-| Who calls whom over time; which states a thing goes through | The sequence and state pieces of today |
+| Who calls whom over time; which states a thing goes through | The circuit board, as a body diagram ([ADR 0026](0026-states-and-sequences-on-the-board.md); until then, the sequence and state pieces) |
 | Any diagram in a draft | Mermaid, replaced when the text is approved |
 
 ### Who decided what

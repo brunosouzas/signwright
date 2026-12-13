@@ -156,6 +156,10 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "bodyDiagram.flow.outlineMain": "dimension",
   "bodyDiagram.flow.link": "dimension",
   "bodyDiagram.flow.linkMain": "dimension",
+  // Board diagrams (SW-418, ADR 0026).
+  "bodyDiagram.board.scale": "number",
+  "bodyDiagram.board.wideWidth": "dimension",
+  "bodyDiagram.board.standingWidth": "dimension",
   // Emote pop-in (AB#152), from the approved spike.
   "cast.emotePop.damping": "number",
   "cast.emotePop.stiffness": "number",

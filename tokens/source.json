@@ -882,6 +882,23 @@
         "$type": "dimension",
         "$description": "Link on the main path of a flow diagram."
       }
+    },
+    "board": {
+      "scale": {
+        "$value": 0.3,
+        "$type": "number",
+        "$description": "Shown pixels per unit of a board diagram: its outline of 10 shows at 3 (ADR 0026)."
+      },
+      "wideWidth": {
+        "$value": 3100,
+        "$type": "dimension",
+        "$description": "Width of the wide drawing of a board diagram, in units of a board part: 930 shown."
+      },
+      "standingWidth": {
+        "$value": 1140,
+        "$type": "dimension",
+        "$description": "Width of the standing drawing of a board diagram, for a phone, in units of a board part: 342 shown."
+      }
     }
   },
   "cast": {
