@@ -16,7 +16,7 @@ Two other neutrals were drawn and not chosen. A gray body looks like the idle tr
 
 ## Out of scope
 
-The icon files of brunosouzas-content, built again after the release, and the brand notation (`brandNotationIcon`), which is neutral already.
+The icon files of brunosouzas-content, built again after the release, the book scenes of brunosouzas-videos that draw an `eipIcon`, which change when that repository next moves version, and the brand notation (`brandNotationIcon`), whose only state colour is its dead letter.
 
 ## Impact
 

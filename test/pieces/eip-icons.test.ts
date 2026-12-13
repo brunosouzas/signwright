@@ -260,8 +260,13 @@ describe("EIP icons without offset shadows", () => {
       expect({ title: icon.title, description: icon.description }, icon.name).toEqual({ title: before.title, description });
       const kept = before.nodes.filter((_node, i) => !SHADOWS_0_14_1[icon.name].includes(i));
       // The fills repainted since are those of "Roles are white", "Bodies are white" and "The stop sign is blocked"; everything else is the frozen node.
-      const now = plain(icon.nodes).map((node, i) => (["#8FB2FF", "#FF6B6B", "#3DDC84", "#FFD25A"].includes(String(kept[i]?.attrs.fill)) ? { ...node, attrs: { ...node.attrs, fill: kept[i].attrs.fill } } : node));
-      expect(now, icon.name).toEqual(kept);
+      const bars = (node: SvgNode) => icon.name === "canonical-data-model" && node.attrs.width === "1.9";
+      const REPAINTED: Record<string, string> = { "#8FB2FF": "#FFFFFF", "#3DDC84": "#FFFFFF", "#FFD25A": "#FFFFFF", "#FF6B6B": icon.name === "dead-letter-channel" ? "#FF8A3D" : "#FFFFFF" };
+      const expected = kept.map((node) => {
+        const fill = bars(node) ? "#D7D1C5" : REPAINTED[String(node.attrs.fill)];
+        return fill === undefined ? node : { ...node, attrs: { ...node.attrs, fill } };
+      });
+      expect(plain(icon.nodes), icon.name).toEqual(expected);
     });
   });
 
