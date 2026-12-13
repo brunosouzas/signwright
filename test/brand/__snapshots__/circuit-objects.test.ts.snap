@@ -1,0 +1,237 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Objects of a story > The approved drawing: code, empty 1`] = `
+"<g data-part="code">
+<rect data-role="body" x="768" y="138" width="164" height="236" rx="14" fill="#1D1C1A" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</rect>
+<text x="772" y="124" text-anchor="start" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">code</text>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: code, written 1`] = `
+"<g data-part="code">
+<rect data-role="body" x="768" y="138" width="164" height="236" rx="14" fill="#1D1C1A" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</rect>
+<text x="772" y="124" text-anchor="start" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">code</text>
+<rect data-role="line" x="788" y="170" width="75" height="13" rx="6.5" fill="#ADA79D">
+</rect>
+<rect data-role="line" x="788" y="204" width="50" height="13" rx="6.5" fill="#ADA79D">
+</rect>
+<rect data-role="line" x="806" y="238" width="90" height="13" rx="6.5" fill="#ADA79D">
+</rect>
+<rect data-role="line" x="806" y="272" width="65" height="13" rx="6.5" fill="#ADA79D">
+</rect>
+<rect data-role="line" x="788" y="306" width="80" height="13" rx="6.5" fill="#ADA79D">
+</rect>
+<rect data-role="line" x="806" y="340" width="50" height="13" rx="6.5" fill="#ADA79D">
+</rect>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: folder 1`] = `
+"<g data-part="folder">
+<path data-role="body" d="M 32 221 a 8 8 0 0 1 8 -8 h 32 l 12 13 h 58 a 8 8 0 0 1 8 8 v 57 a 8 8 0 0 1 -8 8 h -102 a 8 8 0 0 1 -8 -8 Z" fill="#1D1C1A" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</path>
+<rect x="49" y="240" width="84" height="26" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</rect>
+<path data-role="front" d="M 32 251 h 118 v 40 a 8 8 0 0 1 -8 8 h -102 a 8 8 0 0 1 -8 -8 Z" fill="#1D1C1A" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</path>
+<text x="91" y="333" text-anchor="middle" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">change</text>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: lens 1`] = `
+"<g data-part="lens" transform="translate(91 92)">
+<path d="M 17 17 l 20 20" fill="none" stroke="#121212" stroke-width="19" stroke-linecap="round">
+</path>
+<circle r="22" fill="none" stroke="#121212" stroke-width="15">
+</circle>
+<path d="M 17 17 l 20 20" fill="none" stroke="#F1EEE8" stroke-width="10" stroke-linecap="round">
+</path>
+<circle r="22" fill="none" stroke="#F1EEE8" stroke-width="6">
+</circle>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: question mark 1`] = `
+"<g data-part="question">
+<circle cx="0" cy="0" r="15" fill="#FFFFFF" stroke="#121212" stroke-width="3">
+</circle>
+<text x="0" y="8" text-anchor="middle" fill="#121212" font-size="22" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">?</text>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: request, asked 1`] = `
+"<g data-part="request">
+<path data-role="body" d="M 44 216 H 138 a 12 12 0 0 1 12 12 V 284 a 12 12 0 0 1 -12 12 H 76 L 56 316 V 296 H 44 a 12 12 0 0 1 -12 -12 V 228 a 12 12 0 0 1 12 -12 Z" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</path>
+<g data-role="bar" opacity="1">
+<rect x="50" y="250" width="82" height="12" rx="6" fill="#D7D1C5">
+</rect>
+<text x="91" y="352" text-anchor="middle" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Logistics</text>
+<text x="91" y="381" text-anchor="middle" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">team</text>
+</g>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: request, half way 1`] = `
+"<g data-part="request">
+<path data-role="body" d="M 136 163 H 435 a 15 15 0 0 1 15 15 V 286 a 15 15 0 0 1 -15 15 H 178 L 151 326 V 301 H 136 a 15 15 0 0 1 -15 -15 V 178 a 15 15 0 0 1 15 -15 Z" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</path>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: request, read 1`] = `
+"<g data-part="request">
+<path data-role="body" d="M 228 110 H 732 a 18 18 0 0 1 18 18 V 288 a 18 18 0 0 1 -18 18 H 280 L 246 336 V 306 H 228 a 18 18 0 0 1 -18 -18 V 128 a 18 18 0 0 1 18 -18 Z" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</path>
+<g data-role="words" opacity="1">
+<text x="238" y="162" text-anchor="start" fill="#121212" font-size="34" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">We need an API that</text>
+<text x="238" y="208" text-anchor="start" fill="#121212" font-size="34" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">returns the status.</text>
+<text x="288" y="346" text-anchor="start" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Logistics team</text>
+</g>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: sheet, answered 1`] = `
+"<g data-part="sheet">
+<rect data-role="body" x="196" y="101" width="446" height="180" rx="14" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</rect>
+<text x="200" y="87" text-anchor="start" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">proposal.md</text>
+<g data-row="answered" opacity="1">
+<text x="252" y="149" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Order number</text>
+<g opacity="1">
+<text x="620" y="149" text-anchor="end" fill="#121212" font-size="24" font-weight="400" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">answer 1</text>
+<path data-role="check" d="M 216 141 l 7 8 l 13 -16" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>
+<g data-row="answered" opacity="1">
+<text x="252" y="195" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Response</text>
+<g opacity="1">
+<text x="620" y="195" text-anchor="end" fill="#121212" font-size="24" font-weight="400" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">answer 2</text>
+<path data-role="check" d="M 216 187 l 7 8 l 13 -16" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>
+<g data-row="answered" opacity="1">
+<text x="252" y="241" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Access</text>
+<g opacity="1">
+<text x="620" y="241" text-anchor="end" fill="#121212" font-size="24" font-weight="400" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">answer 3</text>
+<path data-role="check" d="M 216 233 l 7 8 l 13 -16" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: sheet, before the questions 1`] = `
+"<g data-part="sheet">
+<rect data-role="body" x="196" y="101" width="446" height="180" rx="14" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</rect>
+<text x="200" y="87" text-anchor="start" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">proposal.md</text>
+<rect data-role="bar" x="222" y="135" width="300" height="12" rx="6" fill="#D7D1C5" opacity="0.5">
+</rect>
+<rect data-role="bar" x="222" y="181" width="240" height="12" rx="6" fill="#D7D1C5" opacity="1">
+</rect>
+<rect data-role="bar" x="222" y="227" width="330" height="12" rx="6" fill="#D7D1C5" opacity="1">
+</rect>
+<g data-row="open" opacity="0.5">
+<g opacity="1">
+<g data-part="question">
+<circle cx="226" cy="141" r="15" fill="#FFFFFF" stroke="#121212" stroke-width="3">
+</circle>
+<text x="226" y="149" text-anchor="middle" fill="#121212" font-size="22" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">?</text>
+</g>
+</g>
+<text x="252" y="149" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Order number?</text>
+</g>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: sheet, half answered 1`] = `
+"<g data-part="sheet">
+<rect data-role="body" x="196" y="101" width="446" height="180" rx="14" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</rect>
+<text x="200" y="87" text-anchor="start" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">proposal.md</text>
+<g data-row="answered" opacity="1">
+<text x="252" y="149" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Order number</text>
+<g opacity="1">
+<text x="620" y="149" text-anchor="end" fill="#121212" font-size="24" font-weight="400" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">answer 1</text>
+<path data-role="check" d="M 216 141 l 7 8 l 13 -16" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>
+<g data-row="answered" opacity="1">
+<g opacity="0.5">
+<g data-part="question">
+<circle cx="226" cy="187" r="15" fill="#FFFFFF" stroke="#121212" stroke-width="3">
+</circle>
+<text x="226" y="195" text-anchor="middle" fill="#121212" font-size="22" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">?</text>
+</g>
+</g>
+<text x="252" y="195" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Response</text>
+<g opacity="0.5">
+<text x="620" y="195" text-anchor="end" fill="#121212" font-size="24" font-weight="400" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">answer 2</text>
+<path data-role="check" d="M 216 187 l 7 8 l 13 -16" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+</g>
+<g data-row="open" opacity="1">
+<g opacity="1">
+<g data-part="question">
+<circle cx="226" cy="233" r="15" fill="#FFFFFF" stroke="#121212" stroke-width="3">
+</circle>
+<text x="226" y="241" text-anchor="middle" fill="#121212" font-size="22" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">?</text>
+</g>
+</g>
+<text x="252" y="241" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Access?</text>
+</g>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: sheet, open 1`] = `
+"<g data-part="sheet">
+<rect data-role="body" x="196" y="101" width="446" height="180" rx="14" fill="#FFFFFF" stroke="#ADA79D" stroke-width="5" stroke-linejoin="round">
+</rect>
+<text x="200" y="87" text-anchor="start" fill="#F1EEE8" font-size="26" font-weight="700" style="font-family:&#x27;IBM Plex Mono&#x27;, ui-monospace, &#x27;SF Mono&#x27;, Menlo, Consolas, monospace">proposal.md</text>
+<g data-row="open" opacity="1">
+<g opacity="1">
+<g data-part="question">
+<circle cx="226" cy="141" r="15" fill="#FFFFFF" stroke="#121212" stroke-width="3">
+</circle>
+<text x="226" y="149" text-anchor="middle" fill="#121212" font-size="22" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">?</text>
+</g>
+</g>
+<text x="252" y="149" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Order number?</text>
+</g>
+<g data-row="open" opacity="1">
+<g opacity="1">
+<g data-part="question">
+<circle cx="226" cy="187" r="15" fill="#FFFFFF" stroke="#121212" stroke-width="3">
+</circle>
+<text x="226" y="195" text-anchor="middle" fill="#121212" font-size="22" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">?</text>
+</g>
+</g>
+<text x="252" y="195" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Response?</text>
+</g>
+<g data-row="open" opacity="1">
+<g opacity="1">
+<g data-part="question">
+<circle cx="226" cy="233" r="15" fill="#FFFFFF" stroke="#121212" stroke-width="3">
+</circle>
+<text x="226" y="241" text-anchor="middle" fill="#121212" font-size="22" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">?</text>
+</g>
+</g>
+<text x="252" y="241" text-anchor="start" fill="#121212" font-size="24" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">Access?</text>
+</g>
+</g>"
+`;
+
+exports[`Objects of a story > The approved drawing: stamp 1`] = `
+"<g data-part="stamp" transform="translate(704 96) rotate(-9) scale(1)">
+<circle data-role="body" r="41" fill="#3DDC84" stroke="#121212" stroke-width="5">
+</circle>
+<text x="0" y="12" text-anchor="middle" fill="#121212" font-size="34" font-weight="700" style="font-family:&#x27;IBM Plex Sans&#x27;, &#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif">GO</text>
+</g>"
+`;

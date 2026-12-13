@@ -5,6 +5,7 @@
 - Amends: [ADR 0015](0015-circuit-board-module.md) and its grammar ([circuit-board.md](../circuit-board.md)): how a component, a pattern and the background are drawn, and behaviour rules 1 to 4
 - Amended by [ADR 0019](0019-scroll-behaviours.md): on a phone page the camera may follow the message across the board
 - Amended by [ADR 0024](0024-how-a-part-enters-the-board.md): a part enters the module with a second video or with a sheet the owner approved
+- Amended by [ADR 0027](0027-objects-of-a-story-on-the-board.md): beside the parts, the board holds the objects of a story, which stand for no system
 
 ## Context
 

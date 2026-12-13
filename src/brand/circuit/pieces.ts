@@ -1,5 +1,6 @@
-// The sizes of the parts (ADR 0018, from the piece sheet of the board's studio)
-// and the check of the values a scene gives. Sizes are in board units, on the
+// The sizes of the parts (ADR 0018, from the piece sheet of the board's studio), and
+// from `compactChip` on those of the parts and the objects of a story that videos
+// proved (SW-438, ADR 0027); and the check of the values a scene gives. Sizes are in board units, on the
 // centre line of the outline; a part never shrinks below them, because they were
 // the smallest that read at 390 px wide.
 
@@ -17,6 +18,14 @@ export const PART = {
   switch: { length: 128, bar: 15, contact: 17, angle: 36 },
   /** `length` of the two plates when closed; each slides `slide`, or `wideSlide` for a numbered message on a vertical trace. */
   door: { length: 105, plate: 17, slide: 26, wideSlide: 34 },
+  /** `narrow` with a name alone, `w` with cells under it. */
+  compactChip: { w: 176, narrow: 140, h: 104, pin: 11 },
+  slot: { w: 42, h: 352 },
+  /** The middle of the first row, from the sheet's top, and the step between two rows. */
+  questionSheet: { top: 40, step: 46 },
+  /** How many lines of code it has. */
+  codeScreen: { lines: 6 },
+  folder: { w: 118, h: 86 },
 } as const;
 
 /** Throw a RangeError that names the prop and the value unless `min <= value <= max`. */

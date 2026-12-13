@@ -2,6 +2,7 @@
 // every scene shares, so two videos put the caller, the system and the path in
 // the same spot.
 
+/** `x`, `y` is the top left corner. */
 export type Box = { x: number; y: number; w: number; h: number };
 
 export const BOARD = { w: 960, h: 540 } as const;
@@ -17,3 +18,6 @@ export const PLACE = {
   statusX: 480,
   statusY: 504,
 } as const;
+
+/** Three lanes one above the other, for what one message reaches at once; the middle one is the message's path. */
+export const LANES = [PLACE.flowY - 144, PLACE.flowY, PLACE.flowY + 144] as const;

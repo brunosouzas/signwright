@@ -73,7 +73,7 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `src/pieces/entry.ts` | One entry of a spec's `pieces`: its problems and its drawing, for every format that has them |
 | `src/pieces/flow/` | The `flow` format (ADR 0020): `spec.ts` the keys and references, `measure.ts` the width of words (a board diagram uses it too) and their rows, `layout.ts` the wide and standing places, `route.ts` the ways of the links, `check.ts` the words of the links and what they touch, `draw.ts` the drawing. `advances.ts` is a generated table |
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
-| `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, camera, traces, the board (`chrome.tsx`), the parts (`parts.tsx`), the mechanisms on the trace (`mechanisms.tsx`), the signs (`signs.tsx`) and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016, ADR 0018) |
+| `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, camera, traces, the board (`chrome.tsx`), the parts (`parts.tsx`), the mechanisms on the trace (`mechanisms.tsx`), the objects of a story (`objects.tsx`), the signs (`signs.tsx`) and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016, ADR 0018, ADR 0027) |
 | `src/scroll/` | The scroll stories of a page (ADR 0019): `index.ts` the three behaviours, when a box plays and the reader's place, `drawing.ts` the steps of a drawing and the phone's camera, `media.ts` the window sizes, `scroll.css` the layout; published as `./scroll` and `./scroll.css`, browser only, no React ([guide](scroll-stories.md)) |
 | `src/brand/` (the rest) | Remotion components and their frame logic; not in the package yet |
 | `scripts/cover.ts`, `pieces-sheet.ts`, `png.ts` | Image commands |
@@ -105,3 +105,4 @@ Status and amendments are in the [ADR index](adr/README.md).
 - [ADR 0024](adr/0024-how-a-part-enters-the-board.md): a part enters the board with a second video or an approved sheet (SW-411).
 - [ADR 0025](adr/0025-covers-on-the-board.md): the covers of the site are drawn with the board's parts (SW-417).
 - [ADR 0026](adr/0026-states-and-sequences-on-the-board.md): states and sequences are drawn with the board's parts, by hand, wide and standing in one spec (SW-418).
+- [ADR 0027](adr/0027-objects-of-a-story-on-the-board.md): the board also holds the objects of a story, and a stamp's word is its sign (SW-438).
