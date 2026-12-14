@@ -142,7 +142,7 @@ Each scene sets its own pace and reading pauses; the first route is usually slow
 
 ## Every on-screen word
 
-The words on the board, the status line's included, come from the article the video illustrates (ADR 0004), listed with their source line in the scene's behaviour page in `brunosouzas-videos`.
+The words on the board, the status line's included, come from the article the video illustrates (ADR 0004), listed in the scene's `scene.ts` in `brunosouzas-videos`, with their source lines in the change's `design.md` and in `timeline.ts`.
 
 ## History
 
