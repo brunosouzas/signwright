@@ -116,7 +116,7 @@ npm run advances                                  # rewrite the flow diagrams' l
 
 ## Motion components
 
-`src/brand/` holds React components for [Remotion](https://www.remotion.dev) and their frame logic. The circuit board (`src/brand/circuit/`) is published as `./motion`; its grammar (parts, trace weights, colour roles, behaviour rules) is [docs/circuit-board.md](docs/circuit-board.md). The rest of the folder is not in the npm package yet, so the videos repository keeps a copy of it, and a change there is copied ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md), [ADR 0016](docs/adr/0016-motion-subpath-starts-with-the-board.md)).
+`src/brand/` holds React components for [Remotion](https://www.remotion.dev) and their frame logic. The circuit board (`src/brand/circuit/`) is published as `./motion`; its grammar (parts, trace weights, colour roles, behaviour rules) is [docs/circuit-board.md](docs/circuit-board.md). The rest of the folder is not in the npm package, and no video uses it: the videos repository takes the board from the package, and its copy of the rest is gone since 2026-12-13 ([ADR 0012](docs/adr/0012-videos-in-their-own-repository.md), [ADR 0016](docs/adr/0016-motion-subpath-starts-with-the-board.md)).
 
 The components take every colour and size from the tokens, and what is visible at a frame (arrow progress, travelling tokens, focus and dimming, captions, countdown, call results) comes from pure functions in `src/brand/motion.ts`, which the tests check without rendering.
 

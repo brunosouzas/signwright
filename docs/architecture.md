@@ -20,7 +20,6 @@ flowchart LR
   npm --> site
   npm --> ledger
   npm --> videos
-  repo -.->|copy of src/brand outside circuit/| videos
 ```
 
 ## How the parts depend on each other
@@ -75,7 +74,7 @@ Kept by hand: update it in the pull request that adds, moves or removes a module
 | `src/fonts/`, `fonts/` | Font subsets embedded in a written SVG |
 | `src/brand/circuit/` | The circuit board of the EIP videos: palette, trace weights, camera, traces, the board (`chrome.tsx`), the parts (`parts.tsx`), the mechanisms on the trace (`mechanisms.tsx`), the objects of a story (`objects.tsx`), the signs (`signs.tsx`) and the `Builder` timeline engine; published as `./motion`, React only ([grammar](circuit-board.md), ADR 0015, ADR 0016, ADR 0018, ADR 0027) |
 | `src/scroll/` | The scroll stories of a page (ADR 0019): `index.ts` the three behaviours, when a box plays and the reader's place, `drawing.ts` the steps of a drawing and the phone's camera, `media.ts` the window sizes, `scroll.css` the layout; published as `./scroll` and `./scroll.css`, browser only, no React ([guide](scroll-stories.md)) |
-| `src/brand/` (the rest) | Remotion components and their frame logic; not in the package yet |
+| `src/brand/` (the rest) | Remotion components and their frame logic; not in the package, and no video uses it (ADR 0016) |
 | `scripts/cover.ts`, `pieces-sheet.ts`, `png.ts` | Image commands |
 | `scripts/advances.ts` | Writes the flow format's table of letter widths from `fonts/`; a test fails when the two differ |
 | `scripts/freeze-*.ts` | Write the frozen fixtures that tests compare against |

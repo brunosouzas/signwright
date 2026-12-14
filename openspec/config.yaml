@@ -8,8 +8,7 @@ context: |
   is exported to CSS variables, TypeScript and JSON. Illustration pieces and
   Remotion motion components are built on those tokens. The video scenes live
   in the private repository brunosouzas/brunosouzas-videos (ADR 0012): no
-  scene, Remotion root or video file belongs here, and a change to
-  `src/brand/` is copied there until the package publishes it.
+  scene, Remotion root or video file belongs here.
 
   Every on-screen string of a piece comes from an approved source: a published
   article of the blog, or a post or page the owner approved for publication
