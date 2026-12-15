@@ -16,7 +16,7 @@ The new tenavu.com is drawn as one circuit board seen at an angle: connectors st
 ## Owner's answers at G1 (2026-12-15)
 
 1. **The processor:** two forms of the piece, with tenavu's Signature and without it, so the site never draws a mark of its own.
-2. **Product tones:** new tones, away from the state fills, chosen in the studio from measured options before the tokens are written. The tones of the approved models are not kept.
+2. **Product tones:** new tones, away from the state fills. From two measured options the owner chose option 2: Logger blue `#9CBDF5`, Errors magenta `#E79AD8`, Audit cyan `#84D6E8`, each at least 31 ΔE00 from every state fill and 17 from each other; the Skills' lavender becomes `#E9E6F7`.
 3. **Small departures:** accepted. The queue's head cell becomes white, the phone keeps its ✓ disc as a state, and the story's green and red wires stay, as the trace that ends in a part with a state.
 
 ## Out of scope
