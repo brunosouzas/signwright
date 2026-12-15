@@ -1,6 +1,6 @@
 # ADR 0028: Product pages are drawn in an isometric view, a second language for them only
 
-- Status: proposed (SW-440)
+- Status: accepted (owner, G1 of SW-440, 2026-12-15), implemented by SW-440 (roadmap 13x)
 - Date: 2026-12-15
 - Amends, on product pages only: [ADR 0008](0008-type-inside-the-image.md) (the page's font in a scene), [ADR 0009](0009-one-piece-grammar.md) (flat shapes and white bodies), [ADR 0017](0017-colour-roles-orange-is-a-state.md) (rule 1: a lit trace; rule 5: a product's colour) and [ADR 0021](0021-marks-in-two-forms.md) (a Part and a Signature on a board)
 
