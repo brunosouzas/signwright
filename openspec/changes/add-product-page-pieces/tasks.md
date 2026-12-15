@@ -1,13 +1,14 @@
 # Tasks: add-product-page-pieces
 
 ## 1. Tokens and module
-- [ ] 1.1 Add `iso.*` to `tokens/source.json` with the models' values; `npm run tokens` and `npm run tokens:check` pass.
+- [ ] 1.0 Studio: the owner chooses the product tones from measured options (no state fill closer than 25 ΔE00).
+- [ ] 1.1 Add `iso.*` to `tokens/source.json` with the models' values and the chosen product tones; `npm run tokens` and `npm run tokens:check` pass.
 - [ ] 1.2 Create `src/iso/` with `project`, `planeText`, `isoScene`, `isoLink` and escaping; export `./iso`; export `SIGN_OUTLINES` from `symbol.ts`. `test/iso/scene.test.ts`, unit: "Output of every piece", "Text that looks like markup", "A board of links", "A scene with no label", "A link with no label", "One step on each axis", "A text on the top plane", "Values that are not usable".
 - [ ] 1.3 Update the package test for eleven subpaths: `test/package` suite, integration: "Manifest identity", "Subpaths of the installed package", "Old name does not resolve".
 
 ## 2. Pieces
 - [ ] 2.1 `board`, `screw`, `pad`, `trace`, `bundle`. `test/iso/board.test.ts`, unit: "The default board, a screw and a pad", "Wrong board", "A lit trace", "A flat bundle", "Too few points".
-- [ ] 2.2 `socket`, `ic`, `resistor`, `capacitor`, `processor`. `test/iso/parts.test.ts`, unit: "A socket and an IC", "A part with no size", "The home's processor", "A processor too small for its lid".
+- [ ] 2.2 `socket`, `ic`, `resistor`, `capacitor`, `processor`. `test/iso/parts.test.ts`, unit: "A socket and an IC", "A part with no size", "With and without the mark", "A processor too small for its lid".
 - [ ] 2.3 `connectorModule`, `freeSocket`, `outsideSystem`. `test/iso/module.test.ts`, unit: "The three products", "A free socket", "A product with no module", "A failed outside system", "A state with no sign here".
 - [ ] 2.4 `laptop`, `ruleCard`, `toolbox`, `safe`, `papers`. `test/iso/objects.test.ts`, unit: "The skills laptop and a rule card", "Text that does not fit".
 - [ ] 2.5 `apiChip`, `queue`, `phone`. `test/iso/story.test.ts`, unit: "Named and unnamed chips", "A queue out of range".

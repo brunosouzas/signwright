@@ -85,11 +85,11 @@ The isometric pieces of a product family's pages (ADR 0028): a board seen at an 
 - **THEN** it throws a `RangeError` naming the size
 
 ### Requirement: Processor
-`processor({ x, y, width, depth, height })` SHALL draw the board's processor: a white chip with copper pins and a metal lid, with tenavu's Signature (the letter and its moon) etched on the lid, the letter ink and the moon in the teal board tone. It is the board's maker, not a component, and appears at most once in a scene.
+`processor({ x, y, width, depth, height, mark })` SHALL draw the board's processor: a white chip with copper pins and a metal lid. With `mark: true` the lid carries tenavu's Signature, the letter ink and the moon in the teal board tone; by default the lid is plain.
 
-#### Scenario: The home's processor
-- **WHEN** it is drawn 320 by 220
-- **THEN** its lid holds the path of tenavu's letter in ink and one circle in `iso.board.teal.top`
+#### Scenario: With and without the mark
+- **WHEN** it is drawn 320 by 220 with `mark: true`, then without `mark`
+- **THEN** the first lid holds tenavu's letter path in ink and one circle in `iso.board.teal.top`; the second lid holds no path of a letter
 
 #### Scenario: A processor too small for its lid
 - **WHEN** width or depth is under 120

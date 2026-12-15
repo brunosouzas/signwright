@@ -13,13 +13,11 @@ The new tenavu.com is drawn as one circuit board seen at an angle: connectors st
 - New `iso.*` tokens for the board, the products' tones, the copper and the small parts, and a palette check of `./iso` against them.
 - `SIGN_OUTLINES` of `symbol.ts` becomes exported, so the module draws the same sign as the mark.
 
-## Where the pieces differ from the approved models
+## Owner's answers at G1 (2026-12-15)
 
-Three choices are the owner's at G1; the spec follows the recommendation of each until he answers.
-
-1. **The processor's Signature on the board.** Recommended: keep it, once per scene, as the board's maker (ADR 0028 rule 4).
-2. **Product tones near state fills,** and the Audit's check mark on green (ADR 0028, Context). Recommended: keep the tones; a state is always a white disc with its sign, and a module never has one.
-3. **Small departures from the models:** the queue's yellow head cell becomes white (a message is neutral); the phone keeps its ✓ disc as a state; the story's green and red wires stay, as the trace that ends in a part with a state. Recommended: as listed.
+1. **The processor:** two forms of the piece, with tenavu's Signature and without it, so the site never draws a mark of its own.
+2. **Product tones:** new tones, away from the state fills, chosen in the studio from measured options before the tokens are written. The tones of the approved models are not kept.
+3. **Small departures:** accepted. The queue's head cell becomes white, the phone keeps its ✓ disc as a state, and the story's green and red wires stay, as the trace that ends in a part with a state.
 
 ## Out of scope
 
