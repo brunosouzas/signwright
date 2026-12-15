@@ -36,6 +36,8 @@ describe("Traces and etching", () => {
     expect(pulse.length).toBe(1);
     expect(pulse[0]!.getAttribute("style")).toBe("--i:2");
     expect(pulse[0]!.getAttribute("pathLength")).toBe("100");
+    // Hidden until the page's CSS runs it.
+    expect(pulse[0]!.getAttribute("opacity")).toBe("0");
   });
 
   test("A flat bundle", () => {

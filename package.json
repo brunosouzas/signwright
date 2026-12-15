@@ -76,6 +76,7 @@
     "advances": "tsx scripts/advances.ts",
     "cover": "tsx scripts/cover.ts",
     "pieces:sheet": "tsx scripts/pieces-sheet.ts",
+    "iso:sheet": "tsx scripts/iso-sheet.ts",
     "png": "tsx scripts/png.ts",
     "test": "vitest run",
     "typecheck": "tsc -p .",

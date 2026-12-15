@@ -59,11 +59,11 @@ The isometric pieces of a product family's pages (ADR 0028): a board seen at an 
 - **THEN** it throws a `RangeError` naming the size or `tone`
 
 ### Requirement: Traces and etching
-`trace(points, { lit, index })` SHALL draw a copper trace with an ink edge; with `lit` it SHALL add a white pulse path with the class `iso-pulse`, `pathLength="100"` and the CSS variable `--i` set to `index`. `bundle(points, count, gap, { tone, flat })` SHALL draw `count` parallel thin traces ending in pads, in the board tone's etching colour; with `flat` they are drawn in page coordinates, with no projection, for a page's background.
+`trace(points, { lit, index })` SHALL draw a copper trace with an ink edge; with `lit` it SHALL add a white pulse path with the class `iso-pulse`, `pathLength="100"`, the CSS variable `--i` set to `index`, and `opacity="0"` until the page's CSS shows it. `bundle(points, count, gap, { tone, flat })` SHALL draw `count` parallel thin traces ending in pads, in the board tone's etching colour; with `flat` they are drawn in page coordinates, with no projection, for a page's background.
 
 #### Scenario: A lit trace
 - **WHEN** a trace of three points is drawn with `lit` and `index: 2`
-- **THEN** it has an ink path, a copper path and one path with the class `iso-pulse` and `--i:2`
+- **THEN** it has an ink path, a copper path and one path with the class `iso-pulse`, `--i:2` and `opacity="0"`
 
 #### Scenario: A flat bundle
 - **WHEN** a bundle of 5 is drawn with `flat`

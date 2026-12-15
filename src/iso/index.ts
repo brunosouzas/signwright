@@ -108,12 +108,13 @@ export const isoLink = ({ href, label, body, className = "piece" }: { href: stri
   return `<a href="${escapeText(href)}" class="${escapeText(className)}" aria-label="${escapeText(label)}">${body}</a>`;
 };
 
-export type PlaneTextParams = { text: string; x: number; y: number; z?: number; plane?: Plane; size?: number; colour?: string; anchor?: "start" | "middle" | "end"; mono?: boolean; weight?: 400 | 700 };
-/** A text lying on the board's top or standing on a front face, in the page's own font. */
-export const planeText = ({ text, x, y, z = 0, plane = "top", size = 22, colour = PANEL, anchor = "middle", mono = false, weight = 700 }: PlaneTextParams): string => {
+export type PlaneTextParams = { text: string; x: number; y: number; z?: number; plane?: Plane; size?: number; colour?: string; anchor?: "start" | "middle" | "end"; mono?: boolean; weight?: 400 | 700; halo?: string };
+/** A text lying on the board's top or standing on a front face, in the page's own font; `halo`, the board's top tone,
+ * draws a band of that tone behind the letters, so a trace that passes under the name does not cross them. */
+export const planeText = ({ text, x, y, z = 0, plane = "top", size = 22, colour = PANEL, anchor = "middle", mono = false, weight = 700, halo }: PlaneTextParams): string => {
   if (plane !== "top" && plane !== "front") fail("plane", plane, "must be top or front");
   positive("size", size);
-  return `<text transform="${matrix(plane, x, y, z)}" font-size="${n(size)}" fill="${colour}" text-anchor="${anchor}" font-weight="${weight}" class="${mono ? "iso-mono" : "iso-sans"}">${escapeText(text)}</text>`;
+  return `<text transform="${matrix(plane, x, y, z)}" font-size="${n(size)}" fill="${colour}" text-anchor="${anchor}" font-weight="${weight}"${halo ? ` stroke="${escapeText(halo)}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"` : ""} class="${mono ? "iso-mono" : "iso-sans"}">${escapeText(text)}</text>`;
 };
 
 // ---------- board, traces ----------
@@ -156,7 +157,8 @@ const needPoints = (points: readonly Point[]): void => {
   }
 };
 
-/** A copper trace with an ink edge; lit, it carries a white pulse that the page may animate in CSS. */
+/** A copper trace with an ink edge; lit, it carries a white pulse, hidden (`stroke-dasharray` 0 100, opacity 0) until
+ * the page's CSS shows and runs it, so a still image or a reader who asks for less motion sees the copper alone. */
 export const trace = (points: readonly Point[], { lit = false, index = 0, tone = "teal", width = 5.5 }: { lit?: boolean; index?: number; tone?: BoardTone; width?: number } = {}): string => {
   needPoints(points);
   const t = boardTones(tone);
@@ -164,7 +166,7 @@ export const trace = (points: readonly Point[], { lit = false, index = 0, tone =
   const base =
     `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${n(width + 4)}" stroke-linejoin="round"/>` +
     `<path d="${d}" fill="none" stroke="${t.copper}" stroke-width="${n(width)}" stroke-linejoin="round"/>`;
-  return lit ? base + `<path d="${d}" pathLength="100" class="iso-pulse" style="--i:${Math.trunc(finite("index", index))}" fill="none" stroke="${WHITE}" stroke-width="${n(width + 3)}" stroke-linecap="round"/>` : base;
+  return lit ? base + `<path d="${d}" pathLength="100" class="iso-pulse" style="--i:${Math.trunc(finite("index", index))}" stroke-dasharray="0 100" opacity="0" fill="none" stroke="${WHITE}" stroke-width="${n(width + 3)}" stroke-linecap="round"/>` : base;
 };
 
 /** A parallel of a polyline, with mitred corners. */

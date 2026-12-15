@@ -66,6 +66,9 @@ describe("Projection and planes", () => {
     expect(text.getAttribute("transform")).toBe(`matrix(0.8660 .5 -0.8660 .5 ${Math.round(a * 10) / 10} ${Math.round(b * 10) / 10})`);
     expect(text.hasAttribute("font-family")).toBe(false);
     expect(text.textContent).toBe("Logger");
+    expect(text.hasAttribute("stroke")).toBe(false);
+    const haloed = parse(planeText({ text: "Logger", x: 50, y: 132, halo: "#0B6E75" })).querySelector("text")!;
+    expect([haloed.getAttribute("stroke"), haloed.getAttribute("paint-order")]).toEqual(["#0B6E75", "stroke"]);
   });
 
   test("Values that are not usable", () => {
