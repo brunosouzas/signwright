@@ -18,7 +18,7 @@ The isometric pieces of a product family's pages (ADR 0028): a board seen at an 
 - **THEN** its output holds `&lt;b&gt;&amp;` and no `<b>` element
 
 ### Requirement: Scene and links
-`isoScene({ viewBox, label, role, body })` SHALL wrap pieces in one `<svg>` with that `viewBox`. With `label`, `role` is `img` by default or `group`, and `aria-label` is the label; without it the svg is `aria-hidden="true"`. `isoLink({ href, label, body })` SHALL wrap pieces in an `<a>` with that `href` and `aria-label`.
+`isoScene({ viewBox, label, role, body })` SHALL wrap pieces in one `<svg>` with that `viewBox`. With `label`, `role` is `img` by default or `group`, and `aria-label` is the label; without it the svg is `aria-hidden="true"`. `isoLink({ href, label, body })` SHALL wrap pieces in an `<a>` with that `href` (relative, `http` or `https`) and `aria-label`.
 
 #### Scenario: A board of links
 - **WHEN** a scene with `role: "group"` holds three `isoLink`
@@ -133,7 +133,7 @@ A piece that holds a state SHALL draw a white disc with the state's sign in that
 - **THEN** it throws a `RangeError` naming `lines` or `text`
 
 ### Requirement: Story parts
-`apiChip({ name })`, `queue({ cells })` and `phone({ text, state })` SHALL draw a story's parts: a white chip with copper pins and an optional name on top; a queue of 2 to 6 cells; a phone with one line of up to 18 characters, and the state disc when `state` is given.
+`apiChip({ name })`, `queue({ cells })` and `phone({ text, state })` SHALL draw a story's parts: a white chip with copper pins and an optional name of up to 14 characters on top; a queue of 2 to 6 cells; a phone with one line of up to 18 characters, set in two rows when it has more than one word, as in the model, and the state disc when `state` is given.
 
 #### Scenario: Named and unnamed chips
 - **WHEN** an API chip is drawn with the name `Process`, then with no name

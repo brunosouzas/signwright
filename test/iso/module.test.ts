@@ -3,7 +3,7 @@
 import { describe, expect, test } from "vitest";
 import { tokens } from "../../tokens/generated/tokens.ts";
 import { SIGN_OUTLINES } from "../../src/pieces/symbol.ts";
-import { connectorModule, freeSocket, outsideSystem, PRODUCTS } from "../../src/iso/index.ts";
+import { connectorModule, freeSocket, outsideSystem, PRODUCTS, stateWire } from "../../src/iso/index.ts";
 import { parse } from "./svg.ts";
 
 const SIGN = { logger: "log", errors: "errors", audit: "audit" } as const;
@@ -45,5 +45,8 @@ describe("State on a piece", () => {
     expect(() => outsideSystem({ x: 0, y: 0, state: "transitional" })).toThrow(/state/);
     // @ts-expect-error: not a state
     expect(() => outsideSystem({ x: 0, y: 0, state: "red" })).toThrow(RangeError);
+    // @ts-expect-error: a state the wire does not take
+    expect(() => stateWire([[0, 0], [10, 0]], "blocked")).toThrow(/state/);
+    expect(() => outsideSystem({ x: 0, y: 0, depth: 0, state: "healthy" })).toThrow(/depth/);
   });
 });

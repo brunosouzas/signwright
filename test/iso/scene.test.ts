@@ -18,6 +18,18 @@ describe("The iso subpath", () => {
     }
   });
 
+  test("Values a caller passes into attributes", () => {
+    const hostile = '"/><script>alert(1)</script><x a="';
+    const root = parse(planeText({ text: "a", x: 0, y: 0, colour: hostile }));
+    expect(root.querySelector("script")).toBeNull();
+    // @ts-expect-error: an anchor the pieces do not take
+    expect(() => planeText({ text: "a", x: 0, y: 0, anchor: '" onclick="x' })).toThrow(/anchor/);
+    // @ts-expect-error: a weight the pieces do not take
+    expect(() => planeText({ text: "a", x: 0, y: 0, weight: '" onload="x' })).toThrow(/weight/);
+    expect(() => isoLink({ href: "javascript:alert(1)", label: "a", body: "" })).toThrow(/href/);
+    expect(isoLink({ href: "https://tenavu.com/pt/", label: "a", body: "" })).toContain('href="https://tenavu.com/pt/"');
+  });
+
   test("Text that looks like markup", () => {
     const out = planeText({ text: "<b>&", x: 0, y: 0 });
     expect(out).toContain("&lt;b&gt;&amp;");

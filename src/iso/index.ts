@@ -30,7 +30,7 @@ export const PRODUCTS: readonly Product[] = ["logger", "errors", "audit"];
 const SIGN_OF: Record<Product, keyof typeof SIGN_OUTLINES> = { logger: "log", errors: "errors", audit: "audit" };
 
 const fail = (name: string, value: unknown, why: string): never => {
-  throw new RangeError(`${name}: ${why} (got ${JSON.stringify(value)})`);
+  throw new RangeError(`${name}: ${why} (got ${typeof value === "number" ? String(value) : JSON.stringify(value)})`);
 };
 const finite = (name: string, value: number): number => (Number.isFinite(value) ? value : fail(name, value, "must be a finite number"));
 const positive = (name: string, value: number): number => (finite(name, value) > 0 ? value : fail(name, value, "must be larger than 0"));
@@ -105,6 +105,8 @@ export const isoScene = ({ viewBox, label, role = "img", body, className = "iso"
 /** Wraps pieces in a link: the only `href` a piece writes is the one the caller passes here. */
 export const isoLink = ({ href, label, body, className = "piece" }: { href: string; label: string; body: string; className?: string }): string => {
   if (!label.trim()) fail("label", label, "a link needs a label");
+  // A page link: relative, http or https; never a script URL.
+  if (/^\s*[a-z][a-z0-9+.-]*:/i.test(href) && !/^\s*https?:/i.test(href)) fail("href", href, "must be relative, http or https");
   return `<a href="${escapeText(href)}" class="${escapeText(className)}" aria-label="${escapeText(label)}">${body}</a>`;
 };
 
@@ -113,8 +115,10 @@ export type PlaneTextParams = { text: string; x: number; y: number; z?: number; 
  * draws a band of that tone behind the letters, so a trace that passes under the name does not cross them. */
 export const planeText = ({ text, x, y, z = 0, plane = "top", size = 22, colour = PANEL, anchor = "middle", mono = false, weight = 700, halo }: PlaneTextParams): string => {
   if (plane !== "top" && plane !== "front") fail("plane", plane, "must be top or front");
+  if (anchor !== "start" && anchor !== "middle" && anchor !== "end") fail("anchor", anchor, "must be start, middle or end");
+  if (weight !== 400 && weight !== 700) fail("weight", weight, "must be 400 or 700");
   positive("size", size);
-  return `<text transform="${matrix(plane, x, y, z)}" font-size="${n(size)}" fill="${colour}" text-anchor="${anchor}" font-weight="${weight}"${halo ? ` stroke="${escapeText(halo)}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"` : ""} class="${mono ? "iso-mono" : "iso-sans"}">${escapeText(text)}</text>`;
+  return `<text transform="${matrix(plane, x, y, z)}" font-size="${n(size)}" fill="${escapeText(colour)}" text-anchor="${anchor}" font-weight="${weight}"${halo ? ` stroke="${escapeText(halo)}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"` : ""} class="${mono ? "iso-mono" : "iso-sans"}">${escapeText(text)}</text>`;
 };
 
 // ---------- board, traces ----------
@@ -123,6 +127,7 @@ export type BoardParams = { width: number; depth: number; height?: number; tone?
 /** The board: a rounded slab with its three faces in one tone, and one ink outline. */
 export const board = ({ width, depth, height = 16, tone = "teal", radius = 22 }: BoardParams): string => {
   const t = boardTones(tone);
+  positive("radius", radius);
   positive("width", width);
   positive("depth", depth);
   positive("height", height);
@@ -160,6 +165,7 @@ const needPoints = (points: readonly Point[]): void => {
 /** A copper trace with an ink edge; lit, it carries a white pulse, hidden (`stroke-dasharray` 0 100, opacity 0) until
  * the page's CSS shows and runs it, so a still image or a reader who asks for less motion sees the copper alone. */
 export const trace = (points: readonly Point[], { lit = false, index = 0, tone = "teal", width = 5.5 }: { lit?: boolean; index?: number; tone?: BoardTone; width?: number } = {}): string => {
+  positive("width", width);
   needPoints(points);
   const t = boardTones(tone);
   const d = pathOf(points, 0, false);
@@ -198,6 +204,8 @@ const offset = (list: readonly Point[], dist: number): Point[] => {
 
 /** Parallel thin traces in the board tone's etching colour, each ending in a pad; flat, in page coordinates. */
 export const bundle = (points: readonly Point[], count: number, gap: number, { tone = "teal", width = 4, flat = false }: { tone?: BoardTone; width?: number; flat?: boolean } = {}): string => {
+  positive("gap", gap);
+  positive("width", width);
   needPoints(points);
   if (!Number.isInteger(count) || count < 1) fail("count", count, "must be a whole number of 1 or more");
   const t = boardTones(tone);
@@ -216,6 +224,7 @@ export const bundle = (points: readonly Point[], count: number, gap: number, { t
 // ---------- small parts ----------
 
 export const socket = ({ x, y, width, depth = 26, height = 12 }: { x: number; y: number; width: number; depth?: number; height?: number }): string => {
+  positive("height", height);
   positive("width", width);
   positive("depth", depth);
   const p = T.part;
@@ -226,6 +235,7 @@ export const socket = ({ x, y, width, depth = 26, height = 12 }: { x: number; y:
 };
 
 export const ic = ({ x, y, width, depth, height = 12, pins = 5 }: { x: number; y: number; width: number; depth: number; height?: number; pins?: number }): string => {
+  positive("height", height);
   positive("width", width);
   positive("depth", depth);
   if (!Number.isInteger(pins) || pins < 1) fail("pins", pins, "must be a whole number of 1 or more");
@@ -282,6 +292,7 @@ const chipBody = (x: number, y: number, w: number, d: number, h: number, cols = 
 
 /** The board's processor: a chip with a metal lid, with tenavu's Signature on it or without it (ADR 0028, rule 4). */
 export const processor = ({ x, y, width, depth, height = 40, mark = false }: { x: number; y: number; width: number; depth: number; height?: number; mark?: boolean }): string => {
+  if (finite("height", height) < 20) fail("height", height, "must be 20 or more, to hold the lid");
   if (finite("width", width) < 120) fail("width", width, "must be 120 or more, to hold the lid");
   if (finite("depth", depth) < 120) fail("depth", depth, "must be 120 or more, to hold the lid");
   const inset = 20;
@@ -303,6 +314,7 @@ const PLUG = "M5.5 2 H26.5 Q29.5 2 29.5 5 V21.5 Q29.5 24 27 24 H23.5 V27 Q23.5 3
 export type ModuleParams = { product: Product; x: number; y: number; z?: number; scale?: number; depth?: number };
 /** A connector standing in its socket: tenavu's plug, pins down, its face in the product's tone with its sign. */
 export const connectorModule = ({ product, x, y, z = 4, scale = 3, depth = 12 }: ModuleParams): string => {
+  positive("depth", depth);
   if (!PRODUCTS.includes(product)) fail("product", product, `must be one of ${PRODUCTS.join(", ")}`);
   positive("scale", scale);
   const { face, edge } = T[product];
@@ -347,6 +359,7 @@ export const stateWire = (points: readonly Point[], state: PieceState): string =
 
 /** A system outside the company: a box with its state's disc on the front. */
 export const outsideSystem = ({ x, y, width = 110, depth = 110, height = 70, state }: { x: number; y: number; width?: number; depth?: number; height?: number; state: PieceState }): string => {
+  positive("depth", depth);
   const s = checkState(state);
   positive("width", width);
   positive("height", height);
@@ -359,6 +372,7 @@ export const outsideSystem = ({ x, y, width = 110, depth = 110, height = 70, sta
 export type ScreenLine = { text: string; accent?: boolean };
 /** The Claude Code laptop: up to 5 lines of up to 18 characters on its screen, in the mono face. */
 export const laptop = ({ x, y, width = 136, depth = 84, lines = [] }: { x: number; y: number; width?: number; depth?: number; lines?: readonly ScreenLine[] }): string => {
+  positive("depth", depth);
   if (lines.length > 5) fail("lines", lines.length, "at most 5 lines");
   for (const line of lines) fits("lines", line.text, 18);
   positive("width", width);
@@ -397,6 +411,7 @@ export const ruleCard = ({ x, y, z = 16, scale = 3.8, text }: { x: number; y: nu
 
 /** An open toolbox with a wrench, a screwdriver and a hammer, in the products' tones. */
 export const toolbox = ({ x, y, width = 124, depth = 74, height = 50 }: { x: number; y: number; width?: number; depth?: number; height?: number }): string => {
+  positive("depth", depth);
   positive("width", width);
   positive("height", height);
   const o = T.object;
@@ -415,6 +430,7 @@ export const toolbox = ({ x, y, width = 124, depth = 74, height = 50 }: { x: num
 
 /** A safe with a dial and a keyhole: the Secure Properties, where the key stays. */
 export const safe = ({ x, y, width = 104, depth = 92, height = 96 }: { x: number; y: number; width?: number; depth?: number; height?: number }): string => {
+  positive("depth", depth);
   positive("width", width);
   positive("height", height);
   const o = T.object;
@@ -441,6 +457,7 @@ export const papers = ({ x, y, width = 118, depth = 92 }: { x: number; y: number
 
 /** An application: a white chip with copper pins, its name, when it has one, on its top. */
 export const apiChip = ({ x, y, width = 134, depth = 96, height = 26, name }: { x: number; y: number; width?: number; depth?: number; height?: number; name?: string }): string => {
+  positive("height", height);
   positive("width", width);
   positive("depth", depth);
   if (name !== undefined && !name.trim()) fail("name", name, "leave it out for a chip with no name");

@@ -11,7 +11,7 @@
 - [x] 2.2 `socket`, `ic`, `resistor`, `capacitor`, `processor`. `test/iso/parts.test.ts`, unit: "A socket and an IC", "A part with no size", "With and without the mark", "A processor too small for its lid".
 - [x] 2.3 `connectorModule`, `freeSocket`, `outsideSystem`. `test/iso/module.test.ts`, unit: "The three products", "A free socket", "A product with no module", "A failed outside system", "A state with no sign here".
 - [x] 2.4 `laptop`, `ruleCard`, `toolbox`, `safe`, `papers`. `test/iso/objects.test.ts`, unit: "The skills laptop and a rule card", "Text that does not fit".
-- [x] 2.5 `apiChip`, `queue`, `phone`. `test/iso/story.test.ts`, unit: "Named and unnamed chips", "A queue out of range".
+- [x] 2.5 `apiChip`, `queue`, `phone`. `test/iso/objects.test.ts`, unit: "Named and unnamed chips", "A queue out of range".
 
 ## 3. Checks and review
 - [x] 3.1 `test/iso/palette.test.ts`, unit: "Every piece passes", "A colour outside the list".

@@ -19,6 +19,9 @@ describe("Small parts", () => {
     expect(() => ic({ x: 0, y: 0, width: 60, depth: -1 })).toThrow(/depth/);
     expect(() => resistor({ x: 0, y: 0, width: 0 })).toThrow(/width/);
     expect(() => capacitor({ x: 0, y: 0, radius: 0 })).toThrow(/radius/);
+    expect(() => socket({ x: 0, y: 0, width: 100, height: -5 })).toThrow(/height/);
+    expect(() => processor({ x: 0, y: 0, width: 320, depth: 220, height: 0 })).toThrow(/height/);
+    expect(() => processor({ x: 0, y: 0, width: 320, depth: 220, height: Number.NaN })).toThrow(/height: .*got NaN/);
   });
 });
 

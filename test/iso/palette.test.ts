@@ -17,7 +17,8 @@ const STATE = {
 /** Every hex of a piece's output that is not in its list, as "piece: hex". */
 export const outside = (name: string, body: string): string[] => {
   const allowed = new Set(BASE);
-  for (const [state, list] of Object.entries(STATE)) if (name.endsWith(state)) for (const c of list) allowed.add(c.toUpperCase());
+  // A wire that ends in a part with a state takes that state's fill alone: it draws no sign.
+  for (const [state, list] of Object.entries(STATE)) if (name.endsWith(state)) for (const c of name.startsWith("wire") ? list.slice(0, 1) : list) allowed.add(c.toUpperCase());
   return [...new Set(body.match(/#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b/g) ?? [])].filter((hex) => !allowed.has(hex.toUpperCase())).map((hex) => `${name}: ${hex}`);
 };
 
@@ -29,5 +30,6 @@ describe("Palette of the iso pieces", () => {
   test("A colour outside the list", () => {
     expect(outside("socket", `<rect fill="#FF8A3D"/>`)).toEqual(["socket: #FF8A3D"]);
     expect(outside("outside healthy", `<path stroke="${tokens.brand.light.failure}"/>`)).toEqual([`outside healthy: ${tokens.brand.light.failure}`]);
+    expect(outside("wire healthy", `<path stroke="${tokens.brand.light.success}"/>`)).toEqual([`wire healthy: ${tokens.brand.light.success}`]);
   });
 });
