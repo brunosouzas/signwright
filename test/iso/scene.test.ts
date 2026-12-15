@@ -26,7 +26,8 @@ describe("The iso subpath", () => {
     expect(() => planeText({ text: "a", x: 0, y: 0, anchor: '" onclick="x' })).toThrow(/anchor/);
     // @ts-expect-error: a weight the pieces do not take
     expect(() => planeText({ text: "a", x: 0, y: 0, weight: '" onload="x' })).toThrow(/weight/);
-    expect(() => isoLink({ href: "javascript:alert(1)", label: "a", body: "" })).toThrow(/href/);
+    for (const href of ["javascript:alert(1)", "java\tscript:alert(1)", "\x01javascript:alert(1)", "  javascript:alert(1)", "data:text/html,x"]) expect(() => isoLink({ href, label: "a", body: "" }), href).toThrow(/href/);
+    expect(isoLink({ href: "logger.html", label: "a", body: "" })).toContain('href="logger.html"');
     expect(isoLink({ href: "https://tenavu.com/pt/", label: "a", body: "" })).toContain('href="https://tenavu.com/pt/"');
   });
 

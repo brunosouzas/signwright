@@ -106,7 +106,10 @@ export const isoScene = ({ viewBox, label, role = "img", body, className = "iso"
 export const isoLink = ({ href, label, body, className = "piece" }: { href: string; label: string; body: string; className?: string }): string => {
   if (!label.trim()) fail("label", label, "a link needs a label");
   // A page link: relative, http or https; never a script URL.
-  if (/^\s*[a-z][a-z0-9+.-]*:/i.test(href) && !/^\s*https?:/i.test(href)) fail("href", href, "must be relative, http or https");
+  // A browser drops tabs and line breaks and leading spaces before it reads the scheme, so a control character is refused.
+  if (/[\u0000-\u001F\u007F]/.test(href)) fail("href", href, "must hold no control character, tab or line break");
+  const clean = href.trimStart();
+  if (/^[a-z][a-z0-9+.-]*:/i.test(clean) && !/^https?:/i.test(clean)) fail("href", href, "must be relative, http or https");
   return `<a href="${escapeText(href)}" class="${escapeText(className)}" aria-label="${escapeText(label)}">${body}</a>`;
 };
 
@@ -204,7 +207,7 @@ const offset = (list: readonly Point[], dist: number): Point[] => {
 
 /** Parallel thin traces in the board tone's etching colour, each ending in a pad; flat, in page coordinates. */
 export const bundle = (points: readonly Point[], count: number, gap: number, { tone = "teal", width = 4, flat = false }: { tone?: BoardTone; width?: number; flat?: boolean } = {}): string => {
-  positive("gap", gap);
+  if (finite("gap", gap) < 0) fail("gap", gap, "must be 0 or more");
   positive("width", width);
   needPoints(points);
   if (!Number.isInteger(count) || count < 1) fail("count", count, "must be a whole number of 1 or more");
