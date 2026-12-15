@@ -3,7 +3,7 @@
 ## 1. Tokens and module
 - [x] 1.0 Studio: the owner chooses the product tones from measured options (no state fill closer than 25 ΔE00).
 - [ ] 1.1 Add `iso.*` to `tokens/source.json` with the models' values and the chosen product tones; `npm run tokens` and `npm run tokens:check` pass.
-- [ ] 1.2 Create `src/iso/` with `project`, `planeText`, `isoScene`, `isoLink` and escaping; export `./iso`; export `SIGN_OUTLINES` from `symbol.ts`. `test/iso/scene.test.ts`, unit: "Output of every piece", "Text that looks like markup", "A board of links", "A scene with no label", "A link with no label", "One step on each axis", "A text on the top plane", "Values that are not usable".
+- [ ] 1.2 Create `src/iso/` with `project`, `planeText`, `isoScene`, `isoLink` and escaping; export `./iso`; export `SIGN_OUTLINES` and `LETTERS` from `symbol.ts`. `test/iso/scene.test.ts`, unit: "Output of every piece", "Text that looks like markup", "A board of links", "A scene with no label", "A link with no label", "One step on each axis", "A text on the top plane", "Values that are not usable".
 - [ ] 1.3 Update the package test for eleven subpaths: `test/package` suite, integration: "Manifest identity", "Subpaths of the installed package", "Old name does not resolve".
 
 ## 2. Pieces

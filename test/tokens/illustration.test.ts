@@ -47,7 +47,7 @@ const orphanTones = (names: string[]): string[] => {
 describe("Token source", () => {
   test("Source with an unknown group", () => {
     expect(problemsOf(sourceWith(set("colour", { ink: token("#0A1033", "color") })))).toEqual([
-      expect.stringMatching(/^colour: unknown group \(expected one of .*illustration, cover, coverBackground, surface, brand, map, site, banner, bodyDiagram, cast, scene, circuit, scroll\)/),
+      expect.stringMatching(/^colour: unknown group \(expected one of .*illustration, cover, coverBackground, surface, brand, map, site, banner, bodyDiagram, cast, scene, circuit, scroll, iso\)/),
     ]);
   });
 

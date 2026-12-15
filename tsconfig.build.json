@@ -7,7 +7,17 @@
     "declaration": true,
     "sourceMap": false,
     "rewriteRelativeImportExtensions": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["src/pieces", "src/fonts", "src/brand/circuit", "src/scroll", "tokens/generated/tokens.ts", "scripts/cover.ts"]
+  "include": [
+    "src/pieces",
+    "src/fonts",
+    "src/iso",
+    "src/brand/circuit",
+    "src/scroll",
+    "tokens/generated/tokens.ts",
+    "scripts/cover.ts"
+  ]
 }

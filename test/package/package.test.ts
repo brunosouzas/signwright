@@ -57,7 +57,7 @@ describe("Package contents", () => {
     expect(manifest.publishConfig.access).toBe("public");
     expect(manifest.repository.url).toBe("git+https://github.com/brunosouzas/signwright.git");
     expect(manifest.homepage).toBe("https://github.com/brunosouzas/signwright#readme");
-    expect(Object.keys(manifest.exports).sort()).toEqual([".", "./fonts", "./motion", "./package.json", "./react", "./scroll", "./scroll.css", "./tokens", "./tokens.css", "./tokens.json"]);
+    expect(Object.keys(manifest.exports).sort()).toEqual([".", "./fonts", "./iso", "./motion", "./package.json", "./react", "./scroll", "./scroll.css", "./tokens", "./tokens.css", "./tokens.json"]);
   });
 
   test("Only the built code and the generated tokens ship", () => {
@@ -113,14 +113,14 @@ describe("Installed package", () => {
   const node = (code: string) => run("node", ["--input-type=module", "-e", code], consumer());
 
   test("Subpaths of the installed package", () => {
-    const names = [NAME, ...["react", "fonts", "motion", "scroll", "scroll.css", "tokens", "tokens.css", "tokens.json", "package.json"].map((subpath) => `${NAME}/${subpath}`)];
+    const names = [NAME, ...["react", "fonts", "iso", "motion", "scroll", "scroll.css", "tokens", "tokens.css", "tokens.json", "package.json"].map((subpath) => `${NAME}/${subpath}`)];
     const out = node(`
       import { fileURLToPath } from "node:url";
       console.log(JSON.stringify(${JSON.stringify(names)}.map((name) => fileURLToPath(import.meta.resolve(name)))));
     `);
     const resolved = JSON.parse(out) as string[];
     const installed = realpathSync(join(consumer(), INSTALLED)) + sep;
-    expect(resolved).toHaveLength(10);
+    expect(resolved).toHaveLength(11);
     for (const [i, path] of resolved.entries()) {
       expect(realpathSync(path).startsWith(installed), `${names[i]} resolves to ${path}`).toBe(true);
     }
@@ -134,6 +134,12 @@ describe("Installed package", () => {
       console.log(JSON.stringify(Object.entries(scroll).map(([name, value]) => [name, typeof value])));
     `);
     expect(JSON.parse(out)).toEqual([["scrollStories", "function"]]);
+    // Change add-product-page-pieces: the iso pieces are text, built on a server with no React.
+    const iso = node(`
+      const iso = await import("${NAME}/iso");
+      console.log(JSON.stringify([typeof iso.board, iso.board({ width: 100, depth: 80 }).startsWith("<g")]));
+    `);
+    expect(JSON.parse(iso)).toEqual(["function", true]);
   });
 
   test("Variables of the stylesheet", () => {

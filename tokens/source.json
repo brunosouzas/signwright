@@ -1141,5 +1141,306 @@
       "$type": "dimension",
       "$description": "The scroll one step of a pinned scene takes, in CSS px: the calm pace the owner chose (ADR 0019)."
     }
+  },
+  "iso": {
+    "boardTeal": {
+      "top": {
+        "$value": "#0B6E75",
+        "$type": "color",
+        "$description": "A board of a product page, seen in the isometric view (ADR 0028): its top, edges, copper, etched traces and pad holes."
+      },
+      "left": {
+        "$value": "#07484D",
+        "$type": "color"
+      },
+      "right": {
+        "$value": "#05383C",
+        "$type": "color"
+      },
+      "copper": {
+        "$value": "#EED7A8",
+        "$type": "color"
+      },
+      "etch": {
+        "$value": "#12777F",
+        "$type": "color"
+      },
+      "hole": {
+        "$value": "#083F44",
+        "$type": "color"
+      }
+    },
+    "boardMint": {
+      "top": {
+        "$value": "#A9DCD6",
+        "$type": "color",
+        "$description": "The mint board of a product page (ADR 0028)."
+      },
+      "left": {
+        "$value": "#5FA9A3",
+        "$type": "color"
+      },
+      "right": {
+        "$value": "#468F89",
+        "$type": "color"
+      },
+      "copper": {
+        "$value": "#EED7A8",
+        "$type": "color"
+      },
+      "etch": {
+        "$value": "#7CC0B9",
+        "$type": "color"
+      },
+      "hole": {
+        "$value": "#083F44",
+        "$type": "color"
+      }
+    },
+    "boardPaper": {
+      "top": {
+        "$value": "#F1EEE8",
+        "$type": "color",
+        "$description": "The paper board of a product page (ADR 0028)."
+      },
+      "left": {
+        "$value": "#C9C1B2",
+        "$type": "color"
+      },
+      "right": {
+        "$value": "#A69E8F",
+        "$type": "color"
+      },
+      "copper": {
+        "$value": "#EED7A8",
+        "$type": "color"
+      },
+      "etch": {
+        "$value": "#D7D1C5",
+        "$type": "color"
+      },
+      "hole": {
+        "$value": "#5C5852",
+        "$type": "color"
+      }
+    },
+    "boardSand": {
+      "top": {
+        "$value": "#F9EFD8",
+        "$type": "color",
+        "$description": "The sand board of a product page (ADR 0028)."
+      },
+      "left": {
+        "$value": "#C9AC70",
+        "$type": "color"
+      },
+      "right": {
+        "$value": "#A98F3C",
+        "$type": "color"
+      },
+      "copper": {
+        "$value": "#EED7A8",
+        "$type": "color"
+      },
+      "etch": {
+        "$value": "#E3C98F",
+        "$type": "color"
+      },
+      "hole": {
+        "$value": "#5C5852",
+        "$type": "color"
+      }
+    },
+    "boardLavender": {
+      "top": {
+        "$value": "#F1F3FD",
+        "$type": "color",
+        "$description": "The lavender board of a product page (ADR 0028)."
+      },
+      "left": {
+        "$value": "#9FAAD9",
+        "$type": "color"
+      },
+      "right": {
+        "$value": "#7D8AC4",
+        "$type": "color"
+      },
+      "copper": {
+        "$value": "#EED7A8",
+        "$type": "color"
+      },
+      "etch": {
+        "$value": "#C5CDF2",
+        "$type": "color"
+      },
+      "hole": {
+        "$value": "#5C5852",
+        "$type": "color"
+      }
+    },
+    "logger": {
+      "face": {
+        "$value": "#9CBDF5",
+        "$type": "color",
+        "$description": "The logger module's face on a product page (ADR 0028), at least 31 ΔE00 from every state fill."
+      },
+      "edge": {
+        "$value": "#4F8BF2",
+        "$type": "color"
+      }
+    },
+    "errors": {
+      "face": {
+        "$value": "#E79AD8",
+        "$type": "color",
+        "$description": "The errors module's face on a product page (ADR 0028), at least 31 ΔE00 from every state fill."
+      },
+      "edge": {
+        "$value": "#DB59C2",
+        "$type": "color"
+      }
+    },
+    "audit": {
+      "face": {
+        "$value": "#84D6E8",
+        "$type": "color",
+        "$description": "The audit module's face on a product page (ADR 0028), at least 31 ΔE00 from every state fill."
+      },
+      "edge": {
+        "$value": "#43C4E0",
+        "$type": "color"
+      }
+    },
+    "part": {
+      "socketTop": {
+        "$value": "#2A2926",
+        "$type": "color",
+        "$description": "Small parts of a product page's board (ADR 0028)."
+      },
+      "socketLeft": {
+        "$value": "#1D1C1A",
+        "$type": "color"
+      },
+      "socketRight": {
+        "$value": "#121212",
+        "$type": "color"
+      },
+      "icTop": {
+        "$value": "#3A3834",
+        "$type": "color"
+      },
+      "pin": {
+        "$value": "#D7D1C5",
+        "$type": "color"
+      },
+      "pinSide": {
+        "$value": "#B9B2A4",
+        "$type": "color"
+      },
+      "bodyTop": {
+        "$value": "#F6F3EC",
+        "$type": "color"
+      },
+      "bodyLeft": {
+        "$value": "#D7D1C5",
+        "$type": "color"
+      },
+      "bodyRight": {
+        "$value": "#B9B2A4",
+        "$type": "color"
+      },
+      "chipTop": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "copperSide": {
+        "$value": "#CDB25A",
+        "$type": "color"
+      },
+      "screw": {
+        "$value": "#D7D1C5",
+        "$type": "color"
+      },
+      "screwHole": {
+        "$value": "#5C5852",
+        "$type": "color"
+      },
+      "capacitor": {
+        "$value": "#9FAAD9",
+        "$type": "color"
+      },
+      "outsideTop": {
+        "$value": "#F6F3EC",
+        "$type": "color"
+      },
+      "outsideLeft": {
+        "$value": "#D7D1C5",
+        "$type": "color"
+      },
+      "outsideRight": {
+        "$value": "#B9B2A4",
+        "$type": "color"
+      },
+      "queue": {
+        "$value": "#E4E8FA",
+        "$type": "color"
+      },
+      "queueLeft": {
+        "$value": "#C5CDF2",
+        "$type": "color"
+      },
+      "queueRight": {
+        "$value": "#9FAAD9",
+        "$type": "color"
+      }
+    },
+    "object": {
+      "laptopTop": {
+        "$value": "#E4E8FA",
+        "$type": "color",
+        "$description": "Objects of a product page (ADR 0028)."
+      },
+      "laptopLeft": {
+        "$value": "#9FAAD9",
+        "$type": "color"
+      },
+      "laptopRight": {
+        "$value": "#7D8AC4",
+        "$type": "color"
+      },
+      "laptopScreen": {
+        "$value": "#C5CDF2",
+        "$type": "color"
+      },
+      "screen": {
+        "$value": "#1D1C1A",
+        "$type": "color"
+      },
+      "boxTop": {
+        "$value": "#F6E6C4",
+        "$type": "color"
+      },
+      "boxLeft": {
+        "$value": "#EED7A8",
+        "$type": "color"
+      },
+      "boxRight": {
+        "$value": "#C9AC70",
+        "$type": "color"
+      },
+      "sheetLeft": {
+        "$value": "#E5DED1",
+        "$type": "color"
+      },
+      "sheetRight": {
+        "$value": "#C9C1B2",
+        "$type": "color"
+      },
+      "skills": {
+        "$value": "#E9E6F7",
+        "$type": "color",
+        "$description": "The Skills' tone on a product page, away from the Logger's blue (ADR 0028)."
+      }
+    }
   }
 }

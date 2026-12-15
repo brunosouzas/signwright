@@ -48,11 +48,11 @@ The isometric pieces of a product family's pages (ADR 0028): a board seen at an 
 - **THEN** it throws a `RangeError` naming the coordinate or `plane`
 
 ### Requirement: Board
-`board({ width, depth, height, tone })` SHALL draw a rounded slab with a top, a left and a right face in the three values of `iso.board.<tone>`, one of `teal`, `mint`, `paper`, `sand` and `lavender`, `teal` by default, with one ink outline. `screw` and `pad` SHALL draw a screw head and a copper pad on its top.
+`board({ width, depth, height, tone })` SHALL draw a rounded slab with a top, a left and a right face in the three values of `iso.board<Tone>`, one of `teal`, `mint`, `paper`, `sand` and `lavender`, `teal` by default, with one ink outline. `screw` and `pad` SHALL draw a screw head and a copper pad on its top.
 
 #### Scenario: The default board, a screw and a pad
 - **WHEN** a board 320 by 250, a screw and a pad are drawn
-- **THEN** the faces are `iso.board.teal.top`, `.left` and `.right`; the screw is an ellipse in `iso.part.screw`, the pad one in `iso.board.teal.copper` with a hole
+- **THEN** the faces are `iso.boardTeal.top`, `.left` and `.right`; the screw is an ellipse in `iso.part.screw`, the pad one in `iso.boardTeal.copper` with a hole
 
 #### Scenario: Wrong board
 - **WHEN** the width or depth is not larger than twice the corner radius, or `tone` is not one of the five
@@ -89,14 +89,14 @@ The isometric pieces of a product family's pages (ADR 0028): a board seen at an 
 
 #### Scenario: With and without the mark
 - **WHEN** it is drawn 320 by 220 with `mark: true`, then without `mark`
-- **THEN** the first lid holds tenavu's letter path in ink and one circle in `iso.board.teal.top`; the second lid holds no path of a letter
+- **THEN** the first lid holds tenavu's letter path in ink and one circle in `iso.boardTeal.top`; the second lid holds no path of a letter
 
 #### Scenario: A processor too small for its lid
 - **WHEN** width or depth is under 120
 - **THEN** it throws a `RangeError` naming the size
 
 ### Requirement: Connector module
-`connectorModule({ product, x, y, scale })` SHALL draw tenavu's plug standing upright, extruded, its face in `iso.product.<product>.face` and its depth in `.edge`, with the product's sign in ink from `SIGN_OUTLINES` of the mark. `freeSocket({ x, y, scale, tone })` SHALL draw the same plug as a dashed outline, filled at 8% opacity, in ink or `paper`.
+`connectorModule({ product, x, y, scale })` SHALL draw tenavu's plug standing upright, extruded, its face in `iso.<product>.face` and its depth in `.edge`, with the product's sign in ink from `SIGN_OUTLINES` of the mark. `freeSocket({ x, y, scale, tone })` SHALL draw the same plug as a dashed outline, filled at 8% opacity, in ink or `paper`.
 
 #### Scenario: The three products
 - **WHEN** it is drawn for `logger`, `errors` and `audit`
@@ -155,7 +155,7 @@ Every colour of a `./iso` piece SHALL be an `iso.*` token, ink, white, `color.pa
 - **THEN** the test names the piece and the hex
 
 ### Requirement: The first language does not move
-Adding `./iso` SHALL not change any output of `.`, `./motion`, `./scroll` or the cover command, and no file under `src/pieces/`, `src/brand/` or `src/scroll/` except the export of `SIGN_OUTLINES`.
+Adding `./iso` SHALL not change any output of `.`, `./motion`, `./scroll` or the cover command, and no file under `src/pieces/`, `src/brand/` or `src/scroll/` except the exports of `SIGN_OUTLINES` and `LETTERS` (the sign of each module and tenavu's letter on the processor).
 
 #### Scenario: Frozen outputs and goldens
 - **WHEN** `npm test` runs after the change
@@ -163,4 +163,4 @@ Adding `./iso` SHALL not change any output of `.`, `./motion`, `./scroll` or the
 
 #### Scenario: Other sources untouched
 - **WHEN** `git diff --stat origin/main -- src/pieces src/brand src/scroll` runs on the branch
-- **THEN** it lists only `src/pieces/symbol.ts`, with one changed line
+- **THEN** it lists only `src/pieces/symbol.ts`, with two changed lines

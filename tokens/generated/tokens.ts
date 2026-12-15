@@ -180,6 +180,95 @@ export const tokens = {
     "tape": "#F4E4D8",
     "textBar": "#D7D1C5"
   },
+  "iso": {
+    "audit": {
+      "edge": "#43C4E0",
+      "face": "#84D6E8"
+    },
+    "boardLavender": {
+      "copper": "#EED7A8",
+      "etch": "#C5CDF2",
+      "hole": "#5C5852",
+      "left": "#9FAAD9",
+      "right": "#7D8AC4",
+      "top": "#F1F3FD"
+    },
+    "boardMint": {
+      "copper": "#EED7A8",
+      "etch": "#7CC0B9",
+      "hole": "#083F44",
+      "left": "#5FA9A3",
+      "right": "#468F89",
+      "top": "#A9DCD6"
+    },
+    "boardPaper": {
+      "copper": "#EED7A8",
+      "etch": "#D7D1C5",
+      "hole": "#5C5852",
+      "left": "#C9C1B2",
+      "right": "#A69E8F",
+      "top": "#F1EEE8"
+    },
+    "boardSand": {
+      "copper": "#EED7A8",
+      "etch": "#E3C98F",
+      "hole": "#5C5852",
+      "left": "#C9AC70",
+      "right": "#A98F3C",
+      "top": "#F9EFD8"
+    },
+    "boardTeal": {
+      "copper": "#EED7A8",
+      "etch": "#12777F",
+      "hole": "#083F44",
+      "left": "#07484D",
+      "right": "#05383C",
+      "top": "#0B6E75"
+    },
+    "errors": {
+      "edge": "#DB59C2",
+      "face": "#E79AD8"
+    },
+    "logger": {
+      "edge": "#4F8BF2",
+      "face": "#9CBDF5"
+    },
+    "object": {
+      "boxLeft": "#EED7A8",
+      "boxRight": "#C9AC70",
+      "boxTop": "#F6E6C4",
+      "laptopLeft": "#9FAAD9",
+      "laptopRight": "#7D8AC4",
+      "laptopScreen": "#C5CDF2",
+      "laptopTop": "#E4E8FA",
+      "screen": "#1D1C1A",
+      "sheetLeft": "#E5DED1",
+      "sheetRight": "#C9C1B2",
+      "skills": "#E9E6F7"
+    },
+    "part": {
+      "bodyLeft": "#D7D1C5",
+      "bodyRight": "#B9B2A4",
+      "bodyTop": "#F6F3EC",
+      "capacitor": "#9FAAD9",
+      "chipTop": "#FFFFFF",
+      "copperSide": "#CDB25A",
+      "icTop": "#3A3834",
+      "outsideLeft": "#D7D1C5",
+      "outsideRight": "#B9B2A4",
+      "outsideTop": "#F6F3EC",
+      "pin": "#D7D1C5",
+      "pinSide": "#B9B2A4",
+      "queue": "#E4E8FA",
+      "queueLeft": "#C5CDF2",
+      "queueRight": "#9FAAD9",
+      "screw": "#D7D1C5",
+      "screwHole": "#5C5852",
+      "socketLeft": "#1D1C1A",
+      "socketRight": "#121212",
+      "socketTop": "#2A2926"
+    }
+  },
   "map": {
     "badgeHeight": 20,
     "badgeTextSize": 12,

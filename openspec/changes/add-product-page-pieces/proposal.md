@@ -11,7 +11,7 @@ The new tenavu.com is drawn as one circuit board seen at an angle: connectors st
 - The pieces the approved models use: the projection and text on a plane, the scene and its links, the board in five tones, traces and the flat etching of a page's background, small parts, the processor with tenavu's Signature, the socket, the connector module and the free socket, the laptop, the rule card, the toolbox, the safe, the papers, and the parts of the home's story (an API chip, a queue, a phone and an outside system, the last two with a state).
 - `npm-package`: the exports gain `./iso` (eleven subpaths).
 - New `iso.*` tokens for the board, the products' tones, the copper and the small parts, and a palette check of `./iso` against them.
-- `SIGN_OUTLINES` of `symbol.ts` becomes exported, so the module draws the same sign as the mark.
+- `SIGN_OUTLINES` and `LETTERS` of `symbol.ts` become exported, so the module draws the same sign as the mark and the processor the same letter.
 
 ## Owner's answers at G1 (2026-12-15)
 
