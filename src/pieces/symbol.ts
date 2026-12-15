@@ -39,7 +39,7 @@ const MOON_RADIUS = 3.35;
 
 type Letter = { readonly outline: string; readonly moon: readonly [number, number] };
 /** Each brand's letter, its end cut by a circle 1.5 wider than the moon, and the moon's centre. */
-const LETTERS: Record<Brand, Letter> = {
+export const LETTERS: Record<Brand, Letter> = {
   brunosouzas: {
     outline: "M5.5 8.556 V20.8 A9.9 9.9 0 1 0 10.5 12.198 V8.556 A4.85 4.85 0 0 1 5.5 8.556 Z M10.5 20.8 A4.9 4.9 0 1 1 20.3 20.8 A4.9 4.9 0 1 1 10.5 20.8 Z",
     moon: [8, 4.4],
@@ -93,7 +93,7 @@ const BODIES: Record<Brand, Body> = {
 };
 
 /** The outline of each sign's stroke, at its place in the plug. */
-const SIGN_OUTLINES: Record<Sign, string> = {
+export const SIGN_OUTLINES: Record<Sign, string> = {
   log: "M10.2 7.1 H21.8 A1.7 1.7 0 0 1 21.8 10.5 H10.2 A1.7 1.7 0 0 1 10.2 7.1 Z M10.2 13.9 H21.8 A1.7 1.7 0 0 1 21.8 17.3 H10.2 A1.7 1.7 0 0 1 10.2 13.9 Z M10.2 20.7 H16.2 A1.7 1.7 0 0 1 16.2 24.1 H10.2 A1.7 1.7 0 0 1 10.2 20.7 Z",
   errors: "M17.46 7.995 L23.26 21.995 A1.58 1.58 0 0 1 21.8 24.18 L10.2 24.18 A1.58 1.58 0 0 1 8.74 21.995 L14.54 7.995 A1.58 1.58 0 0 1 17.46 7.995 Z M16 12.728 L19.435 21.02 L12.565 21.02 Z",
   audit: "M12.122 14.878 L14.701 17.457 L19.639 9.97 A1.87 1.87 0 0 1 22.761 12.03 L16.561 21.43 A1.87 1.87 0 0 1 13.678 21.722 L9.478 17.522 A1.87 1.87 0 0 1 12.122 14.878 Z",

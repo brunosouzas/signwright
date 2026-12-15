@@ -17,6 +17,7 @@ The visual identity of [brunosouzas.com](https://brunosouzas.com): design tokens
 - [Commands](#commands)
 - [Motion components](#motion-components)
 - [Illustration pieces and covers](#illustration-pieces-and-covers)
+- [Product page pieces](#product-page-pieces)
 - [Decisions](#decisions)
 - [How this project is built](#how-this-project-is-built)
 - [Security](#security)
@@ -69,6 +70,7 @@ npm install @brunosouzas/signwright
 | `@brunosouzas/signwright/motion` | the circuit board of the EIP videos: its parts (`Message`, `Caller`, `Application`, `ExternalSystem`, `Queue`, `DeadLetterQueue`, `Memory`, `Wait`, `CompactChip`, `ExpansionSlot`), its mechanisms (`Switch`, `Door`), the objects of a story (`RequestBubble`, `QuestionSheet`, `QuestionMark`, `CodeScreen`, `Folder`, `Lens`, `GoStamp`), the lanes (`LANES`), `BoardShell`, `StatusLine`, `Trace`, the camera and the `Builder` timeline engine (needs `react` 19, not Remotion; [grammar](docs/circuit-board.md)) |
 | `@brunosouzas/signwright/scroll` | `scrollStories()`, for the browser: a drawing that tells its story as the reader scrolls, in three behaviours (no React; [guide](docs/scroll-stories.md)) |
 | `@brunosouzas/signwright/scroll.css` | its layout, with the `--ds-*` properties of `tokens.css` |
+| `@brunosouzas/signwright/iso` | the isometric pieces of a product page ([ADR 0028](docs/adr/0028-product-pages-in-isometric-view.md)): SVG text for a page's build, no script, no React ([below](#product-page-pieces)) |
 | `@brunosouzas/signwright/tokens` | the typed `tokens` object |
 | `@brunosouzas/signwright/tokens.css` | the `--ds-*` custom properties |
 | `@brunosouzas/signwright/tokens.json` | the plain values |
@@ -106,6 +108,7 @@ npm run cover -- flow.json --out flow.svg --layout standing  # a flow diagram's 
 npm run cover -- states.json --out states.svg --lang pt --layout standing  # the same for a board diagram
 npm run pieces:sheet -- --out out/pieces.svg      # every piece once, labelled, for review
 npm run pieces:sheet -- --out out/dark.svg --surface dark  # the same on the dark surface
+npm run iso:sheet -- --out out/iso.svg            # every product page piece once, and a catalogue board, for review
 npm run png -- card.svg --out card.png            # a written SVG as PNG, through Chrome (repository only)
 npm run advances                                  # rewrite the flow diagrams' letter widths after a font in fonts/ changes
 ```
@@ -456,6 +459,27 @@ const github = toSvg(el("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "
 Their colours are neutral since 0.26.0: a component or an application is white, a channel gray, and only the stop sign of `dead-letter-channel` has a colour, because a dead letter is blocked.
 
 Two patterns have no published icon, so theirs is drawn from the pattern's sketch: `canonical-data-model` and `message-history`.
+
+## Product page pieces
+
+`./iso` draws the pages of a product family (today tenavu.com) as one circuit board seen at an angle, with the connectors standing in sockets ([ADR 0028](docs/adr/0028-product-pages-in-isometric-view.md)). It is a second language for product pages only: articles, covers, diagrams and videos keep the flat one. Each piece is a pure function that returns SVG text; a page's build joins them, from the back to the front, and wraps them with `isoScene`.
+
+```ts
+import { board, connectorModule, isoLink, isoScene, planeText, socket, trace } from "@brunosouzas/signwright/iso";
+import { tokens } from "@brunosouzas/signwright/tokens";
+const body =
+  board({ width: 320, depth: 250 }) +
+  trace([[150, 230], [150, 120]], { lit: true }) +
+  socket({ x: 96, y: 96, width: 150 }) +
+  isoLink({ href: "/pt/logger/", label: "tenavu-logger", body: connectorModule({ product: "logger", x: 104, y: 102 }) + planeText({ text: "Logger", x: 170, y: 170, halo: tokens.iso.boardTeal.top }) });
+const svg = isoScene({ viewBox: "-300 -60 600 380", label: "O Logger no seu soquete", role: "group", body });
+```
+
+- Coordinates are the board's: x to the right and down, y to the left and down, z up; `project(x, y, z)` gives the drawing's point.
+- The pieces: `board` (five tones), `screw`, `pad`, `trace`, `bundle`; `socket`, `ic`, `resistor`, `capacitor`, `processor` (`mark: true` puts tenavu's Signature on its lid, once per scene); `connectorModule` (`logger`, `errors`, `audit`), `freeSocket`; `outsideSystem` and `stateWire` (`healthy` or `failure`, a white disc with its sign); `laptop`, `ruleCard`, `toolbox`, `safe`, `papers`; `apiChip`, `queue`, `phone`. A value a piece cannot draw throws a `RangeError` naming it.
+- Text is set in the page's font: the page styles `.iso-sans` and `.iso-mono` (with `tokens.css`, `font-family: var(--ds-font-sans)` and `var(--ds-font-mono)`).
+- A lit trace's pulse is hidden until the page shows it; for example `@media (prefers-reduced-motion: no-preference) { .iso-pulse { opacity: 1; stroke-dasharray: 5 95; animation: run 3.2s calc(var(--i) * .45s) infinite linear } }` with `@keyframes run { to { stroke-dashoffset: -100 } }`.
+- Colours come from `iso.*` in the tokens; the products' tones (Logger blue, Errors magenta, Audit cyan) sit at least 31 ΔE00 from every state fill.
 
 ## Upgrading to 0.27.0
 
