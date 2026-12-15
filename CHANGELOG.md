@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.27.0](https://github.com/brunosouzas/signwright/compare/v0.26.0...v0.27.0) (2026-12-15)
+
+
+### Features
+
+* isometric pieces for product pages (./iso) ([#102](https://github.com/brunosouzas/signwright/issues/102)) ([9b41911](https://github.com/brunosouzas/signwright/commit/9b419117c003d7f11a6ed9964671914e4602637e))
+* shared objects of the videos on the circuit board (SW-438) ([#99](https://github.com/brunosouzas/signwright/issues/99)) ([92cb3e1](https://github.com/brunosouzas/signwright/commit/92cb3e1eda01adfc06a4618a2888c1b8b28b54e6))
+
 ## [0.26.0](https://github.com/brunosouzas/signwright/compare/v0.25.0...v0.26.0) (2026-12-13)
 
 
