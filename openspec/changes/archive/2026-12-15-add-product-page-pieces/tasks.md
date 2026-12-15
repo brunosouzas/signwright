@@ -20,4 +20,4 @@
 
 ## 4. Documentation and release
 - [x] 4.1 ADR 0028 accepted and in the index; README, AGENTS.md, `docs/architecture.md` and `docs/roadmap.md` updated.
-- [ ] 4.2 After the merge, the owner merges release-please's pull request and approves `npm`; `npm view @brunosouzas/signwright version` shows the new minor version, and its `exports` include `./iso`.
+- After the merge (not a task of this branch), the owner merges release-please's pull request and approves `npm`; `npm view @brunosouzas/signwright version` shows the new minor version, and its `exports` include `./iso`.
