@@ -1,20 +1,22 @@
 # Tasks: add-product-page-pieces
 
 ## 1. Tokens and module
-- [ ] 1.1 Add `iso.*` to `tokens/source.json` with the studio's values; `npm run tokens` and `npm run tokens:check` pass.
-- [ ] 1.2 Create `src/iso/` with `project`, `isoScene` and an escape helper; export `./iso` in `package.json`; export `SIGN_OUTLINES` from `symbol.ts`. Proves "The iso subpath" (both scenarios) and "Projection" (both) in `test/iso/scene.test.ts`, unit.
+- [ ] 1.1 Add `iso.*` to `tokens/source.json` with the models' values; `npm run tokens` and `npm run tokens:check` pass.
+- [ ] 1.2 Create `src/iso/` with `project`, `planeText`, `isoScene`, `isoLink` and escaping; export `./iso`; export `SIGN_OUTLINES` from `symbol.ts`. `test/iso/scene.test.ts`, unit: "Output of every piece", "Text that looks like markup", "A board of links", "A scene with no label", "A link with no label", "One step on each axis", "A text on the top plane", "Values that are not usable".
+- [ ] 1.3 Update the package test for eleven subpaths: `test/package` suite, integration: "Manifest identity", "Subpaths of the installed package", "Old name does not resolve".
 
 ## 2. Pieces
-- [ ] 2.1 `board`, `screw`, `pad`, `trace`, `bundle`. Proves "Board" and "Traces" (all scenarios) in `test/iso/board.test.ts`, unit.
-- [ ] 2.2 `socket`, `ic`, `resistor`, `capacitor`. Proves "Small parts" in `test/iso/parts.test.ts`, unit.
-- [ ] 2.3 `connectorModule`, `freeSocket`, `outsideSystem`. Proves "Connector module" and "A product's tone is not a state" in `test/iso/module.test.ts`, unit.
-- [ ] 2.4 `laptop`, `ruleCard`, `toolbox`, `safe`, `papers`. Proves "Product objects" in `test/iso/objects.test.ts`, unit.
-- [ ] 2.5 `apiChip`, `queue`, `phone`. Proves "Story parts" in `test/iso/story.test.ts`, unit.
+- [ ] 2.1 `board`, `screw`, `pad`, `trace`, `bundle`. `test/iso/board.test.ts`, unit: "The default board, a screw and a pad", "Wrong board", "A lit trace", "A flat bundle", "Too few points".
+- [ ] 2.2 `socket`, `ic`, `resistor`, `capacitor`, `processor`. `test/iso/parts.test.ts`, unit: "A socket and an IC", "A part with no size", "The home's processor", "A processor too small for its lid".
+- [ ] 2.3 `connectorModule`, `freeSocket`, `outsideSystem`. `test/iso/module.test.ts`, unit: "The three products", "A free socket", "A product with no module", "A failed outside system", "A state with no sign here".
+- [ ] 2.4 `laptop`, `ruleCard`, `toolbox`, `safe`, `papers`. `test/iso/objects.test.ts`, unit: "The skills laptop and a rule card", "Text that does not fit".
+- [ ] 2.5 `apiChip`, `queue`, `phone`. `test/iso/story.test.ts`, unit: "Named and unnamed chips", "A queue out of range".
 
 ## 3. Checks and review
-- [ ] 3.1 `test/iso/palette.test.ts`. Proves "Palette of the iso pieces" (both scenarios), unit.
-- [ ] 3.2 Run the repository's checks: `npm run typecheck && npm run tokens:check && npm run build && npm test`; `frozen.test.ts` unchanged proves "The first language does not move".
-- [ ] 3.3 `npm run iso:sheet -- --out <file.svg>` writes every piece on one sheet; render it at 1360 px for the owner beside the studio models.
+- [ ] 3.1 `test/iso/palette.test.ts`, unit: "Every piece passes", "A colour outside the list".
+- [ ] 3.2 `npm run typecheck && npm run tokens:check && npm run build && npm test`: "Frozen outputs and goldens". `git diff --stat origin/main -- src/pieces src/brand src/scroll` lists only `symbol.ts`: "Other sources untouched".
+- [ ] 3.3 `npm run iso:sheet -- --out <file.svg>` (fonts embedded); render it at 1360 px for the owner beside the studio models.
 
-## 4. Documentation
-- [ ] 4.1 ADR 0028 accepted and in the index; README, `docs/architecture.md` and `docs/roadmap.md` updated.
+## 4. Documentation and release
+- [ ] 4.1 ADR 0028 accepted and in the index; README, AGENTS.md, `docs/architecture.md` and `docs/roadmap.md` updated.
+- [ ] 4.2 After the merge, the owner merges release-please's pull request and approves `npm`; `npm view @brunosouzas/signwright version` shows the new minor version, and its `exports` include `./iso`.
