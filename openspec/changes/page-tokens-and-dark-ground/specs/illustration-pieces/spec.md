@@ -45,3 +45,22 @@ On dark, every ink stroke on the background or a dark face SHALL take `surface.d
 #### Scenario: Light surface unchanged
 - **WHEN** `stationMarker`, `storeNode`, `queueNode`, a flat `lineBadge`, `pipe` (with `d: "M0,0 L100,0"` and `fill: "#7B3FE4"`), `renewalRing`, `ledgerMark`, `linkIcon` and the emotes `problem` and `waiting` are each drawn with `surface: "light"` and without `surface`
 - **THEN** both trees of each piece are deep-equal, their ink strokes are `#121212`, and `#ADA79D` appears in neither
+
+### Requirement: Line colours from data
+`pipe.fill`, `lineBadge.fill` and `zone.fill` SHALL accept a colour token path or a data colour matching `^#[0-9A-Fa-f]{6}$`, drawn as given on either surface. Any other string is rejected. A cover spec still rejects every colour literal, data colours included.
+
+#### Scenario: Catalogue line colour
+- **WHEN** `pipe({ d: "M0,0 L100,0", fill: "#7B3FE4" })` is called
+- **THEN** its second path has `stroke` `#7B3FE4` and stroke-width 12, over an ink path of stroke-width 18
+
+#### Scenario: Ink fill on dark
+- **WHEN** `pipe({ d: "M0,0 L100,0", fill: "color.ink", surface: "dark" })` is called
+- **THEN** its second path is stroked `#121212` as given, over a casing stroked `#ADA79D`
+
+#### Scenario: Not a data colour
+- **WHEN** `lineBadge` gets `fill: "#7B3FE4; onload"`, `fill: "red"` or `fill: "url(#x)"`, or `zone` gets `fill: "red"`
+- **THEN** each call throws a `RangeError` naming `fill`
+
+#### Scenario: Data colour in a cover spec
+- **WHEN** a cover spec has a `pipe` with `fill: "#7B3FE4"`
+- **THEN** the cover command reports `pieces[0].fill` as a colour literal and writes nothing

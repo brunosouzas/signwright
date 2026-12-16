@@ -14,11 +14,11 @@ The source SHALL define `site.light` and `site.dark`, each with exactly primary,
 ## ADDED Requirements
 
 ### Requirement: Site spacing and grid tokens
-The source SHALL define `site.space` with exactly xxs, xs, sm, md, lg, xl, xxl and xxxl, and `site.grid` with exactly container, gutter, margin, breakpointSmall and breakpointWide, all `dimension`. A missing or extra one, or another type, is an error, as for the rest of the closed `site` group.
+The source SHALL define `site.space` with exactly xxs, xs, sm, md, lg, xl, xxl and xxxl, and `site.grid` with exactly container, gutter and margin, all `dimension`. A missing or extra one, or another type, is an error, as for the rest of the closed `site` group.
 
 #### Scenario: Measured spacing and grid
 - **WHEN** the build runs on the repository's source
-- **THEN** `tokens.json` holds `site.space` `{ xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48, xxxl: 64 }` and `site.grid` `{ container: 1320, gutter: 24, margin: 16, breakpointSmall: 640, breakpointWide: 1024 }`, and `tokens.css` holds `--ds-site-space-xxs: 4px;`, `--ds-site-space-xxxl: 64px;`, `--ds-site-grid-container: 1320px;` and `--ds-site-grid-breakpoint-wide: 1024px;`
+- **THEN** `tokens.json` holds `site.space` `{ xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48, xxxl: 64 }` and `site.grid` `{ container: 1320, gutter: 24, margin: 16 }`, and `tokens.css` holds `--ds-site-space-xxs: 4px;`, `--ds-site-space-xxxl: 64px;`, `--ds-site-grid-container: 1320px;` and `--ds-site-grid-margin: 16px;`
 
 #### Scenario: Spacing step missing, extra or mistyped
 - **WHEN** the source lacks `site.space.md`, then has an extra `site.space.huge`, then declares `site.grid.gutter` as `number`
