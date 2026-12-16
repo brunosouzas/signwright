@@ -22,12 +22,12 @@ const T = tokens.iso;
 export type Point = readonly [number, number];
 export type Plane = "top" | "front";
 export type BoardTone = "teal" | "mint" | "paper" | "sand" | "lavender";
-export type Product = "logger" | "errors" | "audit";
+export type Product = "logger" | "errors" | "audit" | "breaker";
 export type PieceState = "healthy" | "failure";
 
 export const BOARD_TONES: readonly BoardTone[] = ["teal", "mint", "paper", "sand", "lavender"];
-export const PRODUCTS: readonly Product[] = ["logger", "errors", "audit"];
-const SIGN_OF: Record<Product, keyof typeof SIGN_OUTLINES> = { logger: "log", errors: "errors", audit: "audit" };
+export const PRODUCTS: readonly Product[] = ["logger", "errors", "audit", "breaker"];
+const SIGN_OF: Record<Product, keyof typeof SIGN_OUTLINES> = { logger: "log", errors: "errors", audit: "audit", breaker: "breaker" };
 
 const fail = (name: string, value: unknown, why: string): never => {
   throw new RangeError(`${name}: ${why} (got ${typeof value === "number" ? String(value) : JSON.stringify(value)})`);

@@ -1311,6 +1311,17 @@
         "$type": "color"
       }
     },
+    "breaker": {
+      "face": {
+        "$value": "#8AA0A8",
+        "$type": "color",
+        "$description": "The circuit breaker module's face on a product page (ADR 0028), at least 31 ΔE00 from every state fill and about 16 from the other products and the skills' lavender."
+      },
+      "edge": {
+        "$value": "#62808B",
+        "$type": "color"
+      }
+    },
     "part": {
       "socketTop": {
         "$value": "#2A2926",

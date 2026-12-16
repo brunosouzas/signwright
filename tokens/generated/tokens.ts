@@ -225,6 +225,10 @@ export const tokens = {
       "right": "#05383C",
       "top": "#0B6E75"
     },
+    "breaker": {
+      "edge": "#62808B",
+      "face": "#8AA0A8"
+    },
     "errors": {
       "edge": "#DB59C2",
       "face": "#E79AD8"

@@ -476,10 +476,10 @@ const svg = isoScene({ viewBox: "-300 -60 600 380", label: "O Logger no seu soqu
 ```
 
 - Coordinates are the board's: x to the right and down, y to the left and down, z up; `project(x, y, z)` gives the drawing's point.
-- The pieces: `board` (five tones), `screw`, `pad`, `trace`, `bundle`; `socket`, `ic`, `resistor`, `capacitor`, `processor` (`mark: true` puts tenavu's Signature on its lid, once per scene); `connectorModule` (`logger`, `errors`, `audit`), `freeSocket`; `outsideSystem` and `stateWire` (`healthy` or `failure`, a white disc with its sign); `laptop`, `ruleCard`, `toolbox`, `safe`, `papers`; `apiChip`, `queue`, `phone`. A value a piece cannot draw throws a `RangeError` naming it.
+- The pieces: `board` (five tones), `screw`, `pad`, `trace`, `bundle`; `socket`, `ic`, `resistor`, `capacitor`, `processor` (`mark: true` puts tenavu's Signature on its lid, once per scene); `connectorModule` (`logger`, `errors`, `audit`, `breaker`), `freeSocket`; `outsideSystem` and `stateWire` (`healthy` or `failure`, a white disc with its sign); `laptop`, `ruleCard`, `toolbox`, `safe`, `papers`; `apiChip`, `queue`, `phone`. A value a piece cannot draw throws a `RangeError` naming it.
 - Text is set in the page's font: the page styles `.iso-sans` and `.iso-mono` (with `tokens.css`, `font-family: var(--ds-font-sans)` and `var(--ds-font-mono)`).
 - A lit trace's pulse is hidden until the page shows it; for example `@media (prefers-reduced-motion: no-preference) { .iso-pulse { opacity: 1; stroke-dasharray: 5 95; animation: run 3.2s calc(var(--i) * .45s) infinite linear } }` with `@keyframes run { to { stroke-dashoffset: -100 } }`.
-- Colours come from `iso.*` in the tokens; the products' tones (Logger blue, Errors magenta, Audit cyan) sit at least 31 ΔE00 from every state fill.
+- Colours come from `iso.*` in the tokens; the products' tones (Logger blue, Errors magenta, Audit cyan, Breaker slate) sit at least 31 ΔE00 from every state fill.
 
 ## Upgrading to 0.27.0
 

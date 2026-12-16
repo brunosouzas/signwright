@@ -273,6 +273,8 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "iso.errors.edge": "color",
   "iso.audit.face": "color",
   "iso.audit.edge": "color",
+  "iso.breaker.face": "color",
+  "iso.breaker.edge": "color",
   "iso.boardTeal.top": "color",
   "iso.boardTeal.left": "color",
   "iso.boardTeal.right": "color",

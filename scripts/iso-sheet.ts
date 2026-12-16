@@ -52,7 +52,7 @@ const CELLS: readonly Cell[] = [
   { name: "phone", body: iso.phone({ x: 0, y: 0, text: "Pedido recebido", state: "healthy" }), dx: 190, dy: 40, scale: 0.8 },
 ];
 
-/** The catalogue of the studio's model: the three connectors and two free sockets, each name etched over its lit trace. */
+/** The catalogue of the studio's model: the four connectors and one free socket, each name etched over its lit trace. */
 const catalogue = (): string => {
   const W = 700;
   const D = 230;
