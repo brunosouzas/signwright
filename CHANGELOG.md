@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/brunosouzas/signwright/compare/v0.28.0...v0.29.0) (2026-12-16)
+
+
+### Features
+
+* the circuit breaker's module on product pages ([#105](https://github.com/brunosouzas/signwright/issues/105)) ([458fefa](https://github.com/brunosouzas/signwright/commit/458fefaaa113e948380aac73475fe7ec35e2dd1e))
+
 ## [0.28.0](https://github.com/brunosouzas/signwright/compare/v0.27.0...v0.28.0) (2026-12-16)
 
 
