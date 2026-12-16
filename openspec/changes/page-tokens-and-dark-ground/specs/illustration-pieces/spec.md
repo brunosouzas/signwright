@@ -20,7 +20,7 @@
 - **THEN** the two calls with `surface: "sepia"` throw a `RangeError` naming `surface` and listing `light, dark`; the other two name `inkScale` as an unknown parameter
 
 ### Requirement: Ink on the dark surface
-On dark, an ink stroke on the background or a dark face SHALL take `surface.dark.muted` for `color.ink`: sticker outlines, the `storeNode` lid, the `queueNode` rails, flat `lineBadge` outlines, the `renewalRing` ink band and `pipe` casing, emote outlines, rays and Z casings, the `linkIcon` outline. Marks over a light or state fill (`?`, `!`, ticks, crosses, the bulb filament, link glyphs) or on a white face (`ledgerMark`'s stations), and a `stateSign`'s disc outline, stay `color.ink`.
+On dark, every ink stroke on the background or a dark face SHALL take `surface.dark.muted` for `color.ink`: sticker outlines, the `storeNode` lid, the `queueNode` rails, flat `lineBadge` outlines, the `renewalRing` ink band and `pipe` casing, emote outlines, rays and Z casings, the `linkIcon` outline. Marks over a light or state fill (`?`, `!`, ticks, crosses, the bulb filament, link glyphs) or on a white face (`ledgerMark`'s stations), and a `stateSign`'s disc outline, stay `color.ink`.
 
 #### Scenario: Stickers and diagram strokes on dark
 - **WHEN** `stationMarker`, `storeNode`, `queueNode` and a flat `lineBadge` are drawn with `surface: "dark"`
