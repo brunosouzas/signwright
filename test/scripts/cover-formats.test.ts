@@ -783,10 +783,18 @@ describe("Brand family marks in a spec", () => {
     expect(svg).not.toContain(LETTER.tenavu);
   });
 
+  test("Breaker icon", async () => {
+    const svg = await svgOf(avatar({ brand: "tenavu", sign: "breaker" }));
+    expect(unspaced(svg)).toContain(unspaced(`<g transform="scale(10)">${drawn({ x: 9, y: 9, brand: "tenavu", sign: "breaker" })}</g>`));
+    expect(svg.match(/<path /g)).toHaveLength(1);
+    expect(svg).not.toContain("<circle");
+    expect(svg).not.toContain(LETTER.tenavu);
+  });
+
   test("Sign refused", async () => {
     expect(await problems(favicon({ brand: "tenavu", sign: "log" }))).toEqual(["sign: not used by the favicon format"]);
     expect(await problems(avatar({ sign: "log" }))).toEqual(["sign: only the tenavu mark takes a sign"]);
-    expect(await problems(avatar({ brand: "tenavu", sign: "x" }))).toEqual(['sign: expected one of log, errors, audit, contract, found "x"']);
+    expect(await problems(avatar({ brand: "tenavu", sign: "x" }))).toEqual(['sign: expected one of log, errors, audit, contract, breaker, found "x"']);
   });
 
   test("Format refusal wins", async () => {

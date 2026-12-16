@@ -137,7 +137,7 @@ const samplesOf = (P: Library): Record<Library.PieceName, (x: number, y: number)
   // Both forms of each brand, then the plug with each sign (change marks-in-two-forms, task 2.4).
   symbol: (x, y) => merge(
     ...BRANDS.flatMap((brand, i) => [P.symbol({ x: x + 20 + i * 72, y: y + 16, scale: 1.7, brand }), P.symbol({ x: x + 20 + i * 72, y: y + 84, scale: 1.7, brand, form: "part" })]),
-    ...SIGNS.map((sign, i) => P.symbol({ x: x + 18 + i * 54, y: y + 156, scale: 1.3, brand: "tenavu", sign })),
+    ...SIGNS.map((sign, i) => P.symbol({ x: x + 18 + i * 44, y: y + 156, scale: 1.3, brand: "tenavu", sign })),
   ),
   brandNotationIcon: (x, y) => merge(...["message", "contentBasedRouter", "deadLetterChannel", "toolCall"].map((name, i) => P.brandNotationIcon({ name: name as Library.BrandNotationIconName, x: x + 20 + (i % 2) * 100, y: y + 60 + Math.floor(i / 2) * 60, scale: 1.4 }))),
   categoryIcon: (x, y) => P.categoryIcon({ category: "personalTools", x: x + 70, y: y + 70, scale: 2.4 }),

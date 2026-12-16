@@ -430,7 +430,7 @@ The marks under brunosouzas are one family ([ADR 0013](docs/adr/0013-one-brand-f
 
 The package checks the size in the image only. The size on the screen is the page's choice: below 24 px a page shows the Signature, also for an avatar's file, and for a product of tenavu that is tenavu's own, with no sign.
 
-`brand: "tenavu"` takes a `sign` (`log`, `errors`, `audit`, `contract`) for a product of tenavu: it is cut out of the plug in the letter's place, so it always draws the Part. A mark has no outline and takes none from a cover. A Part is an identity, never a component: on the circuit board a chip, a stick and a plug are neutral, and the board is signed with the Signature. A tenavu avatar for GitHub is `{ "id": "tenavu", "title": "tenavu", "description": "tenavu's mark: a plug with a t cut out.", "format": "avatar", "brand": "tenavu" }`.
+`brand: "tenavu"` takes a `sign` (`log`, `errors`, `audit`, `contract`, `breaker`) for a product of tenavu: it is cut out of the plug in the letter's place, so it always draws the Part. A mark has no outline and takes none from a cover. A Part is an identity, never a component: on the circuit board a chip, a stick and a plug are neutral, and the board is signed with the Signature. A tenavu avatar for GitHub is `{ "id": "tenavu", "title": "tenavu", "description": "tenavu's mark: a plug with a t cut out.", "format": "avatar", "brand": "tenavu" }`.
 
 ### Titles
 
