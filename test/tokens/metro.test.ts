@@ -112,6 +112,22 @@ describe("Site palette tokens", () => {
   });
 });
 
+// Requirement "Site spacing and grid tokens" (change page-tokens-and-dark-ground, tasks 1.1 and 1.2).
+describe("Site spacing and grid tokens", () => {
+  test("Measured spacing and grid", () => {
+    expect(json.site.space).toEqual({ xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48, xxxl: 64 });
+    expect(json.site.grid).toEqual({ container: 1320, gutter: 24, margin: 16 });
+    const css = readFileSync(new URL("../../tokens/generated/tokens.css", import.meta.url), "utf8");
+    for (const line of ["--ds-site-space-xxs: 4px;", "--ds-site-space-xxxl: 64px;", "--ds-site-grid-container: 1320px;", "--ds-site-grid-margin: 16px;"]) expect(css).toContain(line);
+  });
+
+  test("Spacing step missing, extra or mistyped", () => {
+    expect(problemsOf(sourceWith(remove("site.space.md")))).toEqual(["site.space.md: missing required token (type dimension)"]);
+    expect(problemsOf(sourceWith(set("site.space.huge", token(96, "dimension"))))).toEqual([expect.stringMatching(/^site\.space\.huge: unexpected token in site/)]);
+    expect(problemsOf(sourceWith(set("site.grid.gutter", token(24, "number"))))).toEqual([expect.stringMatching(/^site\.grid\.gutter: expected type dimension, found number/)]);
+  });
+});
+
 // Requirement "Brand colour roles" (change stackledger-product-layer, task 1.1),
 // beside the site CSS lines it sits next to in tokens.css.
 describe("Brand colour roles", () => {

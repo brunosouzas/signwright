@@ -176,7 +176,7 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 - **THEN** it draws that icon, as with any EIP icon name
 
 ### Requirement: Ink sticker on a surface
-`lineBadge` (unless flat), `stationMarker`, `countBadge`, `licenceMark` and the three nodes (unless placeholder) SHALL draw the sticker of `metro-and-diagram-pieces` design §3: a `surface.shadow` copy moved by `map.shadow` × `inkScale` when above 0, a rim in `surface.rim` when `rimWidth` > 0, then the face outlined in ink ("Ink on the dark surface"). `surface` is `light` (default) or `dark`; `inkScale` is 0.25 to 8; `pipe` takes neither, and `ledgerMark` takes only `surface`.
+`lineBadge` (unless flat), `stationMarker`, `countBadge`, `licenceMark` and the three nodes (unless placeholder) SHALL draw the sticker of `metro-and-diagram-pieces` design §3: a `surface.shadow` copy moved by `map.shadow` × `inkScale` when above 0, a rim in `surface.rim` when `rimWidth` > 0, then the face outlined in ink ("Ink on the dark surface"). `surface` is `light` (default) or `dark`; `inkScale` is 0.25 to 8; `pipe` and `ledgerMark` take only `surface`.
 
 #### Scenario: Light sticker
 - **WHEN** `stationMarker({ cx: 100, cy: 50 })` is called
@@ -191,8 +191,8 @@ The library SHALL hold 34 EIP icons as data, in alphabetical order (name, title,
 - **THEN** the first has outline 4.8 and no shadow copy; the other two throw a `RangeError` naming `inkScale`
 
 #### Scenario: Unknown surface or a parameter a piece does not take
-- **WHEN** `countBadge` gets `surface: "sepia"`, `pipe` gets `surface: "dark"`, or `ledgerMark` gets `inkScale: 2`
-- **THEN** the first throws a `RangeError` naming `surface` and listing `light, dark`; the other two name `surface` and `inkScale` as unknown parameters
+- **WHEN** `countBadge` gets `surface: "sepia"`, `pipe` gets `surface: "sepia"` or `inkScale: 2`, or `ledgerMark` gets `inkScale: 2`
+- **THEN** the two calls with `surface: "sepia"` throw a `RangeError` naming `surface` and listing `light, dark`; the other two name `inkScale` as an unknown parameter
 
 ### Requirement: Room for the outline
 The smallest dimension of an outlined shape (`height` of a `lineBadge`, flat or not, of a `countBadge` and of a `normal` or `focus` node; `2 × r` of a `stationMarker`) SHALL be at least 4 × `map.outline` × `inkScale`; a smaller one throws a `RangeError` naming `height` or `r` (`textSize` for a count badge whose height comes from it, "Count badge text size"), equality accepted. A `placeholder` node is exempt: it draws no ink.
@@ -206,11 +206,15 @@ The smallest dimension of an outlined shape (`height` of a `lineBadge`, flat or 
 - **THEN** it draws the dashed box without an error
 
 ### Requirement: Line colours from data
-`pipe.fill`, `lineBadge.fill` and `zone.fill` SHALL accept a colour token path or a data colour matching `^#[0-9A-Fa-f]{6}$`, drawn as given. Any other string is rejected. A cover spec still rejects every colour literal, data colours included.
+`pipe.fill`, `lineBadge.fill` and `zone.fill` SHALL accept a colour token path or a data colour matching `^#[0-9A-Fa-f]{6}$`, drawn as given on either surface. Any other string is rejected. A cover spec still rejects every colour literal, data colours included.
 
 #### Scenario: Catalogue line colour
 - **WHEN** `pipe({ d: "M0,0 L100,0", fill: "#7B3FE4" })` is called
 - **THEN** its second path has `stroke` `#7B3FE4` and stroke-width 12, over an ink path of stroke-width 18
+
+#### Scenario: Ink fill on dark
+- **WHEN** `pipe({ d: "M0,0 L100,0", fill: "color.ink", surface: "dark" })` is called
+- **THEN** its second path is stroked `#121212` as given, over a casing stroked `#ADA79D`
 
 #### Scenario: Not a data colour
 - **WHEN** `lineBadge` gets `fill: "#7B3FE4; onload"`, `fill: "red"` or `fill: "url(#x)"`, or `zone` gets `fill: "red"`
@@ -1103,11 +1107,15 @@ No piece SHALL draw a hard offset shadow (ADR 0009): each of the 26 cover pieces
 - **THEN** the first result is the ink copy with transform `translate(8 8) rotate(30)` then the shape; the second is the shape alone
 
 ### Requirement: Ink on the dark surface
-On the dark surface, every ink stroke on the background or a dark face SHALL take `surface.dark.muted` instead of `color.ink`: sticker outlines, the `storeNode` lid, the `queueNode` rails, a flat `lineBadge`'s outline, the `renewalRing` ink band, emote outlines, rays and Z casings, the `linkIcon` outline. Marks over a light or state fill (`?`, `!`, ticks, crosses, the bulb filament, link glyphs) or on a white face (`ledgerMark`'s stations), and a `stateSign`'s disc outline, stay `color.ink`.
+On dark, every ink stroke on the background or a dark face SHALL take `surface.dark.muted` for `color.ink`: sticker outlines, the `storeNode` lid, the `queueNode` rails, flat `lineBadge` outlines, the `renewalRing` ink band and `pipe` casing, emote outlines, rays and Z casings, the `linkIcon` outline. Marks over a light or state fill (`?`, `!`, ticks, crosses, the bulb filament, link glyphs) or on a white face (`ledgerMark`'s stations), and a `stateSign`'s disc outline, stay `color.ink`.
 
 #### Scenario: Stickers and diagram strokes on dark
 - **WHEN** `stationMarker`, `storeNode`, `queueNode` and a flat `lineBadge` are drawn with `surface: "dark"`
 - **THEN** the marker's face, the store's face and lid, the queue's face and rails, and the badge's outline are stroked `#ADA79D`, and none of them holds a stroke `#121212`
+
+#### Scenario: Pipe on dark
+- **WHEN** `pipe({ d: "M0,0 L100,0", fill: "#7B3FE4", surface: "dark" })` is called
+- **THEN** its first path is stroked `#ADA79D` at stroke-width 18 and its second `#7B3FE4` at 12, and it holds no stroke `#121212`
 
 #### Scenario: Emote on dark
 - **WHEN** `problem` and `waiting` are drawn with `surface: "dark"`
@@ -1122,7 +1130,7 @@ On the dark surface, every ink stroke on the background or a dark face SHALL tak
 - **THEN** its page `rect` is filled `#FFFFFF` and stroked `#ADA79D`, and its two station circles are filled `#FFFFFF` and stroked `#121212`
 
 #### Scenario: Light surface unchanged
-- **WHEN** `stationMarker`, `storeNode`, `queueNode`, a flat `lineBadge`, `renewalRing`, `ledgerMark`, `linkIcon` and the emotes `problem` and `waiting` are each drawn with `surface: "light"` and without `surface`
+- **WHEN** `stationMarker`, `storeNode`, `queueNode`, a flat `lineBadge`, `pipe` (with `d: "M0,0 L100,0"` and `fill: "#7B3FE4"`), `renewalRing`, `ledgerMark`, `linkIcon` and the emotes `problem` and `waiting` are each drawn with `surface: "light"` and without `surface`
 - **THEN** both trees of each piece are deep-equal, their ink strokes are `#121212`, and `#ADA79D` appears in neither
 
 ### Requirement: Robot in the v2 grammar

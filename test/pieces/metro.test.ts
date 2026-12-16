@@ -41,7 +41,8 @@ describe("Ink sticker on a surface", () => {
 
   test("Unknown surface or a parameter a piece does not take", () => {
     expect(() => countBadge({ cx: 0, cy: 0, text: "3", surface: "sepia" as "dark" })).toThrow(/^countBadge: surface: expected one of light, dark/);
-    expect(() => pipe({ d: "M0,0 L1,0", fill: "color.state.healthy", surface: "dark" } as never)).toThrow(/^pipe: surface: unknown parameter/);
+    expect(() => pipe({ d: "M0,0 L1,0", fill: "color.state.healthy", surface: "sepia" as "dark" })).toThrow(/^pipe: surface: expected one of light, dark/);
+    expect(() => pipe({ d: "M0,0 L1,0", fill: "color.state.healthy", inkScale: 2 } as never)).toThrow(/^pipe: inkScale: unknown parameter/);
     expect(() => ledgerMark({ x: 0, y: 0, inkScale: 2 } as never)).toThrow(/^ledgerMark: inkScale: unknown parameter/);
   });
 });
@@ -68,6 +69,11 @@ describe("Line colours from data", () => {
       ["#121212", 18],
       ["#7B3FE4", 12],
     ]);
+  });
+
+  test("Ink fill on dark", () => {
+    const { body } = pipe({ d: "M0,0 L100,0", fill: "color.ink", surface: "dark" });
+    expect(body.map((node) => node.attrs.stroke)).toEqual(["#ADA79D", "#121212"]);
   });
 
   test("Not a data colour", () => {

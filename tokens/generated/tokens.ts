@@ -363,6 +363,11 @@ export const tokens = {
       "base": 16,
       "baseSmall": 12.8
     },
+    "grid": {
+      "container": 1320,
+      "gutter": 24,
+      "margin": 16
+    },
     "heading": {
       "h1": 2.985984,
       "h1Small": 2.6873856,
@@ -387,6 +392,16 @@ export const tokens = {
       "text": "#121212",
       "textDark": "#121212",
       "textLight": "#5C5852"
+    },
+    "space": {
+      "lg": 24,
+      "md": 16,
+      "sm": 12,
+      "xl": 32,
+      "xs": 8,
+      "xxl": 48,
+      "xxs": 4,
+      "xxxl": 64
     }
   },
   "surface": {

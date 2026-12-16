@@ -129,3 +129,104 @@ describe("Look of a link", () => {
     expect(rows.map(({ attrs }) => [attrs["font-size"], attrs["font-weight"], attrs.fill])).toEqual([[14, 700, INK], [14, 400, MUTED]]);
   });
 });
+
+// Requirements "Ground of a flow drawing", "Boxes on the dark ground" and "Links and words on the dark ground"
+// (change page-tokens-and-dark-ground, task 3.1; ADR 0029).
+const D = tokens.surface.dark;
+const darkTree = (spec: FlowSpec, layout = layoutWide) => drawFlow(layout(spec), "dark");
+const isBox = ({ tag, children: [first] }: SvgNode) => tag === "g" && typeof first === "object" && first.tag === "rect" && first.attrs.stroke !== undefined;
+const darkBoxes = (spec: FlowSpec, layout = layoutWide) => nodesOf(darkTree(spec, layout)).filter(isBox);
+const darkNodeAt = (spec: FlowSpec, id: string, layout = layoutWide) => darkBoxes(spec, layout)[layout(spec).nodes.findIndex(({ node }) => node.id === id)];
+
+describe("Ground of a flow drawing", () => {
+  test("Same geometry on dark", () => {
+    const spec = flowFixture("dead-letter-path");
+    for (const layout of [layoutWide, layoutStanding]) {
+      const [light, dark] = [drawFlow(layout(spec)), darkTree(spec, layout)];
+      const [ground, lanes] = [dark[0] as SvgNode, nodesOf(dark).filter(({ tag, attrs }) => tag === "rect" && attrs.stroke === undefined).slice(1)];
+      // Equal size and the same nodes with equal geometry; only the held cell's outline is added on dark.
+      expect(nodesOf(dark).length).toBe(nodesOf(light).length);
+      // Every node, without its children and colours, sorted: the held cell moves over the icon on dark and gains an outline.
+      const CELL = "M3.5 -7h6.5v14h-6.5z";
+      const shapes = (tree: readonly (SvgNode | string)[]) =>
+        nodesOf(tree)
+          .map(({ tag, attrs }) => JSON.stringify([tag, Object.entries(attrs).filter(([key]) => key !== "fill" && key !== "stroke" && !(attrs.d === CELL && (key === "stroke-width" || key === "stroke-linejoin")))]))
+          .sort();
+      expect(shapes(dark)).toEqual(shapes(light));
+      expect(ground.attrs).toMatchObject({ width: layout(spec).width, height: layout(spec).height, fill: "#121110" });
+      expect(lanes.length).toBeGreaterThan(0);
+      for (const lane of lanes) expect(lane.attrs.fill).toBe("#1D1C1A");
+      const colours = nodesOf(dark).flatMap(({ attrs }) => [attrs.fill, attrs.stroke]);
+      expect(colours).not.toContain("#F6F3EC");
+      expect(colours).not.toContain("#EDE8DE");
+    }
+  });
+});
+
+describe("Boxes on the dark ground", () => {
+  test("Dark boxes", () => {
+    const spec = flowFixture("dead-letter-path", "en");
+    for (const box of darkBoxes(spec)) expect(outlineOf(box)).toMatchObject({ fill: "#3B3834", stroke: "#ADA79D" });
+    const dlq = darkNodeAt(spec, "dlq");
+    const kids = dlq.children.filter((child): child is SvgNode => typeof child === "object");
+    const iconAt = kids.findIndex(({ tag, children }) => tag === "g" && children.some((c) => typeof c === "object" && c.tag === "path" && c.attrs.fill === "none"));
+    const cellAt = kids.findIndex(({ attrs }) => attrs.fill === "#FF8A3D");
+    expect(kids[cellAt].attrs).toMatchObject({ stroke: INK });
+    // The cell comes after the icon's strokes, which are muted.
+    expect(iconAt).toBeGreaterThan(-1);
+    expect(cellAt).toBeGreaterThan(iconAt);
+    expect(nodesOf([kids[iconAt]]).filter(({ tag }) => tag === "path").map(({ attrs }) => attrs.stroke)).toEqual([D.muted]);
+    const badge = nodesOf(dlq.children).find(({ tag }) => tag === "circle")!;
+    expect(badge.attrs).toMatchObject({ fill: "#FFFFFF", stroke: INK });
+    // Ink is left only in the held cell, the state badges and their signs.
+    const tree = darkTree(spec);
+    const badges = nodesOf(tree).filter((node) => node.tag === "g" && node.children.some((c) => typeof c === "object" && c.tag === "circle"));
+    const inBadges = new Set(nodesOf(badges));
+    const inkOutside = nodesOf(tree).filter((node) => !inBadges.has(node) && (node.attrs.fill === INK || node.attrs.stroke === INK) && node.attrs.fill !== "#FF8A3D");
+    expect(inkOutside).toEqual([]);
+    for (const box of darkBoxes(spec)) {
+      const words = box.children.filter((c): c is SvgNode => typeof c === "object" && c.tag === "text");
+      expect(words[0].attrs.fill).toBe("#F1EEE8");
+      for (const note of words.slice(1).filter(({ attrs }) => attrs["font-size"] === F.noteSize)) expect(note.attrs.fill).toBe("#ADA79D");
+    }
+  });
+
+  test("A box without icon or note on dark", () => {
+    const spec = flowSpec([["a", 0, 0], ["b", 1, 0, { icon: "server", note: "with a note" }]], ["a>b"]);
+    const plain = darkNodeAt(spec, "a");
+    const word = plain.children.find((c): c is SvgNode => typeof c === "object" && c.tag === "text")!;
+    expect(word.attrs).toMatchObject({ "text-anchor": "middle", fill: "#F1EEE8" });
+    const muted = nodesOf(plain.children).filter(({ attrs }) => attrs.stroke === D.muted);
+    expect(muted).toEqual([plain.children[0]]);
+  });
+});
+
+describe("Links and words on the dark ground", () => {
+  const darkLinks = (spec: FlowSpec) => {
+    const groups = nodesOf(darkTree(spec)).filter(({ tag, children }) => tag === "g" && children.length === 2 && children.every((c) => typeof c === "object" && c.tag === "path" && c.attrs.fill !== undefined) && (children[1] as SvgNode).attrs.stroke === undefined);
+    return Object.fromEntries(spec.links.map(({ from, to }, i) => [`${from}>${to}`, { line: (groups[i].children[0] as SvgNode).attrs, head: (groups[i].children[1] as SvgNode).attrs }]));
+  };
+
+  test("Dark links and words", () => {
+    const spec = flowFixture("dead-letter-path", "en");
+    const links = darkLinks(spec);
+    expect(links["q>c"]).toMatchObject({ line: { stroke: "#F1EEE8", "stroke-width": 3 }, head: { fill: "#F1EEE8" } });
+    expect(links["c>q"]).toMatchObject({ line: { stroke: "#ADA79D", "stroke-width": 2, [DASH]: expect.any(String) }, head: { fill: "#ADA79D" } });
+    const texts = nodesOf(darkTree(spec)).filter(({ tag }) => tag === "text");
+    expect(texts.find((node) => textOf(node) === "NACK")!.attrs).toMatchObject({ fill: "#F1EEE8", "font-weight": 700 });
+    expect(texts.find((node) => textOf(node) === "Anypoint MQ")!.attrs.fill).toBe("#ADA79D");
+  });
+
+  test("A link without words on dark", () => {
+    const spec = flowFixture("dead-letter-path", "en");
+    expect(spec.links.find(({ from, to }) => from === "dlq" && to === "own")!.words).toBeUndefined();
+    expect(darkLinks(spec)["dlq>own"]).toMatchObject({ line: { stroke: "#ADA79D" }, head: { fill: "#ADA79D" } });
+    // Every text of the drawing is a name, a note, a lane name or the words of a link that has them.
+    const spoken = spec.links.flatMap(({ words }) => (words === undefined ? [] : Array.isArray(words) ? words : [words]));
+    const named = new Set([...spec.nodes.flatMap(({ name, note }) => [name, note]), ...spec.lanes.map(({ name }) => name), ...spoken]);
+    const texts = nodesOf(darkTree(spec)).filter(({ tag }) => tag === "text").map(textOf);
+    expect(texts.every((value) => [...named].some((source) => source !== undefined && source.replace(/`/g, "").includes(value.trim())))).toBe(true);
+    // One placed block of words per link that has words: none beside dlq>own.
+    expect(layoutWide(spec).words).toHaveLength(spec.links.filter(({ words }) => words !== undefined).length);
+  });
+});

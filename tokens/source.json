@@ -792,6 +792,58 @@
         "$value": 1.08,
         "$type": "number"
       }
+    },
+    "space": {
+      "xxs": {
+        "$value": 4,
+        "$type": "dimension",
+        "$description": "Page spacing scale on 4 px (SW-446, design §1 of page-tokens-and-dark-ground): margins, paddings and gaps of a site page, in px."
+      },
+      "xs": {
+        "$value": 8,
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": 12,
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": 16,
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": 24,
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": 32,
+        "$type": "dimension"
+      },
+      "xxl": {
+        "$value": 48,
+        "$type": "dimension"
+      },
+      "xxxl": {
+        "$value": 64,
+        "$type": "dimension"
+      }
+    },
+    "grid": {
+      "container": {
+        "$value": 1320,
+        "$type": "dimension",
+        "$description": "Largest width of a page's content (stackledger's --container)."
+      },
+      "gutter": {
+        "$value": 24,
+        "$type": "dimension",
+        "$description": "Gap between the columns or modules of a page grid."
+      },
+      "margin": {
+        "$value": 16,
+        "$type": "dimension",
+        "$description": "Side padding of a page on a phone."
+      }
     }
   },
   "banner": {

@@ -4,6 +4,7 @@
 - Date: 2026-12-12
 - Amends: [ADR 0009](0009-one-piece-grammar.md) for body diagrams of a flow (line weight, lanes, icons, no rings behind); keeps [ADR 0004](0004-scenes-illustrate-published-articles.md) and [ADR 0017](0017-colour-roles-orange-is-a-state.md)
 - Amended 2026-12-12 (SW-413; see the last section), and 2026-12-13 by [ADR 0026](0026-states-and-sequences-on-the-board.md), which draws sequences and states
+- Amended by [ADR 0029](0029-flow-diagrams-on-the-dark-ground.md): the same drawing on the dark ground (rule 3), with dark boxes
 
 ## Context
 
