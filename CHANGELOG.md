@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/brunosouzas/signwright/compare/v0.29.0...v0.30.0) (2026-12-16)
+
+
+### Features
+
+* page spacing tokens, pipe and flow on a dark ground (SW-446) ([#107](https://github.com/brunosouzas/signwright/issues/107)) ([75f134f](https://github.com/brunosouzas/signwright/commit/75f134fe7fc1cc0560d7ced66503fb7ead17f77f))
+
 ## [0.29.0](https://github.com/brunosouzas/signwright/compare/v0.28.0...v0.29.0) (2026-12-16)
 
 
