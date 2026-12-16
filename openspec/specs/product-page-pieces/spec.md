@@ -101,6 +101,10 @@ The isometric pieces of a product family's pages (ADR 0028): a board seen at an 
 - **WHEN** it is drawn for `logger`, `errors` and `audit`
 - **THEN** each face takes its product's token and carries that product's sign path
 
+#### Scenario: The circuit breaker's module
+- **WHEN** it is drawn for `breaker`
+- **THEN** its face is `iso.breaker.face`, its depth `iso.breaker.edge`, and its sign path is the `breaker` sign of the mark
+
 #### Scenario: A free socket
 - **WHEN** `freeSocket` is drawn with `tone: "paper"`
 - **THEN** its path is dashed, its stroke is `color.panel` and its `fill-opacity` is 0.08
