@@ -4,7 +4,7 @@
 // mark-parts.test.ts; here they are written out, so a change shows.
 import { describe, expect, test } from "vitest";
 import type { SvgNode } from "../../src/pieces/node";
-import { symbol } from "../../src/pieces/symbol";
+import { SIGNS, symbol } from "../../src/pieces/symbol";
 import { subpaths } from "./mark-box";
 import { bodyOf, disagreements, GRID, insides, letterInPart, minus, sides, signInPart, SIGN_NAMES } from "./mark-geometry";
 
@@ -49,6 +49,8 @@ describe("Signature of each brand", () => {
 
 describe("Signs of the tenavu products", () => {
   test("A sign inside the plug", () => {
+    // The geometry table names every sign the piece takes.
+    expect(SIGN_NAMES).toEqual(SIGNS);
     const replaced = letterInPart("tenavu");
     for (const sign of SIGN_NAMES) {
       const drawn = group({ brand: "tenavu", sign });
