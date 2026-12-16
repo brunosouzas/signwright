@@ -7,6 +7,7 @@
 - Amended by [ADR 0025](0025-covers-on-the-board.md): on a cover, the trace that ends in a pad with a state may take the state's colour
 - Amended by [ADR 0026](0026-states-and-sequences-on-the-board.md): on a board diagram, the words that name a blocked call or a failure take that state's text colour, beside the part that has the sign
 - Amended by [ADR 0027](0027-objects-of-a-story-on-the-board.md): on the circuit board, a stamp's word is its sign
+- Amended by [ADR 0029](0029-flow-diagrams-on-the-dark-ground.md): a flow diagram's boxes on the dark ground are dark, not white
 
 ## Context
 

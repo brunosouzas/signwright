@@ -50,6 +50,7 @@ Planned changes, in order, as agreed on 2026-10-22 and revised on 2026-10-23 aft
 | 13w | `shared-board-objects` | The objects that two or more videos draw enter `./motion`, drawn as there: the compact chip, the expansion slot, and the objects of a story ([ADR 0027](adr/0027-objects-of-a-story-on-the-board.md)). `brunosouzas-videos` takes them up in its own change, after the release | SW-438 | implemented 2026-12-13 |
 | 13x | `add-product-page-pieces` | The isometric pieces of a product family's pages enter `./iso`, with the product tones away from the state fills ([ADR 0028](adr/0028-product-pages-in-isometric-view.md)). `tenavu/site` takes them up in its own change, after the release | SW-440 | implemented 2026-12-15 |
 | 13y | `breaker-sign` | The fifth sign of tenavu, `breaker` (an open switch), for the connector `tenavu-circuit-breaker`: its Studio icon and its social preview. `tenavu/.github` takes it up in its own change, after the release | SW-442 | implemented 2026-12-16 |
+| 13z | `page-tokens-and-dark-ground` | Page spacing and grid tokens (`site.space`, `site.grid`), `pipe` on the dark surface, and the flow format on the dark ground ([ADR 0029](adr/0029-flow-diagrams-on-the-dark-ground.md)), for the stackledger Workbench and tenavu.com. stackledger takes them up in SW-445 phase 3, after the release | SW-446 | implemented 2026-12-16 |
 | 14 | Animated site banner | Animated SVG/CSS banner built from the pieces | AB#143 | after the palette |
 | 15 | Published catalogue | The Remotion Studio deployed as a static site, so the catalogue can be browsed without a local install | — | outside this repository |
 
@@ -87,5 +88,5 @@ The videos are no longer planned here ([ADR 0012](adr/0012-videos-in-their-own-r
 - The Remotion Player on the site: it autoplays and loops, but ships React, Remotion and the font to the page; an MP4 in `<video>` does the same with less weight.
 - Without a card for now: the Maven release (a git timeline). The retry vs circuit-breaker comparison is the `circuit-breaker-topology` scene (AB#334).
 - New `coverBackground` tones: none until a series needs a tone its track family lacks; a new tone joins its family (`<track><Tone>`) only from renders the owner approves (ADR 0006, amended 2026-11-06).
-- A dark-surface body diagram (not asked by the designer, AB#173). The second layout width and the text that wraps are row 13q.
+- A dark-surface body diagram for the hand-placed `diagram` format and the `board` format (AB#173): the flow format has one since 13z. The second layout width and the text that wraps are row 13q.
 - Drawing stackledger's round bends (AB#166): stackledger draws the arcs with `map.bendRadius`; the banner keeps its own `Q` curves.
