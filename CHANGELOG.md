@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/brunosouzas/signwright/compare/v0.27.0...v0.28.0) (2026-12-16)
+
+
+### Features
+
+* breaker sign for tenavu-circuit-breaker (SW-442) ([#103](https://github.com/brunosouzas/signwright/issues/103)) ([75f3011](https://github.com/brunosouzas/signwright/commit/75f3011ceb969b5b015f947450ee201bbd9a8f49))
+
 ## [0.27.0](https://github.com/brunosouzas/signwright/compare/v0.26.0...v0.27.0) (2026-12-15)
 
 
