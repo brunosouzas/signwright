@@ -42,7 +42,7 @@ describe("Mark geometry", () => {
   ];
 
   test("The path is the mark", () => {
-    expect(marks).toHaveLength(10);
+    expect(marks).toHaveLength(11);
     for (const { name, path, shape } of marks) {
       const paths = subpaths(path);
       expect(disagreements(paths, shape), name).toEqual([]);

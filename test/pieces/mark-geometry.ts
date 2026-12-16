@@ -103,8 +103,9 @@ const SIGN_LINES = {
   errors: ["M27.5 21.8 L30.4 28.8 H24.6 Z", 1.58],
   audit: ["M24.9 25.6 L27 27.7 L30.1 23", 1.87],
   contract: ["M24.9 21.4 H28 L30.1 23.5 V28.9 H24.9 Z", 1.44],
+  breaker: ["M24.6 28 H25.6 L29.6 22.4 M29.2 28 H30.4", 1.7],
 } as const;
-export const SIGN_NAMES = ["log", "errors", "audit", "contract"] as const;
+export const SIGN_NAMES = ["log", "errors", "audit", "contract", "breaker"] as const;
 export const signInPart = (sign: keyof typeof SIGN_LINES): Distance => placed(stroke(SIGN_LINES[sign][0], SIGN_LINES[sign][1]), 2, -39, -35);
 
 /** The points of a grid 0.1 apart over the 32 x 32 box. */

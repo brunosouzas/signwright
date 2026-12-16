@@ -26,7 +26,7 @@ export type ProductBrand = Exclude<Brand, "brunosouzas">;
 export const MARK_FORMS = ["signature", "part"] as const;
 export type MarkForm = (typeof MARK_FORMS)[number];
 /** The signs of tenavu's products, cut out of the plug in place of the letter and the moon. */
-export const SIGNS = ["log", "errors", "audit", "contract"] as const;
+export const SIGNS = ["log", "errors", "audit", "contract", "breaker"] as const;
 export type Sign = (typeof SIGNS)[number];
 
 export type SymbolParams = { x: number; y: number; surface?: SurfaceName; scale?: number; brand?: Brand; form?: MarkForm; sign?: Sign };
@@ -97,6 +97,7 @@ export const SIGN_OUTLINES: Record<Sign, string> = {
   log: "M10.2 7.1 H21.8 A1.7 1.7 0 0 1 21.8 10.5 H10.2 A1.7 1.7 0 0 1 10.2 7.1 Z M10.2 13.9 H21.8 A1.7 1.7 0 0 1 21.8 17.3 H10.2 A1.7 1.7 0 0 1 10.2 13.9 Z M10.2 20.7 H16.2 A1.7 1.7 0 0 1 16.2 24.1 H10.2 A1.7 1.7 0 0 1 10.2 20.7 Z",
   errors: "M17.46 7.995 L23.26 21.995 A1.58 1.58 0 0 1 21.8 24.18 L10.2 24.18 A1.58 1.58 0 0 1 8.74 21.995 L14.54 7.995 A1.58 1.58 0 0 1 17.46 7.995 Z M16 12.728 L19.435 21.02 L12.565 21.02 Z",
   audit: "M12.122 14.878 L14.701 17.457 L19.639 9.97 A1.87 1.87 0 0 1 22.761 12.03 L16.561 21.43 A1.87 1.87 0 0 1 13.678 21.722 L9.478 17.522 A1.87 1.87 0 0 1 12.122 14.878 Z",
+  breaker: "M10.2 19.3 L11.325 19.3 L18.817 8.812 A1.7 1.7 0 0 1 21.583 10.788 L13.583 21.988 A1.7 1.7 0 0 1 12.2 22.7 L10.2 22.7 A1.7 1.7 0 0 1 10.2 19.3 Z M19.4 19.3 L21.8 19.3 A1.7 1.7 0 0 1 21.8 22.7 L19.4 22.7 A1.7 1.7 0 0 1 19.4 19.3 Z",
   contract: "M10.8 6.36 L17 6.36 A1.44 1.44 0 0 1 18.018 6.782 L22.218 10.982 A1.44 1.44 0 0 1 22.64 12 L22.64 22.8 A1.44 1.44 0 0 1 21.2 24.24 L10.8 24.24 A1.44 1.44 0 0 1 9.36 22.8 L9.36 7.8 A1.44 1.44 0 0 1 10.8 6.36 Z M12.24 9.24 L16.404 9.24 L19.76 12.596 L19.76 21.36 L12.24 21.36 Z",
 };
 
