@@ -9,6 +9,8 @@ The circuit breaker connector joined the tenavu family as `tenavu-circuit-breake
 - `SIGNS` gains `breaker`, cut out of the plug in place of the letter and the moon like the other four: a lead with its lever lifted away from the other lead, strokes with round caps and joins (design.md).
 - An `avatar` spec with `brand: "tenavu"` accepts `sign: "breaker"`, and the refusal of an unknown sign lists it.
 - The four signs that exist do not change.
+- The review sheet (`npm run pieces:sheet`) fits five signs in its `symbol` cell.
+- The pull request title is `feat:`, so release-please's release pull request carries the sign to npm; the owner merges it.
 
 ## Out of scope
 
