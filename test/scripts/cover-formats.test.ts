@@ -80,7 +80,7 @@ describe("Invocation problems", () => {
     expect(ws.err).toEqual(["--lang given more than once", COVER_USAGE]);
     expect(await ws.run("spec.json", "--out", "d.svg", "--lang", "PT")).toBe(1);
     expect(ws.err).toEqual(["--lang expects a language code such as pt or en, found PT", COVER_USAGE]);
-    expect(COVER_USAGE).toBe("usage: npm run cover -- <spec.json> --out <file.svg> [--lang <code>] [--layout wide|standing]");
+    expect(COVER_USAGE).toBe("usage: npm run cover -- <spec.json> --out <file.svg> [--lang <code>] [--layout wide|standing] [--surface light|dark]");
     expect(readdirSync(ws.root)).toEqual(["spec.json"]);
   });
 });
@@ -904,6 +904,79 @@ describe("Layout choice", () => {
   });
 });
 
+// Requirements "Option values" and "Surface choice" (cover-cli), "Ground of a flow drawing" (flow-diagrams);
+// change page-tokens-and-dark-ground, tasks 3.1 and 3.2.
+describe("Option values", () => {
+  test("Order of option problems", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "dead-letter-path.json"), join(ws.root, "spec.json"));
+    expect(await ws.run("spec.json", "--out", "d.svg", "--lang", "PT", "--layout", "tall", "--surface", "sepia")).toBe(1);
+    expect(ws.err).toEqual(["--lang expects a language code such as pt or en, found PT", COVER_USAGE]);
+    expect(await ws.run("spec.json", "--out", "d.svg", "--layout", "tall", "--surface", "sepia")).toBe(1);
+    expect(ws.err).toEqual(["--layout expects wide or standing, found tall", COVER_USAGE]);
+    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
+  });
+});
+
+describe("Surface choice", () => {
+  test("Dark is deterministic", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "dead-letter-path.json"), join(ws.root, "spec.json"));
+    const build = async () => {
+      expect(await ws.run("spec.json", "--out", "f.svg", "--lang", "en", "--surface", "dark")).toBe(0);
+      expect(ws.out).toContain("wrote f.svg");
+      return readFileSync(join(ws.root, "f.svg"), "utf8");
+    };
+    const [first, second] = [await build(), await build()];
+    expect(first).toBe(second);
+    expect(/<\/desc>\s*(?:<defs>[\s\S]*?<\/defs>\s*|<style>[\s\S]*?<\/style>\s*)*<(\w+) ([^>]*)>/.exec(first)!.slice(1)).toEqual(["rect", expect.stringMatching(/fill="#121110"/)]);
+  });
+
+  test("Surface option problems", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "dead-letter-path.json"), join(ws.root, "spec.json"));
+    const run = async (...args: string[]) => {
+      expect(await ws.run("spec.json", "--out", "d.svg", ...args)).toBe(1);
+      return ws.err;
+    };
+    expect(await run("--surface")).toEqual(["--surface needs a value: light or dark", COVER_USAGE]);
+    expect(await run("--surface", "dark", "--surface", "light")).toEqual(["--surface given more than once", COVER_USAGE]);
+    expect(await run("--surface", "sepia")).toEqual(["--surface expects light or dark, found sepia", COVER_USAGE]);
+    // Before the problems of the spec path.
+    expect(await run("another.json", "--surface", "sepia")).toEqual(["--surface expects light or dark, found sepia", COVER_USAGE]);
+    expect(readdirSync(ws.root)).toEqual(["spec.json"]);
+  });
+
+  test("Surface on another format", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "board-circuit-breaker-states.json"), join(ws.root, "board.json"));
+    expect(await ws.run("board.json", "--out", "b.svg", "--lang", "pt", "--surface", "dark")).toBe(1);
+    expect(ws.err).toEqual(["format: --surface is for the flow format", "cover: 1 problem(s) in board.json; no file written"]);
+    ws.write("spec.json", cover());
+    expect(await ws.run("spec.json", "--out", "c.svg", "--surface", "light")).toBe(1);
+    expect(ws.err).toEqual(["format: --surface is for the flow format", "cover: 1 problem(s) in spec.json; no file written"]);
+    expect(readdirSync(ws.root).sort()).toEqual(["board.json", "spec.json"]);
+  });
+
+  test("Surface on an unknown format", async () => {
+    const ws = workspace();
+    ws.write("spec.json", cover({ format: "poster" }));
+    expect(await ws.run("spec.json", "--out", "c.svg", "--surface", "dark")).toBe(1);
+    expect(ws.err.filter((line) => line.startsWith("format:"))).toEqual([expect.stringMatching(/^format: expected one of cover, /)]);
+  });
+});
+
+describe("Ground of a flow drawing", () => {
+  test("Light by default", async () => {
+    const ws = workspace();
+    cpSync(join(FIXTURES, "orders-api-delivery.json"), join(ws.root, "spec.json"));
+    expect(await ws.run("spec.json", "--out", "a.svg", "--lang", "pt")).toBe(0);
+    expect(await ws.run("spec.json", "--out", "b.svg", "--lang", "pt", "--surface", "light")).toBe(0);
+    const [a, b] = ["a", "b"].map((name) => readFileSync(join(ws.root, `${name}.svg`), "utf8"));
+    expect(a === b && a === readFileSync(join(FIXTURES, "orders-api-delivery-pt-wide.svg"), "utf8")).toBe(true);
+  });
+});
+
 describe("Flow problems stop the command", () => {
   const name = (value: string) => flow([["a", 0, 0, value], ["b", 0, 1]], [["a", "b"]]);
   test.each([
@@ -948,6 +1021,14 @@ describe("Flow output", () => {
     expect(result.svg).not.toMatch(/<circle[^>]*#EDE8DE/);
     expect(result.svg.endsWith("</svg>\n")).toBe(true);
     expect(result.svg).not.toContain("\r");
+  });
+
+  test("Dark ids", async () => {
+    const text = readFileSync(join(FIXTURES, "dead-letter-path.json"), "utf8");
+    const standing = await buildCover(text, "s", "pt", "standing", "dark");
+    const wide = await buildCover(text, "s", "pt", undefined, "dark");
+    expect(standing.ok && rootOf(standing.svg)).toContain('aria-labelledby="dead-letter-path-pt-standing-dark-title dead-letter-path-pt-standing-dark-desc"');
+    expect(wide.ok && rootOf(wide.svg)).toContain('aria-labelledby="dead-letter-path-pt-dark-title dead-letter-path-pt-dark-desc"');
   });
 
   test("Wide ids without a language", async () => {

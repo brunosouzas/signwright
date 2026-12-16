@@ -21,7 +21,7 @@ import { UI_ICON_SIZE } from "./ui-icons.ts";
 import { describe, isPlainObject, SAFE_ID } from "./spec-values.ts";
 import { boardProblems, boardTree, type BoardSpec } from "./board-format.ts";
 import { checkEntry, drawEntry, type CoverPiece, type Drawing } from "./entry.ts";
-import { flowProblems, flowTree, type FlowLayoutName, type FlowSpec } from "./flow/index.ts";
+import { flowProblems, flowTree, type FlowGround, type FlowLayoutName, type FlowSpec } from "./flow/index.ts";
 import { COLOUR_TOKENS, checkParams, isColourLiteral, MAX_SIZE, PATH_DATA, type Problem } from "./params.ts";
 
 export { SAFE_ID, type CoverPiece };
@@ -255,8 +255,9 @@ export const LANGUAGE = /^[a-z]{2}(-[a-z]{2})?$/;
 const TEXT_KEY = /^[A-Za-z][A-Za-z0-9_-]*$/;
 const REFERENCE = /^@([A-Za-z][A-Za-z0-9_-]*)$/;
 type TextValue = string | string[];
-/** `layout` picks the drawing of a flow or a board spec (default `wide`); no other format takes it. */
-export type CoverOptions = { lang?: string; layout?: FlowLayoutName };
+/** `layout` picks the drawing of a flow or a board spec (default `wide`); no other format takes it. `surface` picks the ground of a
+ * flow spec (default `light`); no other format takes it. */
+export type CoverOptions = { lang?: string; layout?: FlowLayoutName; surface?: FlowGround };
 
 const isTextValue = (value: unknown): value is TextValue =>
   (typeof value === "string" && value !== "") ||
@@ -578,6 +579,7 @@ export const validateCoverSpec = (spec: unknown, options: CoverOptions = {}): Pr
   // An unknown format is reported as that alone ("Layout choice").
   const known = resolved.format === undefined || (FORMATS as readonly unknown[]).includes(resolved.format);
   if (options.layout !== undefined && known && resolved.format !== "flow" && resolved.format !== "board") problems.push({ path: "format", message: "--layout is for the flow and board formats" });
+  if (options.surface !== undefined && known && resolved.format !== "flow") problems.push({ path: "format", message: "--surface is for the flow format" });
   // A container with the wrong shape is one problem: nothing inside it is reported (its `piece` problem stays).
   // An unknown text key replaces every other problem at its path.
   const insideBlocked = (path: string) => blocked.some((b) => under(path, b) && path !== b && path !== `${b}.piece`);
@@ -743,10 +745,10 @@ const avatarTree = (spec: Extract<CoverSpec, { format: "avatar" }>): SvgNode => 
   );
 };
 
-/** A flow diagram (spec flow-diagrams, "Flow output"). The standing drawing has ids of its own, so a page can hold both. */
-const flowDiagramTree = (spec: FlowSpec, layout: FlowLayoutName): SvgNode => {
-  const { width, height, children } = flowTree(spec, layout);
-  const id = layout === "standing" ? `${spec.id}-standing` : spec.id;
+/** A flow diagram (spec flow-diagrams, "Flow output"). The standing and the dark drawings have ids of their own, so a page can hold every one. */
+const flowDiagramTree = (spec: FlowSpec, layout: FlowLayoutName, ground: FlowGround): SvgNode => {
+  const { width, height, children } = flowTree(spec, layout, ground);
+  const id = `${spec.id}${layout === "standing" ? "-standing" : ""}${ground === "dark" ? "-dark" : ""}`;
   return root(id, width, r2(height), `0 0 ${width} ${r2(height)}`, el("title", { id: `${id}-title` }, spec.title), el("desc", { id: `${id}-desc` }, spec.description), ...children);
 };
 
@@ -760,7 +762,7 @@ const boardDiagramTree = (spec: BoardSpec, layout: FlowLayoutName): SvgNode => {
 /** The cover's (banner's, diagram's, icon's, favicon's, avatar's) node tree. The spec must be valid for `lang` (validateCoverSpec returned no problem). */
 export const coverTree = (input: CoverSpec, options: CoverOptions = {}): SvgNode => {
   const spec = forLanguage(input, options.lang);
-  if (spec.format === "flow") return flowDiagramTree(spec, options.layout ?? "wide");
+  if (spec.format === "flow") return flowDiagramTree(spec, options.layout ?? "wide", options.surface ?? "light");
   if (spec.format === "board") return boardDiagramTree(spec, options.layout ?? "wide");
   if (spec.format === "icon") return iconTree(spec);
   if (spec.format === "diagram") return diagramTree(spec);

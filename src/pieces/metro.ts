@@ -83,17 +83,17 @@ export const stationMarker = definePiece<StationMarkerParams>(
   (params) => limits(roomFor("r", 2 * markerRadius(params), params)),
 );
 
-export type PipeParams = { d: string; fill: string; width?: number; casing?: number };
+export type PipeParams = { d: string; fill: string; width?: number; casing?: number; surface?: SurfaceName };
 const PIPE_PATH = { kind: "string", required: true, nonEmpty: true, pattern: new RegExp(`^\\s*[Mm]${PATH_DATA.source.slice(1, -2)}*$`), patternName: "SVG path data starting with M (commands, numbers, commas and spaces only)" } as const;
-/** A line: its colour over an ink casing, round caps and joins, no shadow. */
+/** A line: its colour over an ink casing (`surface.dark.muted` on dark, ADR 0009), round caps and joins, no shadow. */
 export const pipe = definePiece<PipeParams>(
   "pipe",
-  { d: PIPE_PATH, fill: dataColour(), width: { kind: "number", min: 0, exclusiveMin: true, max: 100 }, casing: { kind: "number", min: 0, max: 50 } },
-  ({ d, fill, width = M.lineWidth, casing = M.casing }) => {
+  { d: PIPE_PATH, fill: dataColour(), width: { kind: "number", min: 0, exclusiveMin: true, max: 100 }, casing: { kind: "number", min: 0, max: 50 }, surface: surfaceParam },
+  ({ d, fill, width = M.lineWidth, casing = M.casing, surface }) => {
     const line = { d, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" } as const;
     return drawn([
       // Stroke widths as given: a valid hairline must not round to zero.
-      ...(casing > 0 ? [el("path", { ...line, stroke: ink, "stroke-width": width + casing })] : []),
+      ...(casing > 0 ? [el("path", { ...line, stroke: inkOf({ surface }).line, "stroke-width": width + casing })] : []),
       el("path", { ...line, stroke: paint(fill), "stroke-width": width }),
     ]);
   },

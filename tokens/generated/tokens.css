@@ -251,6 +251,9 @@
   --ds-site-font-secondary: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
   --ds-site-font-size-base: 16px;
   --ds-site-font-size-base-small: 12.8px;
+  --ds-site-grid-container: 1320px;
+  --ds-site-grid-gutter: 24px;
+  --ds-site-grid-margin: 16px;
   --ds-site-heading-h1: 2.985984;
   --ds-site-heading-h1-small: 2.6873856;
   --ds-site-heading-h2: 2.48832;
@@ -272,6 +275,14 @@
   --ds-site-light-text: #121212;
   --ds-site-light-text-dark: #121212;
   --ds-site-light-text-light: #5C5852;
+  --ds-site-space-lg: 24px;
+  --ds-site-space-md: 16px;
+  --ds-site-space-sm: 12px;
+  --ds-site-space-xl: 32px;
+  --ds-site-space-xs: 8px;
+  --ds-site-space-xxl: 48px;
+  --ds-site-space-xxs: 4px;
+  --ds-site-space-xxxl: 64px;
   --ds-surface-dark-backdrop-credit: #ADA79D;
   --ds-surface-dark-backdrop-park: #1A241D;
   --ds-surface-dark-backdrop-water: #1C2733;

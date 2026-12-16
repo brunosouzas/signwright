@@ -5,10 +5,11 @@
 // What can go wrong: flowTree needs a spec flowProblems found nothing in.
 import type { SvgNode } from "../node.ts";
 import type { Problem } from "../params.ts";
-import { drawFlow } from "./draw.ts";
+import { drawFlow, type FlowGround } from "./draw.ts";
 import { layoutStanding, layoutWide, type FlowLayout, type FlowLayoutName } from "./layout.ts";
 import { checkKeys, checkReferences, type FlowSpec } from "./spec.ts";
 
+export { FLOW_GROUNDS, type FlowGround } from "./draw.ts";
 export { FLOW_LAYOUTS, type FlowLayoutName } from "./layout.ts";
 export { FLOW_ICON_NAMES, FLOW_STATES, type FlowIconName, type FlowLane, type FlowLink, type FlowNode, type FlowSpec, type FlowState } from "./spec.ts";
 
@@ -27,8 +28,8 @@ export const flowProblems = (spec: Record<string, unknown>, keysOnly = false): {
   return { problems: Object.values(LAYOUTS).flatMap((layout) => layout(flow).problems), blocked: [] };
 };
 
-/** The frame and the drawing of a valid spec. */
-export const flowTree = (spec: FlowSpec, layout: FlowLayoutName): { width: number; height: number; children: SvgNode[] } => {
+/** The frame and the drawing of a valid spec, on the light ground unless `ground` says dark (the layout is the same on both). */
+export const flowTree = (spec: FlowSpec, layout: FlowLayoutName, ground: FlowGround = "light"): { width: number; height: number; children: SvgNode[] } => {
   const placed = LAYOUTS[layout](spec);
-  return { width: placed.width, height: placed.height, children: drawFlow(placed) };
+  return { width: placed.width, height: placed.height, children: drawFlow(placed, ground) };
 };

@@ -200,6 +200,17 @@ export const REQUIRED: Readonly<Record<string, TokenType>> = {
   "site.heading.h4Small": "number",
   "site.heading.h5Small": "number",
   "site.heading.h6Small": "number",
+  "site.space.xxs": "dimension",
+  "site.space.xs": "dimension",
+  "site.space.sm": "dimension",
+  "site.space.md": "dimension",
+  "site.space.lg": "dimension",
+  "site.space.xl": "dimension",
+  "site.space.xxl": "dimension",
+  "site.space.xxxl": "dimension",
+  "site.grid.container": "dimension",
+  "site.grid.gutter": "dimension",
+  "site.grid.margin": "dimension",
   // Brand/site semantic colour roles (AB#268, ADR 0006), measured in the
   // identity studio with AA confirmed in both themes.
   "brand.light.bg": "color",

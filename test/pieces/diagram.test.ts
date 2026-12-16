@@ -4,7 +4,7 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { linkIcon, queueNode, storeNode } from "../../src/pieces/library";
-import { hexNode, ledgerMark, lineBadge, messageArrow, nodeBlock, pillNode, renewalRing, stationMarker } from "../../src/pieces/metro";
+import { hexNode, ledgerMark, lineBadge, messageArrow, nodeBlock, pillNode, pipe, renewalRing, stationMarker } from "../../src/pieces/metro";
 import type { SvgNode } from "../../src/pieces/node";
 
 describe("Diagram nodes", () => {
@@ -249,6 +249,15 @@ describe("Ink on the dark surface", () => {
     expect(dark.queueNode().at(-1)!.attrs).toMatchObject({ d: "M10,0 V46 M90,0 V46", stroke: "#ADA79D" });
   });
 
+  test("Pipe on dark", () => {
+    const { body } = pipe({ d: "M0,0 L100,0", fill: "#7B3FE4", surface: "dark" });
+    expect(body.map((node) => [node.attrs.stroke, node.attrs["stroke-width"]])).toEqual([
+      ["#ADA79D", 18],
+      ["#7B3FE4", 12],
+    ]);
+    expect(strokesOf(body).has("#121212")).toBe(false);
+  });
+
   test("Stations inside the ink square", () => {
     const children = ledgerMark({ x: 0, y: 0, surface: "dark" }).body[0].children as SvgNode[];
     const stations = children.filter((node) => node.tag === "circle");
@@ -266,6 +275,7 @@ describe("Ink on the dark surface", () => {
       storeNode: (surface) => storeNode({ x: 0, y: 0, width: 100, height: 60, text: ["IDs"], surface }).body,
       queueNode: (surface) => queueNode({ x: 0, y: 0, width: 100, text: ["orders"], surface }).body,
       lineBadge: (surface) => lineBadge({ x: 0, y: 0, text: "SH", fill: "color.state.healthy", flat: true, surface }).body,
+      pipe: (surface) => pipe({ d: "M0,0 L100,0", fill: "#7B3FE4", surface }).body,
       renewalRing: (surface) => renewalRing({ cx: 0, cy: 0, r: 18, surface }).body,
       ledgerMark: (surface) => ledgerMark({ x: 0, y: 0, surface }).body,
       linkIcon: (surface) => linkIcon({ icon: "github", x: 0, y: 0, surface }).body,

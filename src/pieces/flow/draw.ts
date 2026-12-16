@@ -1,5 +1,7 @@
 // The drawing of a laid out flow diagram (spec flow-diagrams, "Look of a node",
-// "Icons of a node", "State of a node", "Look of a link"; ADR 0020, ADR 0017).
+// "Icons of a node", "State of a node", "Look of a link"; ADR 0020, ADR 0017),
+// on the light or the dark ground ("Ground of a flow drawing", "Boxes on the
+// dark ground", "Links and words on the dark ground"; ADR 0029).
 //
 // Why: flat white boxes, one ink outline, ink icons and muted secondary links;
 // colour only where a node has a state, and its sign is a path, never a letter.
@@ -18,7 +20,18 @@ import type { FlowIconName } from "./spec.ts";
 const F = tokens.bodyDiagram.flow;
 const ink = tokens.color.ink;
 const white = tokens.color.white;
-const muted = tokens.surface.light.muted;
+const D = tokens.surface.dark;
+
+/** The grounds a flow is drawn on: one layout, two paints. */
+export const FLOW_GROUNDS = ["light", "dark"] as const;
+export type FlowGround = (typeof FLOW_GROUNDS)[number];
+
+/** The colours of a drawing on one ground (design §3 of page-tokens-and-dark-ground). A state's badge and sign keep theirs. */
+type Paint = { ground: string; lane: string; face: string; outline: string; icon: string; name: string; note: string; main: string; other: string };
+const PAINTS: Readonly<Record<FlowGround, Paint>> = {
+  light: { ground: tokens.color.panel, lane: tokens.color.ring, face: white, outline: ink, icon: ink, name: ink, note: tokens.surface.light.muted, main: ink, other: tokens.surface.light.muted },
+  dark: { ground: D.background, lane: D.panel, face: D.grid, outline: D.muted, icon: D.muted, name: D.text, note: D.muted, main: D.text, other: D.muted },
+};
 
 /** Each icon as line paths in a 24 x 24 box around 0, 0. */
 export const FLOW_ICONS: Readonly<Record<FlowIconName, string>> = {
@@ -48,7 +61,7 @@ const QUEUE_BADGE = { scale: 0.6, right: 32, up: 14 } as const;
 const NAME_BASE = 15.5;
 const NOTE_BASE = 13;
 
-const line = (d: string, width: number): SvgNode => el("path", { d, fill: "none", stroke: ink, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
+const line = (d: string, width: number, stroke: string): SvgNode => el("path", { d, fill: "none", stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" });
 const at = (x: number, y: number, scale = 1): string => `translate(${r2(x)} ${r2(y)})${scale === 1 ? "" : ` scale(${scale})`}`;
 
 /** A row's children: its plain runs as strings, its code runs as tspans in the code face ("Code in words"). */
@@ -65,7 +78,7 @@ const runsOf = (row: Row): (SvgNode | string)[] => {
 const drawRow = (row: Row, style: TextStyle, x: number, y: number, fill: string, anchor: Anchor = "start"): SvgNode =>
   el("text", { x: r2(x), y: r2(y), "font-size": style.size, "font-weight": style.bold ? 700 : 400, fill, ...(anchor === "start" ? {} : { "text-anchor": anchor }) }, ...runsOf(row));
 
-const drawNode = ({ node, box, names, notes, main }: PlacedNode): SvgNode => {
+const drawNode = (paint: Paint, dark: boolean) => ({ node, box, names, notes, main }: PlacedNode): SvgNode => {
   const centre = box.y + box.height / 2;
   const held = node.state !== undefined && !hasBadge(node);
   const iconAt = at(box.x + ICON_CENTRE, centre);
@@ -82,11 +95,13 @@ const drawNode = ({ node, box, names, notes, main }: PlacedNode): SvgNode => {
         );
   return g(
     {},
-    el("rect", { x: r2(box.x), y: r2(box.y), width: r2(box.width), height: r2(box.height), rx: BOX_RADIUS, fill: white, stroke: ink, "stroke-width": main ? F.outlineMain : F.outline }),
-    held ? el("path", { transform: iconAt, d: LAST_CELL, fill: tokens.color.state[node.state!] }) : null,
-    node.icon === undefined ? null : g({ transform: iconAt }, line(FLOW_ICONS[node.icon], ICON_STROKE)),
-    ...names.map((row, i) => drawRow(row, FLOW_TEXT.name, x, top + NAME_BASE + i * NAME_ROW, ink, anchor)),
-    ...notes.map((row, i) => drawRow(row, FLOW_TEXT.note, x, top + names.length * NAME_ROW + NOTE_BASE + i * SMALL_ROW, muted, anchor)),
+    el("rect", { x: r2(box.x), y: r2(box.y), width: r2(box.width), height: r2(box.height), rx: BOX_RADIUS, fill: paint.face, stroke: paint.outline, "stroke-width": main ? F.outlineMain : F.outline }),
+    held && !dark ? el("path", { transform: iconAt, d: LAST_CELL, fill: tokens.color.state[node.state!] }) : null,
+    node.icon === undefined ? null : g({ transform: iconAt }, line(FLOW_ICONS[node.icon], ICON_STROKE, paint.icon)),
+    // On dark the held cell goes over the muted icon, outlined in ink: a mark over a state fill stays ink (ADR 0009).
+    held && dark ? el("path", { transform: iconAt, d: LAST_CELL, fill: tokens.color.state[node.state!], stroke: ink, "stroke-width": ICON_STROKE, "stroke-linejoin": "round" }) : null,
+    ...names.map((row, i) => drawRow(row, FLOW_TEXT.name, x, top + NAME_BASE + i * NAME_ROW, paint.name, anchor)),
+    ...notes.map((row, i) => drawRow(row, FLOW_TEXT.note, x, top + names.length * NAME_ROW + NOTE_BASE + i * SMALL_ROW, paint.note, anchor)),
     badge,
   );
 };
@@ -96,7 +111,7 @@ const direction = ([x1, y1]: Point, [x2, y2]: Point): Point => [Math.sign(x2 - x
 const distance = ([x1, y1]: Point, [x2, y2]: Point): number => Math.abs(x2 - x1) + Math.abs(y2 - y1);
 const point = (x: number, y: number): string => `${r2(x)} ${r2(y)}`;
 
-const drawLink = ({ link, way, main }: PlacedLink): SvgNode => {
+const drawLink = (paint: Paint) => ({ link, way, main }: PlacedLink): SvgNode => {
   let d = `M${point(...way[0])}`;
   for (let i = 1; i < way.length - 1; i++) {
     const [before, corner, after] = [way[i - 1], way[i], way[i + 1]];
@@ -112,7 +127,7 @@ const drawLink = ({ link, way, main }: PlacedLink): SvgNode => {
   const [baseX, baseY] = [x - dx * ARROW.length, y - dy * ARROW.length];
   // The tip stops at the outline of the box, not inside it.
   const head = `M${point(x - dx * ARROW.gap, y - dy * ARROW.gap)}L${point(baseX - dy * ARROW.half, baseY - dx * ARROW.half)}L${point(baseX + dy * ARROW.half, baseY + dx * ARROW.half)}Z`;
-  const colour = main ? ink : muted;
+  const colour = main ? paint.main : paint.other;
   return g(
     {},
     el("path", { d, fill: "none", stroke: colour, "stroke-width": main ? F.linkMain : F.link, ...(link.back ? { "stroke-dasharray": DASH } : {}) }),
@@ -120,15 +135,18 @@ const drawLink = ({ link, way, main }: PlacedLink): SvgNode => {
   );
 };
 
-/** The drawing on its panel: the panels of the lanes, the links, the nodes, then the words over everything. */
-export const drawFlow = (layout: FlowLayout): SvgNode[] => [
-  el("rect", { width: layout.width, height: r2(layout.height), rx: tokens.bodyDiagram.radius, fill: tokens.color.panel }),
-  g(
-    layout.shift === 0 ? {} : { transform: at(layout.shift, 0) },
-    ...layout.lanes.map(({ panel, radius }) => el("rect", { x: r2(panel.x), y: r2(panel.y), width: r2(panel.width), height: r2(panel.height), rx: radius, fill: tokens.color.ring })),
-    ...layout.links.map(drawLink),
-    ...layout.nodes.map(drawNode),
-    ...layout.lanes.map(({ name, x, y }) => drawRow(name, FLOW_TEXT.lane, x, y, muted)),
-    ...layout.words.flatMap(({ rows }) => rows.map(({ row, style, x, y, anchor }) => drawRow(row, style, x, y, style.bold ? ink : muted, anchor))),
-  ),
-];
+/** The drawing on its ground: the panels of the lanes, the links, the nodes, then the words over everything. */
+export const drawFlow = (layout: FlowLayout, ground: FlowGround = "light"): SvgNode[] => {
+  const paint = PAINTS[ground];
+  return [
+    el("rect", { width: layout.width, height: r2(layout.height), rx: tokens.bodyDiagram.radius, fill: paint.ground }),
+    g(
+      layout.shift === 0 ? {} : { transform: at(layout.shift, 0) },
+      ...layout.lanes.map(({ panel, radius }) => el("rect", { x: r2(panel.x), y: r2(panel.y), width: r2(panel.width), height: r2(panel.height), rx: radius, fill: paint.lane })),
+      ...layout.links.map(drawLink(paint)),
+      ...layout.nodes.map(drawNode(paint, ground === "dark")),
+      ...layout.lanes.map(({ name, x, y }) => drawRow(name, FLOW_TEXT.lane, x, y, paint.other)),
+      ...layout.words.flatMap(({ rows }) => rows.map(({ row, style, x, y, anchor }) => drawRow(row, style, x, y, style.bold ? paint.main : paint.other, anchor))),
+    ),
+  ];
+};
