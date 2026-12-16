@@ -226,5 +226,7 @@ describe("Links and words on the dark ground", () => {
     const named = new Set([...spec.nodes.flatMap(({ name, note }) => [name, note]), ...spec.lanes.map(({ name }) => name), ...spoken]);
     const texts = nodesOf(darkTree(spec)).filter(({ tag }) => tag === "text").map(textOf);
     expect(texts.every((value) => [...named].some((source) => source !== undefined && source.replace(/`/g, "").includes(value.trim())))).toBe(true);
+    // One placed block of words per link that has words: none beside dlq>own.
+    expect(layoutWide(spec).words).toHaveLength(spec.links.filter(({ words }) => words !== undefined).length);
   });
 });

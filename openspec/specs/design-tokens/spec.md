@@ -298,7 +298,7 @@ The source SHALL define the `map` tokens outline, shadow, lineWidth, casing, bad
 - **THEN** the build fails naming `map.bendRadius` and writes no file
 
 ### Requirement: Site palette tokens
-The source SHALL define `site.light` and `site.dark`, each with exactly primary, body, border, light, dark, text, textDark, textLight and link (`color`); `site.font` primary, secondary and mono (`fontFamily`); `site.fontSize` base and baseSmall (`dimension`); and `site.heading` h1 to h6 and h1Small to h6Small (`number`, rem). A missing or extra one, or another type, is an error.
+The source SHALL define `site.light` and `site.dark`, each with exactly primary, body, border, light, dark, text, textDark, textLight and link (`color`); `site.font` primary, secondary and mono (`fontFamily`); `site.fontSize` base and baseSmall (`dimension`); `site.heading` h1 to h6 and h1Small to h6Small (`number`, rem); and `site.space` and `site.grid` ("Site spacing and grid tokens"). A missing or extra one, or another type, is an error.
 
 #### Scenario: Site palette entry missing
 - **WHEN** the source has `site.dark` without `textLight`, and then `site.light` without `link`
@@ -614,3 +614,14 @@ The source SHALL define `bodyDiagram.board` with `scale` 0.3, of type `number`, 
 #### Scenario: Board diagram values
 - **WHEN** the tokens are built
 - **THEN** `tokens.ts` exports `bodyDiagram.board` with those three values
+
+### Requirement: Site spacing and grid tokens
+The source SHALL define `site.space` with exactly xxs, xs, sm, md, lg, xl, xxl and xxxl, and `site.grid` with exactly container, gutter and margin, all `dimension`. A missing or extra one, or another type, is an error, as for the rest of the closed `site` group.
+
+#### Scenario: Measured spacing and grid
+- **WHEN** the build runs on the repository's source
+- **THEN** `tokens.json` holds `site.space` `{ xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 48, xxxl: 64 }` and `site.grid` `{ container: 1320, gutter: 24, margin: 16 }`, and `tokens.css` holds `--ds-site-space-xxs: 4px;`, `--ds-site-space-xxxl: 64px;`, `--ds-site-grid-container: 1320px;` and `--ds-site-grid-margin: 16px;`
+
+#### Scenario: Spacing step missing, extra or mistyped
+- **WHEN** the source lacks `site.space.md`, then has an extra `site.space.huge`, then declares `site.grid.gutter` as `number`
+- **THEN** each build fails, naming `site.space.md` as missing (type dimension), then `site.space.huge` as an unexpected token in site, then `site.grid.gutter` with the expected type `dimension`, and writes no file
